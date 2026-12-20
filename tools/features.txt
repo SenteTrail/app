@@ -74,3 +74,4 @@ function raceDodge
 const DOMAIN_LIVE=
 Overal in Europa.
 function mlClusters0
+.topbar .chips>*{pointer-events:auto}

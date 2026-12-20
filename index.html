@@ -77,7 +77,7 @@ nav.tabs button[aria-current=page]{color:var(--acc)}
 .ibtn{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--card2);display:grid;place-items:center;color:var(--ink);position:relative}
 .ibtn svg{width:22px;height:22px}
 .ibtn .dot{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.topbar .chips{margin:0 -12px;padding-left:12px;padding-right:12px;scroll-padding:0 12px}.topbar .chips::after{content:"";flex:0 0 4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.topbar .chips{margin:0 -12px -16px;padding-left:12px;padding-right:12px;padding-bottom:20px;scroll-padding:0 12px;pointer-events:none}.topbar .chips>*{pointer-events:auto}/* ruimte voor de schaduw: anders knipt de scrollbalk ze af tot een harde lijn */.topbar .chips::after{content:"";flex:0 0 4px}
 .chip,.pill{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1}a.btn,a.pill{display:flex!important;align-items:center;justify-content:center;text-decoration:none}a.btn[style*="inline-block"]{display:inline-flex!important}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(26,45,34,.94);font-weight:600;font-size:14px;color:var(--ink);box-shadow:0 4px 14px #0006}
@@ -918,7 +918,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="101";
+const APPV="102";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)

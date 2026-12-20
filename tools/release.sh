@@ -36,3 +36,4 @@ git fetch -q origin main 2>/dev/null || true
 git merge-base --is-ancestor "$REMOTE_HEAD" HEAD 2>/dev/null || { echo "✗ main is tijdens de release verschoven. Draai tools/release.sh opnieuw.";git reset -q --soft HEAD~1;exit 1; }
 git -c push.negotiate=true push -q origin HEAD:main
 echo "✓ live: $(git log --oneline -1)"
+tools/deploy-domains.sh 2>&1 | grep -v "negotiat\|acknowledg" || echo "✗ eigen domeinen niet bijgewerkt (main is wel live)"
