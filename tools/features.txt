@@ -90,3 +90,5 @@ async function shBg(|reliëfkaart op deelkaart
 function premSheet(|Premium-scherm (proef, pioniers, prijzen)
 function codeRedeem(|club- en influencercodes
 const labTag=|routelabels club/maker
+const NATIVE=|app-versie (Capacitor) achtergrond-gps en inloggen via systeembrowser
+async function oauthGo(|inloggen in de app via systeembrowser

@@ -385,6 +385,13 @@ Object.assign(window.I18N,{
 "Welkom via":["Bienvenue de la part de","Welcome via","Willkommen über"],
 "Je krijgt # maanden Sente Premium gratis. Maak een gratis account, dan staat het meteen aan. Geen kaartgegevens nodig.":["Tu reçois # mois de Sente Premium gratuits. Crée un compte gratuit et c'est activé tout de suite. Aucune carte bancaire nécessaire.","You get # months of Sente Premium for free. Create a free account and it's on right away. No card needed.","Du bekommst # Monate Sente Premium gratis. Erstelle ein kostenloses Konto, dann ist es sofort aktiv. Keine Kreditkarte nötig."],
 "Sente als app":["Sente en appli","Sente as an app","Sente als App"],"Installeer":["Installer","Install","Installieren"],
+"Sente neemt je loop op":["Sente enregistre ta sortie","Sente is recording your run","Sente zeichnet deinen Lauf auf"],
+"Tik om terug te gaan naar je opname.":["Touche pour revenir à ton enregistrement.","Tap to return to your recording.","Tippe, um zu deiner Aufzeichnung zurückzukehren."],
+"Offline kaart klaar":["Carte hors ligne prête","Offline map ready","Offline-Karte bereit"],
+"Kaart, paden en route staan op je telefoon.":["La carte, les sentiers et le parcours sont sur ton téléphone.","Map, trails and route are on your phone.","Karte, Wege und Route sind auf deinem Handy."],
+"Het gebied staat op je telefoon.":["La zone est sur ton téléphone.","The area is on your phone.","Das Gebiet ist auf deinem Handy."],
+"Sta locatie toe in de instellingen van je telefoon (altijd of tijdens gebruik).":["Autorise la localisation dans les réglages de ton téléphone (toujours ou pendant l'utilisation).","Allow location in your phone's settings (always or while using the app).","Erlaube den Standort in den Einstellungen deines Handys (immer oder während der Nutzung)."],
+"Inloggen lukte niet. Probeer opnieuw.":["La connexion a échoué. Réessaie.","Login failed. Try again.","Anmelden hat nicht geklappt. Versuche es erneut."],
 "Account maken":["Créer un compte","Create account","Konto erstellen"]});
 // ---------- Sente in vier talen (Jonah 2026-12-20: "app ook in alle talen") ----------
 // Nederlands is de brontaal in de code. Elke zichtbare tekst (tekst, placeholder, aria-label, title) wordt bij het tonen vertaald

@@ -347,6 +347,7 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .dopt b{font:700 18px "Space Grotesk",sans-serif;display:block}
 .dopt small{display:block;color:var(--mute);font-size:12px}
 .dopt .nw{color:var(--acc);font-weight:700}
+.native #ibar{display:none!important}
 .srct.lab{background:rgba(54,201,180,.16);color:#36c9b4}.prc{color:var(--acc)!important}
 .pst{background:#1a2d22;border-radius:14px;padding:12px;display:grid;gap:4px}.pst.on b{color:var(--acc)}.pst small{color:var(--mute);font-size:13px;line-height:1.4}
 .pplans{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.pplan{background:#1a2d22;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px;align-content:start;min-width:0}.pplan.best{border:2px solid var(--acc)}.pplan i{font-style:normal;font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.3px}.pplan b{font:700 22px 'Space Grotesk',sans-serif}.pplan b small{font:500 13px Inter,sans-serif;color:var(--mute)}.pplan span{font-size:13px;color:var(--mute)}
@@ -918,7 +919,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="108";
+const APPV="109";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1678,7 +1679,7 @@ async function saveOffline(r,btn){
       for(let i=0;i<us.length;i+=8){await Promise.all(us.slice(i,i+8).map(u=>c.match(u).then(h=>h?null:fetch(u,{mode:"cors"}).then(res=>{if(res.ok){bytes+=+(res.headers.get("content-length")||15000);return c.put(u,res)}})).catch(()=>{})));k=Math.min(us.length,i+8);b.textContent=`${Math.round(k/us.length*100)}%`}}
     const o=store.get("offline",[]);if(!o.includes(r.id))store.set("offline",[...o,r.id]);store.set("offline.t."+r.id,Date.now());
     try{const osm=localStorage.getItem("osm3."+r.id);if(!osm)await enrich(r)}catch{}
-    b.textContent="✓ Offline";b.disabled=false;toast(`Kaart, paden en route staan offline${bytes?` (±${Math.max(1,Math.round(bytes/1048576))} MB)`:""}. Ook navigatie werkt zonder bereik.`);renderOffList()}catch{b.textContent="Opnieuw";b.disabled=false;toast("Bewaren lukte niet, probeer met wifi")}
+    b.textContent="✓ Offline";b.disabled=false;notify("Offline kaart klaar","Kaart, paden en route staan op je telefoon.");toast(`Kaart, paden en route staan offline${bytes?` (±${Math.max(1,Math.round(bytes/1048576))} MB)`:""}. Ook navigatie werkt zonder bereik.`);renderOffList()}catch{b.textContent="Opnieuw";b.disabled=false;toast("Bewaren lukte niet, probeer met wifi")}
 }
 async function saveArea(){if(!map)return;if(!("caches" in window)||!navigator.serviceWorker?.controller||!REMOTE){toast("Offline bewaren werkt in de app op je beginscherm ("+APPURL.replace(/^https:\/\/|\/$/g,"")+")");return}
   const b=map.getBounds(),z0=Math.max(8,Math.floor(map.getZoom())-2),zs=[];for(let z=z0;z<=16;z++)zs.push(z);const us=tileUrls(b,zs);
@@ -1688,7 +1689,7 @@ async function saveArea(){if(!map)return;if(!("caches" in window)||!navigator.se
   try{const idx=new Set(await fetch("l/index.json").then(x=>x.json()));for(let x=Math.floor(b.getWest()*10);x<=Math.floor(b.getEast()*10);x++)for(let y=Math.floor(b.getSouth()*10);y<=Math.floor(b.getNorth()*10);y++)if(idx.has(x+"_"+y))await fetch("l/"+x+"_"+y+".json").catch(()=>{})}catch{}
   const ct=b.getCenter(),tw=TOWNS.map(([n,lo,la])=>[n,hav([ct.lat,ct.lng],[la,lo])]).sort((a,b2)=>a[1]-b2[1])[0];
   const A=store.get("offA",[]);A.push({id:"a"+Date.now(),n:"Gebied rond "+(tw&&tw[1]<40?tw[0]:`${ct.lat.toFixed(2)}, ${ct.lng.toFixed(2)}`),b:[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()],zs,t:Date.now(),mb:Math.max(1,Math.round(bytes/1048576))});store.set("offA",A);
-  btn.disabled=false;btn.textContent="⬇️ Offline";$("lsheet").hidden=true;toast(`Gebied staat offline (±${A[A.length-1].mb} MB): kaart tot op paadjesniveau, water, paden en punten.`);renderOffList()}
+  btn.disabled=false;btn.textContent="⬇️ Offline";$("lsheet").hidden=true;notify("Offline kaart klaar","Het gebied staat op je telefoon.");toast(`Gebied staat offline (±${A[A.length-1].mb} MB): kaart tot op paadjesniveau, water, paden en punten.`);renderOffList()}
 async function dropArea(id){const A=store.get("offA",[]),a=A.find(x=>x.id===id);store.set("offA",A.filter(x=>x.id!==id));renderOffList();
   if(a)try{const c=await caches.open("sente-base");for(const u of tileUrls(L.latLngBounds([a.b[0],a.b[1]],[a.b[2],a.b[3]]),a.zs))await c.delete(u)}catch{}toast("Offline gebied gewist")}
 function renderOffList(){const el=$("offlist");if(!el)return;const o=store.get("offline",[]).map(id=>R.find(r=>r.id===id)).filter(Boolean);
@@ -1983,7 +1984,11 @@ function recOpen(routeId){
     recWatch()}
   recUI()}
 function recWatch(){if(rec.watch!=null)return;if(!navigator.geolocation){toast("Gps is niet beschikbaar op dit toestel");return}
-  rec.watch=navigator.geolocation.watchPosition(q=>recPos(q),e=>{if(e.code===1){$("rstt").textContent="Geef Sente toegang tot je locatie";toast("Sta locatie toe: Instellingen > Privacy > Locatievoorzieningen > Safari-websites")}else if(!rec||rec.state==="idle")$("rstt").textContent="Gps zoeken…"},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+  if(NATIVE&&CP.BackgroundGeolocation){rec.watch=null;CP.LocalNotifications?.requestPermissions?.().catch(()=>{});const tt=x=>window.tr?tr(x):x;
+    CP.BackgroundGeolocation.addWatcher({backgroundTitle:tt("Sente neemt je loop op"),backgroundMessage:tt("Tik om terug te gaan naar je opname."),requestPermissions:true,stale:false,distanceFilter:2},(l,err)=>{
+      if(err){if(err.code==="NOT_AUTHORIZED"){$("rstt").textContent="Geef Sente toegang tot je locatie";toast("Sta locatie toe in de instellingen van je telefoon (altijd of tijdens gebruik).")}return}
+      if(l)recPos({coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy,altitude:l.altitude},timestamp:l.time||Date.now()})}).then(id=>{if(rec)rec.bgw=id;else CP.BackgroundGeolocation.removeWatcher({id})}).catch(()=>{})}
+  else rec.watch=navigator.geolocation.watchPosition(q=>recPos(q),e=>{if(e.code===1){$("rstt").textContent="Geef Sente toegang tot je locatie";toast("Sta locatie toe: Instellingen > Privacy > Locatievoorzieningen > Safari-websites")}else if(!rec||rec.state==="idle")$("rstt").textContent="Gps zoeken…"},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
 window.__recPos=q=>recPos(q);
 function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
   $("racc").textContent=Math.round(c.accuracy)+" m";$("rgps").className="gpsq "+(c.accuracy<=10?"q3":c.accuracy<=25?"q2":"q1");if(c.altitude!=null)$("ralt").textContent=Math.round(c.altitude);
@@ -2029,7 +2034,7 @@ setInterval(()=>{if(rec&&location.hash.startsWith("#opnemen"))recUI2()},1000);
 function recUI2(){$("rdist").textContent=nf(rec.dist,2);$("rup").textContent=Math.round(rec.up);$("rtime").textContent=fmtT(recTime());const tm=recTime();$("rpace").textContent=rec.dist>.05?fmtT(tm/rec.dist):"–"}
 function recSave(draft){if(!rec)return;const r=rec.route&&R.find(x=>x.id===rec.route);
   recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?r.n:"Trailrun")+" · "+new Date(rec.t0||Date.now()).toLocaleDateString("nl-BE"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,strava:null})}
-function recEnd(keep){if(!rec)return;if(rec.watch!=null)navigator.geolocation.clearWatch(rec.watch);try{rec.wl?.release()}catch{}if(!keep)recs.del(rec.id);rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}location.hash="lopers"}
+function recEnd(keep){if(!rec)return;if(rec.watch!=null)navigator.geolocation.clearWatch(rec.watch);if(rec.bgw)CP.BackgroundGeolocation?.removeWatcher({id:rec.bgw}).catch(()=>{});try{rec.wl?.release()}catch{}if(!keep)recs.del(rec.id);rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}location.hash="lopers"}
 // ---------- foto's bij een opname ----------
 function exifOf(buf){try{const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return{};let o=2;
   while(o<v.byteLength-4){const m=v.getUint16(o),len=v.getUint16(o+2);if(m===0xFFE1&&v.getUint32(o+4)===0x45786966){const t=o+10,le=v.getUint16(t)===0x4949,u16=p=>v.getUint16(p,le),u32=p=>v.getUint32(p,le);
@@ -2735,6 +2740,21 @@ $("nstop").onclick=()=>{const id=nav?.r.id;stopNav();location.hash=id?"route-"+i
 
 // ---------- echte accounts (Supabase, EU) ----------
 const SB_URL="https://usewnqqhvswypxiotiih.supabase.co",SB_KEY="sb_publishable_VXFwS2eN7lz0z1UIt9jLUA_U45CE3_t";
+// ---------- Sente als app (Android/iPhone via Capacitor, map native/): echte app-functies ----------
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),CP=NATIVE?(window.Capacitor.Plugins||{}):{},AUTH_CB="com.sentetrail.app://auth";
+if(NATIVE){document.documentElement.classList.add("native");
+  // inloggen met Google/Facebook/Apple gebeurt in de systeembrowser (Google weigert ingebouwde webviews) en komt terug via com.sentetrail.app://auth
+  CP.App?.addListener("appUrlOpen",async e=>{const u=String(e.url||"");if(!u.startsWith(AUTH_CB))return;try{await CP.Browser?.close()}catch{}
+    const h=new URLSearchParams(u.split("#")[1]||u.split("?")[1]||""),at=h.get("access_token"),rt=h.get("refresh_token");
+    if(at&&rt){try{await sbInit();const {error}=await sb.auth.setSession({access_token:at,refresh_token:rt});if(error)throw error;location.hash="lopers"}catch{toast("Inloggen lukte niet. Probeer opnieuw.")}}else if(h.get("error_description"))toast(h.get("error_description"))});
+  // Android-terugknop: eerst het bovenste scherm sluiten, dan terug, en op de kaart de app naar achter
+  CP.App?.addListener("backButton",()=>{const s=[...document.querySelectorAll(".sheet.on")].pop();if(s){s.dispatchEvent(new MouseEvent("click",{bubbles:true}));if(s.classList.contains("on")&&s.isConnected)s.classList.remove("on");return}
+    if(location.hash&&location.hash!=="#")history.back();else CP.App.minimizeApp?.()})}
+async function oauthGo(pr,opts,link){if(!NATIVE)return link?sb.auth.linkIdentity({provider:pr,options:opts}):sb.auth.signInWithOAuth({provider:pr,options:opts});
+  const o={...opts,redirectTo:AUTH_CB,skipBrowserRedirect:true},{data,error}=link?await sb.auth.linkIdentity({provider:pr,options:o}):await sb.auth.signInWithOAuth({provider:pr,options:o});if(error||!data?.url)return{error:error||1};
+  await CP.Browser.open({url:data.url,presentationStyle:"popover"});return{}}
+// melding als iets klaar is terwijl de app op de achtergrond staat (bv. offline kaart gedownload)
+function notify(title,body){if(!NATIVE||!document.hidden||!CP.LocalNotifications)return;CP.LocalNotifications.schedule({notifications:[{id:Date.now()%2e9|0,title:window.tr?tr(title):title,body:window.tr?tr(body):body}]}).catch(()=>{})}
 const SB_ON=REMOTE&&SB_KEY.startsWith("sb_publishable_")||(REMOTE&&SB_KEY.startsWith("ey"));
 const OAUTH_ON=["google"]; // zet "google","facebook","apple" erin zodra die provider in Supabase aan staat
 let sbRecovery=/type=recovery/.test(location.hash),sb=null,sbUser=null,sbProf=null,sbLoad=null,sbData={profiles:[],follows:[],runs:[],myRuns:[]};
@@ -2784,7 +2804,7 @@ async function sbRender(el){
       ${mode==="in"?`<button type="button" class="linkb" id="sbforgot">Wachtwoord vergeten?</button>`:`<p class="sample" style="margin:0">Je gelopen routes zijn standaard alleen zichtbaar voor wie je volgt. Je live locatie wordt nooit gedeeld.</p>`}</form>`;
     el.querySelectorAll("[data-o]").forEach(x=>x.onclick=async()=>{const pr=x.dataset.o,lbl={google:"Google",apple:"Apple",facebook:"Facebook"}[pr];
       if(!OAUTH_ON.includes(pr)){toast(`Inloggen met ${lbl} komt er heel binnenkort. Gebruik voorlopig e-mail.`);return}
-      const {error}=await sb.auth.signInWithOAuth({provider:pr,options:{redirectTo:location.origin+location.pathname}});if(error)toast("Inloggen met "+lbl+" lukte niet")});
+      const {error}=await oauthGo(pr,{redirectTo:location.origin+location.pathname});if(error)toast("Inloggen met "+lbl+" lukte niet")});
     el.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{store.set("sb.mode",x.dataset.m);renderRunners()});
     $("sbforgot")?.addEventListener("click",async()=>{const em=$("sbe").value.trim();if(!em){toast("Vul eerst je e-mailadres in");return}
       const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});toast(error?"Versturen lukte niet: "+error.message:"Check je mail om een nieuw wachtwoord te kiezen")});
@@ -2872,7 +2892,7 @@ function profRender(el){
     tab.querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>{$("asheet").classList.remove("on");recSheet(b.dataset.rec)});
     tab.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{$("asheet")?.classList.remove("on");location.hash="route-"+b.dataset.rt});
     tab.querySelectorAll("[data-lk]").forEach(b=>b.onclick=async()=>{const p=b.dataset.lk,lbl=p==="google"?"Google":"Facebook";if((sbUser.identities||[]).some(i=>i.provider===p)){toast(lbl+" is al gekoppeld. Je kan er nu ook mee inloggen.");return}
-      const {error}=await sb.auth.linkIdentity({provider:p,options:{redirectTo:location.origin+location.pathname+"#lopers"}});
+      const {error}=await oauthGo(p,{redirectTo:location.origin+location.pathname+"#lopers"},true);
       if(error)toast(/manual linking/i.test(error.message)?"Koppelen wordt nog aangezet. Probeer het straks opnieuw.":"Koppelen met "+lbl+" lukte niet: "+error.message)});
     $("sstrava").onclick=async()=>{if(!linkS){await stravaGo();return}
       const {data:dc,error:de}=await sb.functions.invoke("strava",{body:{action:"disconnect"}});if(de||dc?.error){toast("Ontkoppelen lukte niet, probeer opnieuw");return}
