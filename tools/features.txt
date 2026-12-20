@@ -1,0 +1,76 @@
+# Elke regel: een tekst die in index.html MOET staan. Alleen toevoegen, nooit weghalen zonder akkoord van Jonah.
+# Zo kan een release nooit stilletjes een eerder gebouwde functie wegnemen.
+class="wm"|woordmerk op opstartscherm (v67/v68)
+id="v-plan"|routeplanner
+id="pm-draw"|zelf tekenen
+id="pm-disc"|automatische lussen
+function deSpur|geen heen-en-terugstukjes (v74)
+function pendLeg|terug/opnieuw robuust (v74)
+id="pundo"|knop terug
+id="predo"|knop opnieuw
+function openShareD|delen naar verhalen (v71)
+data-f="ov"|deelafbeelding over je foto
+id="lgrab"|lagenmenu als sheet (v70)
+id="chippaths"|paden in kleur
+function pathStyle|padenlaag
+function matchQ|zoeken op plaats/regio (v65)
+id="chiprace"|wedstrijden
+STRAVA_IMPORT|Strava-instelling (v73)
+Powered by Strava|Strava-merkregels (v72)
+id="offarea"|offline gebied
+function ml3d|3D-kaart
+id="v-rec"|opnemen
+function startHere|start op eigen locatie (v68)
+user-scalable=no|geen pagina-zoom (v68)
+id="poich"|puntenfilter
+function deSpur|spurs
+const mapReady|opstartscherm tot kaart scherp is (v75)
+Limone Piemonte – Via del Sale|geïmporteerde motorstukken (v75)
+function poiChips|puntenfilter in lagenmenu
+<b>Punten op de kaart</b>|kop puntenfilter
+function toastSpot
+function mapPoiSheet
+class="cempty"
+maxTileCacheSize:900
+function parseFit
+function watchImportSheet
+const TROF=
+id="cloops"
+function loopsAt
+"Kullamannen by UTMB"
+class="avc-box"
+const GO={
+data-go="photo"
+data-go="lvl:
+function loopStartSpur
+id="pgen2"
+function locOnb
+function locHelp
+function supportSheet|AI-klantenservice chat (v82)
+function supDelete|account verwijderen (AVG)
+function supExport|gegevens downloaden (AVG)
+id="suphelp"|knop Hulp nodig in profiel
+function sugLoad|Sente-suggesties: offroad-lussen uit OSM (sug.json)
+data-src="sug"|filterchip Suggesties
+data-src="chk"|filterchip Gecheckt door Sente
+function sugSafety|veiligheidsblok bij suggesties
+function sugSet|oprichter checkt of verbergt suggesties
+credits:()=>
+function alertsFor
+function navAlerts
+id="sosn"
+function sugEnsure|Sente-suggesties per regio in Europa, lui geladen (sug/index.json)
+function trackIds
+function lvlOnb
+function ml3dGuard
+function wayInfo
+function srfShow
+function planSurfSheet
+id="sugbox"
+function runMatch
+function checkAsk
+function placeAll
+function raceDodge
+const DOMAIN_LIVE=
+Overal in Europa.
+function mlClusters0

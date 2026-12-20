@@ -1,0 +1,42 @@
+# Regressiecheck op de gebouwde app. Faalt (exit 1) als iets van een vorige versie verdwenen is.
+import os,re,json,subprocess,sys,tempfile
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+h=open(os.path.join(ROOT,'index.html')).read();bad=[]
+for l in open(os.path.join(ROOT,'tools/features.txt')):
+    l=l.rstrip('\n')
+    if not l or l.startswith('#'):continue
+    m,_,why=l.partition('|')
+    if m not in h:bad.append(f'ontbreekt: {why or m} ({m})')
+av=re.search(r'const APPV="(\d+)"',h);sw=re.search(r'sente-v(\d+)',open(os.path.join(ROOT,'sw.js')).read())
+if not av or not sw or av.group(1)!=sw.group(1):bad.append(f'APPV {av and av.group(1)} en sw.js {sw and sw.group(1)} verschillen')
+mn=int(open(os.path.join(ROOT,'tools/min_routes.txt')).read().strip())
+n=h.count('"trk":[[');
+if n<mn:bad.append(f'te weinig routes: {n} < {mn}')
+# Sente-suggesties (sug.json) mogen niet krimpen zonder akkoord van Jonah
+sp=os.path.join(ROOT,'sug.json');sm=os.path.join(ROOT,'tools/min_sug.txt')
+if os.path.exists(sm):
+    import json as _j
+    ns=len(_j.load(open(sp))) if os.path.exists(sp) else 0;ms=int(open(sm).read().strip())
+    if ns<ms:bad.append(f'te weinig Sente-suggesties: {ns} < {ms}')
+# alle inline scripts moeten geldige JavaScript zijn
+for i,sc in enumerate(re.findall(r'<script>(.*?)</script>',h,re.S)):
+    f=tempfile.NamedTemporaryFile('w',suffix='.js',delete=False);f.write(sc);f.close()
+    r=subprocess.run(['node','--check',f.name],capture_output=True,text=True)
+    if r.returncode:bad.append(f'script {i} geeft een syntaxfout: {r.stderr.strip()[:300]}')
+# geen dubbele functienamen: een tweede 'function x' overschrijft stilletjes de eerste (bug v80-86: watchSheet)
+from collections import Counter
+for sc in re.findall(r'<script>(.*?)</script>',h,re.S):
+    for k,c in Counter(re.findall(r'(?:^|[;}\s])(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(',sc)).items():
+        if c>1:bad.append(f'functie {k} is {c} keer gedeclareerd')
+# website moet hetzelfde aantal suggesties tonen als de app heeft (review v91: site liep achter)
+import glob as _g, json as _js
+if os.path.exists('site/index.html'):
+    tot=len(_js.load(open('sug.json'))) if os.path.exists('sug.json') else 0
+    for fp in _g.glob('sug/*.json'):
+        if not fp.endswith('index.json'):
+            try:tot+=len(_js.load(open(fp)))
+            except Exception:pass
+    m=re.search(r'<b>(\d+)</b><span>Sente-suggesties',open('site/index.html').read())
+    if tot and m and int(m.group(1))!=tot:bad.append(f'website toont {m.group(1)} Sente-suggesties, de app heeft er {tot}')
+if bad:print('\n'.join('✗ '+b for b in bad));sys.exit(1)
+print(f'✓ regressiecheck ok: versie {av.group(1)}, {n} routes, alle functies aanwezig')
