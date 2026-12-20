@@ -83,3 +83,5 @@ const glue=x=>
 const DOMAIN_LIVE=true
 overpass.kumi.systems
 hw==="footway"||hw==="steps"||hw==="cycleway"
+const LANGN=
+window.trWalk|app vertaald (NL/FR/EN/DE)
