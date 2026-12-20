@@ -27,6 +27,8 @@ if [ -d /tmp/pp/node_modules ];then
   (python3 -m http.server 8777 >/dev/null 2>&1 & echo $! > /tmp/rel_http.pid);sleep 1
   NODE_PATH=/tmp/pp/node_modules node src/tests/taptest.js http://localhost:8777/test.html | tail -3 || { kill $(cat /tmp/rel_http.pid);echo "✗ knoppentest faalt";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/layouttest.js http://localhost:8777/test.html | tail -4 || { kill $(cat /tmp/rel_http.pid);echo "✗ lay-outtest faalt (tekst afgeknipt of overlap)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/maptest.js http://localhost:8777/test.html | tail -3 || { kill $(cat /tmp/rel_http.pid);echo "✗ kaarttest faalt (te veel sporen of bellen over elkaar)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/androidtest.js http://localhost:8777/test.html | tail -12 || { kill $(cat /tmp/rel_http.pid);echo "✗ Android-test faalt";exit 1; }
   kill $(cat /tmp/rel_http.pid) 2>/dev/null || true
 else echo "(knoppentest overgeslagen: geen puppeteer op deze machine)";fi
 git add -A src tools .github RELEASE.md .gitignore index.html sw.js site

@@ -324,6 +324,7 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .nban{position:absolute;top:calc(10px + var(--st));left:10px;right:10px;z-index:600;background:var(--brand);border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px #000a}
 .nban.alarm{background:var(--bad);animation:pulse 1s infinite alternate}
 @keyframes pulse{to{filter:brightness(1.25)}}
+.cc[style*="--tc"]{box-shadow:inset 5px 0 0 var(--tc)}.cc[style*="--tc"] .th path[stroke="#E8743B"]{stroke:var(--tc)}
 @keyframes mkin{from{opacity:0;transform:scale(.6)}}.mkin{animation:mkin .18s ease-out}.mkout{opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s;pointer-events:none}
 .nban svg{flex:none;width:40px;height:40px}
 .nban b{display:block;font:700 26px "Space Grotesk",sans-serif}
@@ -852,7 +853,7 @@ function card(r){
   <span class="stats"><span>${nf(r.d)}<small>km</small></span><span>${r.e}<small>hm</small></span></span>${lvl(r)}</span></button>`;
 }
 function ccard(r,sel){
-  return `<button class="cc ${sel?"sel":""}" data-cid="${esc(r.id)}"><span class="th">${shapeSvg(r,86,104,{pad:10})}${(()=>{const a=ALR[r.id]?.a?.find(x=>x.lvl>=2);return a?`<i class="ccw" style="background:${ALC[a.lvl]}" title="${esc(a.t)}">${a.ic}</i>`:""})()}</span><span class="bd"><h3>${esc(r.n)}</h3><span class="where">${esc(r.w)}</span>${r.sug?'<span class="srct sug" style="margin:1px 0">Sente-suggestie</span>':""}<span class="stats"><span>${nf(r.d)}<small>km</small></span><span>${r.e}<small>hm</small></span></span>${lvl(r)}</span></button>`;
+  return `<button class="cc ${sel?"sel":""}" data-cid="${esc(r.id)}"${TRC[r.id]?` style="--tc:${TRC[r.id]}"`:""}><span class="th">${shapeSvg(r,86,104,{pad:10})}${(()=>{const a=ALR[r.id]?.a?.find(x=>x.lvl>=2);return a?`<i class="ccw" style="background:${ALC[a.lvl]}" title="${esc(a.t)}">${a.ic}</i>`:""})()}</span><span class="bd"><h3>${esc(r.n)}</h3><span class="where">${esc(r.w)}</span>${r.sug?'<span class="srct sug" style="margin:1px 0">Sente-suggestie</span>':""}<span class="stats"><span>${nf(r.d)}<small>km</small></span><span>${r.e}<small>hm</small></span></span>${lvl(r)}</span></button>`;
 }
 
 // ---------- filters ----------
@@ -909,7 +910,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="103";
+const APPV="104";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -975,7 +976,7 @@ function topo(m){
   }
   const VB=B.dark?"dark":baseMode==="topo"?"liberty":null,bm0=baseMode;
   if(remote&&VB&&navigator.onLine&&window.WebGLRenderingContext){const tok=m._vtok=(m._vtok||0)+1;vecStyle(VB).then(st=>st&&lglLoad().then(()=>VB==="liberty"?ctLoad().catch(()=>{}):0).then(()=>{if(m._vtok!==tok||baseMode!==bm0||!navigator.onLine||!m._loaded&&!m._container)return;
-      const gl=L.maplibreGL({style:VB==="liberty"?vecTopo(st):vecWithRelief(st),pane:"base",interactive:false,attributionControl:false,fadeDuration:0,maxTileCacheSize:600,refreshExpiredTiles:false,pixelRatio:Math.min(devicePixelRatio||1,2)});add(gl);
+      const gl=L.maplibreGL({style:VB==="liberty"?vecTopo(st):vecWithRelief(st),pane:"base",interactive:false,attributionControl:false,fadeDuration:0,maxTileCacheSize:LOWMEM?40:100,refreshExpiredTiles:false,pixelRatio:Math.min(devicePixelRatio||1,LOWMEM?1.5:2)});add(gl);
       // oude rasterkaart pas weghalen als de vectorkaart getekend is (anders even een zwarte kaart)
       let sw=false;const gc=gl.getContainer&&gl.getContainer();if(gc)gc.style.visibility="hidden";const swap=()=>{if(sw)return;sw=true;if(gc)gc.style.visibility="";m._sente.filter(l=>l instanceof L.TileLayer&&l.options.pane==="base").forEach(l=>{m.removeLayer(l);m._sente=m._sente.filter(x=>x!==l)});bp.style.filter=""};
       try{gl.getMaplibreMap().once("idle",swap)}catch{swap()}setTimeout(swap,8000)})).catch(()=>{})}
@@ -1018,37 +1019,38 @@ function fitTo(L2){const b=window.L.latLngBounds(L2.flatMap(r=>[r.trk[0],...r.tr
 function drawRoutes(){
   if(map&&map._ml)return mlDraw();
   for(const k in lines){lines[k].forEach(x=>x.remove())}lines={};
-  for(const r of filtered()){
-    const ll=r.trk.map(p=>[p[0],p[1]]);
-    const halo=L.polyline(ll,{color:"#000",weight:7,opacity:.45,interactive:false});
-    const ln=L.polyline(ll,{color:r.sug?"#36c9b4":"#E8743B",weight:4,opacity:.95});
-    const hit=L.polyline(ll,{color:"#000",weight:22,opacity:0});
-    const st=L.circleMarker(ll[0],{radius:5,color:"#fff",weight:2,fillColor:"#E8743B",fillOpacity:1});
-    [hit,st].forEach(x=>x.on("click",e=>{L.DomEvent.stopPropagation(e);select(r.id,true)}));
-    lines[r.id]=[halo,ln,hit,st];lines[r.id].forEach(x=>x.addTo(map));
-  }
+  // Lijnen pas aanmaken als ze getoond worden (Android: 2.000+ routes x 4 lagen vooraf aanmaken kostte ~450 MB geheugen)
   styleLines();clusterize();renderCarousel();
 }
-let clLayer=null;
+let clLayer=null,lnew=false;
 // Niets over niets (Jonah): bellen duwen elkaar en je locatiestip opzij, en bellen onder knoppen of kaartjes worden verborgen
 const toScr=ll=>map._ml?map.latLngToLayerPoint(ll):map.latLngToContainerPoint(ll),fromScr=p=>{if(map._ml){const q=ML.m.unproject([p.x,p.y]);return[q.lat,q.lng]}const q=map.containerPointToLatLng(L.point(p.x,p.y));return[q.lat,q.lng]};
-function uiRects(){const mr=$("map").getBoundingClientRect();return[...document.querySelectorAll("#fab button,#plnbig,#car .cc,#car .cempty,.topbar .sbar,#chips button,#ibar:not([hidden]),.maplibregl-ctrl-attrib")].map(e=>{const r=e.getBoundingClientRect();return r.width?{l:r.left-mr.left-6,t:r.top-mr.top-6,r:r.right-mr.left+6,b:r.bottom-mr.top+6}:null}).filter(Boolean)}
+function uiRects(){const mr=$("map").getBoundingClientRect();return[...document.querySelectorAll("#fab button,#plnbig,#car,.topbar .sbar,#chips button,#ibar:not([hidden]),.maplibregl-ctrl-attrib")].map(e=>{const r=e.getBoundingClientRect();return r.width?{l:r.left-mr.left-6,t:r.top-mr.top-6,r:r.right-mr.left+6,b:r.bottom-mr.top+6}:null}).filter(Boolean)}
 // wedstrijdlabels wijken: liggen ze op een bel, een ander label of een knop, dan even niet tonen
 function raceDodge(){clearTimeout(raceDodge.t);raceDodge.t=setTimeout(()=>{const ov=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
   const busy=[...document.querySelectorAll("#map .clu,#map .pin1,#map .me,#fab button,#plnbig,#car .cc,.topbar .sbar,#chips button")].map(e=>e.getBoundingClientRect()).filter(r=>r.width),shown=[];
   document.querySelectorAll("#map .rpin").forEach(e=>{e.style.visibility="";const r=e.getBoundingClientRect();if(!r.width)return;if(busy.some(b=>ov(r,b))||shown.some(b=>ov(r,b)))e.style.visibility="hidden";else shown.push(r)})},60)}
 function clItems(cl){return cl.map(c=>c.g).map(g=>({ll:[g.reduce((a,r)=>a+r.trk[0][0],0)/g.length,g.reduce((a,r)=>a+r.trk[0][1],0)/g.length],html:g.length>1?`<div class="clu">${g.length}</div>`:`<div class="pin1"></div>`,size:g.length>1?40:18,n:g.length,b:L.latLngBounds(g.map(r=>[r.trk[0][0],r.trk[0][1]])),g,fn:()=>{if(g.length>1)clusterGo(g);else select(g[0].id,true)}}))}
-function placeAll(items){let P=items.map(it=>({it,p:toScr(it.ll),r:it.size/2}));
+function placeAll(items){const mw=$("map").clientWidth,mh=$("map").clientHeight;
+  // alleen bellen in of vlak bij beeld (vroeger: honderden onzichtbare bellen over heel Europa = traag en veel geheugen op Android)
+  let P=items.map(it=>({it,p:toScr(it.ll),r:it.size/2})).filter(a=>a.p.x>-80&&a.p.y>-80&&a.p.x<mw+80&&a.p.y<mh+80);
   // eerst samensmelten: bellen die elkaar raken worden één bel met de som (tik = inzoomen op alles samen)
-  for(let k=0;k<3;k++){const out=[];for(const a of P){const m=out.find(o=>o.it.n&&a.it.n&&Math.hypot(o.p.x-a.p.x,o.p.y-a.p.y)<(o.r+a.r)*1.05);
+  const merge=()=>{for(let k=0;k<3;k++){const out=[];for(const a of P){const m=out.find(o=>o.it.n&&a.it.n&&Math.hypot(o.p.x-a.p.x,o.p.y-a.p.y)<(o.r+a.r)*1.05);
     if(!m){out.push(a);continue}const n=m.it.n+a.it.n,b=L.latLngBounds(m.it.b.getSouthWest(),m.it.b.getNorthEast()).extend(a.it.b),loads=[m.it.load,a.it.load,...(m.it.loads||[])].filter(Boolean),g=[...(m.it.g||[]),...(a.it.g||[])];
-      m.p={x:(m.p.x*m.it.n+a.p.x*a.it.n)/n,y:(m.p.y*m.it.n+a.p.y*a.it.n)/n};m.r=20;m.it={ll:null,n,b,g,loads,size:40,html:`<div class="clu">${n}</div>`,fn:()=>{loads.forEach(f=>f());if(!loads.length&&g.length>1){clusterGo(g);return}map.flyToBounds(b,{paddingTopLeft:[20,140],paddingBottomRight:[60,190],maxZoom:13,duration:.8})}}}P=out}
+      m.p={x:(m.p.x*m.it.n+a.p.x*a.it.n)/n,y:(m.p.y*m.it.n+a.p.y*a.it.n)/n};m.r=20;m.it={ll:null,n,b,g,loads,size:40,html:`<div class="clu">${n}</div>`,fn:()=>{loads.forEach(f=>f());if(!loads.length&&g.length>1){clusterGo(g);return}map.flyToBounds(b,{paddingTopLeft:[20,140],paddingBottomRight:[60,190],maxZoom:13,duration:.8})}}}P=out}};merge();
   for(let k=0;k<6;k++)for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=b.p.x-a.p.x,dy=b.p.y-a.p.y,d=Math.hypot(dx,dy)||.01,m=a.r+b.r+4;if(d<m){const push=(m-d)/2,ux=dx/d,uy=dy/d;a.p={x:a.p.x-ux*push,y:a.p.y-uy*push};b.p={x:b.p.x+ux*push,y:b.p.y+uy*push}}}
+  merge();// wat na het wegduwen nog overlapt, wordt alsnog één bel
   if(gpsPos){const g=toScr([gpsPos[0],gpsPos[1]]);P.forEach(a=>{const dx=a.p.x-g.x,dy=a.p.y-g.y,d=Math.hypot(dx,dy)||.01,m=a.r+14;if(d<m)a.p={x:g.x+dx/d*m,y:g.y+dy/d*m}})}
   const U=uiRects();return P.filter(a=>!U.some(u=>a.p.x+a.r>u.l&&a.p.x-a.r<u.r&&a.p.y+a.r>u.t&&a.p.y-a.r<u.b)).map(a=>({...a.it,ll:fromScr(a.p)}))}
 function clusterize(){
   if(!map)return;if(map._ml)return mlClusters();const z=map.getZoom(),low=z<TRK_Z,T=trackIds();
-  for(const id in lines){lines[id].forEach((x,k)=>{const show=k===3?(!low||T.has(id)):T.has(id),has=map.hasLayer(x);if(show&&!has)x.addTo(map);if(!show&&has)x.remove()})}
+  const need=new Set(T);if(!low){const bb=map.getBounds().pad(.2);for(const r of filtered())if(bb.contains([r.trk[0][0],r.trk[0][1]]))need.add(r.id)}
+  for(const id of need)if(!lines[id]){const r=R.find(x=>x.id===id);if(!r)continue;const ll=r.trk.map(p=>[p[0],p[1]]);
+    const halo=L.polyline(ll,{color:"#000",weight:7,opacity:.45,interactive:false}),ln=L.polyline(ll,{color:r.sug?"#36c9b4":"#E8743B",weight:4,opacity:.95}),
+      hit=L.polyline(ll,{color:"#000",weight:22,opacity:0}),st=L.circleMarker(ll[0],{radius:5,color:"#fff",weight:2,fillColor:"#E8743B",fillOpacity:1});
+    [hit,st].forEach(x=>x.on("click",e=>{L.DomEvent.stopPropagation(e);select(r.id,true)}));lines[id]=[halo,ln,hit,st];lnew=true}
+  for(const id in lines){if(!need.has(id)){lines[id].forEach(x=>x.remove());delete lines[id];continue}lines[id].forEach((x,k)=>{const show=k===3?(!low||T.has(id)):T.has(id),has=map.hasLayer(x);if(show&&!has)x.addTo(map);if(!show&&has)x.remove()})}
+  if(lnew){lnew=false;styleLines()}
   if(clLayer){clLayer.remove();clLayer=null}
   if(!low)return;
   if(clFocus&&map.getZoom()<9)clFocus=null;const cl=[];for(const r of filtered()){if(clFocus&&clFocus.has(r.id))continue;const pt=map.latLngToLayerPoint([r.trk[0][0],r.trk[0][1]]);let c=cl.find(c=>Math.hypot(c.x-pt.x,c.y-pt.y)<70);
@@ -1058,23 +1060,28 @@ function clusterize(){
 }
 function styleLines(){
   if(map&&map._ml)return mlStyleLines();
-  for(const id in lines){const on=id===selId,[h,l,,s]=lines[id];l.setStyle({color:on?"#ffd23f":(R.find(x=>x.id===id)?.sug?"#36c9b4":"#E8743B"),weight:on?6:3.5,opacity:selId&&!on?.55:.95});h.setStyle({weight:on?11:7});if(on){h.bringToFront();l.bringToFront();s.bringToFront()}}
+  trkColors(trackIds());for(const id in lines){const on=id===selId,[h,l,,s]=lines[id];l.setStyle({color:on?"#ffd23f":rcol(R.find(x=>x.id===id)||{id}),weight:on?6:3.5,opacity:selId&&!on?.55:.95});h.setStyle({weight:on?11:7});if(on){h.bringToFront();l.bringToFront();s.bringToFront()}}
 }
 function select(id,scroll){
   selId=id;clusterize();styleLines();renderCarousel();
   {const r0=R.find(x=>x.id===id);if(r0)alertsFor(r0).then(A=>{if(A.some(a=>a.lvl>=2)){carKey="";renderCarousel()}})}
-  const r=R.find(x=>x.id===id);if(r&&scroll&&map){const b=L.latLngBounds(r.trk.map(p=>[p[0],p[1]]));if(!map.getBounds().contains(b))map.flyToBounds(b,{padding:[60,60],paddingBottomRight:[0,150],paddingTopLeft:[0,130],maxZoom:13,duration:.6})}
+  const r=R.find(x=>x.id===id);if(r&&scroll&&map){const b=L.latLngBounds(r.trk.map(p=>[p[0],p[1]]));
+    // Jonah: tik op een route = hele route mooi in beeld (ook als ze al klein in beeld staat)
+    const sz=({x:$("map").clientWidth,y:$("map").clientHeight}),a1=map.latLngToLayerPoint(b.getSouthWest()),a2=map.latLngToLayerPoint(b.getNorthEast()),fr=Math.max(Math.abs(a2.x-a1.x)/sz.x,Math.abs(a2.y-a1.y)/(sz.y-380));
+    if(!map.getBounds().contains(b)||fr<.55||fr>1.05)map.flyToBounds(b,{paddingTopLeft:[36,170],paddingBottomRight:[80,300],maxZoom:16,duration:.7})}
   const el=document.querySelector(`[data-cid="${CSS.escape(id)}"]`);el?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
 }
 let carKey="";
 function renderCarousel(){
-  if(!map)return;const b=map.getBounds();
+  if(!map)return;trkColors(trackIds());const b=map.getBounds();
   let V=filtered().filter(r=>r.trk.some((p,i)=>i%6==0&&b.contains([p[0],p[1]])));
   const c=map.getCenter(),me0=gpsPos&&b.contains([gpsPos[0],gpsPos[1]])?gpsPos:[c.lat,c.lng];V.sort((a,b2)=>rankR(b2,me0)-rankR(a,me0));
   if(clFocus){const F=R.filter(r=>clFocus.has(r.id));if(F.length)V=[...F,...V.filter(r=>!clFocus.has(r.id)&&r.id===selId)]}
   if(selId&&!V.some(r=>r.id===selId)){const s=R.find(r=>r.id===selId);if(s)V.unshift(s)}
-  V=V.slice(0,25);const key=V.map(r=>r.id).join()+"|"+selId+"|"+favs.length;if(key===carKey)return;carKey=key;
+  V=V.slice(0,25);const key=V.map(r=>r.id+(TRC[r.id]||"")).join()+"|"+selId+"|"+favs.length;if(key===carKey)return;carKey=key;
   $("car").innerHTML=V.length?V.map(r=>ccard(r,r.id===selId)).join(""):`<div class="cempty"><span>Geen routes hier</span><button id="cloops">Maak lussen hier</button><button id="cnear" class="g">Dichtste route</button></div>`;
+  // kaartjes veranderd: bellen opnieuw schikken zodat er geen onder een kaartje valt
+  if(!renderCarousel.rp){renderCarousel.rp=1;requestAnimationFrame(()=>{renderCarousel.rp=0;if(map._ml)mlClusters();else clusterize()})}
   if(!V.length){$("cnear").onclick=()=>{const F=filtered(),cc=map.getCenter(),q=[cc.lat,cc.lng];if(!F.length){toast("Geen routes met deze filters");return}
     const r=F.slice().sort((a,b2)=>hav(q,a.trk[0])-hav(q,b2.trk[0]))[0];selId=null;
     map.flyToBounds(L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),{paddingTopLeft:[24,150],paddingBottomRight:[24,250],maxZoom:14,duration:1});
@@ -1087,7 +1094,12 @@ function renderCarousel(){
 let mapReadyR;const mapReady=new Promise(r=>mapReadyR=r);setTimeout(()=>mapReadyR(),5000);
 const ML={m:null,mk:[],busy:false,fail:false,d3:false,cells:new Map(),racesMk:[],me:null};
 const DEMURL="https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
-function useML(){if(ML.fail||!REMOTE||!navigator.onLine)return false;try{if(localStorage.getItem("ml.off")==="1")return false}catch{}
+// Crashbeveiliging (Android, 2026-12-20): stierf de vorige start binnen 25 s na het openen van de 3D-kaart (tab gecrasht door te weinig
+// grafisch geheugen), dan opent deze start de lichte kaart. Bij een tweede crash blijft de lichte kaart aan (ml.off), te wisselen in het lagenmenu.
+const LOWMEM=(navigator.deviceMemory||8)<=4||/Android/i.test(navigator.userAgent)&&(navigator.deviceMemory||4)<=4;
+function mlBootCheck(){try{const b=+localStorage.getItem("ml.boot")||0;if(!b)return true;localStorage.removeItem("ml.boot");const n=(+localStorage.getItem("ml.crash")||0)+1;localStorage.setItem("ml.crash",n);if(n>=2)localStorage.setItem("ml.off","1");return false}catch{return true}}
+const ML_OK=mlBootCheck();
+function useML(){if(ML.fail||!ML_OK||!REMOTE||!navigator.onLine)return false;try{if(localStorage.getItem("ml.off")==="1")return false}catch{}
   try{const c=document.createElement("canvas");return!!(c.getContext("webgl2")||c.getContext("webgl"))}catch{return false}}
 let mlLoading=null;
 function mlLoad(){if(window.maplibregl)return Promise.resolve();if(!mlLoading)mlLoading=new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="ml/maplibre-gl.css";document.head.appendChild(l);
@@ -1179,18 +1191,25 @@ function mlTrailInit(m){const E={type:"FeatureCollection",features:[]};if(m.getS
 // Gecheckte routes oranje, Sente-suggesties turkoois (eigen stijl, Jonah: suggesties zijn heel belangrijk). Rangorde = kwaliteit + dichtbij jou.
 const TRK_Z=12,TRK_N=6;
 function rankR(r,me){const lv=store.get("me.lvl",-1);return (r.sug?.4+Math.max(0,Math.min(1,((r.meta?.score||50)-30)/70))*.8:1)+(lv>=0&&r.l===lv?.4:0)-hav(me,r.trk[0])/40}
-function trackIds(){const s=new Set();if(selId)s.add(selId);if(clFocus)clFocus.forEach(id=>s.add(id));if(!map||map.getZoom()<TRK_Z)return s;const b=map.getBounds(),c=map.getCenter(),me=gpsPos&&b.contains([gpsPos[0],gpsPos[1]])?gpsPos:[c.lat,c.lng];
-  const V=filtered().filter(r=>r.trk.some((p,i)=>i%8==0&&b.contains([p[0],p[1]])));V.sort((x,y)=>rankR(y,me)-rankR(x,me));V.slice(0,TRK_N).forEach(r=>s.add(r.id));return s}
+function trackIds(){const s=new Set();if(selId)s.add(selId);
+  // nooit meer dan TRK_N sporen tegelijk (Jonah: "chaos"), ook niet na een tik op een grote bel: dan de beste TRK_N
+  if(clFocus){const c=map?map.getCenter():{lat:0,lng:0},F=R.filter(r=>clFocus.has(r.id)).sort((x,y)=>rankR(y,[c.lat,c.lng])-rankR(x,[c.lat,c.lng]));F.slice(0,TRK_N).forEach(r=>s.add(r.id))}
+  if(!map||map.getZoom()<TRK_Z||s.size>=TRK_N+(selId?1:0))return s;const b=map.getBounds(),c=map.getCenter(),me=gpsPos&&b.contains([gpsPos[0],gpsPos[1]])?gpsPos:[c.lat,c.lng];
+  const V=filtered().filter(r=>r.trk.some((p,i)=>i%8==0&&b.contains([p[0],p[1]])));V.sort((x,y)=>rankR(y,me)-rankR(x,me));for(const r of V){if(s.size>=TRK_N+(selId&&!clFocus?1:0))break;s.add(r.id)}return s}
 let trkKey="",clFocus=null;
 // tik op een bel: zoom tot alle sporen van die routes in beeld zijn, toon ze allemaal en enkel die kaartjes
-function clusterGo(g){clFocus=new Set(g.map(r=>r.id));selId=null;carKey="";const pts=g.flatMap(r=>r.trk.filter((_,i)=>i%4==0).map(p=>[p[0],p[1]]));
+function clusterGo(g){clFocus=g.length<=TRK_N?new Set(g.map(r=>r.id)):null;selId=null;carKey="";const pts=g.flatMap(r=>r.trk.filter((_,i)=>i%4==0).map(p=>[p[0],p[1]]));
   map.flyToBounds(L.latLngBounds(pts),{paddingTopLeft:[20,140],paddingBottomRight:[60,190],maxZoom:15,duration:.7});setTimeout(()=>{clusterize();styleLines();renderCarousel()},800)}
-function mlFC(){const T=trackIds();trkKey=[...T].sort().join();return{type:"FeatureCollection",features:filtered().filter(r=>T.has(r.id)).map(r=>({type:"Feature",properties:{id:r.id,sug:r.sug?1:0},geometry:{type:"LineString",coordinates:r.trk.map(p=>[p[1],p[0]])}}))}}
+// Jonah: staan er meerdere routes op het scherm, dan krijgt elke route een eigen, goed te onderscheiden kleur (ook op haar kaartje).
+const TPAL=["#E8743B","#36c9b4","#b48cff","#5fb0ff","#ff6f91","#9be15d","#f0a35e"];let TRC={};
+function trkColors(T){TRC={};const ids=[...T].sort();if(ids.length<2)return TRC;ids.forEach((id,i)=>TRC[id]=TPAL[i%TPAL.length]);return TRC}
+const rcol=r=>TCOL[r.id]||(r.sug?"#36c9b4":"#E8743B");
+function mlFC(){const T=trackIds();trkColors(T);trkKey=[...T].sort().join();return{type:"FeatureCollection",features:filtered().filter(r=>T.has(r.id)).map(r=>({type:"Feature",properties:{id:r.id,sug:r.sug?1:0,col:rcol(r)},geometry:{type:"LineString",coordinates:r.trk.map(p=>[p[1],p[0]])}}))}}
 function mlStarts(){return{type:"FeatureCollection",features:filtered().map(r=>({type:"Feature",properties:{id:r.id,sug:r.sug?1:0},geometry:{type:"Point",coordinates:[r.trk[0][1],r.trk[0][0]]}}))}}
 function mlRoutesAdd(m){const lay={"line-cap":"round","line-join":"round"};if(m.getSource("routes"))return;
   m.addSource("routes",{type:"geojson",data:mlFC(),tolerance:.25});m.addSource("starts",{type:"geojson",data:mlStarts()});
   m.addLayer({id:"r-halo",type:"line",source:"routes",layout:lay,paint:{"line-color":"#0f1b15","line-width":["interpolate",["linear"],["zoom"],8,4.5,13,7,16,9],"line-opacity":.7}});
-  m.addLayer({id:"r-line",type:"line",source:"routes",layout:lay,paint:{"line-color":["case",["==",["get","sug"],1],"#36c9b4","#E8743B"],"line-width":["interpolate",["linear"],["zoom"],8,2.5,13,4.5,16,5.5],"line-opacity":.95}});
+  m.addLayer({id:"r-line",type:"line",source:"routes",layout:lay,paint:{"line-color":["coalesce",["get","col"],["case",["==",["get","sug"],1],"#36c9b4","#E8743B"]],"line-width":["interpolate",["linear"],["zoom"],8,2.5,13,4.5,16,5.5],"line-opacity":.95}});
   m.addLayer({id:"r-sel-h",type:"line",source:"routes",filter:["==",["get","id"],""],layout:lay,paint:{"line-color":"#fff","line-width":11,"line-opacity":.95}});
   m.addLayer({id:"r-sel",type:"line",source:"routes",filter:["==",["get","id"],""],layout:lay,paint:{"line-color":"#ffd23f","line-width":6}});
   m.addLayer({id:"r-hit",type:"line",source:"routes",paint:{"line-color":"#000","line-width":22,"line-opacity":0}});
@@ -1249,8 +1268,10 @@ window.__ml=()=>({rot:ML.m&&[ML.m.dragRotate.isEnabled(),ML.m.touchPitch.isEnabl
 function ml3dGuard(){if(ML.d3&&map&&map.getZoom()<8){ml3d(false);toast("3D werkt pas als je inzoomt op een gebied")}}
 async function mlInit(){
   const st0=await mlStyleFor();ML.kind=st0.kind;
-  let m;try{m=new maplibregl.Map({container:"map",style:st0.style,center:[9,48.5],zoom:3.5,minZoom:1,maxZoom:17.6,maxPitch:75,attributionControl:false,fadeDuration:0,maxTileCacheSize:900,refreshExpiredTiles:false,pixelRatio:Math.min(devicePixelRatio||1,2),
+  let m;try{m=new maplibregl.Map({container:"map",style:st0.style,center:[9,48.5],zoom:3.5,minZoom:1,maxZoom:17.6,maxPitch:75,attributionControl:false,fadeDuration:0,maxTileCacheSize:LOWMEM?60:matchMedia("(pointer:coarse)").matches?150:600,refreshExpiredTiles:false,pixelRatio:Math.min(devicePixelRatio||1,LOWMEM?1.5:2),
     renderWorldCopies:true,dragRotate:false,touchPitch:false,pitchWithRotate:false,localIdeographFontFamily:false})}catch(e){ML.fail=true;ML.busy=false;initMapL();return}
+  try{localStorage.setItem("ml.boot",Date.now());const okB=()=>{try{localStorage.removeItem("ml.boot");localStorage.removeItem("ml.crash")}catch{}};setTimeout(okB,25000);addEventListener("pagehide",okB);document.addEventListener("visibilitychange",()=>{if(document.hidden)okB()})}catch{}
+  m.getCanvas().addEventListener("webglcontextlost",e=>{try{localStorage.removeItem("ml.boot");localStorage.setItem("ml.off","1")}catch{};toast("Je toestel had te weinig grafisch geheugen. We schakelen over op de lichte kaart.");setTimeout(()=>location.reload(),1500)},{once:true});
   ML.m=m;m.getContainer().dataset.base=baseMode;m.getContainer().classList.add("ml");
   m.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");m.once("load",()=>setTimeout(()=>document.querySelectorAll("#map .maplibregl-compact-show").forEach(e=>e.classList.remove("maplibregl-compact-show")),400));
   m.touchZoomRotate.disableRotation();try{m.keyboard.disableRotation()}catch{}
@@ -1443,9 +1464,9 @@ function fitCourse(name,trk){
 function gpxRoute(r){const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sente" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>${e(r.n)}</name></metadata><trk><name>${e(r.n)}</name><type>trail_running</type><trkseg>\n`+r.trk.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}">${p[2]!=null?`<ele>${p[2]}</ele>`:""}</trkpt>`).join("\n")+`\n</trkseg></trk></gpx>`}
 async function sendFile(blob,fname,mime){const f=new File([blob],fname,{type:mime});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fname});return"shared"}catch(e){if(e.name==="AbortError")return"cancel"}}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return"shared"}catch(e){if(e.name==="AbortError")return"cancel"}}
   const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return"download"}
-const WATCH={garmin:["Garmin","fit",["Tik op <b>Stuur naar Garmin</b> en kies <b>Connect</b> (Garmin Connect) in het deelmenu. Zie je het niet, tik dan op <b>Meer</b>.","Garmin Connect opent de koers: tik op <b>Opslaan</b> en daarna op <b>Stuur naar toestel</b>.","Op je horloge: <b>Navigatie &gt; Koersen</b>, kies de route en start."]],
+const WATCH={garmin:["Garmin","gpx",["Tik op <b>Stuur naar Garmin</b> en kies <b>Connect</b> in het deelmenu (staat het er niet, schuif de app-rij naar rechts en tik op <b>Meer</b>).","Lukt dat niet: tik op <b>Bewaar in Bestanden</b>, open het bestand in de app Bestanden, tik op het deelicoon en kies <b>Connect</b>.","Garmin Connect opent de koers: tik op <b>Opslaan</b> en daarna op <b>Stuur naar toestel</b>. Op je horloge: <b>Navigatie &gt; Koersen</b>."]],
   coros:["COROS","gpx",["Tik op <b>Stuur naar COROS</b> en kies de <b>COROS</b>-app in het deelmenu.","In COROS: de route wordt geïmporteerd, tik op <b>Opslaan</b> en dan <b>Sync naar horloge</b>.","Op je horloge: kies Trail Run, scroll naar <b>Navigatie</b> en kies de route."]],
   suunto:["Suunto","gpx",["Tik op <b>Stuur naar Suunto</b> en kies de <b>Suunto</b>-app in het deelmenu.","In Suunto: <b>Route opslaan</b> en zet <b>Gebruik in horloge</b> aan.","Op je horloge: kies Trail Running, <b>Navigatie</b> en de route."]],
   ander:["ander horloge","gpx",["Tik op <b>Download GPX</b>.","Open het bestand in de app van je horloge (bv. Polar Flow, WorkOutDoors voor Apple Watch).","Synchroniseer en start de route op je horloge."]]};
@@ -1453,12 +1474,13 @@ function watchSheet(r){let br=store.get("watch.brand","garmin");const sh=documen
   const draw=()=>{const W=WATCH[br];sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Naar je horloge</h2><button class="pill" id="wcl">Sluiten</button></div>
     <div class="seg" role="tablist">${Object.entries(WATCH).map(([k,v])=>`<button type="button" data-br="${k}" aria-selected="${k===br}">${k==="ander"?"Ander":v[0]}</button>`).join("")}</div>
     <ol class="wsteps">${W[2].map(t=>`<li>${t}</li>`).join("")}</ol>
-    <button class="btn p" id="wgo" style="width:100%">${br==="ander"?"Download GPX":"Stuur naar "+W[0]}</button>
-    <p class="sample" style="font-size:12px;margin:0">${br==="garmin"?"Een Garmin-koers (.fit) met hoogteprofiel en afstand. Rechtstreeks syncen zonder deelmenu komt zodra Garmin Sente goedkeurt.":"Een GPX-route met hoogteprofiel."} Werkt ook offline op je horloge.</p></div>`;
+    <button class="btn p" id="wgo" style="width:100%">${br==="ander"?"Download GPX":"Stuur naar "+W[0]}</button>${br!=="ander"?`<button class="btn" id="wsave" style="width:100%">Bewaar in Bestanden</button>`:""}
+    <p class="sample" style="font-size:12px;margin:0">${br==="garmin"?"Een GPX-koers met hoogteprofiel en afstand. Rechtstreeks syncen zonder deelmenu komt zodra Garmin Sente goedkeurt.":"Een GPX-route met hoogteprofiel."} Werkt ook offline op je horloge.</p></div>`;
     sh.querySelector("#wcl").onclick=()=>sh.remove();sh.querySelectorAll("[data-br]").forEach(b=>b.onclick=()=>{br=b.dataset.br;store.set("watch.brand",br);draw()});
     sh.querySelector("#wgo").onclick=async()=>{const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route";
       const res=WATCH[br][1]==="fit"?await sendFile(new Blob([fitCourse(r.n,r.trk)],{type:"application/vnd.ant.fit"}),safe+".fit","application/vnd.ant.fit"):await sendFile(new Blob([gpxRoute(r)],{type:"application/gpx+xml"}),safe+".gpx","application/gpx+xml");
       if(res==="download")toast(br==="garmin"?"Koers gedownload. Open hem in Garmin Connect (of via connect.garmin.com > Koersen > Importeer).":"GPX gedownload. Open hem in de app van je horloge.")}};
+    const ws=sh.querySelector("#wsave");if(ws)ws.onclick=()=>{const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route",u=URL.createObjectURL(new Blob([gpxRoute(r)],{type:"application/gpx+xml"})),a=document.createElement("a");a.href=u;a.download=safe+".gpx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Bewaard. Open het in Bestanden, tik op delen en kies Connect.")};
   draw();sh.onclick=e=>{if(e.target===sh)sh.remove()};document.body.appendChild(sh)}
 
 // ---------- routestatus door lopers ----------
@@ -2352,13 +2374,16 @@ async function genLoops(){
   for(let n=0;n<NC;n++){const d=dirs[(n+disc.seed*3)%8],off=(Math.random()-.5)*.6,c=[st[0]+Math.cos(d.a+off)*R0/110.57,st[1]+Math.sin(d.a+off)*R0/(111.32*cl)];
     const via=[...Array(NV)].map((_,k)=>{const b=d.a+off+Math.PI+(k-(NV-1)/2)*(2*Math.PI/(NV))*(0.9+Math.random()*.2),r=R0*(.8+Math.random()*.4);return[c[0]+Math.cos(b)*r/110.57,c[1]+Math.sin(b)*r/(111.32*cl)]}).sort((p,q)=>Math.atan2(p[0]-c[0],p[1]-c[1])-Math.atan2(q[0]-c[0],q[1]-c[1]));
     cands.push([st,...(await Promise.all(via.map(v=>snapTrail(v,R0*.35)))),st])}
-  let res=(await Promise.all(cands.map(c=>brLoop(c).catch(()=>null)))).filter(Boolean);
+  // Jonah: "start vanaf locatie pakt er net naast": de routeserver begint op het dichtste pad. Plak het korte aansluitstuk
+  // van je echte locatie naar dat pad vooraan en achteraan, zodat de lus precies op je locatie start en eindigt.
+  const glue=x=>{if(!x||!x.pts||!x.pts.length)return x;const a=x.pts[0],z=x.pts[x.pts.length-1];if(hav(st,a)>.008)x.pts.unshift([st[0],st[1],a[2]]);if(hav(st,z)>.008)x.pts.push([st[0],st[1],z[2]]);return x};
+  let res=(await Promise.all(cands.map(c=>brLoop(c).then(glue).catch(()=>null)))).filter(Boolean);
   // Afstand bijsturen: liggen de lussen te ver van je keuze, dan schalen we de lus en rekenen opnieuw (doel ±10%)
   const lenOf=x=>{let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);return d};
   if(res.length&&res.filter(x=>Math.abs(lenOf(x)-D)/D<=.1).length<2){$("dopts").innerHTML=`<div class="dload">Lussen bijstellen naar ${D} km…</div>`;
     const ds=res.map(lenOf).sort((a,b)=>a-b),med=ds[ds.length>>1]||D,k=Math.max(.5,Math.min(1.8,D/med));
     const sc=cands.map(c=>{return c.map((p,j)=>j===0||j===c.length-1?p:[st[0]+(p[0]-st[0])*k,st[1]+(p[1]-st[1])*k])});
-    const res2=(await Promise.all(sc.map(c=>brLoop(c).catch(()=>null)))).filter(Boolean);res=[...res,...res2]}
+    const res2=(await Promise.all(sc.map(c=>brLoop(c).then(glue).catch(()=>null)))).filter(Boolean);res=[...res,...res2]}
   $("pgen").disabled=false;$("pgen").textContent="↻ Andere varianten";if(plan.mode!=="disc")return;disc.seed++;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
   if(!res.length){if(!disc.retried){disc.retried=1;$("dopts").innerHTML=`<div class="dload">Even opnieuw proberen…</div>`;setTimeout(()=>{if(plan.mode==="disc")genLoops()},3000);return}disc.retried=0;$("dopts").innerHTML=`<div class="dload derr">Lussen zoeken lukt nu niet (geen verbinding met de routeserver).<span><button class="pill" id="pretry">↻ Opnieuw</button><button class="pill" id="pdraw2">Zelf tekenen</button></span></div>`;$("pretry").onclick=()=>genLoops();$("pdraw2").onclick=()=>$("pm-draw").click();return}disc.retried=0;
   const hmT={vlak:8,mix:25,klim:45}[store.get("plan.hm","mix")];res.forEach(x=>{const ds=deSpur(x.pts);if(ds.cut>0){x.pts=ds.pts;x.spur=ds.cut;x.mv=ds.start}});res.forEach(x=>{let d=0,up=0,ref=x.pts[0][2];for(let i=1;i<x.pts.length;i++){d+=hav(x.pts[i-1],x.pts[i]);const z=x.pts[i][2];if(z!=null&&ref!=null){if(z-ref>4){up+=z-ref;ref=z}else if(ref-z>4)ref=z}}x.d=d;x.up=Math.round(up);x.nw=newShare(x.pts);x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*.6+x.nw*.3-x.rt*.9-Math.abs(d-D)/D*.6-Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*.25});
@@ -2476,7 +2501,7 @@ function racesHtml(){const R0=upRaces().slice(0,12);if(!R0.length)return"";
 // ---------- in de app blijven (harde regel): eigen vensters i.p.v. externe sites ----------
 window.__fly=(la,lo)=>{if(dmap){$("dmap").scrollIntoView({behavior:"smooth"});dmap.flyTo([la,lo],16)}if(innerWidth>=1000&&map)map.flyTo([la,lo],16)};
 if(location.hostname==="localhost")window.__chk=i=>{const r=R[i],pts=r.trk.map(p=>[p[0]+.0001,p[1]-.0001,p[2]]),m=runMatch(pts);checkAsk(m,"opname");return m&&m.r.id===r.id?"match "+m.f.toFixed(2):"GEEN match"};
-if(location.hostname==="localhost")window.__t78={view:(a,b,z)=>map.setView([a,b],z),poi:(c,n,ll)=>mapPoiSheet(c,n,ll),st:()=>location.hash+" "+(plan&&plan.mode)+" "+JSON.stringify(disc&&disc.start)};
+if(location.hostname==="localhost")window.__t78={view:(a,b,z)=>map.setView([a,b],z),poi:(c,n,ll)=>mapPoiSheet(c,n,ll),st:()=>location.hash+" "+(plan&&plan.mode)+" "+JSON.stringify(disc&&disc.start),trk:()=>({n:trackIds().size,z:map.getZoom(),drawn:Object.values(lines).filter(x=>map.hasLayer(x[1])).length}),big:()=>{const e=[...document.querySelectorAll("#map .clu")].map(x=>({r:x.getBoundingClientRect(),n:+x.textContent||0})).sort((a,b)=>b.n-a.n)[0];if(e){const el=document.elementFromPoint(e.r.left+e.r.width/2,e.r.top+e.r.height/2);el&&el.click();return e.n}return 0},sel:id=>select(id,true),R:()=>R.length,places:()=>[...SUGIDX.map(x=>x.ll||[(x.b[1]+x.b[3])/2,(x.b[0]+x.b[2])/2]),...R.filter((_,i)=>i%15==0).map(r=>r.trk[0])].map(p=>[p[0],p[1]]),fill:id=>{const r=R.find(x=>x.id===id),b=L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),sz=({x:$("map").clientWidth,y:$("map").clientHeight}),a1=map.latLngToLayerPoint(b.getSouthWest()),a2=map.latLngToLayerPoint(b.getNorthEast());return{fr:Math.max(Math.abs(a2.x-a1.x)/sz.x,Math.abs(a2.y-a1.y)/(sz.y-380)),inv:map.getBounds().contains(b)}},sid:()=>selId,col:()=>Object.keys(TRC).length};
 if(location.hostname==="localhost")window.__t80={scan:()=>R.map(r=>{const d=deSpur(r.trk);return{n:r.n,src:r.comm?"comm":r.mine?"mine":"ingebouwd",d:r.d,cut:+d.cut.toFixed(2),st:d.start}}).filter(x=>x.cut>0),crop:async()=>{const c=document.createElement("canvas");c.width=1200;c.height=800;const g=c.getContext("2d");g.fillStyle="#3d8bfd";g.fillRect(0,0,1200,800);g.fillStyle="#E8743B";g.beginPath();g.arc(900,300,200,0,7);g.fill();const b=await new Promise(r=>c.toBlob(r));window.__cr=cropAv(b);return 1},fit:i=>{const b=fitCourse("Test",R[i].trk);return (b instanceof Blob?b:new Blob([b])).arrayBuffer().then(a=>{const x=parseFit(a);return{n:x.pts.length,first:x.pts[0],src:R[i].trk[0],len:R[i].trk.length,name:x.name}})},retr:i=>retrace(R[i].trk),trof:n=>trofee(n)};
 function inApp(url,title){const sh=document.createElement("div");sh.className="sheet on iapp";sh.innerHTML=`<div class="rsum" style="padding:0;overflow:hidden;height:min(86vh,900px);display:flex;flex-direction:column"><div class="row" style="padding:12px 14px"><h2 style="margin:0">${esc(title)}</h2><button class="pill" id="iac">Sluiten</button></div><iframe src="${esc(url)}" style="flex:1;border:0;width:100%;background:#fff"></iframe></div>`;
   document.body.appendChild(sh);sh.querySelector("#iac").onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()}}

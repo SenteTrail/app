@@ -31,7 +31,6 @@ function poiChips|puntenfilter in lagenmenu
 function toastSpot
 function mapPoiSheet
 class="cempty"
-maxTileCacheSize:900
 function parseFit
 function watchImportSheet
 const TROF=
@@ -75,3 +74,9 @@ const DOMAIN_LIVE=
 Overal in Europa.
 function mlClusters0
 .topbar .chips>*{pointer-events:auto}
+function trkColors
+function placeAll(items){const mw
+const LOWMEM=
+maxTileCacheSize:LOWMEM
+id="wsave"
+const glue=x=>
