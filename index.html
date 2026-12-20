@@ -197,10 +197,10 @@ window.I18C={"België":["Belgique","Belgium","Belgien"],"Frankrijk":["France","F
 "Ander land":["Autre pays","Other country","Anderes Land"],
 "Aken":["Aix-la-Chapelle","Aachen","Aachen"],"Antwerpen":["Anvers","Antwerp","Antwerpen"],"Brussel":["Bruxelles","Brussels","Brüssel"],"Gent":["Gand","Ghent","Gent"],"Luik":["Liège","Liège","Lüttich"],"Namen":["Namur","Namur","Namür"],"Leuven":["Louvain","Leuven","Löwen"],"Bergen":["Mons","Mons","Bergen"]};
 // woorden in routenamen
-window.I18W={"bossen":["forêts","forests","Wälder"],"bos":["bois","woods","Wald"],"bergen":["montagnes","mountains","Berge"],"heuvels":["collines","hills","Hügel"],"kustheuvels":["collines côtières","coastal hills","Küstenhügel"],"beek":["ruisseau","brook","Bach"],
+window.I18W={"bossen":["forêts","forests","Wälder"],"bos":["bois","woods","Wald"],"bergen":["montagnes","mountains","Berge"],"heuvels":["collines","hills","Hügel"],"kustheuvels":["collines côtières","coastal hills","Küstenhügel"],
 "rotspaden":["sentiers rocheux","rocky paths","Felspfade"],"rotsen":["rochers","rocks","Felsen"],"bergpaden":["sentiers de montagne","mountain paths","Bergpfade"],"bergweg":["chemin de montagne","mountain road","Bergweg"],"grindweg":["chemin de gravier","gravel road","Schotterweg"],
 "duinen":["dunes","dunes","Dünen"],"strand":["plage","beach","Strand"],"zes":["six","six","sechs"],"toppen":["sommets","summits","Gipfel"],"bosrondje":["tour en forêt","forest loop","Waldrunde"],"waterval":["cascade","waterfall","Wasserfall"],"meren":["lacs","lakes","Seen"],
-"vogezenmeren":["lacs des Vosges","Vosges lakes","Vogesenseen"],"vallei":["vallée","valley","Tal"],"grote":["grande","big","große"],"westelijke":["ouest","western","westliche"],"oostelijke":["est","eastern","östliche"],"rand":["bord","edge","Rand"],"hoge":["hautes","high","Hohe"],"venen":["fagnes","fens","Venn"],"op":["sur","on","auf"]};
+"vogezenmeren":["lacs des Vosges","Vosges lakes","Vogesenseen"],"vallei":["vallée","valley","Tal"],"grote":["grande","big","große"],"westelijke":["ouest","western","westliche"],"oostelijke":["est","eastern","östliche"],"rand":["bord","edge","Rand"],"hoge":["hautes","high","Hohe"],"venen":["fagnes","fens","Venn"],"en":["et","and","und"],"naar":["vers","to","nach"],"bosweg":["chemin forestier","forest track","Waldweg"],"bergkam":["crête","ridge","Bergkamm"],"vulkanen":["volcans","volcanoes","Vulkane"]};
 Object.assign(window.I18N,{
 "Lopers volgen komt in een volgende versie, met eigen accounts.":["Suivre des coureurs fonctionne quand tu es connecté.","Following runners works when you're logged in.","Läufern folgen funktioniert, wenn du angemeldet bist."],
 "Mijn opnames":["Mes enregistrements","My recordings","Meine Aufzeichnungen"],"● Nieuwe opname":["● Nouvel enregistrement","● New recording","● Neue Aufzeichnung"],
@@ -401,16 +401,305 @@ Object.assign(window.I18N,{
 Object.assign(window.I18N,{"Rustig doorlopen naar de finish":["Continue tranquillement jusqu'à l'arrivée","Easy running to the finish","Locker weiter bis ins Ziel"],"Keer om": ["Faites demi-tour", "Turn around", "Umdrehen"], "Houd rechts": ["Restez à droite", "Keep right", "Rechts halten"], "Houd links": ["Restez à gauche", "Keep left", "Links halten"], "Rechtsaf": ["À droite", "Turn right", "Rechts abbiegen"], "Linksaf": ["À gauche", "Turn left", "Links abbiegen"], "Scherp rechts": ["Virage serré à droite", "Sharp right", "Scharf rechts"], "Scherp links": ["Virage serré à gauche", "Sharp left", "Scharf links"], "Over # meter keer om": ["Dans # mètres, faites demi-tour", "In # metres, turn around", "In # Metern umdrehen"], "Nu keer om": ["Maintenant, faites demi-tour", "Now turn around", "Jetzt umdrehen"], "Over # meter houd rechts": ["Dans # mètres, restez à droite", "In # metres, keep right", "In # Metern rechts halten"], "Nu houd rechts": ["Maintenant, restez à droite", "Now keep right", "Jetzt rechts halten"], "Over # meter houd links": ["Dans # mètres, restez à gauche", "In # metres, keep left", "In # Metern links halten"], "Nu houd links": ["Maintenant, restez à gauche", "Now keep left", "Jetzt links halten"], "Over # meter rechtsaf": ["Dans # mètres, tournez à droite", "In # metres, turn right", "In # Metern rechts abbiegen"], "Nu rechtsaf": ["Maintenant, tournez à droite", "Now turn right", "Jetzt rechts abbiegen"], "Over # meter linksaf": ["Dans # mètres, tournez à gauche", "In # metres, turn left", "In # Metern links abbiegen"], "Nu linksaf": ["Maintenant, tournez à gauche", "Now turn left", "Jetzt links abbiegen"], "Over # meter scherp rechts": ["Dans # mètres, virage serré à droite", "In # metres, sharp right", "In # Metern scharf rechts"], "Nu scherp rechts": ["Maintenant, virage serré à droite", "Now sharp right", "Jetzt scharf rechts"], "Over # meter scherp links": ["Dans # mètres, virage serré à gauche", "In # metres, sharp left", "In # Metern scharf links"], "Nu scherp links": ["Maintenant, virage serré à gauche", "Now sharp left", "Jetzt scharf links"], "Nu": ["Maintenant", "Now", "Jetzt"], "over # m": ["dans # m", "in # m", "in # m"], "over # m · klimmen tot km #": ["dans # m · montée jusqu'au km #", "in # m · climb until km #", "in # m · Anstieg bis km #"], "Nu · klimmen tot km #": ["Maintenant · montée jusqu'au km #", "Now · climb until km #", "Jetzt · Anstieg bis km #"], "Het oranje spoor ligt # m van je": ["Le tracé orange est à # m de toi", "The orange track is # m away", "Die orange Spur ist # m entfernt"], "Je wijkt af van de route": ["Tu t'écartes du parcours", "You're off the route", "Du weichst von der Route ab"], "Je bent terug op de route": ["Tu es de retour sur le parcours", "You're back on the route", "Du bist zurück auf der Route"], "Kilometer #. Nog # kilometer.": ["Kilomètre #. Encore # kilomètres.", "Kilometre #. # kilometres to go.", "Kilometer #. Noch # Kilometer."], "Navigatie gestart. Volg het oranje spoor.": ["Navigation lancée. Suis le tracé orange.", "Navigation started. Follow the orange track.", "Navigation gestartet. Folge der orangen Spur."], "Je bent er. Proficiat!": ["Tu es arrivé. Bravo !", "You made it. Well done!", "Du bist angekommen. Glückwunsch!"], "Gesproken aanwijzingen staan aan": ["Instructions vocales activées", "Voice guidance is on", "Sprachansagen sind an"], "🔊 Stem": ["🔊 Voix", "🔊 Voice", "🔊 Stimme"], "Gesproken aanwijzingen": ["Instructions vocales", "Voice guidance", "Sprachansagen"]});
 Object.assign(window.I18N,{"Hoe lag": ["Comment était", "How was", "Wie war"], "erbij? Met jouw check weten andere lopers wat ze kunnen verwachten.": ["? Grâce à ton avis, les autres coureurs savent à quoi s'attendre.", "? Your check tells other runners what to expect.", "? Mit deinem Check wissen andere Läufer, was sie erwartet."], "Bedankt! Loop je hem met Sente, dan telt je check ook mee voor het label.": ["Merci ! Si tu le cours avec Sente, ton avis compte aussi pour le label.", "Thanks! Run it with Sente and your check also counts towards the label.", "Danke! Läufst du sie mit Sente, zählt dein Check auch für das Label."], "✅ # lopers liepen deze route en vonden ze goed": ["✅ # coureurs ont couru ce parcours et l'ont trouvé bon", "✅ # runners ran this route and found it good", "✅ # Läufer sind diese Route gelaufen und fanden sie gut"], "✅ # loper liep deze route en vond ze goed": ["✅ # coureur a couru ce parcours et l'a trouvé bon", "✅ # runner ran this route and found it good", "✅ # Läufer ist diese Route gelaufen und fand sie gut"], "✅ # lopers liepen deze route en vonden ze goed · laatst": ["✅ # coureurs ont couru ce parcours et l'ont trouvé bon · dernier le", "✅ # runners ran this route and found it good · last on", "✅ # Läufer sind diese Route gelaufen und fanden sie gut · zuletzt am"], "✅ # loper liep deze route en vond ze goed · laatst": ["✅ # coureur a couru ce parcours et l'a trouvé bon · le", "✅ # runner ran this route and found it good · on", "✅ # Läufer ist diese Route gelaufen und fand sie gut · am"], "⚠️ # meldingen van lopers": ["⚠️ # signalements de coureurs", "⚠️ # reports from runners", "⚠️ # Meldungen von Läufern"], "⚠️ # melding van lopers": ["⚠️ # signalement de coureur", "⚠️ # report from a runner", "⚠️ # Meldung von Läufern"], "⚠️ # meldingen van lopers · laatst": ["⚠️ # signalements de coureurs · dernier le", "⚠️ # reports from runners · last on", "⚠️ # Meldungen von Läufern · zuletzt am"], "⚠️ # melding van lopers · laatst": ["⚠️ # signalement de coureur · le", "⚠️ # report from a runner · on", "⚠️ # Meldung von Läufern · am"], "Nog niemand checkte deze suggestie. Loop je ze met Sente, dan vragen we na afloop hoe ze erbij lag.": ["Personne n'a encore vérifié cette suggestion. Si tu la cours avec Sente, on te demandera ensuite comment c'était.", "Nobody has checked this suggestion yet. Run it with Sente and we'll ask afterwards how it was.", "Noch niemand hat diesen Vorschlag gecheckt. Läufst du ihn mit Sente, fragen wir danach, wie er war."], "Nog geen checks van lopers.": ["Pas encore d'avis de coureurs.", "No checks from runners yet.", "Noch keine Checks von Läufern."], "Liep je deze al? Laat weten hoe ze erbij ligt": ["Tu l'as déjà courue ? Dis-nous comment elle est", "Already ran it? Tell us how it is", "Schon gelaufen? Sag uns, wie sie ist"], "⚠️ Gemeld door lopers": ["⚠️ Signalé par des coureurs", "⚠️ Reported by runners", "⚠️ Von Läufern gemeldet"], "Meld je aan om een route te checken": ["Connecte-toi pour vérifier un parcours", "Log in to check a route", "Melde dich an, um eine Route zu checken"], "Gecheckt door lopers": ["Vérifié par des coureurs", "Checked by runners", "Von Läufern gecheckt"]});
 Object.assign(window.I18N,{"Hou in om te stoppen":["Maintiens pour arrêter","Hold to stop","Gedrückt halten zum Stoppen"],"Je opname werd onderbroken": ["Ton enregistrement a été interrompu", "Your recording was interrupted", "Deine Aufzeichnung wurde unterbrochen"], "# km in #. Niets is verloren: zet ze verder of bewaar ze zoals ze is.": ["# km en #. Rien n'est perdu : continue-le ou enregistre-le tel quel.", "# km in #. Nothing is lost: continue it or save it as it is.", "# km in #. Nichts ist verloren: setze sie fort oder speichere sie so."], "Verder opnemen": ["Continuer l'enregistrement", "Continue recording", "Weiter aufzeichnen"], "Bewaar zoals ze is": ["Enregistrer tel quel", "Save as it is", "So speichern"], "Opname staat op pauze. Tik op Verder om door te lopen.": ["Enregistrement en pause. Touche Continuer pour reprendre.", "Recording is paused. Tap Resume to keep going.", "Aufzeichnung pausiert. Tippe auf Weiter, um weiterzulaufen."]});
+/* review-v112 */Object.assign(window.I18N,{
+"Zonnig":["Ensoleillé", "Sunny", "Sonnig"],
+"Licht bewolkt":["Peu nuageux", "Partly cloudy", "Leicht bewölkt"],
+"Bewolkt":["Nuageux", "Cloudy", "Bewölkt"],
+"Mist":["Brouillard", "Fog", "Nebel"],
+"Motregen":["Bruine", "Drizzle", "Nieselregen"],
+"Regen":["Pluie", "Rain", "Regen"],
+"Sneeuw":["Neige", "Snow", "Schnee"],
+"Buien":["Averses", "Showers", "Schauer"],
+"Sneeuwbuien":["Averses de neige", "Snow showers", "Schneeschauer"],
+"Onweer":["Orage", "Thunderstorm", "Gewitter"],
+"voelt als #°":["ressenti #°", "feels like #°", "gefühlt #°"],
+"voelt als -#°":["ressenti -#°", "feels like -#°", "gefühlt -#°"],
+"wind # km/u":["vent # km/h", "wind # km/h", "Wind # km/h"],
+"#u":["#h", "#h", "#h"],
+"Weer per uur":["Météo heure par heure", "Hourly weather", "Wetter pro Stunde"],
+"Waarschijnlijk modderig":["Probablement boueux", "Probably muddy", "Wahrscheinlich schlammig"],
+"Vochtig, glad op rotsen en wortels":["Humide, glissant sur les rochers et les racines", "Damp, slippery on rocks and roots", "Feucht, rutschig auf Felsen und Wurzeln"],
+"Paden waarschijnlijk droog":["Sentiers probablement secs", "Paths probably dry", "Wege wahrscheinlich trocken"],
+"🌅 Zon onder #":["🌅 Coucher du soleil #", "🌅 Sunset #", "🌅 Sonnenuntergang #"],
+"# mm regen in # dagen":["# mm de pluie en # jours", "# mm of rain in # days", "# mm Regen in # Tagen"],
+"Trailschoenen met grip + spikes":["Chaussures de trail accrocheuses + crampons", "Grippy trail shoes + spikes", "Trailschuhe mit Grip + Spikes"],
+"Tot # m hoog: kans op sneeuw en ijs. Neem microspikes mee.":["Jusqu'à # m d'altitude : neige et glace possibles. Prends des microcrampons.", "Up to # m high: snow and ice likely. Bring microspikes.", "Bis # m hoch: Schnee und Eis möglich. Nimm Microspikes mit."],
+"Trailschoenen met goede grip":["Chaussures de trail à bonne accroche", "Trail shoes with good grip", "Trailschuhe mit gutem Grip"],
+"Paden zijn nat: kies diepe noppen.":["Les sentiers sont mouillés : choisis des crampons profonds.", "Paths are wet: pick deep lugs.", "Die Wege sind nass: wähle tiefe Stollen."],
+"#% singletrack en bospad.":["#% de single track et de sentier forestier.", "#% singletrack and forest path.", "#% Singletrail und Waldpfad."],
+"Neem # liter water mee, langste stuk zonder bijvullen # km.":["Prends # litres d'eau, plus long tronçon sans recharge : # km.", "Bring # litres of water, longest stretch without a refill: # km.", "Nimm # Liter Wasser mit, längster Abschnitt ohne Nachfüllen: # km."],
+"Kleine fles water":["Petite bouteille d'eau", "Small bottle of water", "Kleine Flasche Wasser"],
+"Korte route: # liter is genoeg.":["Parcours court : # litre suffit.", "Short route: # litres is enough.", "Kurze Route: # Liter reicht."],
+"Regenjas":["Veste de pluie", "Rain jacket", "Regenjacke"],
+"Winddicht jack":["Veste coupe-vent", "Windproof jacket", "Winddichte Jacke"],
+"#% kans op regen de komende uren.":["#% de risque de pluie dans les prochaines heures.", "#% chance of rain in the coming hours.", "#% Regenwahrscheinlichkeit in den nächsten Stunden."],
+"Voelt als #°.":["Ressenti #°.", "Feels like #°.", "Gefühlt #°."],
+"Voelt als -#°.":["Ressenti -#°.", "Feels like -#°.", "Gefühlt -#°."],
+"Wind # km/u.":["Vent # km/h.", "Wind # km/h.", "Wind # km/h."],
+"Muts en handschoenen":["Bonnet et gants", "Hat and gloves", "Mütze und Handschuhe"],
+"Hoofdlamp":["Frontale", "Headlamp", "Stirnlampe"],
+"Zon gaat onder om #. Vertrek je nu, dan loop je in het donker.":["Le soleil se couche à #. Si tu pars maintenant, tu courras dans le noir.", "Sunset is at #. Leave now and you'll be running in the dark.", "Sonnenuntergang um #. Startest du jetzt, läufst du im Dunkeln."],
+"Zonnecrème en pet":["Crème solaire et casquette", "Sunscreen and cap", "Sonnencreme und Kappe"],
+"#° aan de start.":["#° au départ.", "#° at the start.", "#° am Start."],
+"Noodnummer, ook bergredding (PGHM)":["Numéro d'urgence, aussi secours en montagne (PGHM)", "Emergency number, also mountain rescue (PGHM)", "Notrufnummer, auch Bergrettung (PGHM)"],
+"Rega, luchtredding":["Rega, sauvetage aérien", "Rega, air rescue", "Rega, Luftrettung"],
+"Noodnummer, ook Bergwacht":["Numéro d'urgence, aussi Bergwacht", "Emergency number, also Bergwacht (mountain rescue)", "Notrufnummer, auch Bergwacht"],
+"Noodnummer, ook bergredding":["Numéro d'urgence, aussi secours en montagne", "Emergency number, also mountain rescue", "Notrufnummer, auch Bergrettung"],
+"Ambulance":["Ambulance", "Ambulance", "Rettungsdienst"],
+"Europees noodnummer":["Numéro d'urgence européen", "European emergency number", "Europäischer Notruf"],
+"Jacht in Wallonië":["La chasse en Wallonie", "Hunting in Wallonia", "Jagd in der Wallonie"],
+"Van oktober tot eind december zijn er drijfjachten.":["D'octobre à fin décembre, il y a des battues.", "From October to the end of December there are driven hunts.", "Von Oktober bis Ende Dezember finden Treibjagden statt."],
+"Op een jachtdag mag het bos dicht zijn voor wandelaars en lopers: je ziet dan rode of rood-witte borden":["Un jour de chasse, la forêt peut être fermée aux promeneurs et aux coureurs : tu vois alors des panneaux rouges ou rouge et blanc", "On a hunting day the forest may be closed to walkers and runners: you'll see red or red-and-white signs", "An einem Jagdtag kann der Wald für Wanderer und Läufer gesperrt sein: Du siehst dann rote oder rot-weiße Schilder"],
+"aan de ingangen.":["aux entrées.", "at the entrances.", "an den Eingängen."],
+"Die borden gelden, ook als je route er doorheen gaat.":["Ces panneaux s'appliquent, même si ton parcours passe par là.", "Those signs apply, even if your route goes through.", "Diese Schilder gelten, auch wenn deine Route hindurchführt."],
+"Tips: loop liefst niet op zaterdag of zondag in de jachtmaanden, draag iets fel oranje, blijf op de paden en keer om bij een bord.":["Conseils : évite de courir le samedi ou le dimanche pendant les mois de chasse, porte quelque chose d'orange vif, reste sur les chemins et fais demi-tour devant un panneau.", "Tips: preferably don't run on Saturdays or Sundays in the hunting months, wear something bright orange, stay on the paths and turn back at a sign.", "Tipps: Lauf in den Jagdmonaten möglichst nicht samstags oder sonntags, trag etwas Leuchtorangefarbenes, bleib auf den Wegen und kehr bei einem Schild um."],
+"De Waalse overheid houdt een officiële kaart bij met alle aangevraagde sluitingen per dag.":["La Région wallonne tient une carte officielle de toutes les fermetures demandées, jour par jour.", "The Walloon government keeps an official map of all requested closures per day.", "Die wallonische Regierung führt eine offizielle Karte mit allen beantragten Sperrungen pro Tag."],
+"Officiële sluitingskaart ↗":["Carte officielle des fermetures ↗", "Official closures map ↗", "Offizielle Sperrungskarte ↗"],
+"Jachtseizoen: let op borden (chasse en cours / Jagd) en draag iets opvallends.":["Saison de chasse : attention aux panneaux (chasse en cours / Jagd) et porte quelque chose de voyant.", "Hunting season: watch for signs (chasse en cours / Jagd) and wear something bright.", "Jagdsaison: Achte auf Schilder (chasse en cours / Jagd) und trag etwas Auffälliges."],
+"Buiten het hoofdjachtseizoen. Volg altijd de borden ter plaatse.":["Hors de la grande saison de chasse. Suis toujours les panneaux sur place.", "Outside the main hunting season. Always follow the signs on site.", "Außerhalb der Hauptjagdsaison. Folge immer den Schildern vor Ort."],
+"Jachtdagen":["Jours de chasse", "Hunting days", "Jagdtage"],
+"Jacht":["Chasse", "Hunting", "Jagd"],
+"Bekijk ChasseOnWeb (officiële kaart)":["Voir ChasseOnWeb (carte officielle)", "View ChasseOnWeb (official map)", "ChasseOnWeb ansehen (offizielle Karte)"],
+"Jachtseizoen: let op borden ter plaatse.":["Saison de chasse : attention aux panneaux sur place.", "Hunting season: watch for signs on site.", "Jagdsaison: Achte auf Schilder vor Ort."],
+"Jacht bezig":["Chasse en cours", "Hunt in progress", "Jagd im Gange"],
+"km # tot #.":["km # à #.", "km # to #.", "km # bis #."],
+"Tijdelijk of op bepaalde momenten dicht":["Fermé temporairement ou à certains moments", "Closed temporarily or at certain times", "Zeitweise oder zu bestimmten Zeiten gesperrt"],
+"Privéweg":["Chemin privé", "Private road", "Privatweg"],
+"Trappen":["Escaliers", "Stairs", "Treppen"],
+"# keer trappen":["Escaliers à # endroits", "Stairs in # places", "An # Stellen Treppen"],
+"Bij km:":["Au km :", "At km:", "Bei km:"],
+"Glad bij regen.":["Glissant sous la pluie.", "Slippery when wet.", "Bei Regen rutschig."],
+"# steile stukken (#% of meer)":["# passages raides (#% ou plus)", "# steep sections (#% or more)", "# steile Abschnitte (#% oder mehr)"],
+"Op eigen risico, vooral bergaf en bij nat weer:":["À tes risques, surtout en descente et par temps humide :", "At your own risk, especially downhill and in wet weather:", "Auf eigene Gefahr, vor allem bergab und bei Nässe:"],
+"Natuurreservaat":["Réserve naturelle", "Nature reserve", "Naturschutzgebiet"],
+"Natuurreservaat:":["Réserve naturelle :", "Nature reserve:", "Naturschutzgebiet:"],
+"Militair of verboden gebied":["Zone militaire ou interdite", "Military or restricted area", "Militär- oder Sperrgebiet"],
+"Militair of verboden gebied:":["Zone militaire ou interdite :", "Military or restricted area:", "Militär- oder Sperrgebiet:"],
+"Pad dicht of gevaarlijk?":["Chemin fermé ou dangereux ?", "Path closed or dangerous?", "Weg gesperrt oder gefährlich?"],
+"Onweer verwacht vanaf #u":["Orage attendu dès #h", "Thunderstorm expected from #:00", "Gewitter ab # Uhr erwartet"],
+"Kans op onweer rond #u":["Risque d'orage vers #h", "Chance of thunderstorms around #:00", "Gewittergefahr gegen # Uhr"],
+"Onstabiele lucht. Hou de lucht in de gaten en ken je uitwegen.":["Air instable. Surveille le ciel et connais tes échappatoires.", "Unstable air. Keep an eye on the sky and know your escape routes.", "Labile Luft. Behalte den Himmel im Auge und kenne deine Ausstiege."],
+"Zware windstoten tot # km/u op # m":["Fortes rafales jusqu'à # km/h à # m", "Strong gusts up to # km/h at # m", "Starke Böen bis # km/h auf # m"],
+"Zware windstoten tot # km/u":["Fortes rafales jusqu'à # km/h", "Strong gusts up to # km/h", "Starke Böen bis # km/h"],
+"Op graten en in het bos (vallende takken) gevaarlijk. Kies een beschutte route.":["Dangereux sur les crêtes et en forêt (chutes de branches). Choisis un parcours abrité.", "Dangerous on ridges and in the forest (falling branches). Pick a sheltered route.", "Gefährlich auf Graten und im Wald (herabfallende Äste). Wähle eine geschützte Route."],
+"Windstoten tot # km/u op # m":["Rafales jusqu'à # km/h à # m", "Gusts up to # km/h at # m", "Böen bis # km/h auf # m"],
+"Windstoten tot # km/u":["Rafales jusqu'à # km/h", "Gusts up to # km/h", "Böen bis # km/h"],
+"Neem een winddicht jack mee, let op takken in het bos.":["Prends une veste coupe-vent, attention aux branches en forêt.", "Bring a windproof jacket, watch for branches in the forest.", "Nimm eine winddichte Jacke mit, achte im Wald auf Äste."],
+"Zware regen, tot # mm per uur":["Fortes pluies, jusqu'à # mm par heure", "Heavy rain, up to # mm per hour", "Starkregen, bis # mm pro Stunde"],
+"Beken kunnen snel stijgen. Steek geen kolkend water over.":["Les ruisseaux peuvent monter vite. Ne traverse pas d'eau tumultueuse.", "Streams can rise fast. Don't cross rushing water.", "Bäche können schnell steigen. Durchquere kein reißendes Wasser."],
+"Hevige buien rond #u":["Fortes averses vers #h", "Heavy showers around #:00", "Heftige Schauer gegen # Uhr"],
+"Paden en rotsen worden glad.":["Les sentiers et les rochers deviennent glissants.", "Paths and rocks get slippery.", "Wege und Felsen werden rutschig."],
+"# cm sneeuw verwacht op # m":["# cm de neige attendus à # m", "# cm of snow expected at # m", "# cm Schnee erwartet auf # m"],
+"# cm sneeuw verwacht":["# cm de neige attendus", "# cm of snow expected", "# cm Schnee erwartet"],
+"Markeringen raken bedekt. Bewaar de kaart offline en neem warme kleren mee.":["Les balisages peuvent disparaître sous la neige. Enregistre la carte hors ligne et prends des vêtements chauds.", "Waymarks get covered. Save the map offline and bring warm clothes.", "Markierungen werden verdeckt. Speichere die Karte offline und nimm warme Kleidung mit."],
+"Mist, zicht # m op # m":["Brouillard, visibilité # m à # m", "Fog, visibility # m at # m", "Nebel, Sicht # m auf # m"],
+"Mist, zicht # m":["Brouillard, visibilité # m", "Fog, visibility # m", "Nebel, Sicht # m"],
+"Volg de route op je scherm, makkelijk verkeerd lopen.":["Suis le parcours sur ton écran, il est facile de se tromper.", "Follow the route on your screen, it's easy to go wrong.", "Folge der Route auf dem Bildschirm, man verläuft sich leicht."],
+"Voelt als -#° op # m":["Ressenti -#° à # m", "Feels like -#° at # m", "Gefühlt -#° auf # m"],
+"Voelt als -#°":["Ressenti -#°", "Feels like -#°", "Gefühlt -#°"],
+"Voelt als #° op # m":["Ressenti #° à # m", "Feels like #° at # m", "Gefühlt #° auf # m"],
+"Kans op onderkoeling bij pech. Extra laag, muts, handschoenen.":["Risque d'hypothermie en cas de pépin. Couche en plus, bonnet, gants.", "Risk of hypothermia if something goes wrong. Extra layer, hat, gloves.", "Unterkühlungsgefahr bei einer Panne. Extra Schicht, Mütze, Handschuhe."],
+"Hitte, voelt als #°":["Chaleur, ressenti #°", "Heat, feels like #°", "Hitze, gefühlt #°"],
+"Loop vroeg of laat, neem extra water en zout mee.":["Cours tôt ou tard, prends de l'eau et du sel en plus.", "Run early or late, bring extra water and salt.", "Lauf früh oder spät, nimm extra Wasser und Salz mit."],
+"Vriesgrens op # m":["Isotherme 0 °C à # m", "Freezing level at # m", "Nullgradgrenze auf # m"],
+"Boven die hoogte kan het spoor bevroren of ijzig zijn.":["Au-dessus de cette altitude, le sentier peut être gelé ou verglacé.", "Above that height the trail may be frozen or icy.", "Oberhalb dieser Höhe kann der Weg gefroren oder vereist sein."],
+"Mijd steile hellingen boven 30° en lawinegeulen.":["Évite les pentes de plus de 30° et les couloirs d'avalanche.", "Avoid slopes steeper than 30° and avalanche gullies.", "Meide Hänge über 30° und Lawinenrinnen."],
+"Bulletin van vandaag:":["Bulletin du jour :", "Today's bulletin:", "Heutiger Lagebericht:"],
+"Bron:":["Source :", "Source:", "Quelle:"],
+"Bergweer gecheckt voor de komende # uur.":["Météo en montagne vérifiée pour les # prochaines heures.", "Mountain weather checked for the next # hours.", "Bergwetter für die nächsten # Stunden geprüft."],
+"Bergweer en lawinegevaar gecheckt voor de komende # uur.":["Météo en montagne et risque d'avalanche vérifiés pour les # prochaines heures.", "Mountain weather and avalanche danger checked for the next # hours.", "Bergwetter und Lawinengefahr für die nächsten # Stunden geprüft."],
+"Rustig":["Calme", "Quiet", "Ruhig"],
+"Gemiddeld":["Moyen", "Moderate", "Mittel"],
+"Druk":["Fréquenté", "Busy", "Belebt"],
+"nu, geschat":["maintenant, estimé", "now, estimated", "jetzt, geschätzt"],
+"vandaag":["auj.", "today", "heute"],
+"vandaag.":["aujourd'hui.", "today.", "heute."],
+"Rond de middag.":["Vers midi.", "Around noon.", "Gegen Mittag."],
+"Rustigste dag deze week:":["Jour le plus calme cette semaine :", "Quietest day this week:", "Ruhigster Tag diese Woche:"],
+"Voor # uur is het bijna overal rustig.":["Avant #h, c'est calme presque partout.", "Before #:00 it's quiet almost everywhere.", "Vor # Uhr ist es fast überall ruhig."],
+"Schatting op basis van start, cafés, bekendheid van de plek, seizoen, weekdag en weer; zodra meer lopers Sente gebruiken, tonen we echte drukte.":["Estimation basée sur le départ, les cafés, la notoriété du lieu, la saison, le jour et la météo ; dès que plus de coureurs utiliseront Sente, nous montrerons l'affluence réelle.", "Estimate based on the start, cafés, how well known the spot is, season, weekday and weather; once more runners use Sente, we'll show real crowds.", "Schätzung anhand von Start, Cafés, Bekanntheit des Ortes, Saison, Wochentag und Wetter; sobald mehr Läufer Sente nutzen, zeigen wir den echten Andrang."],
+"waterpunten":["points d'eau", "water points", "Wasserstellen"],
+"waterpunt":["point d'eau", "water point", "Wasserstelle"],
+"bevoorrading":["ravitaillement", "resupply", "Verpflegung"],
+"km langste stuk zonder":["km plus long tronçon sans", "km longest stretch without", "km längster Abschnitt ohne"],
+"Langste stuk zonder water of bevoorrading: km # tot #. Neem minstens # liter mee.":["Plus long tronçon sans eau ni ravitaillement : km # à #. Prends au moins # litres.", "Longest stretch without water or resupply: km # to #. Bring at least # litres.", "Längster Abschnitt ohne Wasser oder Verpflegung: km # bis #. Nimm mindestens # Liter mit."],
+"Geen waterpunten of winkels langs de route gevonden.":["Aucun point d'eau ni commerce trouvé le long du parcours.", "No water points or shops found along the route.", "Keine Wasserstellen oder Geschäfte entlang der Route gefunden."],
+"· op de route":["· sur le parcours", "· on the route", "· an der Route"],
+"· # m van de route":["· à # m du parcours", "· # m off the route", "· # m von der Route"],
+", drinkbaarheid niet zeker":[", potabilité incertaine", ", not sure it's drinkable", ", Trinkbarkeit unsicher"],
+"en # andere zaken":["et # autres adresses", "and # other places", "und # weitere Lokale"],
+"+# meer":["+# autres", "+# more", "+# weitere"],
+"Drinkwaterpunt":["Point d'eau potable", "Drinking water", "Trinkwasser"],
+"Bron":["Source", "Spring", "Quelle"],
+"Café / eten":["Café / restaurant", "Café / food", "Café / Essen"],
+"Winkel / bakker":["Commerce / boulangerie", "Shop / bakery", "Laden / Bäckerei"],
+"Open · sluit om #":["Ouvert · ferme à #", "Open · closes at #", "Geöffnet · schließt um #"],
+"Gesloten · opent om #":["Fermé · ouvre à #", "Closed · opens at #", "Geschlossen · öffnet um #"],
+"Gesloten":["Fermé", "Closed", "Geschlossen"],
+"als je nu vertrekt":["si tu pars maintenant", "if you leave now", "wenn du jetzt startest"],
+"als je morgen om # vertrekt":["si tu pars demain à #", "if you leave tomorrow at #", "wenn du morgen um # startest"],
+"als je om # vertrekt":["si tu pars à #", "if you leave at #", "wenn du um # startest"],
+"Openingsuren kunnen afwijken op feestdagen.":["Les horaires peuvent varier les jours fériés.", "Opening hours may differ on public holidays.", "Öffnungszeiten können an Feiertagen abweichen."],
+"aan de":["au", "at the", "am"],
+"wedstrijdstart":["départ de la course", "race start", "Rennstart"],
+"van de start":["du départ", "from the start", "vom Start"],
+"Inschrijven bij de organisator":["S'inscrire chez l'organisateur", "Sign up with the organiser", "Beim Veranstalter anmelden"],
+"Inschrijven gebeurt op de site van de organisator; sluit dat venster om terug in Sente te zijn.":["L'inscription se fait sur le site de l'organisateur ; ferme cette fenêtre pour revenir dans Sente.", "Sign-up happens on the organiser's site; close that window to get back to Sente.", "Die Anmeldung erfolgt auf der Website des Veranstalters; schließe das Fenster, um zu Sente zurückzukehren."],
+"# tot # km":["# à # km", "# to # km", "# bis # km"],
+"tot # km":["jusqu'à # km", "up to # km", "bis # km"],
+"tot ±# km":["jusqu'à ±# km", "up to ±# km", "bis ±# km"],
+"Paadje / single track":["Sentier / single track", "Narrow path / singletrack", "Pfad / Singletrail"],
+"Bos- of veldweg":["Chemin forestier ou de campagne", "Forest or field track", "Wald- oder Feldweg"],
+"Grind":["Gravier", "Gravel", "Schotter"],
+"Onbekend":["Inconnu", "Unknown", "Unbekannt"],
+"Singletrack":["Single track", "Singletrack", "Singletrail"],
+"Grindweg":["Chemin de gravier", "Gravel road", "Schotterweg"],
+"Rustige weg":["Route calme", "Quiet road", "Ruhige Straße"],
+"Drukke weg":["Route fréquentée", "Busy road", "Stark befahrene Straße"],
+"Aarde":["Terre", "Dirt", "Erde"],
+"Gras":["Herbe", "Grass", "Gras"],
+"Rots en steen":["Rocher et pierre", "Rock and stone", "Fels und Stein"],
+"Verdicht":["Compacté", "Compacted", "Verdichtet"],
+"Zand":["Sable", "Sand", "Sand"],
+"Modder, wortels":["Boue, racines", "Mud, roots", "Schlamm, Wurzeln"],
+"T1 · wandelpad":["T1 · sentier de randonnée", "T1 · hiking trail", "T1 · Wanderweg"],
+"T2 · bergpad":["T2 · sentier de montagne", "T2 · mountain path", "T2 · Bergweg"],
+"T3 · veeleisend bergpad":["T3 · sentier de montagne exigeant", "T3 · demanding mountain path", "T3 · anspruchsvoller Bergweg"],
+"T4 · alpiene route":["T4 · itinéraire alpin", "T4 · alpine route", "T4 · Alpinwanderung"],
+"T5 · moeilijk alpien":["T5 · alpin difficile", "T5 · difficult alpine", "T5 · schwierig alpin"],
+"T6 · zeer moeilijk alpien":["T6 · alpin très difficile", "T6 · very difficult alpine", "T6 · sehr schwierig alpin"],
+"Soort weg":["Type de chemin", "Way type", "Wegart"],
+"Moeilijkheid bergpaden":["Difficulté des sentiers de montagne", "Mountain path difficulty", "Schwierigkeit der Bergwege"],
+"Ondergrond nog onbekend":["Revêtement encore inconnu", "Surface not known yet", "Untergrund noch unbekannt"],
+"# m van start":["à # m du départ", "# m from the start", "# m vom Start"],
+"# km van start":["à # km du départ", "# km from the start", "# km vom Start"],
+"Rijroute in je Kaarten-app":["Itinéraire dans ton app Plans", "Directions in your Maps app", "Route in deiner Karten-App"],
+"Geen parking op de kaart binnen # m":["Pas de parking sur la carte à moins de # m", "No parking on the map within # m", "Kein Parkplatz auf der Karte im Umkreis von # m"],
+"Zoeken…":["Recherche…", "Searching…", "Suche…"],
+"Jonah, oprichter van Sente · zelf gelopen en verkend":["Jonah, à l'origine de Sente · couru et repéré sur place", "Jonah, Sente founder · run and scouted in person", "Jonah, hat Sente gegründet · selbst gelaufen und erkundet"],
+"Jij (GPX of planner)":["Toi (GPX ou planificateur)", "You (GPX or planner)", "Du (GPX oder Planer)"],
+"Een Sente-loper":["Un coureur Sente", "A Sente runner", "Ein Sente-Läufer"],
+"Geschat op # min per km plus # min per # hoogtemeters. Je echte tijd hangt af van ondergrond en vorm.":["Estimé à # min par km plus # min par # m de dénivelé. Ton temps réel dépend du terrain et de ta forme.", "Estimated at # min per km plus # min per # m of climbing. Your real time depends on surface and fitness.", "Geschätzt mit # min pro km plus # min pro # Höhenmeter. Deine echte Zeit hängt von Untergrund und Form ab."],
+"Andere start":["Autre départ", "Different start", "Anderer Start"],
+"ondergrond":["revêtement", "surface", "Untergrund"],
+"⌚ Horloge":["⌚ Montre", "⌚ Watch", "⌚ Uhr"],
+"▶ Start":["▶ Démarrer", "▶ Start", "▶ Start"],
+"Bosweg":["Chemin forestier", "Forest track", "Waldweg"],
+"Straat":["Rue", "Street", "Straße"],
+"Route zoeken…":["Recherche d'itinéraire…", "Finding a route…", "Route wird gesucht…"],
+"Route volgt paden":["L'itinéraire suit les chemins", "Route follows paths", "Route folgt Wegen"],
+"Rechte lijnen tussen je punten":["Lignes droites entre tes points", "Straight lines between your points", "Gerade Linien zwischen deinen Punkten"],
+"Niets gevonden":["Rien trouvé", "Nothing found", "Nichts gefunden"],
+"Even opnieuw proberen…":["Nouvel essai…", "Trying again…", "Neuer Versuch…"],
+"Routes (#)":["Parcours (#)", "Routes (#)", "Routen (#)"],
+"# km en # hoogtemeters gevonden.":["# km et # m de dénivelé trouvés.", "Found # km and # m of climbing.", "# km und # Höhenmeter gefunden."],
+"Toon meer routes (#)":["Voir plus de parcours (#)", "Show more routes (#)", "Mehr Routen zeigen (#)"],
+"Weinig beginnersroutes met deze filters.":["Peu de parcours pour débutants avec ces filtres.", "Few beginner routes with these filters.", "Wenige Einsteigerrouten mit diesen Filtern."],
+"Tot # km":["Jusqu'à # km", "Up to # km", "Bis # km"],
+"Meer dan # km":["Plus de # km", "Over # km", "Über # km"],
+"Tot # m":["Jusqu'à # m", "Up to # m", "Bis # m"],
+"# tot # m":["# à # m", "# to # m", "# bis # m"],
+"Meer dan # m":["Plus de # m", "Over # m", "Über # m"],
+"Dichtbij":["À proximité", "Nearby", "In der Nähe"],
+"Bewegwijzering ontbreekt":["Balisage manquant", "Waymarking missing", "Markierung fehlt"],
+"Modder of overstroming":["Boue ou inondation", "Mud or flooding", "Schlamm oder Überschwemmung"],
+"Omgevallen bomen":["Arbres tombés", "Fallen trees", "Umgestürzte Bäume"],
+"Pad afgesloten of omgeleid":["Chemin fermé ou dévié", "Path closed or diverted", "Weg gesperrt oder umgeleitet"],
+"Iets anders":["Autre chose", "Something else", "Etwas anderes"],
+"Gps niet gevonden":["GPS introuvable", "GPS not found", "GPS nicht gefunden"],
+"Loop naar de start:":["Rejoins le départ :", "Head to the start:", "Lauf zum Start:"],
+"De navigatie start vanzelf zodra je op de route bent":["La navigation démarre d'elle-même dès que tu es sur le parcours", "Navigation starts by itself once you're on the route", "Die Navigation startet von selbst, sobald du auf der Route bist"],
+"km tot water":["km jusqu'à l'eau", "km to water", "km bis Wasser"],
+"km tot bevoorrading":["km jusqu'au ravito", "km to resupply", "km bis Verpflegung"],
+"gps-precisie":["précision GPS", "GPS accuracy", "GPS-Genauigkeit"],
+"Je bent er!":["Tu y es !", "You made it!", "Geschafft!"],
+"# km en # hm, proficiat":["# km et # m D+, bravo", "# km and # m climbed, well done", "# km und # Hm, Glückwunsch"],
+"Klimmen: nog # m":["Montée : encore # m", "Climbing: # m to go", "Anstieg: noch # m"],
+"Gemiddeld #%, top bij km #":["Moyenne #%, sommet au km #", "Average #%, top at km #", "Durchschnittlich #%, oben bei km #"],
+"Klim over # m":["Montée dans # m", "Climb in # m", "Anstieg in # m"],
+"Klim over # km":["Montée dans # km", "Climb in # km", "Anstieg in # km"],
+"+# m aan gemiddeld #%":["+# m à #% de moyenne", "+# m at #% average", "+# m mit durchschnittlich #%"],
+"Upload naar Strava":["Envoyer vers Strava", "Upload to Strava", "Zu Strava hochladen"],
+"✓ Ik ben veilig terug":["✓ Je suis bien rentré, tout va bien", "✓ I'm safely back", "✓ Ich bin sicher zurück"],
+"Offline: padenkaart niet beschikbaar":["Hors ligne : carte des sentiers indisponible", "Offline: trail map not available", "Offline: Wegekarte nicht verfügbar"],
+"Padenkaart laadt niet":["La carte des sentiers ne se charge pas", "Trail map isn't loading", "Wegekarte lädt nicht"],
+"E-mail of wachtwoord klopt niet":["E-mail ou mot de passe incorrect", "Email or password is wrong", "E-Mail oder Passwort stimmt nicht"],
+"Nog te behalen:":["Encore à obtenir :", "Still to earn:", "Noch zu holen:"],
+"Nog niemand gevolgd":["Tu ne suis encore personne", "Not following anyone yet", "Du folgst noch niemandem"],
+"Schik je foto":["Ajuste ta photo", "Arrange your photo", "Foto zurechtrücken"],
+"Gevonden op Sente":["Trouvé sur Sente", "Found on Sente", "Gefunden auf Sente"],
+"# routes gedeeld":["# parcours partagés", "# routes shared", "# Routen geteilt"],
+"Geen GPX- of FIT-bestand":["Pas un fichier GPX ou FIT", "Not a GPX or FIT file", "Keine GPX- oder FIT-Datei"],
+"Geen gps-spoor gevonden":["Aucune trace GPS trouvée", "No GPS track found", "Keine GPS-Spur gefunden"],
+"Exporteer naar GPX":["Exporter en GPX", "Export to GPX", "Als GPX exportieren"],
+"We laten het je weten.":["On te tient au courant.", "We'll let you know.", "Wir sagen dir Bescheid."],
+"Als pionier betaal je later een vaste, lagere prijs.":["En tant que pionnier, tu paieras plus tard un prix fixe et réduit.", "As a pioneer you'll later pay a fixed, lower price.", "Als Pionier zahlst du später einen festen, niedrigeren Preis."],
+"Eigen routes":["Mes parcours", "Own routes", "Eigene Routen"],
+"Controleer en publiceer":["Vérifier et publier", "Check and publish", "Prüfen und veröffentlichen"],
+"Toch opnieuw controleren":["Vérifier encore une fois", "Check again anyway", "Trotzdem erneut prüfen"],
+"Te weinig van dit spoor ligt op bekende paden, dus Sente kan niet nagaan of het offroad is.":["Trop peu de cette trace se trouve sur des chemins connus : Sente ne peut pas vérifier si elle est hors route.", "Too little of this track is on known paths, so Sente can't check whether it's offroad.", "Zu wenig dieser Spur liegt auf bekannten Wegen, daher kann Sente nicht prüfen, ob sie offroad ist."],
+"Fris groen en volle beken.":["Vert tendre et ruisseaux bien remplis.", "Fresh green and full streams.", "Frisches Grün und volle Bäche."],
+"Weinig water onderweg: neem extra mee.":["Peu d'eau en route : prends-en plus.", "Little water on the way: bring extra.", "Wenig Wasser unterwegs: Nimm extra mit."],
+"Teken actief: lange sokken, spray, checken na afloop.":["Tiques actives : chaussettes longues, spray, vérifie-toi après.", "Ticks are active: long socks, spray, check yourself afterwards.", "Zecken aktiv: lange Socken, Spray, danach absuchen."],
+"Weekends en vakanties drukker bij parkings en uitzichtpunten.":["Week-ends et vacances plus fréquentés aux parkings et points de vue.", "Weekends and holidays are busier at car parks and viewpoints.", "An Wochenenden und in den Ferien mehr los an Parkplätzen und Aussichtspunkten."],
+"Mooie herfstkleuren eind oktober.":["Belles couleurs d'automne fin octobre.", "Beautiful autumn colours at the end of October.", "Schöne Herbstfarben Ende Oktober."],
+"# dagen geleden":["il y a # jours", "# days ago", "vor # Tagen"],
+"vorige week":["la semaine dernière", "last week", "letzte Woche"],
+"Hoe koppel ik Strava?":["Comment lier Strava ?", "How do I connect Strava?", "Wie verbinde ich Strava?"],
+"Veilig onderweg staat aan. Deel de link later via de schildknop.":["En sécurité est activé. Partage le lien plus tard avec le bouton bouclier.", "Safe on the trail is on. Share the link later with the shield button.", "Sicher unterwegs ist an. Teile den Link später über den Schild-Button."],
+"Koers gedownload. Open hem in Garmin Connect (of via connect.garmin.com > Koersen > Importeer).":["Parcours téléchargé. Ouvre-le dans Garmin Connect (ou via connect.garmin.com > Parcours > Importer).", "Course downloaded. Open it in Garmin Connect (or via connect.garmin.com > Courses > Import).", "Strecke heruntergeladen. Öffne sie in Garmin Connect (oder über connect.garmin.com > Strecken > Importieren)."],
+"Niet beschikbaar zonder verbinding.":["Indisponible sans connexion.", "Not available offline.", "Ohne Verbindung nicht verfügbar."],
+"Sente-route":["Parcours Sente", "Sente route", "Sente-Route"],
+"Route verborgen":["Parcours masqué", "Route hidden", "Route ausgeblendet"],
+"Bewaard op dit toestel. Log in via Profiel om je runs ook in je account te bewaren.":["Enregistré sur cet appareil. Connecte-toi via Profil pour aussi garder tes sorties dans ton compte.", "Saved on this device. Log in via Profile to also keep your runs in your account.", "Auf diesem Gerät gespeichert. Melde dich über Profil an, um deine Läufe auch im Konto zu sichern."],
+"Log eerst in via Profiel om met Strava te koppelen":["Connecte-toi d'abord via Profil pour lier Strava", "Log in via Profile first to connect Strava", "Melde dich zuerst über Profil an, um Strava zu verbinden"],
+"Maak eerst een account in het tabblad Profiel":["Crée d'abord un compte dans l'onglet Profil", "Create an account in the Profile tab first", "Erstelle zuerst ein Konto im Tab Profil"],
+"Lawinegevaar # (zwak)":["Risque d'avalanche # (faible)", "Avalanche danger # (low)", "Lawinengefahr # (gering)"],
+"Lawinegevaar # (zwak) boven # m":["Risque d'avalanche # (faible) au-dessus de # m", "Avalanche danger # (low) above # m", "Lawinengefahr # (gering) oberhalb # m"],
+"Lawinegevaar # (zwak) boven boomgrens":["Risque d'avalanche # (faible) au-dessus de la limite des arbres", "Avalanche danger # (low) above the treeline", "Lawinengefahr # (gering) oberhalb der Baumgrenze"],
+"Lawinegevaar # (matig)":["Risque d'avalanche # (limité)", "Avalanche danger # (moderate)", "Lawinengefahr # (mäßig)"],
+"Lawinegevaar # (matig) boven # m":["Risque d'avalanche # (limité) au-dessus de # m", "Avalanche danger # (moderate) above # m", "Lawinengefahr # (mäßig) oberhalb # m"],
+"Lawinegevaar # (matig) boven boomgrens":["Risque d'avalanche # (limité) au-dessus de la limite des arbres", "Avalanche danger # (moderate) above the treeline", "Lawinengefahr # (mäßig) oberhalb der Baumgrenze"],
+"Lawinegevaar # (aanzienlijk)":["Risque d'avalanche # (marqué)", "Avalanche danger # (considerable)", "Lawinengefahr # (erheblich)"],
+"Lawinegevaar # (aanzienlijk) boven # m":["Risque d'avalanche # (marqué) au-dessus de # m", "Avalanche danger # (considerable) above # m", "Lawinengefahr # (erheblich) oberhalb # m"],
+"Lawinegevaar # (aanzienlijk) boven boomgrens":["Risque d'avalanche # (marqué) au-dessus de la limite des arbres", "Avalanche danger # (considerable) above the treeline", "Lawinengefahr # (erheblich) oberhalb der Baumgrenze"],
+"Lawinegevaar # (groot)":["Risque d'avalanche # (fort)", "Avalanche danger # (high)", "Lawinengefahr # (groß)"],
+"Lawinegevaar # (groot) boven # m":["Risque d'avalanche # (fort) au-dessus de # m", "Avalanche danger # (high) above # m", "Lawinengefahr # (groß) oberhalb # m"],
+"Lawinegevaar # (groot) boven boomgrens":["Risque d'avalanche # (fort) au-dessus de la limite des arbres", "Avalanche danger # (high) above the treeline", "Lawinengefahr # (groß) oberhalb der Baumgrenze"],
+"Lawinegevaar # (zeer groot)":["Risque d'avalanche # (très fort)", "Avalanche danger # (very high)", "Lawinengefahr # (sehr groß)"],
+"Lawinegevaar # (zeer groot) boven # m":["Risque d'avalanche # (très fort) au-dessus de # m", "Avalanche danger # (very high) above # m", "Lawinengefahr # (sehr groß) oberhalb # m"],
+"Lawinegevaar # (zeer groot) boven boomgrens":["Risque d'avalanche # (très fort) au-dessus de la limite des arbres", "Avalanche danger # (very high) above the treeline", "Lawinengefahr # (sehr groß) oberhalb der Baumgrenze"],
+"Tot # m hoog: kans op sneeuw en ijzel, spikes of trailschoenen met grip.":["Jusqu'à # m d'altitude : neige et verglas possibles, crampons ou chaussures de trail accrocheuses.", "Up to # m high: snow and black ice possible, spikes or grippy trail shoes.", "Bis # m hoch: Schnee und Glätte möglich, Spikes oder Trailschuhe mit Grip."],
+"# routes binnen # km van":["# parcours à moins de # km de", "# routes within # km of", "# Routen im Umkreis von # km um"],
+"# route binnen # km van":["# parcours à moins de # km de", "# route within # km of", "# Route im Umkreis von # km um"],
+"Nog geen routes rond":["Pas encore de parcours autour de", "No routes yet around", "Noch keine Routen rund um"],
+"Plan er zelf een!":["Planifies-en un toi-même !", "Plan one yourself!", "Plan selbst eine!"],
+"hier":["ici", "here", "hier"],
+"deze plaats":["ce lieu", "this place", "diesem Ort"],
+"UTMB World Series · meerdere afstanden":["UTMB World Series · plusieurs distances", "UTMB World Series · several distances", "UTMB World Series · mehrere Distanzen"],
+"Lus # van #":["Boucle # sur #", "Loop # of #", "Runde # von #"],
+"# km · # hm · #":["# km · # m D+ · #", "# km · # m · #", "# km · # Hm · #"],
+"u":["h", "h", "h"],
+"Andere start":["Autre départ","New start","Anderer Start"],
+"Plaatsen":["Lieux", "Places", "Orte"],
+"Zoek trail, plaats of regio":["Trail, lieu ou région", "Search trails or places", "Trail oder Ort suchen"]});
+window.I18A={"Ourthevallei": ["vallée de l'Ourthe", "Ourthe valley", "Ourthetal"], "Maasvallei": ["vallée de la Meuse", "Meuse valley", "Maastal"], "Ourthe-heuvels": ["collines de l'Ourthe", "Ourthe hills", "Ourthe-Hügel"], "Amblève-bossen": ["forêts de l'Amblève", "Amblève forests", "Amblève-Wälder"], "westelijke Ourthe": ["Ourthe occidentale", "western Ourthe", "westliche Ourthe"], "grote Ourthelus": ["grande boucle de l'Ourthe", "big Ourthe loop", "große Ourthe-Runde"], "Hoge Venen-rand": ["bord des Hautes Fagnes", "edge of the High Fens", "Rand des Hohen Venns"], "Peričnik-waterval": ["cascade de Peričnik", "Peričnik waterfall", "Peričnik-Wasserfall"], "Triglav-gebied": ["région du Triglav", "Triglav area", "Triglav-Gebiet"], "Dolomietenpaden": ["sentiers des Dolomites", "Dolomites trails", "Dolomitenpfade"], "Semois en Maas": ["Semois et Meuse", "Semois and Meuse", "Semois und Maas"], "drie kastelen": ["trois châteaux", "three castles", "drei Burgen"], "Ville en Cour": ["Ville en Cour", "Ville en Cour", "Ville en Cour"]};
 // ---------- Sente in vier talen (Jonah 2026-12-20: "app ook in alle talen") ----------
 // Nederlands is de brontaal in de code. Elke zichtbare tekst (tekst, placeholder, aria-label, title) wordt bij het tonen vertaald
 // via I18N: sleutel = de Nederlandse tekst met elk getal vervangen door #, waarde = [fr, en, de]. Getallen worden teruggezet.
 // Taal = keuze in Instellingen (trail.lang), anders de taal van het toestel, anders Engels.
 (()=>{const SUP=["nl","fr","en","de"];let L=null;try{L=JSON.parse(localStorage.getItem("trail.lang"))}catch{}
   if(!SUP.includes(L)){L=(navigator.languages||[navigator.language||"en"]).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>SUP.includes(x))||"en"}
-  window.LANG=L;document.documentElement.lang=L;const I=({fr:0,en:1,de:2})[L];
+  window.LANG=L;window.DLC=({fr:"fr-BE",en:"en-GB",de:"de-DE"})[L]||"nl-BE";document.documentElement.lang=L;const I=({fr:0,en:1,de:2})[L];
   const NUM=/\d+(?:[.,:]\d+)*/g,D=window.I18N||{},PRE=Object.keys(D).filter(k=>/[:(…]$/.test(k)).sort((a,b)=>b.length-a.length);
   const C=window.I18C||{},WD=window.I18W||{};
-  const word=t=>t.split(/(\s+|-)/).map(w=>WD[w.toLowerCase()]?((x=>w[0]===w[0].toUpperCase()?x[0].toUpperCase()+x.slice(1):x)(WD[w.toLowerCase()][I])):w).join("");
+  const AR=window.I18A||{},low=w=>w[0]!==w[0].toUpperCase(),isW=w=>/[A-Za-zÀ-ÿ]/.test(w);
+  // Routegebied ("bossen en heuvels"): alleen vertalen als elk klein geschreven woord gekend is, anders is het een eigennaam ("Torrent de la Vall", "Roode Beek").
+  // Hoofdletterwoorden enkel als het hele gebied gekend is ("Hoge Venen"). "Amblève-bossen" wordt "Amblève forests".
+  const word=t=>{if(AR[t])return AR[t][I];const p=t.split(/(\s+|-)/),ws=p.filter(w=>w&&isW(w)&&!/^(\s+|-)$/.test(w)),k=w=>WD[w.toLowerCase()];
+    if(!ws.length||ws.some(w=>low(w)&&!k(w)))return t;const all=ws.every(k);
+    const o=p.map(w=>w&&isW(w)&&k(w)&&(all||low(w))?((x=>low(w)?x:x[0].toUpperCase()+x.slice(1))(k(w)[I])):w);
+    for(let i=1;i<o.length-1;i++)if(p[i]==="-"&&(o[i-1]!==p[i-1]||o[i+1]!==p[i+1]))o[i]=" ";return o.join("")};
   function tr(s){if(L==="nl"||s==null)return s;s=String(s);const x=s.trim();if(!x||!/[A-Za-zÀ-ÿ]/.test(x))return s;const a=s.slice(0,s.indexOf(x)),z=s.slice(s.indexOf(x)+x.length);
     let r=D[x],nums=[];if(!r){nums=x.match(NUM)||[];r=D[x.replace(NUM,"#")]}
     if(r&&r[I]!=null){let i=0;return a+r[I].replace(/#/g,()=>nums[i]!=null?nums[i++]:"#")+z}
@@ -420,6 +709,8 @@ Object.assign(window.I18N,{"Hou in om te stoppen":["Maintiens pour arrêter","Ho
     let m=x.match(/^(.*), ([^,]+?)( ›)?$/);if(m&&C[m[2]])return a+m[1]+", "+C[m[2]][I]+(m[3]||"")+z;
     // routenamen "Plaats – gebied 12 km": de Nederlandse woorden in het gebied vertalen
     m=x.match(/^(.+?) – (.+?)( \d+(?:[.,]\d+)? km.*)?$/);if(m){const g=word(m[2]);if(g!==m[2])return a+m[1]+" – "+g+(m[3]||"")+z}
+    // samengestelde tekst: elke zin apart ("km 3 tot 5. Check de borden …")
+    if(x.length>20&&/[.!?] \S/.test(x)){const ps=x.replace(/([.!?]) (?=\S)/g,"$1\u0000").split("\u0000");if(ps.length>1){const t=ps.map(q=>tr(q));if(t.some((q,i)=>q!==ps[i]))return a+t.join(" ")+z}}
     return s}
   window.tr=tr;const done=new WeakMap();
   const tNode=n=>{const v=n.nodeValue;if(n.parentElement&&n.parentElement.closest('[translate=no]'))return;if(done.get(n)===v)return;const t=tr(v);if(t!==v)n.nodeValue=t;done.set(n,n.nodeValue)};
@@ -449,7 +740,6 @@ if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)docume
 <meta name="apple-mobile-web-app-title" content="Sente">
 <meta name="claude:search" content="Sente is een donkere mobiele trailrun-app met een grote topografische kaart met reliëf en hoogtelijnen als startscherm. Je ontdekt routes op de kaart of in een lijst met filters, opent een route met interactief hoogteprofiel, bekijkt een demo van navigatie onderweg, bewaart routes, volgt andere lopers en deelt routes als story-afbeelding. Lijkt op Strava of Komoot voor trailrunners.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="preload" href="p/b-lo.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -557,6 +847,7 @@ nav.tabs button[aria-current=page]{color:var(--acc)}
 .rc .bd{padding:12px 14px;display:grid;gap:4px}
 .rc h3{font-size:19px}
 .empty{padding:30px 16px;text-align:center;color:var(--mute)}
+.lmore{width:100%;margin:6px 0 18px}
 .btn{min-height:50px;border-radius:999px;border:0;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
 .btn svg{width:20px;height:20px}
 .btn.p{background:var(--acc);color:#1b0f08;box-shadow:0 8px 24px rgba(232,116,59,.28)}
@@ -674,7 +965,7 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .nalert a{flex:none;background:#e5484d;color:#fff;font:700 15px "Space Grotesk",sans-serif;border-radius:12px;padding:8px 10px;text-decoration:none}
 .cc .th{position:relative}.ccw{position:absolute;top:4px;left:4px;font-style:normal;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px #0008}
 .gear div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:11px 12px}
-.gear i{font-style:normal;font-size:22px;width:28px;text-align:center}
+.gear i{font-style:normal;font-size:22px;width:28px;text-align:center;flex:none}
 .gear b{display:block}
 .gear small{color:var(--mute);font-size:13px}
 .wsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden}
@@ -806,7 +1097,14 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .wpt{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #E8743B;box-shadow:0 2px 6px #000a}
 .wpt.s{background:#3fb950;border-color:#fff}.wpt{display:grid;place-items:center;font-size:11px;width:20px;height:20px;background:#F4EFE6;border:3px solid #0f1b15}.wpt.e{background:#F4EFE6;border-color:#0f1b15}
 .wpop .leaflet-popup-content-wrapper{background:#1a2d22;color:#F4EFE6;border-radius:14px;padding:0}.wpop .leaflet-popup-content{margin:6px}.wpop .leaflet-popup-tip{background:#1a2d22}.wpm{display:flex;gap:6px}.wpm button{border:0;border-radius:999px;background:#213829;color:#F4EFE6;font-weight:700;font-size:13px;padding:8px 12px;white-space:nowrap}
-.pprof{height:54px;margin-top:2px}
+.pprof{height:54px;margin-top:2px;width:100%;display:block}#rprof{width:100%;display:block}
+/* review v112 (piekfijn): zoekresultaten nooit onder kaartknoppen of routekaartjes; labels in tabellen niet geplet; kennismaking links uitgelijnd;
+   opnamestip in Sente-oranje (geen blauwe stip); donkere tekst op oranje knoppen (leesbaar, zoals de andere oranje knoppen) */
+body.qopen #fab,body.qopen #plnbig,body.qopen #car{display:none!important}
+.info dt{flex:0 1 auto;max-width:55%}.info dd{flex:1 1 0;min-width:0;overflow-wrap:break-word}
+#lvob .lvo{justify-content:stretch;justify-items:start;text-align:left;width:100%}
+.meh i{background:#E8743B;border-color:#F4EFE6;box-shadow:0 0 0 6px rgba(232,116,59,.25)}.meh svg path{fill:#E8743B}
+#v-plan .pmode button[aria-pressed=true]{color:#1b0f08!important}#ract .rb.go{color:#1b0f08}.rd.rd{color:#1b0f08}.seg2.seg2 button[aria-pressed=true]{color:#1b0f08}
 .rtop .gpsq{display:flex;align-items:flex-end;gap:2px;background:rgba(15,27,21,.92);border:1px solid var(--line);border-radius:999px;padding:9px 10px;height:40px}
 .gpsq i{width:4px;background:#33433b;border-radius:2px}.gpsq i:nth-child(1){height:8px}.gpsq i:nth-child(2){height:13px}.gpsq i:nth-child(3){height:18px}
 .gpsq.q1 i:nth-child(1),.gpsq.q2 i:nth-child(-n+2),.gpsq.q3 i{background:#3fb950}.gpsq small{font-size:11px;color:var(--mute);margin-left:4px;align-self:center}
@@ -938,8 +1236,9 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 #v-plan:not(.disc).min .nbot>.nstats:not(#x){display:flex!important;gap:14px;text-align:left;align-items:baseline}
 #v-plan:not(.disc).min .nstats>div{display:flex;align-items:baseline;gap:3px}#v-plan:not(.disc).min .nstats b{font-size:20px;display:inline}#v-plan:not(.disc).min .nstats small{font-size:11px}
 #v-plan:not(.disc).min .nbot>.pact:not(#x){display:flex!important}#v-plan:not(.disc).min .pact .btn:not(#psave){display:none}#v-plan:not(.disc).min #psave{padding:0 20px;height:42px}
-#v-plan:not(.disc).min .nstats small.lg{display:none}
-#v-plan.emp:not(.disc) .pprof,#v-plan.emp:not(.disc) .psrow,#v-plan.emp:not(.disc) #psurf{display:none!important}
+#v-plan:not(.disc).min .nstats small.lg{display:none}#v-plan .nstats small.sh{display:none}#v-plan:not(.disc).min .nstats small.sh{display:inline}
+#v-plan:not(.min) #phead .pls,#v-plan.min #phead .plx{display:none}#v-plan.min #phead{white-space:normal;line-height:1.3}#v-plan.min #phead .pnw{display:block}#v-plan.min #phead .psep{display:none}#phead .psep{font-style:normal}
+#v-plan.pemp:not(.disc) .pprof,#v-plan.pemp:not(.disc) .psrow,#v-plan.pemp:not(.disc) #psurf{display:none!important}
 #v-plan:not(.disc) .nbot{gap:10px}#v-plan:not(.disc) .nstats b{font-size:24px}
 #v-plan.disc:not(:has(#dopts [data-o])) :is(.pprof,.psrow,#psurf,.pact){display:none!important}
 html,body{touch-action:manipulation}button,a,input,label,.chip,.pill{touch-action:manipulation}
@@ -1089,7 +1388,7 @@ body.lyopen #car,body.lyopen #plnbig,body.lyopen #fab,body.lyopen .ibar{display:
       <p class="sample" id="phint" style="margin:0;font-size:12px">Sente maakt meteen 3 lussen over zo veel mogelijk onverharde paden die je nog niet liep.</p>
       <div class="row phas"><button class="pnav" id="poprev" aria-label="Vorige lus">‹</button><b id="phead">Jouw lussen</b><button class="pnav" id="ponext" aria-label="Volgende lus">›</button><button class="pill" id="pedit2">Andere start</button></div>
       <div class="dopts" id="dopts"></div><button class="btn s" id="pgen">↻ Andere varianten</button></div>
-    <div class="nstats"><div><b id="pdist">0,0</b><small>km</small></div><div><b id="pup">0</b><small>hm omhoog</small></div><div><b id="ptime">–</b><small>uur, geschat</small></div></div>
+    <div class="nstats"><div><b id="pdist">0,0</b><small>km</small></div><div><b id="pup">0</b><small class="lg">hm omhoog</small><small class="sh">hm</small></div><div><b id="ptime">–</b><small class="lg">uur, geschat</small><small class="sh">u</small></div></div>
     <svg class="pprof" id="pprof" viewBox="0 0 600 70" preserveAspectRatio="none"></svg>
     <div class="row psrow" style="font-size:13px" data-go="psurf" title="Tik voor de volledige ondergrond"><b id="ptrail" style="color:var(--acc)">–</b><span class="sample" style="margin:0">ondergrond</span></div><div id="psurf" style="display:flex;height:8px;border-radius:4px;overflow:hidden;background:#1a2d22"></div>
     <div class="nact pact"><button class="btn s" id="pgpx" hidden>GPX</button><button class="btn s" id="pwatch">⌚ Horloge</button><button class="btn s" id="pnav">▶ Start</button><button class="btn p" id="psave">Bewaar</button></div>
@@ -1119,7 +1418,7 @@ body.lyopen #car,body.lyopen #plnbig,body.lyopen #fab,body.lyopen .ibar{display:
   <label class="tgl"><span>Vermeld Sente in de beschrijving op Strava</span><input type="checkbox" id="rtag" checked></label>
   <button type="button" class="btn p" id="rstrava">Upload naar Strava</button><button type="button" class="cws" id="rcws" hidden aria-label="Connect with Strava"><img src="strava/btn_strava_connect_with_orange.svg" alt="Connect with Strava"></button><a id="rvos" class="vos" target="_blank" rel="noopener" hidden style="margin:-4px auto 6px;text-align:center;display:block">View on Strava</a>
   <button type="button" class="btn s" id="rpub">🌍 Deel als publieke trailroute</button>
-  <button type="button" class="btn s" id="rgpx">Download GPX (voor Komoot of Garmin)</button>
+  <button type="button" class="btn s" id="rgpx">Download GPX</button>
   <button type="button" class="btn s" id="rdel" style="color:#e5484d">Verwijder opname</button>
   <p class="sample" style="margin:0;font-size:12px" id="rinfo">Je opname is bewaard op dit toestel.</p>
 </form></div>
@@ -1201,8 +1500,8 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem("trail."+k))??d
 // Niveau (Jonah: echte trail, van beginner tot extreem): km-effort = km + hm/100, plus steilte (hm per km)
 const level=(d,e)=>{const x=d+e/100,h=e/Math.max(d,.1);if(x>=60||(h>=45&&d>=18))return 3;if(x>=32||(h>=35&&d>=12))return 2;if(x<14&&h<28)return 0;return 1};
 const hav=(a,b)=>{const t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,h=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
-const nf=(x,d=1)=>x.toLocaleString("nl-BE",{minimumFractionDigits:d,maximumFractionDigits:d});
-const fdate=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("nl-BE",{day:"numeric",month:"short",year:"numeric"})};
+const NFL=window.LANG==="en"?"en-GB":"nl-BE",nf=(x,d=1)=>x.toLocaleString(NFL,{minimumFractionDigits:d,maximumFractionDigits:d});
+const fdate=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"})};
 const today=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
 let favs=store.get("favs",[]),myRev=store.get("reviews",{}),lvSel=store.get("lv",[]),mine=store.get("mine",[]),reports=store.get("reports",[]);
 let R=[];
@@ -1270,10 +1569,10 @@ async function sugLoad(){await sugAdd("ardennen","sug.json");setTimeout(sugStatu
   try{$("q").addEventListener("input",()=>sugEnsureText($("q").value))}catch{}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-c]");if(b&&b.dataset.c)SUGIDX.filter(x=>(x.c||[]).includes(b.dataset.c)).forEach(x=>sugAdd(x.id,"sug/"+x.id+".json"))})}
 // Routes checken: status + knop op elke routepagina (Jonah: suggesties moeten gecheckt raken)
-function chkBox(r){if(r.mine)return"";const c=CHK[r.id]||{},n=c.n||0,bad=c.bad||0,dt=t=>new Date(t).toLocaleDateString(window.LANG||"nl-BE",{day:"numeric",month:"short"});
+function chkBox(r){if(r.mine)return"";const c=CHK[r.id]||{},n=c.n||0,bad=c.bad||0,dt=t=>new Date(t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short"});
   const st=n?`✅ ${n} ${n>1?"lopers liepen deze route en vonden ze goed":"loper liep deze route en vond ze goed"}`+(c.last?` · laatst <span translate="no">${dt(c.last)}</span>`:""):r.sug?"Nog niemand checkte deze suggestie. Loop je ze met Sente, dan vragen we na afloop hoe ze erbij lag.":"Nog geen checks van lopers.";
   return`<div class="chkbox"><h2>Gecheckt door lopers</h2><p class="sample" style="margin:0">${st}</p>${bad?`<p class="sample chkbad" style="margin:0">⚠️ ${bad} ${bad>1?"meldingen":"melding"} van lopers${c.lastBad?` · laatst <span translate="no">${dt(c.lastBad)}</span>`:""}</p>`:""}<button class="btn s" data-go="chk:${esc(r.id)}" style="margin:0">Liep je deze al? Laat weten hoe ze erbij ligt</button></div>`}
-const srcTag=r=>labTag(r)+((CHK[r.id]?.bad||0)>=2&&(CHK[r.id].bad>(CHK[r.id].n||0))?`<span class="srct bad">⚠️ Gemeld door lopers</span>`:"")+(r.lop?`<span class="srct chk">✓ Gecheckt door lopers${CHK[r.id]?.last?" · "+new Date(CHK[r.id].last).toLocaleDateString("nl-BE",{day:"numeric",month:"short"}):""}</span>`:r.sug?`<span class="srct sug">Sente-suggestie</span>`:(!r.mine&&!r.comm?`<span class="srct chk">✓ Gecheckt door Sente</span>`:""));
+const srcTag=r=>labTag(r)+((CHK[r.id]?.bad||0)>=2&&(CHK[r.id].bad>(CHK[r.id].n||0))?`<span class="srct bad">⚠️ Gemeld door lopers</span>`:"")+(r.lop?`<span class="srct chk">✓ Gecheckt door lopers${CHK[r.id]?.last?" · "+new Date(CHK[r.id].last).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short"}):""}</span>`:r.sug?`<span class="srct sug">Sente-suggestie</span>`:(!r.mine&&!r.comm?`<span class="srct chk">✓ Gecheckt door Sente</span>`:""));
 function sugSafety(r){const m=r.meta||{},s=m.safe||{},hi=m.hi||[];const kmf=k=>`km ${nf(+k||0)}`;
   return `<div class="sec"><h2>${r.sug?"Sente-suggestie":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} Sente berekende deze lus: ${Math.round((m.off||0)*100)}% onverhard, ${Math.round((m.single||0)*100)}% smalle paden, ${Math.round((m.forest||0)*100)}% bos${hi.length?", "+esc(hi.join(", ")):""}. Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.</p><p class="sample" style="margin:0">Start: ${esc((m.start&&m.start.kind)||"Startpunt")}${m.start&&m.start.name?" "+esc(m.start.name):""}.</p></div></div>
   <div class="sec"><h2>Veiligheid</h2><dl class="info">
@@ -1312,8 +1611,8 @@ function ccard(r,sel){
 // ---------- filters ----------
 function renderChips(){$("chips").innerHTML=`<button class="chip" id="chipland">🌍 ${esc($("fc").value||"Land")}</button>`+LV.map((l,i)=>`<button class="chip" aria-pressed="${lvSel.includes(i)}" data-l="${i}">${l}</button>`).join("")+`<button class="chip" data-src="chk" aria-pressed="${srcSel==="chk"}">✓ Gecheckt</button><button class="chip" data-src="sug" aria-pressed="${srcSel==="sug"}">✨ Suggesties</button><button class="chip" id="chiprace" aria-pressed="${racesOn}">🏁 Wedstrijden</button><button class="chip" id="chipall">Alle filters</button>`}
 // Landen: snel naar je routes in Slovenië, Portugal… (de kaart opent op Europa of je locatie)
-function landSheet(){const cs=[...new Set([...R.map(r=>r.c),...SUGIDX.flatMap(x=>x.c||[])])].map(c=>[c,R.filter(r=>r.c===c).length||SUGIDX.filter(x=>(x.c||[])[0]===c).reduce((a,x)=>a+(x.kc||0),0)]).sort((a,b)=>b[1]-a[1]);const sh=document.createElement("div");sh.className="sheet on";
-  sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Kies een land</h2><button class="pill" data-x>Sluiten</button></div><div class="lopts">${[["","Alle landen",R.length],...cs.map(([c,n])=>[c,c,n])].map(([v,t,n])=>`<button data-c="${esc(v)}" aria-pressed="${$("fc").value===v}">${esc(t)} <span class="sample" style="margin:0">(${n})</span></button>`).join("")}</div></div>`;
+function landSheet(){const sk=c=>SUGIDX.filter(x=>(x.c||[])[0]===c).reduce((a,x)=>a+(x.kc||0),0),cnt=c=>SUGIDX.length?R.filter(r=>r.c===c&&!r.sug).length+sk(c):R.filter(r=>r.c===c).length;const cs=[...new Set([...R.map(r=>r.c),...SUGIDX.flatMap(x=>x.c||[])])].filter(Boolean).map(c=>[c,cnt(c)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);const sh=document.createElement("div");sh.className="sheet on";
+  sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Kies een land</h2><button class="pill" data-x>Sluiten</button></div><div class="lopts">${[["","Alle landen",SUGIDX.length?cs.reduce((a,x)=>a+x[1],0):R.length],...cs.map(([c,n])=>[c,c,n])].map(([v,t,n])=>`<button data-c="${esc(v)}" aria-pressed="${$("fc").value===v}">${esc(t)} <span class="sample" style="margin:0">(${n})</span></button>`).join("")}</div></div>`;
   document.body.appendChild(sh);const close=()=>sh.remove();sh.querySelector("[data-x]").onclick=close;sh.onclick=e=>{if(e.target===sh)close()};
   sh.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{$("fc").value=b.dataset.c;close();renderChips();renderList();if(map){drawRoutes();const fl=filtered();if(fl.length)fitTo(fl)}})}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#chipland"))landSheet()});
@@ -1333,12 +1632,22 @@ function filtered(){
   return L;
 }
 function renderCountries(){const cs=[...new Set(R.map(r=>r.c))],n=c=>R.filter(r=>r.c===c).length,v=$("fc").value;cs.sort((a,b)=>n(b)-n(a));$("fc").innerHTML=`<option value="">Alle landen</option>`+cs.map(c=>`<option ${c===v?"selected":""} value="${esc(c)}">${esc(c)} (${n(c)})</option>`).join("")}
+// Ontdek-lijst in stukken: 322+ kaarten tegelijk kostte ~0,6 s op een trage telefoon bij elke filterwijziging
+const LCH=40;let lAll=[],lN=0,lIO=null;
+function listTail(){const k=lAll.length-lN;return k>0?`<button type="button" class="btn s lmore" id="lmore">Toon meer routes (${k})</button>`:""}
+function listHead(L){lAll=L;lN=Math.min(LCH,L.length);const h=L.slice(0,lN).map(card).join("")+listTail();requestAnimationFrame(listObs);return h}
+function listMore(){const b=$("lmore");if(!b)return;const a=lN;lN=Math.min(lAll.length,lN+LCH);b.insertAdjacentHTML("beforebegin",lAll.slice(a,lN).map(card).join(""));
+  if(lN>=lAll.length)b.remove();else b.textContent=`Toon meer routes (${lAll.length-lN})`;
+  statusAll().then(m=>document.querySelectorAll("#list [data-st]:empty").forEach(e=>e.innerHTML=statusBadge(m[e.dataset.st])))}
+function listNear(){let g=0,n;while((n=$("lmore"))&&n.offsetParent&&n.getBoundingClientRect().top<innerHeight+600&&g++<10)listMore()}
+function listObs(){const b=$("lmore");if(!b||!("IntersectionObserver" in window))return;if(!lIO)lIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))listNear()},{rootMargin:"0px 0px 600px 0px"});lIO.disconnect();lIO.observe(b)}
+window.__listFill=y=>{let g=0;while($("lmore")&&document.documentElement.scrollHeight<y+innerHeight*1.5&&g++<30)listMore();listObs()};
 function renderList(){const rb=$("racebox");if(rb&&!rb.dataset.done){rb.innerHTML=racesHtml();rb.dataset.done=1}
   const L=filtered();
   {const sb=$("sugbox"),me=gpsPos||(map?[map.getCenter().lat,map.getCenter().lng]:[50.3,5.6]),S=srcSel==="chk"?[]:L.filter(r=>r.sug).sort((a,b)=>rankR(b,me)-rankR(a,me)).slice(0,10);
    if(sb)sb.innerHTML=S.length?`<h2 class="hd" style="margin:14px 0 4px">✦ Sente-suggesties voor jou</h2><p class="sample" style="margin:0 0 8px;font-size:13px">Door Sente berekende lussen over onverhard, nog door niemand gecheckt. Loop er een en meld hoe het was.</p><div class="sugrow">${S.map(r=>ccard(r,false)).join("")}</div>`:""}
   $("cnt").textContent=`${L.length} ${L.length===1?"route":"routes"}`;
-  $("list").innerHTML=L.length?L.map(card).join(""):`<div class="empty">Geen routes met deze filters. ${lvSel.includes(0)?"Weinig beginnersroutes met deze filters. ":""}Probeer een filter los te laten.</div>`;
+  $("list").innerHTML=L.length?listHead(L):`<div class="empty">Geen routes met deze filters. ${lvSel.includes(0)?"Weinig beginnersroutes met deze filters. ":""}Probeer een filter los te laten.</div>`;
   const F=R.filter(r=>favs.includes(r.id));
   $("favlist").innerHTML=F.length?F.map(card).join(""):`<div class="empty">Nog niets bewaard. Tik op het hartje bij een route.</div>`;
   renderOffList();statusAll().then(m=>document.querySelectorAll("[data-st]").forEach(e=>e.innerHTML=statusBadge(m[e.dataset.st])));
@@ -1363,7 +1672,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="113";
+const APPV="114";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1765,7 +2074,7 @@ function meAll(){if(!gpsPos)return;meMaps.forEach(m=>{if(!m._container||!m._load
   if(!m._me)m._me=L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(m);else m._me.setLatLng(ll)})}
 // Locatie al toegestaan? Dan meteen tonen, zonder te vragen.
 let startMoved=false,startT0=Date.now();
-function startHere(p){if(startMoved||Date.now()-startT0>20000||selId||/^#(route|r-|volg)/.test(location.hash)||!map)return;startMoved=true;map.setView([p[0],p[1]],Math.max(10,Math.min(map.getZoom(),11)))}
+function startHere(p){if(!map&&!startMoved&&Date.now()-startT0<20000){setTimeout(()=>startHere(gpsPos||p),400);return}if(startMoved||Date.now()-startT0>20000||selId||/^#(route|r-|volg)/.test(location.hash)||!map)return;startMoved=true;map.setView([p[0],p[1]],Math.max(10,Math.min(map.getZoom(),11)))}
 // Locatie bij het openen (Jonah): meteen vragen met korte uitleg, nooit opnieuw zeuren als het al mag
 addEventListener("pointerdown",()=>{window.__tapT=Date.now()},true);
 // eerste kennismaking: eerst je niveau (1 tik), dan pas de locatievraag
@@ -1842,7 +2151,7 @@ function renderDetail(id){
    <div class="sec"><h2>Aangeraden uitrusting</h2><div id="gear" class="gear"></div><p class="sample" style="margin-top:8px">Op basis van afstand, hoogtemeters, ondergrond, water en het weer.</p></div>
    <div class="sec"><h2>Noodnummers</h2><div id="sosn" class="sosn"></div><p class="sample" style="margin-top:8px">Bel bij nood en geef je locatie. Bereik zwak? Een sms naar 112 werkt in veel landen ook.</p></div>
    <div class="sec"><h2>Start en praktisch</h2><dl class="info">
-     <div><dt>Startpunt</dt><dd><a href="javascript:void 0" onclick="window.__fly&&__fly(${sl},${sn})" style="color:var(--acc)">${esc((r.w||"").split(",")[0]||"Startpunt")} · toon op kaart ›</a></dd></div>
+     <div><dt>Startpunt</dt><dd><a href="javascript:void 0" onclick="window.__fly&&__fly(${sl},${sn})" style="color:var(--acc)">${esc((r.w||"").split(",")[0]||"Startpunt")} · <span>toon op kaart ›</span></a></dd></div>
      <div><dt>Parking</dt><dd id="park" class="todo">Zoeken…</dd></div>
      <div><dt>Laatst gelopen</dt><dd>${r.sugid?"Nog niet gelopen door Sente":fdate(r.date)}</dd></div>
      <div><dt>Gemaakt door</dt><dd>${r.sug?"Sente-suggestie, nog niet gecheckt":r.comm?`${r.by&&sbUser&&r.by===sbUser.id?"Jij":esc(((sbData.profiles||[]).find(p=>p.id===r.by)||{}).name||"Een Sente-loper")} · ${Math.round((r.off||0)*100)}% offroad, gecontroleerd`:r.mine?"Jij (GPX of planner)":"Jonah, oprichter van Sente · zelf gelopen en verkend"}</dd></div></dl></div>
@@ -1884,7 +2193,7 @@ function renderDetail(id){
   $("rp").onclick=()=>{$("repr").textContent=r.n;$("sheet").classList.add("on");$("sheet").dataset.id=r.id};
   $("sp").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;star=+b.dataset.s;[...$("sp").children].forEach(c=>c.classList.toggle("on",+c.dataset.s<=star))};
   $("rf").onsubmit=e=>{e.preventDefault();if(!star){toast("Kies eerst een aantal sterren");return}
-    (myRev[r.id]=myRev[r.id]||[]).unshift(["Jij",star,$("rt").value.trim()||"Geen tekst",new Date().toLocaleDateString("nl-BE")]);store.set("reviews",myRev);renderDetail(id);toast("Review bewaard")};
+    (myRev[r.id]=myRev[r.id]||[]).unshift(["Jij",star,$("rt").value.trim()||"Geen tekst",new Date().toLocaleDateString(window.DLC||"nl-BE")]);store.set("reviews",myRev);renderDetail(id);toast("Review bewaard")};
   if($("pubr"))$("pubr").onclick=()=>pubSheet(r.trk,r.n,"gpx");
   if($("unpub"))$("unpub").onclick=async()=>{if(!$("unpub").dataset.ok){$("unpub").dataset.ok=1;$("unpub").textContent="Tik nog eens om te bevestigen";return}try{await sb.from("community_routes").delete().eq("id",r.cid);store.set("comm",(store.get("comm",[])||[]).filter(x=>x.id!==r.cid));build();renderCountries();renderList();if(map)drawRoutes();location.hash="";toast("Route is niet meer publiek")}catch{toast("Lukte niet, probeer opnieuw")}};
   if(r.mine)$("del").onclick=()=>{if($("del").dataset.ok){mine=mine.filter(m=>m.id!==r.id);store.set("mine",mine);build();renderCountries();renderList();location.hash="";toast("Route verwijderd")}else{$("del").dataset.ok=1;$("del").textContent="Tik nog eens om te verwijderen"}};
@@ -1925,7 +2234,7 @@ const WATCH={garmin:["Garmin","gpx",[/iPhone|iPad/.test(navigator.userAgent)?"Ti
   ander:["ander horloge","gpx",["Tik op <b>Download GPX</b>.","Open het bestand in de app van je horloge (bv. Polar Flow, WorkOutDoors voor Apple Watch).","Synchroniseer en start de route op je horloge."]]};
 function watchSheet(r){let br=store.get("watch.brand","garmin");const sh=document.createElement("div");sh.className="sheet on";
   const draw=()=>{const W=WATCH[br];sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Naar je horloge</h2><button class="pill" id="wcl">Sluiten</button></div>
-    <div class="seg" role="tablist">${Object.entries(WATCH).map(([k,v])=>`<button type="button" data-br="${k}" aria-selected="${k===br}">${k==="ander"?"Ander":v[0]}</button>`).join("")}</div>
+    <div class="seg" role="tablist">${Object.entries(WATCH).map(([k,v])=>`<button type="button" role="tab" data-br="${k}" aria-selected="${k===br}">${k==="ander"?"Ander":v[0]}</button>`).join("")}</div>
     <ol class="wsteps">${W[2].map(t=>`<li>${t}</li>`).join("")}</ol>
     <button class="btn p" id="wgo" style="width:100%">${br==="ander"?"Download GPX":"Stuur naar "+W[0]}</button>${br!=="ander"?`<button class="btn" id="wsave" style="width:100%${br==="garmin"&&/iPhone|iPad/.test(navigator.userAgent)?";display:none":""}">Bewaar in Bestanden</button>`:""}
     <p class="sample" style="font-size:12px;margin:0">${br==="garmin"?"Een GPX-koers met hoogteprofiel en afstand. Rechtstreeks syncen zonder deelmenu komt zodra Garmin Sente goedkeurt.":"Een GPX-route met hoogteprofiel."} Werkt ook offline op je horloge.</p></div>`;
@@ -2040,7 +2349,7 @@ async function supportSheet(){const sh=document.createElement("div");sh.classNam
 }
 function supInbox(list){const sh=document.createElement("div");sh.className="sheet on sup";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
   const draw=()=>{sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Inbox</h2><button class="pill" id="sibx">Sluiten</button></div>
-    ${list.length?list.map(t=>`<div class="sti" style="display:grid;gap:8px;background:var(--bg2);padding:12px;border-radius:14px"><b>#${t.id} · ${esc(t.title)}</b><small class="sample" style="margin:0">${esc(t.kind)} · ${esc(new Date(t.created_at).toLocaleString("nl-BE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${t.contact_email?" · "+esc(t.contact_email):""}</small>
+    ${list.length?list.map(t=>`<div class="sti" style="display:grid;gap:8px;background:var(--bg2);padding:12px;border-radius:14px"><b>#${t.id} · ${esc(t.title)}</b><small class="sample" style="margin:0">${esc(t.kind)} · ${esc(new Date(t.created_at).toLocaleString(window.DLC||"nl-BE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${t.contact_email?" · "+esc(t.contact_email):""}</small>
       <div class="suplog">${t.transcript.slice(-8).map(m=>`<div class="sm ${m.role}">${supFmt(m.text.replace(/^\[context\][^\n]*\n?/,""))}</div>`).join("")}</div>
       <textarea rows="3" data-tx="${t.id}" placeholder="Antwoord (verschijnt in de chat${t.contact_email?" en per mail":""})"></textarea>
       <div class="shrow"><button type="button" class="btn p" data-rp="${t.id}">Antwoord</button><button type="button" class="pill" data-dn="${t.id}">Afgehandeld</button></div></div>`).join(""):`<p class="sample">Geen open vragen. De assistent regelt alles. 🎉</p>`}</div>`;
@@ -2097,7 +2406,7 @@ function safeCheck(){if(!safe)return;const late=Date.now()>safe.eb;const b=$("rs
 // volg-pagina voor noodcontacten
 async function followView(tok){const el=document.createElement("div");el.className="sheet on";el.style.alignItems="stretch";el.innerHTML=`<div class="rsum" style="max-width:640px;margin:auto;border-radius:22px"><h2 style="margin:0">Sente · Veilig onderweg</h2><p class="sample" id="fvt">Laden…</p><div id="fvm" style="height:300px;border-radius:14px;overflow:hidden"></div><a class="btn s" href="./" style="text-align:center;text-decoration:none">Open Sente</a></div>`;document.body.appendChild(el);
   try{const res=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({action:"view",token:tok})}),j=await res.json();
-    if(!j.ok){$("fvt").textContent=j.error||"Niet gevonden";return}const t=j.trip,hm=x=>new Date(x).toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"});
+    if(!j.ok){$("fvt").textContent=j.error||"Niet gevonden";return}const t=j.trip,hm=x=>new Date(x).toLocaleTimeString(window.DLC||"nl-BE",{hour:"2-digit",minute:"2-digit"});
     $("fvt").innerHTML=`<b>${esc(t.runner_name||"Je contact")}</b> loopt ${esc(t.route_name||"een trailrun")}.<br>Vertrokken ${hm(t.started_at)} · verwacht terug ${hm(t.expected_back)}.<br>${t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_seen?`<br><small>Laatst bekende plek om ${hm(t.last_seen)}.</small>`:""}`;
     const m=L.map("fvm",{zoomControl:true,attributionControl:false});topo(m);const r=t.route_id&&R.find(x=>x.id===t.route_id);let b=null;
     if(r){const ln=L.polyline(r.trk.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:4}).addTo(m);b=ln.getBounds()}
@@ -2137,7 +2446,7 @@ async function saveArea(){if(!map)return;if(!("caches" in window)||!navigator.se
 async function dropArea(id){const A=store.get("offA",[]),a=A.find(x=>x.id===id);store.set("offA",A.filter(x=>x.id!==id));renderOffList();
   if(a)try{const c=await caches.open("sente-base");for(const u of tileUrls(L.latLngBounds([a.b[0],a.b[1]],[a.b[2],a.b[3]]),a.zs))await c.delete(u)}catch{}toast("Offline gebied gewist")}
 function renderOffList(){const el=$("offlist");if(!el)return;const o=store.get("offline",[]).map(id=>R.find(r=>r.id===id)).filter(Boolean);
-  el.innerHTML=(o.length||store.get("offA",[]).length)?`<h2 class="hd" style="margin:22px 0 8px">Offline op dit toestel</h2>${o.map(r=>`<div class="sti"><i style="background:var(--card)">⬇️</i><span><b>${esc(r.n)}</b><small>${nf(r.d)} km · bewaard ${new Date(store.get("offline.t."+r.id,Date.now())).toLocaleDateString("nl-BE",{day:"numeric",month:"short"})}</small></span><button class="pill" data-offrm="${r.id}">Wis</button></div>`).join("")}${store.get("offA",[]).map(a=>`<div class="sti"><i style="background:var(--card)">🗺️</i><span><b>${esc(a.n)}</b><small>±${a.mb} MB · bewaard ${new Date(a.t).toLocaleDateString("nl-BE",{day:"numeric",month:"short"})}</small></span><button class="pill" data-offa="${a.id}">Wis</button></div>`).join("")}<p class="sample" style="font-size:12px">Kaarten blijven bewaard tot je ze wist. Werkt zonder bereik, ook voor navigatie.</p>`:"";
+  el.innerHTML=(o.length||store.get("offA",[]).length)?`<h2 class="hd" style="margin:22px 0 8px">Offline op dit toestel</h2>${o.map(r=>`<div class="sti"><i style="background:var(--card)">⬇️</i><span><b>${esc(r.n)}</b><small>${nf(r.d)} km · bewaard ${new Date(store.get("offline.t."+r.id,Date.now())).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short"})}</small></span><button class="pill" data-offrm="${r.id}">Wis</button></div>`).join("")}${store.get("offA",[]).map(a=>`<div class="sti"><i style="background:var(--card)">🗺️</i><span><b>${esc(a.n)}</b><small>±${a.mb} MB · bewaard ${new Date(a.t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short"})}</small></span><button class="pill" data-offa="${a.id}">Wis</button></div>`).join("")}<p class="sample" style="font-size:12px">Kaarten blijven bewaard tot je ze wist. Werkt zonder bereik, ook voor navigatie.</p>`:"";
   el.querySelectorAll("[data-offrm]").forEach(b=>b.onclick=()=>{store.set("offline",store.get("offline",[]).filter(x=>x!==b.dataset.offrm));renderOffList();toast("Uit je offline lijst gehaald")});el.querySelectorAll("[data-offa]").forEach(b=>b.onclick=()=>dropArea(b.dataset.offa))}
 
 // ---------- ondergrond en parking uit OpenStreetMap ----------
@@ -2185,7 +2494,7 @@ async function srfLoad(r){
     for(const w of ways){if(p[0]<w.b[0]-D||p[0]>w.b[2]+D||p[1]<w.b[1]-D||p[1]>w.b[3]+D)continue;
       for(let k=0;k<w.g.length-1;k++){const a=[w.g[k].lon*cl*111.32,w.g[k].lat*110.57],b=[w.g[k+1].lon*cl*111.32,w.g[k+1].lat*110.57],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1e-12,t=Math.max(0,Math.min(1,((P[0]-a[0])*dx+(P[1]-a[1])*dy)/L2)),d=Math.hypot(a[0]+t*dx-P[0],a[1]+t*dy-P[1]);if(d<best){best=d;bi=w.i}}}
     W.push(bi?bi.w:"onb");U.push(bi?bi.u:"onb");S.push(bi?bi.sac:0)}
-  const d={w:srfAgg(r,W),u:srfAgg(r,U),sac:srfAgg(r,S)};try{localStorage.setItem("srf2."+r.id,JSON.stringify(d))}catch{}return d}
+  const d={w:srfAgg(r,W),u:srfAgg(r,U),sac:srfAgg(r,S)};if(ways.length)try{localStorage.setItem("srf2."+r.id,JSON.stringify(d))}catch{}return d}
 // oude 5 klassen (vooraf berekend) als soort weg tonen tot de details er zijn
 const OLD2W={single:"pad",bos:"bosweg",grind:"grindweg",verhard:"rustig",onb:"onb"};
 function srfFromOld(d){const s={};for(const k in d.s||{})s[OLD2W[k]]=(s[OLD2W[k]]||0)+d.s[k];return{w:{s,seg:(d.seg||[]).map(([a,b,c])=>[a,b,OLD2W[c]])}}}
@@ -2200,27 +2509,28 @@ function srfHighlight(r,D,key){srfHl.forEach(x=>x.remove?.());srfHl=[];document.
   if(svg)segs.forEach(([a,b])=>{const e=document.createElementNS("http://www.w3.org/2000/svg","rect");e.setAttribute("class","phl");e.setAttribute("x",(r.km[a]/tot*600).toFixed(1));e.setAttribute("width",Math.max(2,(r.km[b]-r.km[a])/tot*600).toFixed(1));e.setAttribute("y",0);e.setAttribute("height",148);e.setAttribute("fill","#ffd23f");e.setAttribute("opacity",".28");svg.insertBefore(e,svg.querySelector("polygon"))});
   if(dmap&&segs.length&&!dmap.getBounds().intersects(L.latLngBounds(segs.flatMap(([a,b])=>r.trk.slice(a,b+1).map(q=>[q[0],q[1]])))))dmap.fitBounds(L.latLngBounds(r.trk.map(q=>[q[0],q[1]])),{padding:[20,20]})}
 function srfShow(r,D,trail){const el=location.hash==="#route-"+r.id?$("surf"):null;if(!el)return;
+  if(trail==null&&D.w&&D.w.s){const s=D.w.s,k=Object.keys(s).filter(x=>x!=="onb").reduce((a,x)=>a+s[x],0);if(k>.05)trail=((s.single||0)+(s.pad||0)+(s.bosweg||0)+(s.grindweg||0))/k}
   const hasSac=D.sac&&Object.keys(D.sac.s).some(k=>+k>=2);
-  el.innerHTML=`<div class="row" style="margin-bottom:6px"><b style="font:800 30px 'Space Grotesk',sans-serif;color:var(--acc)">${Math.round(trail*100)}% onverhard</b></div>
+  el.innerHTML=`<div class="row" style="margin-bottom:6px">${trail==null?`<b style="font:700 20px 'Space Grotesk',sans-serif;color:var(--mute)">Ondergrond nog onbekend</b>`:`<b style="font:800 30px 'Space Grotesk',sans-serif;color:var(--acc)">${Math.round(trail*100)}% onverhard</b>`}</div>
    ${srfBar("Soort weg",WT,D.w,"w")}${D.u?srfBar("Ondergrond",ST,D.u,"u"):`<p class="sample" style="margin:8px 0 0;font-size:12px">Ondergrond per stuk laden…</p>`}
    ${hasSac?srfBar("Moeilijkheid bergpaden",[1,2,3,4,5,6].map(k=>[String(k),SACN[k],SACC[k]]),D.sac,"sac"):""}
    <p class="sample" style="margin:8px 0 0;font-size:12px">Tik op een soort om ze op de kaart en het profiel te zien.</p>`;
   el.querySelectorAll("[data-hl]").forEach(b=>b.onclick=()=>srfHighlight(r,D,b.dataset.hl))}
 async function overpass(q){
   for(const u of["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter"]){
-    try{const res=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q)});if(res.ok)return await res.json();console.warn("overpass",u,res.status)}catch(e){console.warn("overpass",u,e)}}
+    try{const res=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q)});if(res.ok){const j=await res.json();if(!/runtime error|timed out|out of memory/i.test(j.remark||""))return j;console.warn("overpass",u,j.remark);continue}console.warn("overpass",u,res.status)}catch(e){console.warn("overpass",u,e)}}
   throw new Error("overpass");
 }
 async function enrich(r){
   const show=d=>{if(location.hash!=="#route-"+r.id)return;
-    const tot=Object.values(d.s).reduce((a,b)=>a+b,0)||1,known=tot-(d.s.onb||0),trail=((d.s.single||0)+(d.s.bos||0)+(d.s.grind||0))/(known||1);
+    const tot=Object.values(d.s).reduce((a,b)=>a+b,0)||1,known=tot-(d.s.onb||0),trail=known>.05?((d.s.single||0)+(d.s.bos||0)+(d.s.grind||0))/known:null;
     {const D0=srfFromOld(d);srfShow(r,D0,trail);srfLoad(r).then(D=>srfShow(r,D,trail)).catch(()=>{const e=$("surf")?.querySelector(".sample");if(e&&/laden/.test(e.textContent))e.textContent="Details per ondergrond zijn nu niet bereikbaar."})}
     const pk=d.park;$("park").className="";
-    $("park").innerHTML=pk?`<a style="color:var(--acc)" href="javascript:void 0" id="pkgo">${esc(pk.name||"Parking")}, ${pk.dist<1000?pk.dist+" m":nf(pk.dist/1000)+" km"} van start</a><br><a class="sample" style="font-size:12px" href="https://maps.apple.com/?daddr=${pk.lat},${pk.lon}" target="_blank" rel="noopener">Rijroute in je Kaarten-app</a>`:"Geen parking op de kaart binnen 800 m";
+    $("park").innerHTML=pk?`<a style="color:var(--acc)" href="javascript:void 0" id="pkgo">${esc(pk.name||"Parking")}, <span>${pk.dist<1000?pk.dist+" m":nf(pk.dist/1000)+" km"} van start</span></a><br><a class="sample" style="font-size:12px" href="https://maps.apple.com/?daddr=${pk.lat},${pk.lon}" target="_blank" rel="noopener">Rijroute in je Kaarten-app</a>`:"Geen parking op de kaart binnen 800 m";
     if($("pkgo"))$("pkgo").onclick=()=>__fly(pk.lat,pk.lon);
     showWater(r,d.poi||[]);
     warn(r,d);crowd(r,d);seasonShow(r,d);
-    if(dmap&&d.seg){d.seg.forEach(([a,b,c])=>L.polyline(r.trk.slice(a,b+1).map(q=>[q[0],q[1]]),{color:SURF.find(x=>x[0]===c)[2],weight:5,opacity:1}).addTo(dmap))}
+    if(dmap&&d.seg){d.seg.forEach(([a,b,c])=>c!=="onb"&&L.polyline(r.trk.slice(a,b+1).map(q=>[q[0],q[1]]),{color:SURF.find(x=>x[0]===c)[2],weight:5,opacity:1}).addTo(dmap))}
   };
   // vooraf berekend voor alle Sente-routes (OpenStreetMap via Overture Maps), dus geen live server nodig
   try{const all=await (window.__osm=window.__osm||fetch("osm.json").then(x=>x.json()).catch(()=>({})));const c=all[r.id];if(c){try{localStorage.setItem("osm3."+r.id,JSON.stringify(c))}catch{}show(c);return c}}catch{}
@@ -2248,7 +2558,7 @@ async function enrich(r){
     if(seg.length&&seg[seg.length-1][2]===c)seg[seg.length-1][1]=i+1;else seg.push([i,i+1,c])}
   parks.sort((a,b)=>a.dist-b.dist);
   const d={s,seg,park:parks[0]||null,poi:poiOnRoute(r,pois)};
-  try{localStorage.setItem("osm3."+r.id,JSON.stringify(d))}catch{}
+  if(ways.length)try{localStorage.setItem("osm3."+r.id,JSON.stringify(d))}catch{}
   show(d);return d;
 }
 
@@ -2267,9 +2577,9 @@ async function weather(r){
     const mud=past>=15?["🟤","Waarschijnlijk modderig",`${Math.round(past)} mm regen in 3 dagen`]:past>=5?["🟫","Vochtig, glad op rotsen en wortels",`${Math.round(past)} mm regen in 3 dagen`]:["🟢","Paden waarschijnlijk droog",`${Math.round(past)} mm regen in 3 dagen`];
     r._wx={temp:cu.temperature_2m,feel:cu.apparent_temperature,wind:cu.wind_speed_10m,gust:cu.wind_gusts_10m,rain:H.precipitation_probability.slice(i0,i0+6).reduce((a,b)=>Math.max(a,b||0),0),past,ss,code:cu.weather_code};
     const [ic,tx]=WXC(cu.weather_code),e=el();if(!e)return;
-    e.innerHTML=`<div class="wxnow"><span class="ic">${ic}</span><div><b>${Math.round(cu.temperature_2m)}°</b><div class="sample" style="margin:0">${tx} · voelt als ${Math.round(cu.apparent_temperature)}° · wind ${Math.round(cu.wind_speed_10m)} km/u</div></div></div>
-     <div class="wxh">${H.time.slice(i0+1,i0+13).map((t,k)=>{const q=i0+1+k,[hi]=WXC(H.weather_code[q]);return`<div>${t.slice(11,13)}u<span>${hi}</span><b>${Math.round(H.temperature_2m[q])}°</b>${H.precipitation_probability[q]>=20?`<small style="color:#7cc4ff">${H.precipitation_probability[q]}%</small>`:""}</div>`}).join("")}</div>
-     <div class="wxf"><span>${mud[0]} ${mud[1]}</span>${ss?`<span>🌅 Zon onder ${ss}</span>`:""}${sr?`<span>🌄 Zon op ${sr}</span>`:""}</div>
+    e.innerHTML=`<div class="wxnow"><span class="ic">${ic}</span><div><b>${Math.round(cu.temperature_2m)}°</b><div class="sample" style="margin:0"><span>${tx}</span> · <span>voelt als ${Math.round(cu.apparent_temperature)}°</span> · <span>wind ${Math.round(cu.wind_speed_10m)} km/u</span></div></div></div>
+     <div class="wxh" tabindex="0" role="group" aria-label="Weer per uur">${H.time.slice(i0+1,i0+13).map((t,k)=>{const q=i0+1+k,[hi]=WXC(H.weather_code[q]);return`<div>${t.slice(11,13)}u<span>${hi}</span><b>${Math.round(H.temperature_2m[q])}°</b>${H.precipitation_probability[q]>=20?`<small style="color:#7cc4ff">${H.precipitation_probability[q]}%</small>`:""}</div>`}).join("")}</div>
+     <div class="wxf"><span>${mud[0]} <span>${mud[1]}</span></span>${ss?`<span>🌅 Zon onder ${ss}</span>`:""}${sr?`<span>🌄 Zon op ${sr}</span>`:""}</div>
      <p class="sample" style="margin:8px 0 0;font-size:12px">${mud[2]}</p>`;
     gear(r);
   }catch{const e=el();if(e)e.innerHTML=`<p class="sample" style="margin:0">Weer is nu niet bereikbaar.</p>`}
@@ -2345,7 +2655,7 @@ async function alertsFor(r){
     const hf=mx("apparent_temperature"),hv=H.apparent_temperature[hf];if(hv!=null&&hv>=32)add(hv>=38?3:2,"🥵",`Hitte, voelt als ${Math.round(hv)}°`,"Loop vroeg of laat, neem extra water en zout mee.","hitte");
     const fz=mn("freezing_level_height"),fv=H.freezing_level_height[fz];if(fv!=null&&fv<hi-100&&fv>lo&&!A.some(a=>a.k==="sneeuw"))add(1,"🧊",`Vriesgrens op ${Math.round(fv/100)*100} m`,"Boven die hoogte kan het spoor bevroren of ijzig zijn.","ijs");
   }catch{A.push({lvl:0,ic:"",t:"",d:"",k:"geenweer"})}
-  try{const av=await avalanche(r,lo,hi);if(av&&av.v>=2)add(av.v>=3?3:2,"🏔️",`Lawinegevaar ${av.v} (${AVN[av.v]})${av.above?` boven ${av.above}${typeof av.above==="number"?" m":""}`:""}`,`Vandaag in ${av.reg}. ${av.v>=3?"Mijd steile hellingen boven 30° en lawinegeulen.":"Let op verse sneeuw op steile hellingen."}${av.src?` Bulletin: ${av.src}.`:""}`,"lawine")}catch{}
+  try{const av=await avalanche(r,lo,hi);if(av&&av.v>=2)add(av.v>=3?3:2,"🏔️",`Lawinegevaar ${av.v} (${AVN[av.v]})${av.above?` boven ${av.above}${typeof av.above==="number"?" m":""}`:""}`,`Bulletin van vandaag: ${av.reg}. ${av.v>=3?"Mijd steile hellingen boven 30° en lawinegeulen.":"Let op verse sneeuw op steile hellingen."}${av.src?` Bron: ${av.src}.`:""}`,"lawine")}catch{}
   A.sort((a,b)=>b.lvl-a.lvl);ALR[r.id]={t:Date.now(),a:A};return A}
 const ALC=["#3ddc84","#c9b991","#f59e0b","#e5484d"];
 function alertsShow(r){
@@ -2383,7 +2693,7 @@ function warn(r,d){
   const h=huntInfo(r);if(h)G.push([h.on?"🎯":"🌲",h.on?"Jachtdagen":"Jacht",h.t+(h.l?` <a href="javascript:void 0" onclick="huntSheet()" style="color:var(--acc)">Wat moet je weten?</a>`:""),1]);
   const ws=(d.w||[]).filter(w=>w.k!=="trap");
   ws.forEach(w=>G.push([WK[w.k][0],WK[w.k][1],`km ${nf(w.a)}${w.b-w.a>=.05?` tot ${nf(w.b)}`:""}. ${w.k==="dicht"?"Check de borden ter plaatse en loop om als het echt dicht is.":"Respecteer de eigenaar, blijf op het pad."}`]));
-  const tr=(d.w||[]).filter(w=>w.k==="trap");if(tr.length)G.push(["🪜",`${tr.length} keer trappen`,"bij km "+tr.slice(0,6).map(w=>nf(w.a)).join(", ")+(tr.length>6?" …":"")+". Glad bij regen."]);
+  const tr=(d.w||[]).filter(w=>w.k==="trap");if(tr.length)G.push(["🪜",`${tr.length} keer trappen`,"Bij km: "+tr.slice(0,6).map(w=>nf(w.a)).join("; ")+(tr.length>6?" …":"")+". Glad bij regen."]);
   const st=steep(r);if(st.length)G.push(["⛰️",`${st.length} steile stukken (20% of meer)`,"Op eigen risico, vooral bergaf en bij nat weer: "+st.slice(0,5).map(s=>`km ${nf(s.a)} (${s.g>0?"+":""}${Math.round(s.g)}%)`).join(", ")+(st.length>5?" …":"")]);
   (d.z||[]).forEach(z=>G.push([z.c==="nature_reserve"?"🦉":"🚫",z.c==="nature_reserve"?"Natuurreservaat"+(z.n?": "+esc(z.n):""):"Militair of verboden gebied"+(z.n?": "+esc(z.n):""),z.c==="nature_reserve"?"Blijf op de paden, honden aan de leiband.":"Volg de borden, betreed het niet zonder toelating."]));
   G.push(["📣","Pad dicht of gevaarlijk?","Meld het met de knop Meld probleem onderaan. We passen het dezelfde dag aan."]);
@@ -2404,7 +2714,7 @@ function crowdAt(base,dt,rain){const m=dt.getMonth(),dd=dt.getDate(),dow=dt.getD
 function crowd(r,d){
   const el=location.hash==="#route-"+r.id?$("crowd"):null;if(!el)return;
   const base=crowdBase(r,d),lvl=v=>v<1.15?["Rustig","#3fb950"]:v<1.9?["Gemiddeld","#f59e0b"]:["Druk","#e5484d"];
-  const days=["zo","ma","di","wo","do","vr","za"],now=new Date(),rain=r._wx&&r._wx.rain>=50;
+  const dfm=new Intl.DateTimeFormat(window.LANG||"nl",{weekday:"short"}),days=[0,1,2,3,4,5,6].map(k=>dfm.format(new Date(2026,0,4+k)).replace(/\.$/,"")),now=new Date(),rain=r._wx&&r._wx.rain>=50;
   const row=[0,1,2,3,4,5,6].map(k=>{const dt=new Date(+now+k*864e5);dt.setHours(11);return[k===0?"vandaag":days[dt.getDay()],lvl(crowdAt(base,dt,false))]});
   const [nl,nc]=lvl(crowdAt(base,now,rain)),best=row.findIndex(x=>x[1][0]==="Rustig");
   el.innerHTML=`<div class="wx"><div class="row" style="align-items:center"><b style="font:700 24px 'Space Grotesk',sans-serif;color:${nc}">${nl}</b><span class="sample" style="margin:0">nu, geschat</span></div>
@@ -2480,7 +2790,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&rec&&rec.
 setInterval(()=>{if(rec&&location.hash.startsWith("#opnemen"))recUI2()},1000);
 function recUI2(){$("rdist").textContent=nf(rec.dist,2);$("rup").textContent=Math.round(rec.up);$("rtime").textContent=fmtT(recTime());const tm=recTime();$("rpace").textContent=rec.dist>.05?fmtT(tm/rec.dist):"–"}
 function recSave(draft){if(!rec)return;const r=rec.route&&R.find(x=>x.id===rec.route);
-  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?r.n:"Trailrun")+" · "+new Date(rec.t0||Date.now()).toLocaleDateString("nl-BE"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null})}
+  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?r.n:"Trailrun")+" · "+new Date(rec.t0||Date.now()).toLocaleDateString(window.DLC||"nl-BE"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null})}
 // iPhone sluit Safari soms tijdens een lange loop: een onderbroken opname kan je na het heropenen gewoon verder zetten
 function recResumeCheck(){if(rec)return;const d=recs.all().filter(x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(!d||store.get("rec.skip",null)===d.id)return;
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Je opname werd onderbroken</h2>
@@ -2552,7 +2862,7 @@ function recSheet(id){const x=recs.get(id);if(!x)return;$("rsheet").classList.ad
   $("rsumstats").innerHTML=`<div><b>${nf(x.dist/1000,2)}</b><small>km</small></div><div><b>${fmtT(x.dur)}</b><small>tijd</small></div><div><b>${x.up}</b><small>hm</small></div>`;
   $("rstrava").textContent=x.strava?"✓ Op Strava":"Upload naar Strava";$("rstrava").disabled=!!x.strava;
   {const lk=!!store.get("strava.linked",null)||!!x.strava;$("rstrava").hidden=!lk;$("rcws").hidden=lk;vosSet(x.strava)}
-  $("rinfo").textContent=sbUser?"Bewaard op dit toestel en in je Sente-account.":"Bewaard op dit toestel. Log in bij Lopers om je runs ook in je account te bewaren.";
+  $("rinfo").textContent=sbUser?"Bewaard op dit toestel en in je Sente-account.":"Bewaard op dit toestel. Log in via Profiel om je runs ook in je account te bewaren.";
   recPhotosUI(x);if(sbUser&&!x.cloud)recCloud(x);recNewUI(x)}
 // Na elke loop: hoeveel pad was nieuw voor jou + meteen een voorbeeld van je deelkaart (elke loop wordt zo reclame)
 async function recNewUI(x){const b=$("rnewb");if(!x.pts||x.pts.length<2){b.hidden=true;return}b.hidden=false;const D=shareRec(x);
@@ -2566,7 +2876,7 @@ function gpxOf(x){const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&
 function recDesc(x){if(!$("rtag").checked)return"";const r=x.route&&R.find(y=>y.id===x.route);return`Gelopen met Sente${r?" · "+r.n:""} · ${APPURL.replace(/^https:\/\/|\/$/g,"")}`}
 async function stravaUpload(id){const x=recs.get(id);if(!x)return;
   if(!STRAVA_CLIENT_ID){toast("De Strava-koppeling wordt nu ingesteld. Download intussen de GPX en importeer die in Strava.");return}
-  if(!sbUser){toast("Log eerst in bij Lopers om met Strava te koppelen");location.hash="lopers";return}
+  if(!sbUser){toast("Log eerst in via Profiel om met Strava te koppelen");location.hash="lopers";return}
   await sbInit();const {data:link}=await sb.from("strava_tokens").select("athlete_id").maybeSingle();
   if(!link){await stravaGo({pending:{id,desc:recDesc(x)}});return}
   $("rstrava").textContent="Uploaden…";$("rstrava").disabled=true;
@@ -2744,7 +3054,7 @@ function planSurfSheet(){const L2=(plan?.legs||[]).flatMap(l=>l.surf2||[]);if(!L
   const ag=k=>{const s={};L2.forEach(x=>{s[x[k]]=(s[x[k]]||0)+x[3]});return{s,seg:[]}},sac=ag(2),hasSac=Object.keys(sac.s).some(k=>+k>=2);
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">Ondergrond van je route</h2>${srfBar("Soort weg",WT,ag(0),"w")}${srfBar("Ondergrond",ST,ag(1),"u")}${hasSac?srfBar("Moeilijkheid bergpaden",[1,2,3,4,5,6].map(k=>[String(k),SACN[k],SACC[k]]),sac,"sac"):""}<button class="pill" style="width:100%;margin-top:12px">Sluiten</button></div>`;
   document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.matches(".pill"))sh.remove()}}
-function planDraw(){const p=plan,t=planTrack();$("pundo").disabled=!(p.hist&&p.hist.length);$("predo").disabled=!(p.redo&&p.redo.length);$("prev").disabled=$("ploop").disabled=p.wp.length<2;$("pclear").disabled=!p.wp.length;$("v-plan").classList.toggle("emp",p.wp.length<2);p.line.setLatLngs(t.map(q=>[q[0],q[1]]));
+function planDraw(){const p=plan,t=planTrack();$("pundo").disabled=!(p.hist&&p.hist.length);$("predo").disabled=!(p.redo&&p.redo.length);$("prev").disabled=$("ploop").disabled=p.wp.length<2;$("pclear").disabled=!p.wp.length;$("v-plan").classList.toggle("pemp",p.wp.length<2);p.line.setLatLngs(t.map(q=>[q[0],q[1]]));
   if(!p.col){p.col=L.layerGroup().addTo(pmap);p.line.setStyle({color:"#F4EFE6",weight:12,opacity:1});p.line2=L.polyline([],{color:"#0f1b15",weight:8,opacity:1,interactive:false}).addTo(pmap);p.col.bringToFront&&0;p.line.on("click",e=>{L.DomEvent.stop(e);planLineTap([e.latlng.lat,e.latlng.lng])})}
   if(p.line2){p.line2.setLatLngs(t.map(q=>[q[0],q[1]]));p.line2.bringToFront()}p.col.clearLayers();p.col.eachLayer&&0;const SC=Object.fromEntries(SURF.map(x=>[x[0],x[2]]));
   p.legs.forEach(l=>{const pts=l.pts.map(q=>[q[0],q[1]]);if(l.pend){p.col.addLayer(L.polyline(pts,{color:"#E8743B",weight:4,dashArray:"6 9",opacity:.9,interactive:false}));return}if(!l.sc||!l.sc.length){p.col.addLayer(L.polyline(pts,{color:"#E8743B",weight:5,interactive:false}));return}
@@ -2875,7 +3185,7 @@ async function genLoops(){
   const near=(t)=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort((a,b)=>b.score-a.score);disc.opts=near(.1);if(disc.opts.length<3)disc.opts=[...disc.opts,...near(.2).filter(x=>!disc.opts.includes(x))];disc.opts=disc.opts.slice(0,3);if(!disc.opts.length)disc.opts=res.sort((a,b)=>Math.abs(a.d-D)-Math.abs(b.d-D)).slice(0,3);
   $("dopts").innerHTML=disc.opts.map((x,i)=>`<button class="dopt" data-o="${i}" aria-pressed="${!i}"><b>${nf(x.d)} km · ${x.up} hm</b><small><span class="nw">✦ ${Math.round(x.nw*100)}% nieuw voor jou</span></small><small>${Math.round(x.unp*100)}% onverhard</small></button>`).join("")+`<button class="dopt dmore" id="pgen2" aria-label="Andere varianten"><b>↻</b><small>Andere varianten</small></button>`;$("pgen2").onclick=()=>$("pgen").click();
   $("dopts").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));pickOpt(0)}
-function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{const t=Math.round(x.d*7.5+x.up/8);$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span>${nf(x.d)} km · ${x.up} hm · ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} · <b class="pnw">✦ ${Math.round(x.nw*100)}% nieuw</b>`}if(pickOpt._n++)pmin(true);$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
+function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{const t=Math.round(x.d*7.5+x.up/8);$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span><span class="plx">Lus ${i+1} van ${disc.opts.length}</span><span class="pls"><span>${nf(x.d)} km · ${x.up} hm · ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}</span><b class="pnw"><i class="psep"> · </i>✦ ${Math.round(x.nw*100)}% nieuw</b></span>`}if(pickOpt._n++)pmin(true);$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
   plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];plan.legs=[{pts:x.pts,surf:x.surf}];planDraw();
   $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`;if(x.mv){if(disc.startMk)disc.startMk.setLatLng([x.pts[0][0],x.pts[0][1]]);if(i===0)toast(`Start ${x.mv} m verlegd naar het kruispunt, zo loop je geen stuk heen en terug`)}if(i===0&&x.unp<.5)toast("Rond deze start liggen weinig onverharde paden. Kies een start dichter bij bos of veld voor meer trail.");if(pmap.getContainer().offsetWidth)pmap.fitBounds(L.latLngBounds(x.pts.map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,document.querySelector("#v-plan .nbot").offsetHeight+20]})}
 function pmode(m){const dsc=m==="disc";
@@ -2966,20 +3276,20 @@ window.pubSheet=pubSheet;
 if(location.hostname==="localhost"){window.__offTest=i=>offroadShare(ROUTES[i].trk);window.__commTest=a=>{store.set("comm",a);build();renderCountries();renderList()}}
 
 // ---------- wedstrijden: feitelijke info + link naar de organisator (bron: kalenders gotrail.run / running.life / trailrun.be, dec 2026) ----------
-const RACES=[{"n":"À Travers la Forêt d'Anlier","w":"Léglise","d":"2026-12-20","k":"8 · 14 · 21 · 42 km","la":49.8,"lo":5.536,"u":"https://gotrail.run/en/event/a-travers-la-foret-danlier","utmb":1},{"n":"Bastogne-Wiltz-Bastogne","w":"Bastogne","d":"2026-12-27","k":"18 tot 100 km","la":50.0,"lo":5.716,"u":"https://www.trailrun.be/bastogne-wiltz-bastogne/","utmb":1},{"n":"Trail Nocturne de l'AB","w":"Hotton","d":"2027-01-08","k":"6 · 9 · 15 · 23 km","la":50.268,"lo":5.447,"u":"https://gotrail.run/en/event/trail-nocturne-de-lab","utmb":0},{"n":"Le Trèfle à 4 Feuilles","w":"Olne","d":"2027-01-10","k":"12 · 23 · 33 · 42 km","la":50.59,"lo":5.746,"u":"https://running.life/nl/event/le-trefle-a-4-feuilles-olne","utmb":0},{"n":"Trévire Trail Club Weekend","w":"Saint-Léger","d":"2027-01-10","k":"12 · 20 · 35 km","la":49.613,"lo":5.656,"u":"https://gotrail.run/en/event/trevire-trail-club-weekend","utmb":0},{"n":"Winter Trail des Run'Harre","w":"Mormont","d":"2027-01-17","k":"8 · 18 km","la":50.296,"lo":5.59,"u":"https://gotrail.run/en/event/winter-trail-des-runharre","utmb":1},{"n":"Scott Houffa Trail","w":"Houffalize","d":"2027-01-23","k":"4 tot 68 km","la":50.132,"lo":5.79,"u":"https://www.trailrun.be/houffatrail/","utmb":1},{"n":"Tour des Clochers","w":"Membach","d":"2027-01-24","k":"7 · 18 km","la":50.617,"lo":5.997,"u":"https://running.life/nl/event/tour-des-clochers","utmb":0},{"n":"Monschau-Treppenlauf","w":"Monschau","d":"2027-01-31","k":"18 km","la":50.555,"lo":6.24,"u":"https://running.life/en/event/monschau-treppenlauf","utmb":0},{"n":"Mad Elf Run","w":"Aywaille","d":"2027-02-06","k":"7 tot 49 km","la":50.473,"lo":5.676,"u":"https://running.life/nl/event/mad-elf-run","utmb":0},{"n":"Star Trail","w":"Habay","d":"2027-02-06","k":"7 · 14 · 21 · 28 km","la":49.723,"lo":5.648,"u":"https://gotrail.run/en/event/star-trail-habay-la-neuve","utmb":1},{"n":"CLTrail","w":"Hamoir","d":"2027-02-07","k":"7 · 13 · 24 km","la":50.428,"lo":5.532,"u":"https://running.life/nl/event/cltrail","utmb":0},{"n":"Trail Godefroy Bouillon Winter","w":"Bouillon","d":"2027-02-13","k":"20 · 35 · 50 km","la":49.794,"lo":5.067,"u":"https://www.trailrun.be/trail-godefroy-bouillon-winter/","utmb":1},{"n":"Trail du Mirwart","w":"Saint-Hubert","d":"2027-02-14","k":"8 · 12 · 24 km","la":50.027,"lo":5.374,"u":"https://gotrail.run/en/event/trail-du-mirwart","utmb":0},{"n":"Trail des Moines","w":"Ferrières","d":"2027-02-14","k":"9 · 17 · 27 km","la":50.401,"lo":5.607,"u":"https://running.life/nl/event/trail-des-moines","utmb":0},{"n":"Trail de la Roche à Minguet","w":"Daverdisse","d":"2027-02-20","k":"18 km","la":50.022,"lo":5.118,"u":"https://gotrail.run/en/event/trail-de-la-roche-a-minguet","utmb":0},{"n":"Legends Trail","w":"Ferrières","d":"2027-02-25","k":"350 km","la":50.401,"lo":5.607,"u":"https://running.life/nl/event/legends-trail","utmb":0},{"n":"Trail de l'Ourthe","w":"Hamoir","d":"2027-03-06","k":"6 · 13 · 27 km","la":50.428,"lo":5.532,"u":"https://running.life/nl/event/trail-de-lourthe","utmb":0},{"n":"Belgenbachtrail","w":"Monschau","d":"2027-03-07","k":"5 tot 46 km","la":50.555,"lo":6.24,"u":"https://running.life/en/event/belgenbach-trail-monschau-konzen","utmb":0},{"n":"Trail des Sangliers","w":"La Roche-en-Ardenne","d":"2027-03-20","k":"diverse afstanden","la":50.183,"lo":5.576,"u":"https://www.trailrun.be/trail-des-sangliers/","utmb":0},{"n":"Epic Trail Baraque de Fraiture","w":"Vielsalm","d":"2027-04-10","k":"diverse afstanden","la":50.25,"lo":5.737,"u":"https://www.trailrun.be/epic-trail-baraque-de-fraiture/","utmb":0},{"n":"La Merveilleuse - Trail de Dinant","w":"Onhaye","d":"2027-04-11","k":"diverse afstanden","la":50.243,"lo":4.84,"u":"https://traildinant.be/les-trails-de-dinant/la-merveilleuse-trail-de-dinant","utmb":0},{"n":"Trail Godefroy Bouillon Summer","w":"Bouillon","d":"2027-06-05","k":"diverse afstanden","la":49.794,"lo":5.067,"u":"https://trailrun.be/trailrunbe/trail-godefroy-bouillon-summer","utmb":0},{"n":"Chouffe Trail","w":"Houffalize","d":"2027-07-02","k":"diverse afstanden","la":50.132,"lo":5.79,"u":"https://trailrun.be/trailrunbe/chouffe-trail","utmb":0},{"n":"Arc of Attrition by UTMB","w":"Coverack (VK)","d":"2027-01-22","k":"UTMB World Series · meerdere afstanden","la":50.024,"lo":-5.098,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Chianti Ultra Trail by UTMB","w":"Castellina in Chianti (IT)","d":"2027-03-18","k":"UTMB World Series · meerdere afstanden","la":43.47,"lo":11.29,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Istria 100 by UTMB","w":"Umag (HR)","d":"2027-04-01","k":"UTMB World Series · meerdere afstanden","la":45.43,"lo":13.52,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Tenerife Bluetrail by UTMB","w":"Tenerife (ES)","d":"2027-04-08","k":"UTMB World Series · meerdere afstanden","la":28.41,"lo":-16.55,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Pieniny by UTMB","w":"Szczawnica (PL)","d":"2027-04-22","k":"UTMB World Series · meerdere afstanden","la":49.42,"lo":20.49,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Grand Raid Ventoux by UTMB","w":"Bédoin (FR)","d":"2027-04-23","k":"UTMB World Series · meerdere afstanden","la":44.12,"lo":5.18,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Oh Meu Deus by UTMB","w":"Serra da Estrela (PT)","d":"2027-04-30","k":"UTMB World Series · meerdere afstanden","la":40.4,"lo":-7.54,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Trail Alsace by UTMB","w":"Obernai (FR)","d":"2027-05-13","k":"UTMB World Series · meerdere afstanden","la":48.46,"lo":7.48,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Eryri by UTMB","w":"Llanberis (VK)","d":"2027-05-14","k":"UTMB World Series · meerdere afstanden","la":53.12,"lo":-4.13,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Mozart 100 by UTMB","w":"Salzburg (AT)","d":"2027-06-05","k":"UTMB World Series · meerdere afstanden","la":47.8,"lo":13.04,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Trail 100 Andorra by UTMB","w":"Ordino (AD)","d":"2027-06-10","k":"UTMB World Series · meerdere afstanden","la":42.56,"lo":1.53,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Zugspitz Ultra Trail by UTMB","w":"Grainau (DE)","d":"2027-06-17","k":"UTMB World Series · meerdere afstanden","la":47.48,"lo":11.02,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Trail du Saint Jacques by UTMB","w":"Le Puy-en-Velay (FR)","d":"2027-06-18","k":"UTMB World Series · meerdere afstanden","la":45.04,"lo":3.88,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Lavaredo Ultra Trail by UTMB","w":"Cortina d'Ampezzo (IT)","d":"2027-06-23","k":"UTMB World Series · meerdere afstanden","la":46.54,"lo":12.14,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Stubai Ultra Trail by UTMB","w":"Neustift im Stubaital (AT)","d":"2027-07-02","k":"UTMB World Series · meerdere afstanden","la":47.11,"lo":11.31,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Restonica Trail by UTMB","w":"Corte (FR)","d":"2027-07-06","k":"UTMB World Series · meerdere afstanden","la":42.31,"lo":9.15,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Val d'Aran by UTMB","w":"Vielha (ES)","d":"2027-07-07","k":"UTMB World Series · meerdere afstanden","la":42.7,"lo":0.8,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Trail Verbier St-Bernard by UTMB","w":"Verbier (CH)","d":"2027-07-09","k":"UTMB World Series · meerdere afstanden","la":46.1,"lo":7.23,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Paznaun Ischgl Ultra Trail by UTMB","w":"Ischgl (AT)","d":"2027-07-09","k":"UTMB World Series · meerdere afstanden","la":47.01,"lo":10.29,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Eiger Ultra Trail by UTMB","w":"Grindelwald (CH)","d":"2027-07-14","k":"UTMB World Series · meerdere afstanden","la":46.62,"lo":8.04,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Monte Rosa Walserwaeg by UTMB","w":"Gressoney (IT)","d":"2027-07-15","k":"UTMB World Series · meerdere afstanden","la":45.78,"lo":7.83,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Bucovina Ultra Rocks by UTMB","w":"Câmpulung Moldovenesc (RO)","d":"2027-07-23","k":"UTMB World Series · meerdere afstanden","la":47.53,"lo":25.55,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"KAT100 by UTMB","w":"Kitzbühel (AT)","d":"2027-08-05","k":"UTMB World Series · meerdere afstanden","la":47.45,"lo":12.39,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Gauja Trail by UTMB","w":"Sigulda (LV)","d":"2027-08-06","k":"UTMB World Series · meerdere afstanden","la":57.15,"lo":24.85,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"UTMB Mont-Blanc","w":"Chamonix (FR)","d":"2027-08-22","k":"UTMB World Series · meerdere afstanden","la":45.92,"lo":6.87,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Wildstrubel by UTMB","w":"Lenk (CH)","d":"2027-09-09","k":"UTMB World Series · meerdere afstanden","la":46.46,"lo":7.44,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Julian Alps Trail Run by UTMB","w":"Kranjska Gora (SI)","d":"2027-09-16","k":"UTMB World Series · meerdere afstanden","la":46.48,"lo":13.78,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Skyline Scotland by UTMB","w":"Kinlochleven (VK)","d":"2027-09-17","k":"UTMB World Series · meerdere afstanden","la":56.71,"lo":-4.96,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Baie du Mont-Saint-Michel by UTMB","w":"Mont-Saint-Michel (FR)","d":"2027-10-14","k":"UTMB World Series · meerdere afstanden","la":48.64,"lo":-1.51,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Kullamannen by UTMB","w":"Mölle (SE)","d":"2027-11-05","k":"UTMB World Series · meerdere afstanden","la":56.28,"lo":12.5,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Transgrancanaria","w":"Gran Canaria (ES)","d":"2027-02-24","k":"tot 126 km","la":28.13,"lo":-15.43,"u":"https://transgrancanaria.net/en/","utmb":0},{"n":"MaXi-Race du Lac d'Annecy","w":"Annecy (FR)","d":"2027-05-28","k":"tot ±90 km","la":45.9,"lo":6.13,"u":"https://www.maxi-race.org/en/","utmb":0},{"n":"Marathon du Mont-Blanc","w":"Chamonix (FR)","d":"2027-06-24","k":"10 tot 90 km","la":45.92,"lo":6.88,"u":"https://www.marathonmontblanc.fr/en","utmb":0}];
+const RACES=[{"n":"À Travers la Forêt d'Anlier","w":"Léglise","d":"2026-12-20","k":"8 · 14 · 21 · 42 km","la":49.8,"lo":5.536,"u":"https://gotrail.run/en/event/a-travers-la-foret-danlier","utmb":1},{"n":"Bastogne-Wiltz-Bastogne","w":"Bastogne","d":"2026-12-27","k":"18 tot 100 km","la":50.0,"lo":5.716,"u":"https://www.trailrun.be/bastogne-wiltz-bastogne/","utmb":1},{"n":"Trail Nocturne de l'AB","w":"Hotton","d":"2027-01-08","k":"6 · 9 · 15 · 23 km","la":50.268,"lo":5.447,"u":"https://gotrail.run/en/event/trail-nocturne-de-lab","utmb":0},{"n":"Le Trèfle à 4 Feuilles","w":"Olne","d":"2027-01-10","k":"12 · 23 · 33 · 42 km","la":50.59,"lo":5.746,"u":"https://running.life/nl/event/le-trefle-a-4-feuilles-olne","utmb":0},{"n":"Trévire Trail Club Weekend","w":"Saint-Léger","d":"2027-01-10","k":"12 · 20 · 35 km","la":49.613,"lo":5.656,"u":"https://gotrail.run/en/event/trevire-trail-club-weekend","utmb":0},{"n":"Winter Trail des Run'Harre","w":"Mormont","d":"2027-01-17","k":"8 · 18 km","la":50.296,"lo":5.59,"u":"https://gotrail.run/en/event/winter-trail-des-runharre","utmb":1},{"n":"Scott Houffa Trail","w":"Houffalize","d":"2027-01-23","k":"4 tot 68 km","la":50.132,"lo":5.79,"u":"https://www.trailrun.be/houffatrail/","utmb":1},{"n":"Tour des Clochers","w":"Membach","d":"2027-01-24","k":"7 · 18 km","la":50.617,"lo":5.997,"u":"https://running.life/nl/event/tour-des-clochers","utmb":0},{"n":"Monschau-Treppenlauf","w":"Monschau","d":"2027-01-31","k":"18 km","la":50.555,"lo":6.24,"u":"https://running.life/en/event/monschau-treppenlauf","utmb":0},{"n":"Mad Elf Run","w":"Aywaille","d":"2027-02-06","k":"7 tot 49 km","la":50.473,"lo":5.676,"u":"https://running.life/nl/event/mad-elf-run","utmb":0},{"n":"Star Trail","w":"Habay","d":"2027-02-06","k":"7 · 14 · 21 · 28 km","la":49.723,"lo":5.648,"u":"https://gotrail.run/en/event/star-trail-habay-la-neuve","utmb":1},{"n":"CLTrail","w":"Hamoir","d":"2027-02-07","k":"7 · 13 · 24 km","la":50.428,"lo":5.532,"u":"https://running.life/nl/event/cltrail","utmb":0},{"n":"Trail Godefroy Bouillon Winter","w":"Bouillon","d":"2027-02-13","k":"20 · 35 · 50 km","la":49.794,"lo":5.067,"u":"https://www.trailrun.be/trail-godefroy-bouillon-winter/","utmb":1},{"n":"Trail du Mirwart","w":"Saint-Hubert","d":"2027-02-14","k":"8 · 12 · 24 km","la":50.027,"lo":5.374,"u":"https://gotrail.run/en/event/trail-du-mirwart","utmb":0},{"n":"Trail des Moines","w":"Ferrières","d":"2027-02-14","k":"9 · 17 · 27 km","la":50.401,"lo":5.607,"u":"https://running.life/nl/event/trail-des-moines","utmb":0},{"n":"Trail de la Roche à Minguet","w":"Daverdisse","d":"2027-02-20","k":"18 km","la":50.022,"lo":5.118,"u":"https://gotrail.run/en/event/trail-de-la-roche-a-minguet","utmb":0},{"n":"Legends Trail","w":"Ferrières","d":"2027-02-25","k":"350 km","la":50.401,"lo":5.607,"u":"https://running.life/nl/event/legends-trail","utmb":0},{"n":"Trail de l'Ourthe","w":"Hamoir","d":"2027-03-06","k":"6 · 13 · 27 km","la":50.428,"lo":5.532,"u":"https://running.life/nl/event/trail-de-lourthe","utmb":0},{"n":"Belgenbachtrail","w":"Monschau","d":"2027-03-07","k":"5 tot 46 km","la":50.555,"lo":6.24,"u":"https://running.life/en/event/belgenbach-trail-monschau-konzen","utmb":0},{"n":"Trail des Sangliers","w":"La Roche-en-Ardenne","d":"2027-03-20","k":"diverse afstanden","la":50.183,"lo":5.576,"u":"https://www.trailrun.be/trail-des-sangliers/","utmb":0},{"n":"Epic Trail Baraque de Fraiture","w":"Vielsalm","d":"2027-04-10","k":"diverse afstanden","la":50.25,"lo":5.737,"u":"https://www.trailrun.be/epic-trail-baraque-de-fraiture/","utmb":0},{"n":"La Merveilleuse - Trail de Dinant","w":"Onhaye","d":"2027-04-11","k":"diverse afstanden","la":50.243,"lo":4.84,"u":"https://traildinant.be/les-trails-de-dinant/la-merveilleuse-trail-de-dinant","utmb":0},{"n":"Trail Godefroy Bouillon Summer","w":"Bouillon","d":"2027-06-05","k":"diverse afstanden","la":49.794,"lo":5.067,"u":"https://trailrun.be/trailrunbe/trail-godefroy-bouillon-summer","utmb":0},{"n":"Chouffe Trail","w":"Houffalize","d":"2027-07-02","k":"diverse afstanden","la":50.132,"lo":5.79,"u":"https://trailrun.be/trailrunbe/chouffe-trail","utmb":0},{"n":"Arc of Attrition by UTMB","w":"Coverack (UK)","d":"2027-01-22","k":"UTMB World Series · meerdere afstanden","la":50.024,"lo":-5.098,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Chianti Ultra Trail by UTMB","w":"Castellina in Chianti (IT)","d":"2027-03-18","k":"UTMB World Series · meerdere afstanden","la":43.47,"lo":11.29,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Istria 100 by UTMB","w":"Umag (HR)","d":"2027-04-01","k":"UTMB World Series · meerdere afstanden","la":45.43,"lo":13.52,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Tenerife Bluetrail by UTMB","w":"Tenerife (ES)","d":"2027-04-08","k":"UTMB World Series · meerdere afstanden","la":28.41,"lo":-16.55,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Pieniny by UTMB","w":"Szczawnica (PL)","d":"2027-04-22","k":"UTMB World Series · meerdere afstanden","la":49.42,"lo":20.49,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Grand Raid Ventoux by UTMB","w":"Bédoin (FR)","d":"2027-04-23","k":"UTMB World Series · meerdere afstanden","la":44.12,"lo":5.18,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Oh Meu Deus by UTMB","w":"Serra da Estrela (PT)","d":"2027-04-30","k":"UTMB World Series · meerdere afstanden","la":40.4,"lo":-7.54,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Trail Alsace by UTMB","w":"Obernai (FR)","d":"2027-05-13","k":"UTMB World Series · meerdere afstanden","la":48.46,"lo":7.48,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Eryri by UTMB","w":"Llanberis (UK)","d":"2027-05-14","k":"UTMB World Series · meerdere afstanden","la":53.12,"lo":-4.13,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Mozart 100 by UTMB","w":"Salzburg (AT)","d":"2027-06-05","k":"UTMB World Series · meerdere afstanden","la":47.8,"lo":13.04,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Trail 100 Andorra by UTMB","w":"Ordino (AD)","d":"2027-06-10","k":"UTMB World Series · meerdere afstanden","la":42.56,"lo":1.53,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Zugspitz Ultra Trail by UTMB","w":"Grainau (DE)","d":"2027-06-17","k":"UTMB World Series · meerdere afstanden","la":47.48,"lo":11.02,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Trail du Saint Jacques by UTMB","w":"Le Puy-en-Velay (FR)","d":"2027-06-18","k":"UTMB World Series · meerdere afstanden","la":45.04,"lo":3.88,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Lavaredo Ultra Trail by UTMB","w":"Cortina d'Ampezzo (IT)","d":"2027-06-23","k":"UTMB World Series · meerdere afstanden","la":46.54,"lo":12.14,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Stubai Ultra Trail by UTMB","w":"Neustift im Stubaital (AT)","d":"2027-07-02","k":"UTMB World Series · meerdere afstanden","la":47.11,"lo":11.31,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Restonica Trail by UTMB","w":"Corte (FR)","d":"2027-07-06","k":"UTMB World Series · meerdere afstanden","la":42.31,"lo":9.15,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Val d'Aran by UTMB","w":"Vielha (ES)","d":"2027-07-07","k":"UTMB World Series · meerdere afstanden","la":42.7,"lo":0.8,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Trail Verbier St-Bernard by UTMB","w":"Verbier (CH)","d":"2027-07-09","k":"UTMB World Series · meerdere afstanden","la":46.1,"lo":7.23,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Paznaun Ischgl Ultra Trail by UTMB","w":"Ischgl (AT)","d":"2027-07-09","k":"UTMB World Series · meerdere afstanden","la":47.01,"lo":10.29,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Eiger Ultra Trail by UTMB","w":"Grindelwald (CH)","d":"2027-07-14","k":"UTMB World Series · meerdere afstanden","la":46.62,"lo":8.04,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Monte Rosa Walserwaeg by UTMB","w":"Gressoney (IT)","d":"2027-07-15","k":"UTMB World Series · meerdere afstanden","la":45.78,"lo":7.83,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Bucovina Ultra Rocks by UTMB","w":"Câmpulung Moldovenesc (RO)","d":"2027-07-23","k":"UTMB World Series · meerdere afstanden","la":47.53,"lo":25.55,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"KAT100 by UTMB","w":"Kitzbühel (AT)","d":"2027-08-05","k":"UTMB World Series · meerdere afstanden","la":47.45,"lo":12.39,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Gauja Trail by UTMB","w":"Sigulda (LV)","d":"2027-08-06","k":"UTMB World Series · meerdere afstanden","la":57.15,"lo":24.85,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"UTMB Mont-Blanc","w":"Chamonix (FR)","d":"2027-08-22","k":"UTMB World Series · meerdere afstanden","la":45.92,"lo":6.87,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Wildstrubel by UTMB","w":"Lenk (CH)","d":"2027-09-09","k":"UTMB World Series · meerdere afstanden","la":46.46,"lo":7.44,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Julian Alps Trail Run by UTMB","w":"Kranjska Gora (SI)","d":"2027-09-16","k":"UTMB World Series · meerdere afstanden","la":46.48,"lo":13.78,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Skyline Scotland by UTMB","w":"Kinlochleven (UK)","d":"2027-09-17","k":"UTMB World Series · meerdere afstanden","la":56.71,"lo":-4.96,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Baie du Mont-Saint-Michel by UTMB","w":"Mont-Saint-Michel (FR)","d":"2027-10-14","k":"UTMB World Series · meerdere afstanden","la":48.64,"lo":-1.51,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Kullamannen by UTMB","w":"Mölle (SE)","d":"2027-11-05","k":"UTMB World Series · meerdere afstanden","la":56.28,"lo":12.5,"u":"https://utmb.world/utmb-world-series-events","utmb":1,"ws":1},{"n":"Transgrancanaria","w":"Gran Canaria (ES)","d":"2027-02-24","k":"tot 126 km","la":28.13,"lo":-15.43,"u":"https://transgrancanaria.net/en/","utmb":0},{"n":"MaXi-Race du Lac d'Annecy","w":"Annecy (FR)","d":"2027-05-28","k":"tot ±90 km","la":45.9,"lo":6.13,"u":"https://www.maxi-race.org/en/","utmb":0},{"n":"Marathon du Mont-Blanc","w":"Chamonix (FR)","d":"2027-06-24","k":"10 tot 90 km","la":45.92,"lo":6.88,"u":"https://www.marathonmontblanc.fr/en","utmb":0}];
 // Organisatoren met meerdere wedstrijden krijgen een eigen kenmerk
 const ORGS={utmb:{t:"UTMB",c:"#3d8bfd",l:"UTMB Index-wedstrijd"},trb:{t:"TRB",c:"#3ddc84",l:"Trailrun.be-wedstrijd"}};
 const raceOrg=r=>r.utmb?"utmb":/trailrun\.be/.test(r.u||"")?"trb":null;
 let racesOn=store.get("races.on",true);
-const raceHtml=r=>{const o=ORGS[raceOrg(r)],d=new Date(r.d);return`<div class="rpin"${o?` style="--oc:${o.c}"`:""}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14" stroke="#0f1b15" stroke-width="1.6"/><path d="M3.8 2h9.5v6.5H3.8z" fill="#fff" stroke="#0f1b15" stroke-width=".8"/><path d="M3.8 2h2.4v2.2H3.8zM8.6 2H11v2.2H8.6zM6.2 4.2h2.4v2.2H6.2zM11 4.2h2.3v2.2H11zM3.8 6.4h2.4v2.1H3.8zM8.6 6.4H11v2.1H8.6z" fill="#0f1b15"/></svg><b>${d.getDate()} ${d.toLocaleDateString("nl-BE",{month:"short"}).replace(".","")}</b>${o?`<i>${o.t}</i>`:""}</div>`};
+const raceHtml=r=>{const o=ORGS[raceOrg(r)],d=new Date(r.d);return`<div class="rpin"${o?` style="--oc:${o.c}"`:""}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14" stroke="#0f1b15" stroke-width="1.6"/><path d="M3.8 2h9.5v6.5H3.8z" fill="#fff" stroke="#0f1b15" stroke-width=".8"/><path d="M3.8 2h2.4v2.2H3.8zM8.6 2H11v2.2H8.6zM6.2 4.2h2.4v2.2H6.2zM11 4.2h2.3v2.2H11zM3.8 6.4h2.4v2.1H3.8zM8.6 6.4H11v2.1H8.6z" fill="#0f1b15"/></svg><b>${d.getDate()} ${d.toLocaleDateString(window.DLC||"nl-BE",{month:"short"}).replace(".","")}</b>${o?`<i>${o.t}</i>`:""}</div>`};
 const upRaces=()=>{const t=new Date();t.setHours(0,0,0,0);return RACES.filter(r=>new Date(r.d)>=t).sort((a,b)=>a.d.localeCompare(b.d))};
-const rdate=d=>new Date(d).toLocaleDateString("nl-BE",{weekday:"short",day:"numeric",month:"short"});
+const rdate=d=>new Date(d).toLocaleDateString(window.DLC||"nl-BE",{weekday:"short",day:"numeric",month:"short"});
 let raceLayer=null;
 let raceBig=null;function raceLayerOn(m){if(raceLayer)return;const mk=r=>L.marker([r.la,r.lo],{zIndexOffset:-500,icon:L.divIcon({className:"",html:raceHtml(r),iconSize:[0,0],iconAnchor:[0,0]})}).on("click",()=>raceSheet(RACES.indexOf(r)));raceBig=L.layerGroup(upRaces().filter(r=>r.ws).map(mk));raceLayer=L.layerGroup(upRaces().map(r=>L.marker([r.la,r.lo],{zIndexOffset:-500,icon:L.divIcon({className:"",html:raceHtml(r),iconSize:[0,0],iconAnchor:[0,0]})}).on("click",()=>raceSheet(RACES.indexOf(r)))));
   const upd=()=>{const z=m.getZoom();if(racesOn&&z>=9){m.removeLayer(raceBig);if(!m.hasLayer(raceLayer))raceLayer.addTo(m)}else{m.removeLayer(raceLayer);if(racesOn&&z>=7){if(!m.hasLayer(raceBig))raceBig.addTo(m)}else m.removeLayer(raceBig)}};m.on("zoomend",upd);m._raceUpd=upd;upd()}
 function racesHtml(){const R0=upRaces().slice(0,12);if(!R0.length)return"";
   return`<div class="row" style="margin:6px 0 8px"><h2 class="hd" style="margin:0">Wedstrijden</h2><span class="sample" style="margin:0">komende maanden</span></div>
-  <div class="races">${R0.map(r=>`<a class="race" href="javascript:void 0" onclick="raceSheet(${RACES.indexOf(r)})"><span class="rd"><b>${new Date(r.d).getDate()}</b>${new Date(r.d).toLocaleDateString("nl-BE",{month:"short"})}</span><span style="min-width:0"><b>${esc(r.n)}</b><small>${esc(r.w)} · ${esc(r.k)}</small>${r.utmb?`<small class="ut">UTMB Index</small>`:""}</span></a>`).join("")}</div>
+  <div class="races">${R0.map(r=>`<a class="race" href="javascript:void 0" onclick="raceSheet(${RACES.indexOf(r)})"><span class="rd"><b>${new Date(r.d).getDate()}</b>${new Date(r.d).toLocaleDateString(window.DLC||"nl-BE",{month:"short"})}</span><span style="min-width:0"><b>${esc(r.n)}</b><small>${esc(r.w)} · <span>${esc(r.k)}</span></small>${r.utmb?`<small class="ut">UTMB Index</small>`:""}</span></a>`).join("")}</div>
   <p class="sample" style="font-size:12px;margin:6px 0 18px">Info en inschrijven bij de organisator. <a href="javascript:void 0" data-go="raceadd" style="color:var(--acc)">Wedstrijd toevoegen</a></p>`}
 
 
@@ -2994,7 +3304,7 @@ window.inApp=inApp;
 function raceSheet(i){const r=RACES[i];if(!r)return;const near=R.filter(x=>!x.mine&&hav(x.trk[0],[r.la,r.lo])<20).sort((a,b)=>hav(a.trk[0],[r.la,r.lo])-hav(b.trk[0],[r.la,r.lo])).slice(0,4);
   const days=Math.round((new Date(r.d)-new Date(new Date().toDateString()))/864e5);
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum">
-    <div style="display:flex;gap:12px;align-items:center"><span class="rd" style="flex:none;width:58px;height:58px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;text-align:center;line-height:1.1;font-size:12px"><b style="font-size:22px;display:block">${new Date(r.d).getDate()}</b>${new Date(r.d).toLocaleDateString("nl-BE",{month:"short"})}</span>
+    <div style="display:flex;gap:12px;align-items:center"><span class="rd" style="flex:none;width:58px;height:58px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;text-align:center;line-height:1.1;font-size:12px"><b style="font-size:22px;display:block">${new Date(r.d).getDate()}</b>${new Date(r.d).toLocaleDateString(window.DLC||"nl-BE",{month:"short"})}</span>
       <div style="min-width:0"><small style="display:block;font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--acc)">🏁 WEDSTRIJD${ORGS[raceOrg(r)]?` · <span style="color:${ORGS[raceOrg(r)].c}">${ORGS[raceOrg(r)].l.toUpperCase()}</span>`:""}</small><h2 style="margin:0">${esc(r.n)}</h2><small class="sample" style="margin:0">${esc(r.w)} · ${rdate(r.d)}${days>=0?` · ${days===0?"vandaag":days===1?"morgen":"over "+days+" dagen"}`:""}</small></div></div>
     <dl class="info" style="margin:12px 0 0"><div><dt>Afstanden</dt><dd>${esc(r.k)}</dd></div>${r.utmb?`<div><dt>UTMB</dt><dd>Telt mee voor je UTMB Index</dd></div>`:""}</dl>
     ${(()=>{const o=raceOrg(r),more=o?upRaces().filter(x=>x!==r&&raceOrg(x)===o):[];return more.length?`<h2 class="hd" style="margin:14px 0 8px;font-size:16px">Meer ${o==="utmb"?"UTMB Index-wedstrijden":"van Trailrun.be"}</h2><div class="wlist">${more.slice(0,4).map(x=>`<a class="wrow" href="javascript:void 0" data-ri="${RACES.indexOf(x)}"><i style="background:var(--card)">🏁</i><span><b>${esc(x.n)}</b><small>${esc(x.w)} · ${rdate(x.d)}</small></span></a>`).join("")}</div>`:""})()}
@@ -3028,9 +3338,9 @@ function showWater(r,poi){
   const el=$("water");if(!el)return;
   const wat=poi.filter(q=>q.k==="water"||q.k==="spring").length,food=poi.filter(q=>q.k==="food"||q.k==="shop").length,{g,a}=waterGaps(r,poi);
   const ml=Math.round(Math.min(2.5,Math.max(.5,g/10*.75))*10)/10;
-  el.innerHTML=`<div class="wsum"><div><b>${wat}</b><small>waterpunten</small></div><div><b>${food}</b><small>bevoorrading</small></div><div><b>${nf(g)}</b><small>km langste stuk zonder</small></div></div>
+  el.innerHTML=`<div class="wsum"><div><b>${wat}</b><small>${wat===1?"waterpunt":"waterpunten"}</small></div><div><b>${food}</b><small>bevoorrading</small></div><div><b>${nf(g)}</b><small>km langste stuk zonder</small></div></div>
    <p class="wtip">${g>8?`Langste stuk zonder water of bevoorrading: km ${nf(a)} tot ${nf(a+g)}. Neem minstens ${nf(ml,1)} liter mee.`:"Onderweg kun je vaak bijvullen. Neem toch een kleine fles mee."}</p>
-   ${poi.length?`<div class="wlist">${poi.map((q,i)=>`<a class="wrow" href="javascript:void 0" data-pi="${i}"><i style="background:${POIK[q.k][1]}">${POIK[q.k][2]}</i><span><b>${esc(q.name||POIK[q.k][0])}${q.n>1?` <small>${q.n>4?`en ${q.n-1} andere zaken`:`+${q.n-1} meer`}</small>`:""}</b><small>${POIK[q.k][0]}${q.k==="spring"?", drinkbaarheid niet zeker":""}${q.off>40?` · ${q.off} m van de route`:" · op de route"}<span class="ohs" data-oh="${i}"></span></small></span><em>km ${nf(q.km)}</em></a>`).join("")}</div>`:`<p class="sample" style="margin:0">Geen waterpunten of winkels langs de route gevonden.</p>`}
+   ${poi.length?`<div class="wlist">${poi.map((q,i)=>`<a class="wrow" href="javascript:void 0" data-pi="${i}"><i style="background:${POIK[q.k][1]}">${POIK[q.k][2]}</i><span><b>${esc(q.name||POIK[q.k][0])}${q.n>1?` <small>${q.n>4?`en ${q.n-1} andere zaken`:`+${q.n-1} meer`}</small>`:""}</b><small><span>${POIK[q.k][0]}</span>${q.k==="spring"?"<span>, drinkbaarheid niet zeker</span>":""}<span>${q.off>40?` · ${q.off} m van de route`:" · op de route"}</span><span class="ohs" data-oh="${i}"></span></small></span><em>km ${nf(q.km)}</em></a>`).join("")}</div>`:`<p class="sample" style="margin:0">Geen waterpunten of winkels langs de route gevonden.</p>`}
    <p class="sample">Tik op een punt voor openingsuren en wanneer je er passeert.</p>`;
   let OH;const open=i=>poiSheet(r,poi[i],OH?OH[poi[i].lat+","+poi[i].lon]??null:undefined);
   el.querySelectorAll("[data-pi]").forEach(a=>a.onclick=e=>{e.preventDefault();open(+a.dataset.pi)});
@@ -3039,7 +3349,7 @@ function showWater(r,poi){
   if(nav&&nav.r?.id===r.id)nav.poi=poi;
 }
 // ---------- openingsuren (OpenStreetMap opening_hours, eenvoudige parser) ----------
-const OHD=["Su","Mo","Tu","We","Th","Fr","Sa"],OHN=["zo","ma","di","wo","do","vr","za"];
+const OHD=["Su","Mo","Tu","We","Th","Fr","Sa"],OHN=[0,1,2,3,4,5,6].map(k=>new Intl.DateTimeFormat(window.LANG||"nl",{weekday:"short"}).format(new Date(2026,0,4+k)).replace(/\.$/,""));
 function ohParse(s){if(!s)return null;s=s.trim();if(s==="24/7")return{a:true,days:Array.from({length:7},()=>[[0,1440]])};
   const days=Array.from({length:7},()=>null);let ok=false;
   for(let rule of s.split(";")){rule=rule.trim();if(!rule||/\b(PH|SH|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|week|easter)\b/.test(rule))continue;
@@ -3054,7 +3364,7 @@ function ohAt(o,dt){if(!o)return null;const d=dt.getDay(),m=dt.getHours()*60+dt.
   for(const [a,b] of o.days[d])if(m>=a&&m<b)return{open:true,until:b%1440};
   for(let k=0;k<7;k++){const dd=(d+k)%7;const r=o.days[dd].map(x=>x[0]).filter(a=>k||a>m).sort((x,y)=>x-y)[0];if(r!=null)return{open:false,next:r,day:k?dd:null}}return{open:false}}
 const hhmm=m=>`${Math.floor(m/60)%24}:${String(m%60).padStart(2,"0")}`;
-function ohText(o,dt){const s=ohAt(o,dt);if(!s)return null;return s.open?{c:"#3fb950",t:`Open · sluit om ${hhmm(s.until)}`}:{c:"#e5484d",t:s.next!=null?`Gesloten · opent ${s.day!=null?OHN[s.day]+" ":""}om ${hhmm(s.next)}`:"Gesloten"}}
+function ohText(o,dt){const s=ohAt(o,dt);if(!s)return null;return s.open?{c:"#3fb950",t:`Open · sluit om ${hhmm(s.until)}`}:{c:"#e5484d",t:s.next!=null?(window.tr||(x=>x))(`Gesloten · opent om ${hhmm(s.next)}`)+(s.day!=null?` (${OHN[s.day]})`:""):"Gesloten"}}
 const OHC={};
 async function ohLoad(r,poi){const key="oh2."+r.id,c=store.get(key,null);if(c&&Date.now()-c.t<7*864e5)return c.h;
   if(OHC[r.id])return OHC[r.id];
@@ -3272,7 +3582,7 @@ async function sbRender(el){
     $("sbnp").onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$("sbnpw").value});if(error){toast("Opslaan lukte niet: "+error.message);return}sbRecovery=false;toast("Wachtwoord opgeslagen");renderRunners()};return}
   if(!sbUser||!sbProf){
     const mode=sbUser?"finish":(store.get("sb.mode","new"));
-    const tabs=sbUser?"":`<div class="seg" role="tablist"><button type="button" data-m="new" aria-selected="${mode==="new"}">Nieuw account</button><button type="button" data-m="in" aria-selected="${mode==="in"}">Inloggen</button></div>`;
+    const tabs=sbUser?"":`<div class="seg" role="tablist"><button type="button" role="tab" data-m="new" aria-selected="${mode==="new"}">Nieuw account</button><button type="button" role="tab" data-m="in" aria-selected="${mode==="in"}">Inloggen</button></div>`;
     const social=sbUser?"":`<div class="social"><button type="button" data-o="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z"/></svg>Doorgaan met Google</button>
       <button type="button" data-o="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Doorgaan met Facebook</button>
       <div class="or"><span>of met e-mail</span></div></div>`;
@@ -3310,7 +3620,7 @@ async function sbRender(el){
 function trkSvg(pts){pts=Array.isArray(pts)?pts.filter(p=>p&&isFinite(p[0])&&isFinite(p[1])):null;if(!pts||pts.length<2)return`<svg viewBox="0 0 64 64"></svg>`;const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),a=Math.min(...la),b=Math.max(...la),c=Math.min(...lo),d=Math.max(...lo),cl=Math.cos(a*Math.PI/180),sx=(d-c)*cl,sy=b-a,sc=52/Math.max(sx,sy,1e-6),ox=(64-sx*sc)/2,oy=(64-sy*sc)/2,st=Math.max(1,Math.floor(pts.length/150));
   return`<svg viewBox="0 0 64 64"><polyline points="${pts.filter((_,i)=>i%st===0).map(p=>`${(ox+(p[1]-c)*cl*sc).toFixed(1)},${(64-oy-(p[0]-a)*sc).toFixed(1)}`).join(" ")}" fill="none" stroke="#E8743B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 let profTab="act",heatMap=null;
-const actCard=a=>`<button class="rcard" ${a.local?`data-rec="${a.id}"`:a.route?`data-rt="${a.route}"`:""}>${trkSvg(a.pts)}<span style="flex:1;min-width:0"><b>${esc(a.n)}</b>${a.ph&&a.ph.length?`<span class="phs" style="margin:4px 0">${a.ph.slice(0,4).map(p=>`<i class="ph1" style="width:44px;height:44px;border-radius:8px;background-image:url('${p.th||(p.v?"":p.u)}')">${p.v?"▶":""}</i>`).join("")}</span>`:""}<small>${new Date(a.t).toLocaleDateString("nl-BE",{day:"numeric",month:"short",year:"numeric"})} · ${nf(a.km,1)} km · ${Math.round(a.up)} hm${a.dur?" · "+fmtT(a.dur):""}</small></span>${a.strava?`<small style="color:#FC4C02">Strava ✓</small>`:"›"}</button>`;
+const actCard=a=>`<button class="rcard" ${a.local?`data-rec="${a.id}"`:a.route?`data-rt="${a.route}"`:""}>${trkSvg(a.pts)}<span style="flex:1;min-width:0"><b>${esc(a.n)}</b>${a.ph&&a.ph.length?`<span class="phs" style="margin:4px 0">${a.ph.slice(0,4).map(p=>`<i class="ph1" style="width:44px;height:44px;border-radius:8px;background-image:url('${p.th||(p.v?"":p.u)}')">${p.v?"▶":""}</i>`).join("")}</span>`:""}<small>${new Date(a.t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"})} · ${nf(a.km,1)} km · ${Math.round(a.up)} hm${a.dur?" · "+fmtT(a.dur):""}</small></span>${a.strava?`<small style="color:#FC4C02">Strava ✓</small>`:"›"}</button>`;
 const actW=a=>`<div class="actw">${actCard(a)}${a.strava&&a.strava!==true?`<a class="vos" href="https://www.strava.com/activities/${encodeURIComponent(a.strava)}" target="_blank" rel="noopener">View on Strava</a>`:""}</div>`;
 // Webhook aanhouden voor ontkoppel-meldingen van Strava. Import staat uit (Jonah: alleen uploaden), zie STRAVA_IMPORT in de functie.
 // Vroeger: nieuwe trailruns op Strava kwamen vanzelf in Sente (webhook). Eén keer per dag controleren we of dat aanstaat; de eerste keer halen we ook de trailruns van de laatste 7 dagen op (Strava-cache max. 7 dagen).
@@ -3463,7 +3773,7 @@ async function saveRunner(patch){
   try{await db.doc("runners/"+me).set(next);myRunner=next;return true}catch(e){toast("Opslaan lukte niet. Je hebt bewerkrechten op deze app nodig.");return false}
 }
 async function markRan(id){
-  if(SB_ON){if(!sbUser||!sbProf){toast("Maak eerst een account in het tabblad Lopers");location.hash="lopers";return}
+  if(SB_ON){if(!sbUser||!sbProf){toast("Maak eerst een account in het tabblad Profiel");location.hash="lopers";return}
     const has=ranIt(id);const r=has?await sb.from("runs").delete().eq("user_id",sbUser.id).eq("route_id",id):await sb.from("runs").insert({user_id:sbUser.id,route_id:id});
     if(r.error){toast("Opslaan lukte niet");return}await sbRefresh();toast(has?"Weggehaald uit je gelopen routes":"Toegevoegd aan je gelopen routes");$("ran").textContent=ranIt(id)?"✓ Jij liep deze route":"Ik heb deze route gelopen";return}
   const has=ranIt(id),ran=(myRunner?.ran||[]).filter(x=>x.r!==id);if(!has)ran.unshift({r:id,d:today()});
@@ -3474,7 +3784,7 @@ async function toggleFollow(uid){
   try{await db.doc("follows/"+me).set({f:next});myFollow={f:next};renderRunners()}catch{toast("Volgen lukte niet. Je hebt bewerkrechten op deze app nodig.")}
 }
 const initials=n=>(n||"?").split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-function repHtml(){const open=allReports.filter(x=>!x.done);return open.length?open.map(x=>{const rt=R.find(r=>r.id===x.r);return `<div class="rev"><div class="row"><b>${esc(x.t)}</b><span class="d">${esc(new Date(x.at).toLocaleString("nl-BE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</span></div><div>${esc(rt?rt.n:"Onbekende route")}</div>${x.m?`<div class="d">${esc(x.m)}</div>`:""}<button class="fb on" style="margin-top:8px" data-u="${esc(x.u)}" data-done="${x.i}">Afgehandeld</button></div>`}).join(""):`<p class="sample">Geen open meldingen.</p>`}
+function repHtml(){const open=allReports.filter(x=>!x.done);return open.length?open.map(x=>{const rt=R.find(r=>r.id===x.r);return `<div class="rev"><div class="row"><b>${esc(x.t)}</b><span class="d">${esc(new Date(x.at).toLocaleString(window.DLC||"nl-BE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</span></div><div>${esc(rt?rt.n:"Onbekende route")}</div>${x.m?`<div class="d">${esc(x.m)}</div>`:""}<button class="fb on" style="margin-top:8px" data-u="${esc(x.u)}" data-done="${x.i}">Afgehandeld</button></div>`}).join(""):`<p class="sample">Geen open meldingen.</p>`}
 async function loadReports(){try{const q=await db.collection("reports").get();allReports=q.docs.flatMap(d=>(d.data().items||[]).map((x,i)=>({...x,u:d.id,i}))).sort((a,b)=>b.at.localeCompare(a.at));const n=allReports.filter(x=>!x.done).length;$("runlbl").textContent=n?`Profiel (${n})`:"Profiel";if(location.hash==="#lopers")renderRunners()}catch{}}
 async function doneReport(u,i){try{const s=await db.doc("reports/"+u).get();const items=[...(s.data()?.items||[])];if(items[i])items[i]={...items[i],done:true};await db.doc("reports/"+u).set({items});loadReports()}catch{toast("Afhandelen lukte niet")}}
 async function renderRunners(){
@@ -3531,7 +3841,7 @@ function WMT(g){const t=new Path2D(WMTP);g.save();g.beginPath();g.rect(-10,-121,
 let SH={d:null,f:"story",blob:null};
 function shareData(r){return{n:r.n,w:r.w,d:r.d,e:r.e,lv:LV[r.l],trk:r.trk,url:APPURL+"#route-"+r.id,run:false}}
 function shareRec(x){let t=x.pts.map(p=>[p[0],p[1],p[2]]);const cut=a=>{let s=0,i=1;for(;i<a.length&&s<.5;i++)s+=hav(a[i-1],a[i]);return a.slice(i)};if(t.length>20){const c=cut(cut(t).reverse()).reverse();if(c.length>5)t=c}
-  const r=x.route&&R.find(y=>y.id===x.route);const N=runNew(t,x.id,x.t0);return{n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString(window.LANG||"nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:x.up,time:fmtT(x.dur),trk:t,url:r?APPURL+"#route-"+r.id:APPURL,run:true,nw:N.p,nwKm:N.km,mask:N.m,first:N.first}}
+  const r=x.route&&R.find(y=>y.id===x.route);const N=runNew(t,x.id,x.t0);return{n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:x.up,time:fmtT(x.dur),trk:t,url:r?APPURL+"#route-"+r.id:APPURL,run:true,nw:N.p,nwKm:N.km,mask:N.m,first:N.first}}
 function shProj(D,f){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov";const T=D.trk.filter(p=>p&&p.length>1);const c=Math.cos(T[0][0]*Math.PI/180),xs=T.map(p=>p[1]*c),ys=T.map(p=>p[0]),mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
   const box=f==="sq"?[120,170,W-240,560]:ov?[120,260,W-240,900]:[110,300,W-220,880],[bx,by,bw,bh]=box,s=Math.min(bw/(Mx-mx||1e-6),bh/(My-my||1e-6)),ox=bx+(bw-(Mx-mx)*s)/2,oy=by+(bh-(My-my)*s)/2;
   return{W,H,T,c,xs,ys,mx,My,s,ox,oy}}
@@ -3688,7 +3998,7 @@ function premState(){const now=Date.now();let until,pioneer=false,via=null,acc=f
   if(sbProf&&sbProf.premium_until){until=Date.parse(sbProf.premium_until);pioneer=!!sbProf.pioneer;via=sbProf.via_code||null;acc=true}
   else{let t0=store.get("trial.start",null);if(!t0){t0=now;store.set("trial.start",t0)}const d=new Date(t0);d.setMonth(d.getMonth()+PREMIUM.trialM);until=+d}
   const left=Math.ceil((until-now)/864e5);return{on:left>0,until,left,pioneer,via,acc}}
-const premDate=t=>new Date(t).toLocaleDateString(window.LANG||"nl-BE",{day:"numeric",month:"long",year:"numeric"});
+const premDate=t=>new Date(t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"long",year:"numeric"});
 function premLabel(){const p=premState();return p.on?`${p.pioneer?"Pionier · ":""}Premium · nog ${p.left} dagen`:"Gratis"}
 const eur=v=>"€"+v.toFixed(2).replace(".",",").replace(",00","");
 function premSheet(){const p=premState(),save=Math.round((1-PREMIUM.year/(PREMIUM.month*12))*100),pm=PREMIUM.year/12;
@@ -3820,6 +4130,7 @@ const VIEWS={kaart:"map",ontdek:"list",bewaard:"fav",lopers:"run"};
 function closeSheet(sh){const b=[...sh.querySelectorAll("button,.pill")].find(x=>/^\s*(Sluiten|Annuleer|Klaar)\s*$/.test(x.textContent)||x.matches("[data-cl],[data-x],#rccl,#rclose"));
   if(b){b.click();if(!sh.isConnected||!sh.classList.contains("on"))return}if(sh.id)sh.classList.remove("on");else sh.remove()}
 function show(v){
+  {const S=show.s||(show.s={}),c=((document.querySelector(".view.on")||{}).id||"").slice(2),pg=x=>/^(list|fav|run)$/.test(x);if(c!==v){if(pg(c))S[c]=scrollY;if(pg(v)){const y=S[v]||0;requestAnimationFrame(()=>{if(v==="list"&&window.__listFill)__listFill(y);scrollTo(0,y)})}}}
   document.body.classList.toggle("onmap",v==="map");
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   const tab=Object.keys(VIEWS).find(k=>VIEWS[k]===v);
@@ -3860,29 +4171,32 @@ let tt;function toast(m){const t=$("toast");if(!m)return;const same=t.classList.
 (()=>{const t=$("toast"),off=()=>{clearTimeout(tt);t.classList.remove("on")};let shown=0;new MutationObserver(()=>{if(t.classList.contains("on"))shown=Date.now()}).observe(t,{attributes:true,attributeFilter:["class"]});
   document.addEventListener("pointerdown",e=>{if(!t.classList.contains("on")||Date.now()-shown<700)return;const r=t.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)off()},true);
   addEventListener("hashchange",off)})();
-document.querySelectorAll("nav.tabs button[data-v]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
+document.querySelectorAll("nav.tabs button[data-v]").forEach(b=>b.onclick=()=>{if((location.hash.slice(1)||"kaart")===b.dataset.v){scrollTo({top:0,behavior:"smooth"});return}location.hash=b.dataset.v});
 addEventListener("hashchange",route);
-document.addEventListener("click",e=>{const sr=e.target.closest(".sugrow .cc[data-cid]");if(sr){location.hash="route-"+sr.dataset.cid;return}const c=e.target.closest(".rc");if(c){location.hash="route-"+c.dataset.id;return}
+document.addEventListener("click",e=>{if(e.target.closest("#lmore")){listMore();listObs();return}const sr=e.target.closest(".sugrow .cc[data-cid]");if(sr){location.hash="route-"+sr.dataset.cid;return}const c=e.target.closest(".rc");if(c){location.hash="route-"+c.dataset.id;return}
   const cc=e.target.closest(".cc[data-cid]");if(cc){const id=cc.dataset.cid;if(selId===id)location.hash="route-"+id;else select(id,true)}});
 $("chips").onclick=e=>{if(e.target.id==="chipall"){openFilters();return}if(e.target.closest("#chiprace")){racesOn=!racesOn;store.set("races.on",racesOn);renderChips();ML.raceUpd&&ML.raceUpd();map&&map._raceUpd&&map._raceUpd();if(racesOn&&map&&map.getZoom()<9)toast("Zoom in om de wedstrijden te zien");return}const sc=e.target.closest("[data-src]");if(sc){srcSel=srcSel===sc.dataset.src?"":sc.dataset.src;store.set("src",srcSel);build();renderChips();renderList();if(map)drawRoutes();return}const c=e.target.closest("[data-l]");if(!c)return;const l=+c.dataset.l;lvSel=lvSel.includes(l)?lvSel.filter(x=>x!==l):[...lvSel,l];store.set("lv",lvSel);renderChips();renderList()};
 for(const i of FIDS)$(i).addEventListener("input",renderList);
 // Zoeken: resultaten gegroepeerd (routes, plaatsen, wedstrijden). Een plaats kiezen = kaart erheen.
 let qPlace=null,qT=null,qSeq=0;
 function qClose(){$("qres").hidden=true;document.body.classList.remove("qopen")}
+function qRoutes(q){const t=normS(q),me=gpsPos||(map&&map.getCenter?[map.getCenter().lat,map.getCenter().lng]:null);
+  const sc=r=>{const a=normS(r.n),b=normS(r.w);return a.startsWith(t)||b.startsWith(t)?0:(" "+a+" "+b).includes(" "+t)?1:(a+" "+b).includes(t)?2:3};
+  const L=R.filter(r=>matchQ(r,q)).map(r=>[sc(r),me?hav(me,r.trk[0]):0,r]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]),out=L.map(x=>x[2]);out.best=L.length?L[0][0]:9;return out}
 function qRender(rs,pl,rc,q){const H=[];
   if(rs.length)H.push(`<h4>Routes (${rs.length})</h4>`+rs.slice(0,6).map(r=>`<button data-r="${r.id}"><i>🏃</i><span><b>${esc(r.n)}</b><small>${esc(r.w)} · ${nf(r.d)} km · ${r.e} hm</small></span></button>`).join(""));
   if(pl&&pl.length)H.push(`<h4>Plaatsen</h4>`+pl.map((f,i)=>{const p=f.properties||{};return`<button data-p="${i}"><i>📍</i><span><b>${esc(p.name||q)}</b><small>${esc([p.city||p.town||p.village,p.state,p.country].filter(Boolean).filter((v,k,a)=>a.indexOf(v)===k).join(", "))}</small></span></button>`}).join(""));
-  if(rc.length)H.push(`<h4>Wedstrijden</h4>`+rc.slice(0,4).map(r=>`<button data-c="${RACES.indexOf(r)}"><i>🏁</i><span><b>${esc(r.n)}</b><small>${esc(r.w)} · ${rdate(r.d)}</small></span></button>`).join(""));
+  if(pl&&pl.length&&rs.length&&rs.best>=2)H.splice(0,2,H[1],H[0]);if(rc.length)H.push(`<h4>Wedstrijden</h4>`+rc.slice(0,4).map(r=>`<button data-c="${RACES.indexOf(r)}"><i>🏁</i><span><b>${esc(r.n)}</b><small>${esc(r.w)} · ${rdate(r.d)}</small></span></button>`).join(""));
   if(!H.length)H.push(`<h4>Niets gevonden</h4><p class="sample" style="margin:4px 10px 8px">Probeer een plaats, regio (bv. Dolomieten) of land.</p>`);
   const el=$("qres");el.innerHTML=H.join("");el.hidden=false;document.body.classList.add("qopen");
   el.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{qClose();$("q").blur();location.hash="route-"+b.dataset.r});
   el.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{qClose();$("q").blur();raceSheet(+b.dataset.c)});
   el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const f=pl[+b.dataset.p],[lo,la]=f.geometry.coordinates;qClose();$("q").blur();$("q").value="";qPlace=null;renderList();
-    const n=R.filter(r=>hav(r.trk[0],[la,lo])<30).length;if(map)map.flyTo?map.flyTo([la,lo],n?11:12):map.setView([la,lo],11);toast(n?`${n} route${n>1?"s":""} binnen 30 km van ${f.properties.name||"hier"}`:`Nog geen routes rond ${f.properties.name||"deze plaats"}. Plan er zelf een!`)})}
-$("q").addEventListener("input",()=>{const q=$("q").value.trim();clearTimeout(qT);const rs=R.filter(r=>matchQ(r,q));qPlace=rs.length?null:q;renderList();if(q.length<2){qClose();return}
+    const n=R.filter(r=>hav(r.trk[0],[la,lo])<30).length;if(map)map.flyTo?map.flyTo([la,lo],n?11:12):map.setView([la,lo],11);{const T=window.tr||(x=>x);toast(n?T(`${n} route${n>1?"s":""} binnen 30 km van`)+" "+(f.properties.name||T("hier")):T("Nog geen routes rond")+" "+(f.properties.name||T("deze plaats"))+". "+T("Plan er zelf een!"))}})}
+$("q").addEventListener("input",()=>{const q=$("q").value.trim();clearTimeout(qT);const rs=qRoutes(q);qPlace=rs.length?null:q;renderList();if(q.length<2){qClose();return}
   const rc=RACES.filter(r=>normS(r.n+" "+r.w).includes(normS(q)));qRender(rs,null,rc,q);const my=++qSeq;
   if(q.length>=3&&navigator.onLine)qT=setTimeout(async()=>{try{const c=map&&map.getCenter?map.getCenter():{lat:50.4,lng:5};const j=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=4&lang=${["de","en","fr","it"].includes(MAPLANG)?MAPLANG:"default"}&lat=${(+c.lat).toFixed(2)}&lon=${(+c.lng).toFixed(2)}`).then(r=>r.json());
-    if(my!==qSeq)return;const pl=(j.features||[]).filter(f=>f.geometry&&f.geometry.coordinates);qRender(rs,pl,rc,q)}catch{}},300)});
+    if(my!==qSeq)return;const pl=(j.features||[]).filter(f=>f.geometry&&f.geometry.coordinates);qRender(qRoutes(q),pl,rc,q)}catch{}},300)});
 $("q").addEventListener("focus",()=>{if($("q").value.trim().length>=2)$("q").dispatchEvent(new Event("input"))});
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const b=$("qres").querySelector("button[data-r],button[data-p]");if(b)b.click()}if(e.key==="Escape")qClose()});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#qres,.sbar"))qClose()});

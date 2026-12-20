@@ -97,3 +97,11 @@ function say(|gesproken aanwijzingen
 const rcol=r=>TRC[|eigen kleur per route op de kaart
 function chkBox(|routes checken op routepagina
 function recResumeCheck(|onderbroken opname verder zetten
+function qRoutes(|zoeken: beste routematch eerst, dan dichtbij (review v112)
+function listMore(|Ontdek-lijst in stukken van 40, rest bij scrollen (snel op trage telefoons)
+show.s||(show.s={})|scrollpositie per scherm onthouden, tab opnieuw tikken = naar boven
+startHere(gpsPos||p)|kaart start op je locatie, ook als de gps sneller is dan de kaart
+#v-plan.pemp|planner zonder stippelrand (klassebotsing .emp)
+class="plx"|plannerbalk: "Lus 1 van 3" open, samenvatting op 2 regels dicht
+window.I18A=|routenamen als geheel vertaald (vallée de l'Ourthe, Ourthe hills)
+window.DLC=|datums en getallen in de taal van de gebruiker
