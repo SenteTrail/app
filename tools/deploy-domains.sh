@@ -12,7 +12,7 @@ dep(){ # $1 repo-url  $2 tree  $3 domein
   # CNAME-bestand meegeven zodat Pages het domein houdt
   local blob=$(printf '%s\n' "$dom" | git hash-object -w --stdin)
   local nj=$(printf '' | git hash-object -w --stdin)
-  tree=$( (git ls-tree "$tree" | grep -vP '\t(CNAME|\.nojekyll)$'; printf '100644 blob %s\tCNAME\n100644 blob %s\t.nojekyll\n' "$blob" "$nj") | git mktree)
+  tree=$( (git ls-tree "$tree" | grep -vP '\t(CNAME|\.nojekyll|native|\.github)$'; printf '100644 blob %s\tCNAME\n100644 blob %s\t.nojekyll\n' "$blob" "$nj") | git mktree)
   if [ -n "$parent" ] && [ "$(git rev-parse "$parent^{tree}")" = "$tree" ]; then echo "  $dom: al up-to-date"; return; fi
   c=$(git commit-tree "$tree" ${parent:+-p $parent} -m "$msg")
   for i in 1 2 3 4; do git -c push.negotiate=true push -q "$url" "$c:refs/heads/main" && { echo "✓ $dom: $(git rev-parse --short $c)"; return; }; sleep $((i*3)); done
