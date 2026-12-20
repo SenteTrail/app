@@ -346,7 +346,12 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .dopt[aria-pressed=true]{border-color:#E8743B}
 .dopt b{font:700 18px "Space Grotesk",sans-serif;display:block}
 .dopt small{display:block;color:var(--mute);font-size:12px}
-.dopt .nw{color:var(--acc);font-weight:700}.pnw{color:var(--acc)}
+.dopt .nw{color:var(--acc);font-weight:700}
+.srct.lab{background:rgba(54,201,180,.16);color:#36c9b4}.prc{color:var(--acc)!important}
+.pst{background:#1a2d22;border-radius:14px;padding:12px;display:grid;gap:4px}.pst.on b{color:var(--acc)}.pst small{color:var(--mute);font-size:13px;line-height:1.4}
+.pplans{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.pplan{background:#1a2d22;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px;align-content:start;min-width:0}.pplan.best{border:2px solid var(--acc)}.pplan i{font-style:normal;font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.3px}.pplan b{font:700 22px 'Space Grotesk',sans-serif}.pplan b small{font:500 13px Inter,sans-serif;color:var(--mute)}.pplan span{font-size:13px;color:var(--mute)}
+.pfl{display:grid;gap:6px}.pfl h3{margin:6px 0 0;font-size:14px}.pfl div{display:flex;gap:10px;align-items:center;font-size:14px}.pfl i{font-style:normal;width:22px;text-align:center;flex:none}
+.cdr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.cdr span{flex:1;min-width:0;display:grid}.cdr small{color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pnw{color:var(--acc)}
 .rnew{display:flex;gap:12px;align-items:center;text-align:left;background:#1a2d22;border:1px solid rgba(232,116,59,.45);border-radius:16px;padding:10px;color:var(--fg,#F4EFE6);font:inherit;width:100%}.rnew img{width:64px;height:114px;border-radius:10px;object-fit:cover;flex:none;background:#0f1b15}.rnew span{display:flex;flex-direction:column;gap:4px;min-width:0}.rnew b{font:700 18px 'Space Grotesk',sans-serif;color:var(--acc)}.rnew small{color:var(--mute);font-size:13px}.rnew em{font-style:normal;font-weight:600;font-size:14px}
 #v-plan{position:fixed;inset:0;z-index:1100;background:#0f1b15}
 #pmap{position:absolute;inset:0}
@@ -823,7 +828,7 @@ async function sugLoad(){await sugAdd("ardennen","sug.json");setTimeout(sugStatu
   setInterval(()=>{try{if(map&&map.getCenter&&SUGIDX.length){const c=map.getCenter(),z=map.getZoom();if(z>=6)sugEnsure(c.lat,c.lng,z>=9?60:150)}}catch{}},2500);
   try{$("q").addEventListener("input",()=>sugEnsureText($("q").value))}catch{}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-c]");if(b&&b.dataset.c)SUGIDX.filter(x=>(x.c||[]).includes(b.dataset.c)).forEach(x=>sugAdd(x.id,"sug/"+x.id+".json"))})}
-const srcTag=r=>r.lop?`<span class="srct chk">✓ Gecheckt door lopers${CHK[r.id]?.last?" · "+new Date(CHK[r.id].last).toLocaleDateString("nl-BE",{day:"numeric",month:"short"}):""}</span>`:r.sug?`<span class="srct sug">Sente-suggestie</span>`:(!r.mine&&!r.comm?`<span class="srct chk">✓ Gecheckt door Sente</span>`:"");
+const srcTag=r=>labTag(r)+(r.lop?`<span class="srct chk">✓ Gecheckt door lopers${CHK[r.id]?.last?" · "+new Date(CHK[r.id].last).toLocaleDateString("nl-BE",{day:"numeric",month:"short"}):""}</span>`:r.sug?`<span class="srct sug">Sente-suggestie</span>`:(!r.mine&&!r.comm?`<span class="srct chk">✓ Gecheckt door Sente</span>`:""));
 function sugSafety(r){const m=r.meta||{},s=m.safe||{},hi=m.hi||[];const kmf=k=>`km ${nf(+k||0)}`;
   return `<div class="sec"><h2>${r.sug?"Sente-suggestie":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} Sente berekende deze lus: ${Math.round((m.off||0)*100)}% onverhard, ${Math.round((m.single||0)*100)}% smalle paden, ${Math.round((m.forest||0)*100)}% bos${hi.length?", "+esc(hi.join(", ")):""}. Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.</p><p class="sample" style="margin:0">Start: ${esc((m.start&&m.start.kind)||"Startpunt")}${m.start&&m.start.name?" "+esc(m.start.name):""}.</p></div></div>
   <div class="sec"><h2>Veiligheid</h2><dl class="info">
@@ -913,7 +918,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="107";
+const APPV="108";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1380,7 +1385,7 @@ function renderDetail(id){
   <div class="wrap dhead">
    <span data-go="lvl:${r.l}">${lvl(r)}</span> ${srcTag(r)}<h1>${esc(r.n)}</h1><div class="where" style="font-size:15px" data-go="onmap:${r.id}">${esc(r.w)} ›</div>
    <div class="big"><div data-go="scroll:dmap"><b>${nf(r.d)}</b><small>km</small></div><div data-go="scroll:prof"><b>${r.e}</b><small>hm</small></div><div data-go="toast:Geschat op 7,5 min per km plus 1 min per 8 hoogtemeters. Je echte tijd hangt af van ondergrond en vorm."><b>${Math.floor(time/60)}:${String(time%60).padStart(2,"0")}</b><small>uur, geschat</small></div><div data-go="scroll:prof"><b>${Math.max(...p)}</b><small>m hoogste</small></div></div>
-   ${r.sugid?sugSafety(r):""}${r.sugid&&sbProf&&sbProf.founder?`<div class="sec" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','${r.sug?"gecheckt":"suggestie"}')">${r.sug?"✓ Markeer als gecheckt":"↩ Terug naar suggestie"}</button><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','verborgen')">Verberg route</button></div>`:""}<div class="sec" id="alrt" style="margin-top:8px"></div><div class="sec" style="margin-top:8px"><h2>Staat van het pad</h2><div id="rstat"><p class="sample" style="margin:0">Meldingen laden…</p></div></div>
+   ${r.sugid?sugSafety(r):""}${r.sugid&&sbProf&&sbProf.founder?`<div class="sec" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','${r.sug?"gecheckt":"suggestie"}')">${r.sug?"✓ Markeer als gecheckt":"↩ Terug naar suggestie"}</button><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','verborgen')">Verberg route</button></div>`:""}${sbProf&&sbProf.founder?`<div class="sec"><button class="btn s" style="margin:0;width:100%" data-go="rlabel:${esc(r.id)}">🏷️ Club- of makerlabel</button></div>`:""}<div class="sec" id="alrt" style="margin-top:8px"></div><div class="sec" style="margin-top:8px"><h2>Staat van het pad</h2><div id="rstat"><p class="sample" style="margin:0">Meldingen laden…</p></div></div>
    <div class="sec"><h2>Hoogteprofiel</h2><div class="prof" id="prof"><div class="ptip" id="ptip">Schuif over het profiel <span>om te zien waar je bent</span></div>${profSvg(r)}</div>
      ${cls.length?`<div class="climbs">${cls.map((c,i)=>`<div class="climb"><span>Klim ${i+1} · km ${nf(c.a)} tot ${nf(c.b)}</span><span><b>+${Math.round(c.up)} m</b> · ${nf(c.g,0)}%</span></div>`).join("")}</div>`:""}</div>
    <div class="sec"><h2>Ondergrond</h2><div id="surf" class="info" style="padding:12px 14px"><p class="sample" style="margin:0">Ondergrond laden…</p></div></div>
@@ -2742,6 +2747,7 @@ async function sbAfterLogin(){
   const pend=store.get("sb.pending",null);
   const nm0=pend?.name||sbUser.user_metadata?.name;if(!data&&nm0){const r=await sb.from("profiles").upsert({id:sbUser.id,name:nm0,is_16_plus:true}).select().single();if(r.error)console.error("sente profiel",r.error);data=r.data;store.set("sb.pending",null)}
   sbProf=data||null;
+  {const pc=store.get("promo.pending",null);if(pc)setTimeout(()=>codeRedeem(pc,true),800)}
   // bewaarde routes samenvoegen tussen toestel en account
   const sv=await sb.from("saved_routes").select("route_id");const remote=(sv.data||[]).map(x=>x.route_id),local=favs.filter(x=>!remote.includes(x));
   if(local.length)await sb.from("saved_routes").upsert(local.map(route_id=>({user_id:sbUser.id,route_id})));
@@ -2826,7 +2832,7 @@ function profRender(el){
     <div class="hdr"><button class="avtap" data-go="photo" aria-label="Wijzig je profielfoto">${avHtml(pr,nm,"avl",1)}<i class="avcam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button><div><h2 data-go="edit:pen">${esc(nm)}</h2><div class="meta" data-go="edit:per">${pr.region?esc(pr.region)+" · ":"＋ regio · "}Trailrunner sinds ${new Date(pr.created_at||Date.now()).getFullYear()}</div></div></div>
     ${pr.bio?`<p class="bio" data-go="edit:peb">${esc(pr.bio)}</p>`:`<p class="bio" data-go="edit:peb" style="opacity:.55">＋ Vertel iets over jezelf</p>`}
     <div class="fol"><span data-go="ptab:feed"><b>${nFol}</b> volgers</span><span data-go="ptab:feed"><b>${nIng}</b> volgend</span><span data-go="acts"><b>${T.n}</b> runs</span></div>
-    <div class="chips2">${pr.utmb_url||pr.utmb_index?`<span data-go="edit:peu" style="cursor:pointer">🏁 ${pr.utmb_index?"Index "+pr.utmb_index:"Wedstrijdprofiel"}</span>`:`<span id="putmb" style="cursor:pointer">＋ Koppel je UTMB-profiel</span>`}${linkS?`<span data-go="settings">✓ Strava gekoppeld</span>`:""}${nMade?`<span data-go="watch">⭐ Maker van ${nMade} Sente-route${nMade>1?"s":""}</span>`:""}</div></div>
+    <div class="chips2"><span data-go="premium" class="prc">✦ ${premLabel()}</span>${pr.utmb_url||pr.utmb_index?`<span data-go="edit:peu" style="cursor:pointer">🏁 ${pr.utmb_index?"Index "+pr.utmb_index:"Wedstrijdprofiel"}</span>`:`<span id="putmb" style="cursor:pointer">＋ Koppel je UTMB-profiel</span>`}${linkS?`<span data-go="settings">✓ Strava gekoppeld</span>`:""}${nMade?`<span data-go="watch">⭐ Maker van ${nMade} Sente-route${nMade>1?"s":""}</span>`:""}</div></div>
     <button class="trof" id="pwup" style="width:100%;text-align:start;margin-top:10px;color:inherit;font:inherit">${(()=>{const n=myCommN(),T=trofee(n);return`${T.t?MEDAL(TCOL[TROF.indexOf(T.t)]):MEDAL("#3a4a40")}<span><b>${T.t?T.t[1]:"Deel je horloge-routes"}</b><small>${T.nx?(n?`Nog ${T.nx[0]-n} tot ${T.nx[1]} · `:"")+"Garmin, Suunto, Coros: laad je trailroutes op":"Hoogste trofee behaald"}</small></span>`})()}</button>
    <div class="seg2" role="tablist"><button data-pt="act" aria-pressed="${profTab==="act"}">Jij</button><button data-pt="feed" aria-pressed="${profTab==="feed"}">Lopers</button></div>
    <div id="ptab"></div>`;
@@ -2844,6 +2850,9 @@ function profRender(el){
         ${linkS?`<button id="sstrava"><span style="display:flex;gap:10px;align-items:center"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#FC4C02" d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>Strava</span><span class="sample" style="margin:0;color:${linkS?"#3fb950":"var(--acc)"}">${linkS?"✓ Gekoppeld · ontkoppel":"Koppel"}</span></button>`:`<button id="sstrava" class="cws" aria-label="Connect with Strava"><img src="strava/btn_strava_connect_with_orange.svg" alt="Connect with Strava"></button>`}
         <div style="display:block"><img class="pwrd" src="strava/api_logo_pwrdBy_strava_horiz_white.svg" alt="Powered by Strava"><span class="sample" style="margin:0;font-size:12px">Sente uploadt je Sente-opnames naar Strava als jij dat vraagt. Sente leest geen activiteiten van Strava. Ontkoppelen wist je Strava-koppeling meteen.</span></div>
         ${["google","facebook"].map(p=>{const on=(sbUser.identities||[]).some(i=>i.provider===p);return`<button data-lk="${p}"><span style="display:flex;gap:10px;align-items:center">${p==="google"?'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg> Google':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#0866FF" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg> Facebook'}</span><span class="sample" style="margin:0;color:${on?"#3fb950":"var(--acc)"}">${on?"✓ Gekoppeld":"Koppel"}</span></button>`}).join("")}
+        <button data-go="premium"><span>✦ Sente Premium</span><span class="sample" style="margin:0">${premLabel()} ›</span></button>
+        <button data-go="code"><span>🎟️ Code invullen</span><span>›</span></button>
+        ${sbProf&&sbProf.founder?`<button data-go="codes"><span>📊 Codes en clubs</span><span class="sample" style="margin:0">Aanmeldingen ›</span></button>`:""}
         <button data-go="lang"><span>🌐 Taal</span><span class="sample" style="margin:0" translate="no">${LANGN[LANG]} ›</span></button>
         <button id="secs"><span>🛟 Noodcontacten</span><span class="sample" style="margin:0">Instellen ›</span></button>
         <button id="shelp"><span>💬 Hulp en contact</span><span class="sample" style="margin:0">Chat ›</span></button>
@@ -3168,7 +3177,77 @@ window.watchImportSheet=watchImportSheet;
 // ---------- Tik op wat je ziet (Jonah): elke waarde brengt je meteen naar de juiste plek ----------
 let curPr=null;
 const LANGN={nl:"Nederlands",fr:"Français",en:"English",de:"Deutsch"};
+// ---------- Gratis / Premium (Jonah 2026-12-20). Alleen tonen: betalen komt later. Alles aanpasbaar in PREMIUM. ----------
+const PREMIUM={trialM:3,pioneerM:6,month:4.99,year:39,
+  feats:[["🗺️","Offline kaarten"],["✦","Ontdekmodus: lussen over paden die nieuw zijn voor jou"],["⌚","Routes naar je horloge (Garmin, Coros, Suunto)"],["⛰️","3D-kaart"]],
+  free:[["📍","Alle routes bekijken"],["✏️","Basisplanner"],["⏺","Opnemen, delen en naar Strava"]]};
+function premState(){const now=Date.now();let until,pioneer=false,via=null,acc=false;
+  if(sbProf&&sbProf.premium_until){until=Date.parse(sbProf.premium_until);pioneer=!!sbProf.pioneer;via=sbProf.via_code||null;acc=true}
+  else{let t0=store.get("trial.start",null);if(!t0){t0=now;store.set("trial.start",t0)}const d=new Date(t0);d.setMonth(d.getMonth()+PREMIUM.trialM);until=+d}
+  const left=Math.ceil((until-now)/864e5);return{on:left>0,until,left,pioneer,via,acc}}
+const premDate=t=>new Date(t).toLocaleDateString(window.LANG||"nl-BE",{day:"numeric",month:"long",year:"numeric"});
+function premLabel(){const p=premState();return p.on?`${p.pioneer?"Pionier · ":""}Premium · nog ${p.left} dagen`:"Gratis"}
+const eur=v=>"€"+v.toFixed(2).replace(".",",").replace(",00","");
+function premSheet(){const p=premState(),save=Math.round((1-PREMIUM.year/(PREMIUM.month*12))*100),pm=PREMIUM.year/12;
+  const D=`<span translate="no">${premDate(p.until)}</span>`;
+  const st=p.on?(p.pioneer?`Je bent pionier: je hielp Sente mee maken. Je hebt Premium tot ${D}<span>. Daarna krijg je een vaste pioniersprijs.</span>`:p.via?`Via je code heb je Premium tot ${D}`:`Je proefperiode loopt nog ${p.left} dagen, tot ${D}<span>. Geen kaartgegevens nodig: daarna val je gewoon terug op Gratis.</span>`):"Je gebruikt Sente Gratis. Met Premium krijg je alles erbij.";
+  const sh=document.createElement("div");sh.className="sheet on";sh.id="premsh";
+  sh.innerHTML=`<div class="rsum" style="max-height:88vh;overflow:auto;display:grid;gap:12px"><div class="row"><h2 style="margin:0">✦ Sente Premium</h2><button class="pill" data-x>Sluiten</button></div>
+    <div class="pst${p.on?" on":""}"><b>${p.on?(p.pioneer?"Pionier · Premium":"Premium staat aan"):"Gratis"}</b><small>${st}</small></div>
+    <div class="pplans"><div class="pplan best" data-go="toast:Betalen kan binnenkort. ${p.on?"Je Premium loopt gewoon door.":"We laten het je weten."}"><i>Beste keuze · ${save}% goedkoper</i><b>${eur(PREMIUM.year)} <small>per jaar</small></b><span>Slechts ${eur(pm)} per maand</span></div>
+      <div class="pplan" data-go="toast:Betalen kan binnenkort. ${p.on?"Je Premium loopt gewoon door.":"We laten het je weten."}"><b>${eur(PREMIUM.month)} <small>per maand</small></b><span>Maandelijks opzegbaar</span></div></div>
+    <p class="sample" style="margin:0;font-size:13px">Een jaar kost ${save}% minder dan 12 maanden los.${p.pioneer?" Als pionier betaal je later een vaste, lagere prijs.":""} Betalen kan binnenkort.</p>
+    <div class="pfl"><h3>Premium</h3>${PREMIUM.feats.map(([i,t])=>`<div><i>${i}</i><span>${t}</span></div>`).join("")}<h3>Altijd gratis</h3>${PREMIUM.free.map(([i,t])=>`<div><i>${i}</i><span>${t}</span></div>`).join("")}</div>
+    <button class="btn s" data-go="code" style="margin:0">🎟️ Code van je club of een loper invullen</button></div>`;
+  sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]")||e.target.closest("[data-go=code]"))sh.remove()};document.body.appendChild(sh)}
+// ---------- club- en influencercodes: app.sentetrail.com/#code-XYZ of ?code=XYZ ----------
+async function codeInfo(c){try{await sbInit();const {data,error}=await sb.rpc("code_info",{c});if(error)throw error;return data}catch{return undefined}}
+const codeWho=i=>i.kind==="influencer"&&i.handle?"@"+String(i.handle).replace(/^@/,""):i.name;
+async function codeRedeem(c,quiet){if(!sbUser){store.set("promo.pending",c);return false}
+  try{await sbInit();const {data:j,error}=await sb.rpc("redeem_code",{c});if(error)throw error;
+    if(j.ok){store.set("promo.pending",null);if(sbProf){sbProf.premium_until=j.until;sbProf.via_code=c}toast(`✦ ${j.months} maanden Premium staat aan. Veel loopplezier!`);return true}
+    if(j.why!=="login")store.set("promo.pending",null);if(!quiet||j.why!=="login")toast(j.why==="used"?"Je hebt al een code gebruikt.":j.why==="full"?"Deze code is volzet.":j.why==="unknown"?"Deze code kennen we niet. Kijk ze even na.":"Log in om je code te activeren.");return false}
+  catch{if(!quiet)toast("Activeren lukte niet. Probeer later opnieuw.");return false}}
+async function codeWelcome(c){const i=await codeInfo(c);if(i===null){store.set("promo.pending",null);toast("Deze code kennen we niet.");return}if(!i)return;
+  if(sbUser){codeRedeem(c);return}
+  const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px;text-align:center"><h2 style="margin:0"><span>Welkom via</span> <span translate="no">${esc(codeWho(i))}</span></h2>
+    <p class="sample" style="margin:0">Je krijgt ${i.months} maanden Sente Premium gratis. Maak een gratis account, dan staat het meteen aan. Geen kaartgegevens nodig.</p>
+    <button class="btn p" data-a style="margin:0">Account maken</button><button class="pill" data-x style="width:100%">Later</button></div>`;
+  sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]"))sh.remove();else if(e.target.closest("[data-a]")){sh.remove();location.hash="lopers"}};document.body.appendChild(sh)}
+(function codeFromUrl(){try{const u=new URL(location.href),m=location.hash.match(/^#code-([A-Za-z0-9-]{3,24})$/);const c=(m?m[1]:u.searchParams.get("code")||"").toUpperCase();if(!/^[A-Z0-9-]{3,24}$/.test(c))return;
+  store.set("promo.pending",c);u.searchParams.delete("code");history.replaceState(null,"",u.pathname+u.search+(m?"":u.hash));if(SB_ON)setTimeout(()=>codeWelcome(c),1500)}catch{}})();
+// ---------- routelabels: "[Club]-ronde" of "Gemaakt door @naam" (beheer: oprichter) ----------
+let LABS=store.get("labs",{})||{};
+async function labLoad(){if(!SB_ON)return;try{await sbInit();const {data,error}=await sb.from("route_labels").select("route_id,kind,name");if(error)throw error;LABS={};data.forEach(x=>LABS[x.route_id]={k:x.kind,n:x.name});store.set("labs",LABS)}catch{}}
+setTimeout(labLoad,2500);
+function labText(r){const L=LABS[r.id];if(!L)return"";const n=L.n,lg=window.LANG||"nl";
+  if(L.k==="club")return({fr:`Boucle ${n}`,en:`${n} loop`,de:`${n}-Runde`})[lg]||`${n}-ronde`;const h="@"+n.replace(/^@/,"");return({fr:`Créé par ${h}`,en:`Made by ${h}`,de:`Erstellt von ${h}`})[lg]||`Gemaakt door ${h}`}
+const labTag=r=>{const t=labText(r);return t?`<span class="srct lab" translate="no">${LABS[r.id].k==="club"?"🏃":"✍️"} ${esc(t)}</span>`:""};
 const GO={
+  premium:()=>premSheet(),
+  code:()=>{const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<form class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">Code invullen</h2><button type="button" class="pill" data-x>Sluiten</button></div>
+    <p class="sample" style="margin:0">Kreeg je een code van je loopclub of van een trailloper? Vul ze hier in voor extra maanden Premium.</p>
+    <input class="inp" name="c" required maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="BV. TRAILCLUB" style="text-transform:uppercase"><button class="btn p" style="margin:0">Activeer</button></form>`;document.body.appendChild(sh);
+    sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]"))sh.remove()};
+    sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const c=e.target.c.value.trim().toUpperCase();if(!/^[A-Z0-9-]{3,24}$/.test(c)){toast("Een code heeft 3 tot 24 letters of cijfers.");return}
+      if(!sbUser){const i=await codeInfo(c);if(i===null){toast("Deze code kennen we niet. Kijk ze even na.");return}store.set("promo.pending",c);sh.remove();toast("Log in of maak een account, dan activeren we je code meteen.");location.hash="lopers";return}
+      if(await codeRedeem(c))sh.remove()}},
+  codes:async()=>{const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="max-height:88vh;overflow:auto;display:grid;gap:10px"><div class="row"><h2 style="margin:0">Codes en clubs</h2><button class="pill" data-x>Sluiten</button></div><div id="cdl" class="sample">Laden…</div>
+    <form id="cdf" style="display:grid;gap:8px"><h3 style="margin:8px 0 0">Nieuwe code</h3><select class="inp" name="k"><option value="club">Loopclub</option><option value="influencer">Trailloper / influencer</option><option value="partner">Partner (winkel, event)</option></select>
+    <input class="inp" name="n" required maxlength="60" placeholder="Naam (bv. Trailclub Gent)"><input class="inp" name="h" maxlength="40" placeholder="Instagram (optioneel, zonder @)"><input class="inp" name="c" required maxlength="24" placeholder="CODE" style="text-transform:uppercase"><label class="sample" style="margin:0">Maanden Premium <input class="inp" name="m" type="number" min="1" max="24" value="12"></label><button class="btn p" style="margin:0">Maak code</button></form></div>`;document.body.appendChild(sh);
+    sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}const b=e.target.closest("[data-cp]");if(b){const u="https://app.sentetrail.com/#code-"+b.dataset.cp;navigator.clipboard?.writeText(u).then(()=>toast("Link gekopieerd"),()=>toast(u))}};
+    const f=sh.querySelector("#cdf");f.n.oninput=()=>{if(!f.c.dataset.t)f.c.value=f.n.value.toUpperCase().normalize("NFD").replace(/[^A-Z0-9]+/g,"").slice(0,16)};f.c.oninput=()=>f.c.dataset.t=1;
+    const load=async()=>{try{await sbInit();const {data,error}=await sb.rpc("code_stats");if(error)throw error;const tot=data.reduce((a,x)=>a+ +x.uses,0);
+      sh.querySelector("#cdl").innerHTML=data.length?`<p style="margin:0 0 6px"><b>${tot}</b> aanmeldingen via codes</p>`+data.map(x=>`<div class="cdr"><span><b translate="no">${esc(x.code)}</b><small>${esc(x.name)}${x.handle?" · @"+esc(x.handle):""} · ${x.months} mnd</small></span><b>${x.uses}</b><button class="pill" data-cp="${esc(x.code)}">Link</button></div>`).join(""):"Nog geen codes."}
+      catch{sh.querySelector("#cdl").textContent="Codes laden lukte niet. Is de database-update al uitgevoerd?"}};load();
+    f.onsubmit=async e=>{e.preventDefault();const c=f.c.value.trim().toUpperCase();if(!/^[A-Z0-9-]{3,24}$/.test(c)){toast("Code: 3 tot 24 letters of cijfers.");return}
+      try{const {error}=await sb.from("promo_codes").insert({code:c,kind:f.k.value,name:f.n.value.trim(),handle:f.h.value.trim().replace(/^@/,"")||null,months:+f.m.value||12});if(error)throw error;toast("Code "+c+" gemaakt");f.reset();delete f.c.dataset.t;load()}catch(err){toast("Maken lukte niet: "+(err.message||"probeer opnieuw"))}}},
+  rlabel:id=>{const L=LABS[id]||{};const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<form class="rsum" style="display:grid;gap:8px"><div class="row"><h2 style="margin:0">Label voor deze route</h2><button type="button" class="pill" data-x>Sluiten</button></div>
+    <select class="inp" name="k"><option value="club"${L.k==="club"?" selected":""}>[Club]-ronde</option><option value="maker"${L.k==="maker"?" selected":""}>Gemaakt door @naam</option></select><input class="inp" name="n" required maxlength="60" value="${esc(L.n||"")}" placeholder="Clubnaam of Instagram-naam">
+    <button class="btn p" style="margin:0">Bewaar</button>${L.k?`<button type="button" class="btn s" data-del style="margin:0">Label weghalen</button>`:""}</form>`;document.body.appendChild(sh);const f=sh.querySelector("form");
+    const done=()=>{store.set("labs",LABS);sh.remove();if(location.hash==="#route-"+id){const h=location.hash;location.hash="";location.hash=h}};
+    sh.onclick=async e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}if(e.target.closest("[data-del]")){try{const {error}=await sb.from("route_labels").delete().eq("route_id",id);if(error)throw error;delete LABS[id];done()}catch{toast("Weghalen lukte niet")}}};
+    f.onsubmit=async e=>{e.preventDefault();const row={route_id:id,kind:f.k.value,name:f.n.value.trim(),updated_at:new Date().toISOString()};try{await sbInit();const {error}=await sb.from("route_labels").upsert(row);if(error)throw error;LABS[id]={k:row.kind,n:row.name};done();toast("Label bewaard")}catch(err){toast("Bewaren lukte niet: "+(err.message||""))}}},
   lang:()=>{const sh=document.createElement("div");sh.className="sheet on";let cur=null;try{cur=JSON.parse(localStorage.getItem("trail.lang"))}catch{}
     sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Taal van de app</h2><button class="pill" data-x>Sluiten</button></div><div class="lopts" translate="no">${[["","🌐 "+tr("Automatisch (taal van je toestel)")],...Object.entries(LANGN)].map(([k,n])=>`<button data-lg="${k}" aria-pressed="${(cur||"")===k}">${n}</button>`).join("")}</div></div>`;
     sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}const b=e.target.closest("[data-lg]");if(!b)return;try{b.dataset.lg?localStorage.setItem("trail.lang",JSON.stringify(b.dataset.lg)):localStorage.removeItem("trail.lang")}catch{}location.reload()};document.body.appendChild(sh)},
