@@ -80,3 +80,6 @@ const LOWMEM=
 maxTileCacheSize:LOWMEM
 id="wsave"
 const glue=x=>
+const DOMAIN_LIVE=true
+overpass.kumi.systems
+hw==="footway"||hw==="steps"||hw==="cycleway"

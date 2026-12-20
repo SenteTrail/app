@@ -16,7 +16,7 @@ for c in C:
 sc.sort(key=lambda q:-q[0]);print("scored",len(sc),time.time()-t0,flush=True)
 chosen=[]
 for t,c in sc:
-  if all(math.hypot(c[0]-o[0],c[1]-o[1])>float(os.environ.get("SPACING","5000")) for _,o in chosen):chosen.append((t,c))
+  if all(math.hypot(c[0]-o[0],c[1]-o[1])>float(os.environ.get("SPACING","3500")) for _,o in chosen):chosen.append((t,c))
   if len(chosen)>=NSTART:break
 print("starts",len(chosen),flush=True)
 pickle.dump(chosen,open(D+"/starts.pkl","wb"))
@@ -27,7 +27,7 @@ def work(arg):
   rnd=random.Random(j)
   ds=DISTS[:]
   for D in ds:
-    for e,st in gen(s,D*1000,tries=int(os.environ.get("TRIES","6")),seed=j):
+    for e,st in gen(s,D*1000,tries=int(os.environ.get("TRIES","9")),seed=j):
       try:a=analyse(e,s,st)
       except Exception as ex:print("err",ex,flush=True);continue
       out.append(dict(j=j,s=s,c=c,edges=e,st=st,a=a,D=D))

@@ -732,7 +732,7 @@ const LV=["Beginner","Trail","Expert","Extreem"];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Eigen domein (voorbereid 2026-12-20): app.sentetrail.com = app, sentetrail.com = website. DOMAIN_LIVE pas op true zetten als DNS + HTTPS werken.
-const DOMAIN_LIVE=false,PROD=/(^|\.)sentetrail\.(com|be)$/.test(location.hostname),NEWAPP="https://app.sentetrail.com/",APPURL=PROD?location.origin+"/":DOMAIN_LIVE?NEWAPP:"https://sentetrail.github.io/sente/";
+const DOMAIN_LIVE=true,PROD=/(^|\.)sentetrail\.(com|be)$/.test(location.hostname),NEWAPP="https://app.sentetrail.com/",APPURL=PROD?location.origin+"/":DOMAIN_LIVE?NEWAPP:"https://sentetrail.github.io/sente/";
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("trail."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("trail."+k,JSON.stringify(v));return true}catch{return false}}};
 // ---------- verhuis naar het eigen domein: je gegevens gaan mee ----------
 // Opslag hoort bij een domein. Op het oude adres pakken we je instellingen, bewaarde routes en opnames in (gzip, in de #-hash,
@@ -743,11 +743,11 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem("trail."+k))??d
   const gz=async(txt,dir)=>new Uint8Array(await new Response(new Blob([txt]).stream().pipeThrough(dir?new CompressionStream("gzip"):new DecompressionStream("gzip"))).arrayBuffer());
   if(location.hash.startsWith("#mig=")){const t=location.hash.slice(5);history.replaceState(null,"",location.pathname);
     (async()=>{try{const txt=new TextDecoder().decode(await new Response(new Blob([ub64(t)]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());const o=JSON.parse(txt);let n=0;
-      for(const k in o)if(k.startsWith("trail.")&&localStorage.getItem(k)==null){try{localStorage.setItem(k,o[k]);n++}catch{}}
+      for(const k in o)if((k.startsWith("trail.")||k.startsWith("sb-")||k.startsWith("ml."))&&localStorage.getItem(k)==null){try{localStorage.setItem(k,o[k]);n++}catch{}}
       if(n){sessionStorage.setItem("mig","1");location.reload()}}catch{}})();return}
-  if(sessionStorage.getItem("mig")){sessionStorage.removeItem("mig");setTimeout(()=>{try{toast("Welkom op het nieuwe adres van Sente. Je instellingen, bewaarde routes en opnames zijn meegekomen. Log opnieuw in als dat gevraagd wordt.")}catch{}},3500)}
+  if(sessionStorage.getItem("mig")){sessionStorage.removeItem("mig");setTimeout(()=>{try{toast(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone?"Sente woont nu op app.sentetrail.com. Alles is meegekomen. Zet Sente opnieuw op je beginscherm (deelknop, Zet op beginscherm) en verwijder het oude icoon.":"Sente woont nu op app.sentetrail.com. Je instellingen, bewaarde routes en opnames zijn meegekomen.")}catch{}},3500)}
   if(DOMAIN_LIVE&&/github\.io$/.test(location.hostname)&&!/[?&]blijf/.test(location.search)){
-    (async()=>{let url=NEWAPP+(location.hash&&!location.hash.startsWith("#mig")?location.hash:"");try{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("trail.")&&!MIG_SKIP.test(k))o[k]=localStorage.getItem(k)}
+    (async()=>{let url=NEWAPP+(location.hash&&!location.hash.startsWith("#mig")?location.hash:"");try{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if((k.startsWith("trail.")||k.startsWith("sb-")||k.startsWith("ml."))&&!MIG_SKIP.test(k))o[k]=localStorage.getItem(k)}
       const z=b64u(await gz(JSON.stringify(o),1));if(Object.keys(o).length&&z.length<1.5e6)url=NEWAPP+"#mig="+z}catch{}location.replace(url)})()}})();
 // Niveau (Jonah: echte trail, van beginner tot extreem): km-effort = km + hm/100, plus steilte (hm per km)
 const level=(d,e)=>{const x=d+e/100,h=e/Math.max(d,.1);if(x>=60||(h>=45&&d>=18))return 3;if(x>=32||(h>=35&&d>=12))return 2;if(x<14&&h<28)return 0;return 1};
@@ -910,7 +910,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="104";
+const APPV="105";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1025,7 +1025,7 @@ function drawRoutes(){
 let clLayer=null,lnew=false;
 // Niets over niets (Jonah): bellen duwen elkaar en je locatiestip opzij, en bellen onder knoppen of kaartjes worden verborgen
 const toScr=ll=>map._ml?map.latLngToLayerPoint(ll):map.latLngToContainerPoint(ll),fromScr=p=>{if(map._ml){const q=ML.m.unproject([p.x,p.y]);return[q.lat,q.lng]}const q=map.containerPointToLatLng(L.point(p.x,p.y));return[q.lat,q.lng]};
-function uiRects(){const mr=$("map").getBoundingClientRect();return[...document.querySelectorAll("#fab button,#plnbig,#car,.topbar .sbar,#chips button,#ibar:not([hidden]),.maplibregl-ctrl-attrib")].map(e=>{const r=e.getBoundingClientRect();return r.width?{l:r.left-mr.left-6,t:r.top-mr.top-6,r:r.right-mr.left+6,b:r.bottom-mr.top+6}:null}).filter(Boolean)}
+function uiRects(){const mr=$("map").getBoundingClientRect();return[...document.querySelectorAll("#fab button,#plnbig,#car,.topbar .sbar,#chips,#ibar:not([hidden]),.maplibregl-ctrl-attrib")].map(e=>{const r=e.getBoundingClientRect();return r.width?{l:r.left-mr.left-6,t:r.top-mr.top-6,r:r.right-mr.left+6,b:r.bottom-mr.top+6}:null}).filter(Boolean)}
 // wedstrijdlabels wijken: liggen ze op een bel, een ander label of een knop, dan even niet tonen
 function raceDodge(){clearTimeout(raceDodge.t);raceDodge.t=setTimeout(()=>{const ov=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
   const busy=[...document.querySelectorAll("#map .clu,#map .pin1,#map .me,#fab button,#plnbig,#car .cc,.topbar .sbar,#chips button")].map(e=>e.getBoundingClientRect()).filter(r=>r.width),shown=[];
@@ -1466,7 +1466,7 @@ function gpxRoute(r){const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<"
 async function sendFile(blob,fname,mime){const f=new File([blob],fname,{type:mime});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return"shared"}catch(e){if(e.name==="AbortError")return"cancel"}}
   const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return"download"}
-const WATCH={garmin:["Garmin","gpx",["Tik op <b>Stuur naar Garmin</b> en kies <b>Connect</b> in het deelmenu (staat het er niet, schuif de app-rij naar rechts en tik op <b>Meer</b>).","Lukt dat niet: tik op <b>Bewaar in Bestanden</b>, open het bestand in de app Bestanden, tik op het deelicoon en kies <b>Connect</b>.","Garmin Connect opent de koers: tik op <b>Opslaan</b> en daarna op <b>Stuur naar toestel</b>. Op je horloge: <b>Navigatie &gt; Koersen</b>."]],
+const WATCH={garmin:["Garmin","gpx",[/iPhone|iPad/.test(navigator.userAgent)?"Tik op <b>Stuur naar Garmin</b>: de koers wordt bewaard in de app <b>Bestanden</b> (map Downloads).":"Tik op <b>Stuur naar Garmin</b> en kies <b>Connect</b> in het deelmenu.",/iPhone|iPad/.test(navigator.userAgent)?"Open Bestanden, houd het bestand ingedrukt, tik op <b>Deel</b> en kies <b>Connect</b>. (iPhone toont Garmin Connect niet rechtstreeks vanuit een webapp.)":"Staat Connect er niet tussen: tik op <b>Bewaar in Bestanden</b> en open het bestand daarna in Garmin Connect.","Garmin Connect opent de koers: tik op <b>Opslaan</b> en daarna op <b>Stuur naar toestel</b>. Op je horloge: <b>Navigatie &gt; Koersen</b>."]],
   coros:["COROS","gpx",["Tik op <b>Stuur naar COROS</b> en kies de <b>COROS</b>-app in het deelmenu.","In COROS: de route wordt geïmporteerd, tik op <b>Opslaan</b> en dan <b>Sync naar horloge</b>.","Op je horloge: kies Trail Run, scroll naar <b>Navigatie</b> en kies de route."]],
   suunto:["Suunto","gpx",["Tik op <b>Stuur naar Suunto</b> en kies de <b>Suunto</b>-app in het deelmenu.","In Suunto: <b>Route opslaan</b> en zet <b>Gebruik in horloge</b> aan.","Op je horloge: kies Trail Running, <b>Navigatie</b> en de route."]],
   ander:["ander horloge","gpx",["Tik op <b>Download GPX</b>.","Open het bestand in de app van je horloge (bv. Polar Flow, WorkOutDoors voor Apple Watch).","Synchroniseer en start de route op je horloge."]]};
@@ -1474,10 +1474,10 @@ function watchSheet(r){let br=store.get("watch.brand","garmin");const sh=documen
   const draw=()=>{const W=WATCH[br];sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Naar je horloge</h2><button class="pill" id="wcl">Sluiten</button></div>
     <div class="seg" role="tablist">${Object.entries(WATCH).map(([k,v])=>`<button type="button" data-br="${k}" aria-selected="${k===br}">${k==="ander"?"Ander":v[0]}</button>`).join("")}</div>
     <ol class="wsteps">${W[2].map(t=>`<li>${t}</li>`).join("")}</ol>
-    <button class="btn p" id="wgo" style="width:100%">${br==="ander"?"Download GPX":"Stuur naar "+W[0]}</button>${br!=="ander"?`<button class="btn" id="wsave" style="width:100%">Bewaar in Bestanden</button>`:""}
+    <button class="btn p" id="wgo" style="width:100%">${br==="ander"?"Download GPX":"Stuur naar "+W[0]}</button>${br!=="ander"?`<button class="btn" id="wsave" style="width:100%${br==="garmin"&&/iPhone|iPad/.test(navigator.userAgent)?";display:none":""}">Bewaar in Bestanden</button>`:""}
     <p class="sample" style="font-size:12px;margin:0">${br==="garmin"?"Een GPX-koers met hoogteprofiel en afstand. Rechtstreeks syncen zonder deelmenu komt zodra Garmin Sente goedkeurt.":"Een GPX-route met hoogteprofiel."} Werkt ook offline op je horloge.</p></div>`;
     sh.querySelector("#wcl").onclick=()=>sh.remove();sh.querySelectorAll("[data-br]").forEach(b=>b.onclick=()=>{br=b.dataset.br;store.set("watch.brand",br);draw()});
-    sh.querySelector("#wgo").onclick=async()=>{const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route";
+    sh.querySelector("#wgo").onclick=async()=>{if(br==="garmin"&&/iPhone|iPad/.test(navigator.userAgent)){sh.querySelector("#wsave")?.click();return}const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route";
       const res=WATCH[br][1]==="fit"?await sendFile(new Blob([fitCourse(r.n,r.trk)],{type:"application/vnd.ant.fit"}),safe+".fit","application/vnd.ant.fit"):await sendFile(new Blob([gpxRoute(r)],{type:"application/gpx+xml"}),safe+".gpx","application/gpx+xml");
       if(res==="download")toast(br==="garmin"?"Koers gedownload. Open hem in Garmin Connect (of via connect.garmin.com > Koersen > Importeer).":"GPX gedownload. Open hem in de app van je horloge.")}};
     const ws=sh.querySelector("#wsave");if(ws)ws.onclick=()=>{const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route",u=URL.createObjectURL(new Blob([gpxRoute(r)],{type:"application/gpx+xml"})),a=document.createElement("a");a.href=u;a.download=safe+".gpx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Bewaard. Open het in Bestanden, tik op delen en kies Connect.")};
@@ -2222,10 +2222,14 @@ function parseLeg(j){const f=j.features[0];const pts=f.geometry.coordinates.map(
   const msg=f.properties.messages||[],hd=msg[0]||[],iT=hd.indexOf("WayTags"),iD=hd.indexOf("Distance"),surf=[],surf2=[];
   const iLo=hd.indexOf("Longitude"),iLa=hd.indexOf("Latitude"),sc=[];let pi=0;
   for(const m of msg.slice(1)){const t=m[iT]||"",d=+m[iD]||0,hw=(t.match(/highway=(\w+)/)||[])[1]||"",sf=(t.match(/surface=(\w+)/)||[])[1]||"";
-    const c=/asphalt|paved|concrete|paving|sett/.test(sf)?"verhard":/gravel|compacted/.test(sf)?"grind":/path|footway|bridleway|steps/.test(hw)?"single":hw==="track"?"bos":/residential|tertiary|secondary|primary|unclassified|service|cycleway|living_street|pedestrian/.test(hw)?"verhard":"onb";
+    // Jonah: "lijkt me sterk dat dit 30% offroad is". Voetpaden zonder ondergrond zijn in België meestal stoepen, fietspaden verhard,
+    // tracktype=grade1 is beton/asfalt; onbekende wegen tellen niet meer als onverhard.
+    const tt=(t.match(/tracktype=(\w+)/)||[])[1]||"";
+    const c=/asphalt|paved|concrete|paving|sett|cobble|metal|wood/.test(sf)?"verhard":/gravel|compacted|fine_gravel|pebble/.test(sf)?"grind":sf&&/ground|dirt|earth|grass|mud|sand|unpaved|rock|soil|woodchips/.test(sf)?(hw==="track"?"bos":"single"):
+      hw==="footway"||hw==="steps"||hw==="cycleway"||hw==="pedestrian"?"verhard":/path|bridleway/.test(hw)?"single":hw==="track"?(tt==="grade1"?"verhard":"bos"):/residential|tertiary|secondary|primary|trunk|unclassified|service|living_street|road/.test(hw)?"verhard":"onb";
     surf.push([c,d/1000]);{const wi=wayInfo(wayTagStr(t));surf2.push([wi.w,wi.u,wi.sac,d/1000])}
     if(iLo>=0&&m[iLo]){const lo=+m[iLo]/1e6,la=+m[iLa]/1e6;let best=1e9,bi=pi;for(let k=pi;k<Math.min(pts.length,pi+400);k++){const e=Math.abs(pts[k][0]-la)+Math.abs(pts[k][1]-lo);if(e<best){best=e;bi=k}if(e<1e-6)break}pi=bi;sc.push([bi,c])}}
-  const tot=surf.reduce((a,x)=>a+x[1],0)||1,paved=surf.filter(x=>x[0]==="verhard").reduce((a,x)=>a+x[1],0);
+  const tot=surf.reduce((a,x)=>a+x[1],0)||1,paved=surf.filter(x=>x[0]==="verhard"||x[0]==="onb").reduce((a,x)=>a+x[1],0);
   return{pts,surf,surf2,sc,len:+f.properties["track-length"]||tot*1000,paved:paved/tot}}
 async function legRoute(a,b){
   if(!plan.follow)return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[]};
@@ -2574,9 +2578,11 @@ const OHC={};
 async function ohLoad(r,poi){const key="oh2."+r.id,c=store.get(key,null);if(c&&Date.now()-c.t<7*864e5)return c.h;
   if(OHC[r.id])return OHC[r.id];
   const q=poi.filter(x=>x.k==="food"||x.k==="shop");if(!q.length)return{};
-  const body="[out:json][timeout:25];("+q.map(x=>`nwr(around:${x.off>40?60:60},${x.lat},${x.lon})[opening_hours];`).join("")+");out tags center;";
-  OHC[r.id]=fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(body),headers:{"Content-Type":"application/x-www-form-urlencoded"}}).then(x=>x.ok?x.json():null).then(j=>{if(!j)return null;
-    const h={};for(const p of q){let best=null,bd=1e9;for(const e of j.elements||[]){const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;if(la==null)continue;const d=hav([la,lo],[p.lat,p.lon])*1000;const nm=(e.tags.name||"").toLowerCase();const bonus=p.name&&nm===p.name.toLowerCase()?-50:0;if(d+bonus<bd&&d<80){bd=d+bonus;best=e}}
+  const body="[out:json][timeout:25];("+q.map(x=>`nwr(around:110,${x.lat},${x.lon})[opening_hours];`).join("")+");out tags center;";
+  // twee servers: de hoofdserver weigert vaak bij drukte, en dan stond overal "onbekend"
+  const OP=u=>fetch(u,{method:"POST",body:"data="+encodeURIComponent(body),headers:{"Content-Type":"application/x-www-form-urlencoded"}}).then(x=>x.ok?x.json():Promise.reject(x.status));
+  OHC[r.id]=OP("https://overpass-api.de/api/interpreter").catch(()=>OP("https://overpass.kumi.systems/api/interpreter")).catch(()=>null).then(j=>{if(!j){setTimeout(()=>delete OHC[r.id],60000);return null}
+    const h={};for(const p of q){let best=null,bd=1e9;for(const e of j.elements||[]){const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;if(la==null)continue;const d=hav([la,lo],[p.lat,p.lon])*1000;const nm=(e.tags.name||"").toLowerCase();const bonus=p.name&&nm===p.name.toLowerCase()?-50:0;if(d+bonus<bd&&(d<80||bonus&&d<130)){bd=d+bonus;best=e}}
       if(best)h[p.lat+","+p.lon]=best.tags.opening_hours}
     store.set(key,{t:Date.now(),h});return h}).catch(()=>null);return OHC[r.id]}
 function startAssume(){const n=new Date();if(n.getHours()>=6&&n.getHours()<14)return{d:n,lbl:"als je nu vertrekt"};const d=new Date(n);if(n.getHours()>=14)d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return{d,lbl:(n.getHours()>=14?"als je morgen":"als je")+" om 9:00 vertrekt"}}
@@ -2595,7 +2601,7 @@ function poiSheet(r,q,oh){const K=POIK[q.k],o=ohParse(oh),now=ohText(o,new Date(
     <div style="display:flex;gap:12px;align-items:center"><i style="flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;background:${K[1]}">${K[2]}</i><div style="min-width:0"><h2 style="margin:0">${esc(q.name||K[0])}</h2><small class="sample" style="margin:0">${K[0]}${q.n>1?` · ${q.n} zaken in de buurt`:""}</small></div></div>
     <dl class="info" style="margin:12px 0 0">
       <div><dt>Op de route</dt><dd>km ${nf(q.km)}${q.off>40?` · ${q.off} m ernaast`:" · langs het pad"}</dd></div>
-      ${q.k==="food"||q.k==="shop"?`<div><dt>Nu</dt><dd style="color:${now?now.c:"var(--mute)"}">${now?now.t:oh===undefined?"Openingsuren laden…":"Openingsuren onbekend"}</dd></div>
+      ${q.k==="food"||q.k==="shop"?`${now||oh===undefined?`<div><dt>Nu</dt><dd style="color:${now?now.c:"var(--mute)"}">${now?now.t:"Openingsuren laden…"}</dd></div>`:""}
       <div><dt>Bij doorkomst</dt><dd>rond ${hhmm(pa.d.getHours()*60+pa.d.getMinutes())} <small class="sample">(${pa.lbl})</small>${at?`<br><span style="color:${at.c}">${at.t}</span>`:""}</dd></div>`:""}
       ${q.k==="spring"?`<div><dt>Let op</dt><dd>Bron: drinkbaarheid niet zeker, filter of kook het water.</dd></div>`:""}
       ${q.k==="water"?`<div><dt>Water</dt><dd>Drinkwaterpunt. Kan in de winter afgesloten zijn.</dd></div>`:""}
