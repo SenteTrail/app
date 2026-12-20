@@ -85,3 +85,5 @@ overpass.kumi.systems
 hw==="footway"||hw==="steps"||hw==="cycleway"
 const LANGN=
 window.trWalk|app vertaald (NL/FR/EN/DE)
+function runNew(|ieuw pad na elke loop
+async function shBg(|reliëfkaart op deelkaart

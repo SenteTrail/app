@@ -1,0 +1,67 @@
+# Volgende gebieden voor Sente-suggesties: naam "w,s,e,n" startpunten routes "Weergavenaam" zoekwoorden
+mont-ventoux-luberon 5.0,43.75,5.6,44.25 30 60 "Mont Ventoux – Luberon" ventoux luberon provence
+haut-languedoc 2.6,43.45,3.2,43.75 25 50 "Haut-Languedoc" caroux languedoc
+massif-des-maures-esterel 6.3,43.2,6.95,43.5 25 50 "Esterel – Maures" esterel maures cote d azur
+pyreneeen-luchon 0.3,42.7,0.9,43.0 30 60 "Luchon – Pyreneeën" luchon pyrenees
+pyreneeen-cauterets -0.4,42.75,0.1,43.05 30 60 "Cauterets – Gavarnie" cauterets gavarnie pyrenees
+alsace-noord 7.1,48.6,7.6,49.05 30 60 "Noord-Vogezen" vosges du nord elzas
+aubrac-margeride 2.7,44.5,3.3,44.85 25 50 "Aubrac" aubrac margeride
+beaufortain 6.4,45.55,6.85,45.8 25 50 "Beaufortain" beaufortain savoie
+aigüestortes 0.7,42.45,1.2,42.7 25 50 "Aigüestortes" aiguestortes catalonie pyreneeen
+sierra-de-guara -0.3,42.15,0.15,42.4 25 50 "Sierra de Guara" guara aragon
+la-gomera -17.35,28.0,-17.08,28.22 20 40 "La Gomera" canarische eilanden gomera
+lanzarote -13.9,28.85,-13.4,29.25 20 40 "Lanzarote" canarische eilanden
+azoren-sao-miguel -25.9,37.7,-25.1,37.9 20 40 "Azoren – São Miguel" azoren acores
+picos-de-urbion -3.2,41.9,-2.6,42.15 20 40 "Urbión" soria spanje
+sierra-de-cazorla -3.1,37.75,-2.7,38.15 25 50 "Sierra de Cazorla" cazorla andalusie
+alpujarras -3.5,36.85,-3.0,37.0 20 40 "Alpujarras" alpujarra granada
+valle-d-aosta-cervino 7.45,45.75,7.85,45.95 20 40 "Cervinia" cervino matterhorn
+val-grande-ossola 8.2,45.9,8.65,46.25 25 50 "Val Grande – Ossola" ossola lago maggiore
+amalfi-sorrento 14.35,40.55,14.75,40.75 20 40 "Amalfikust" amalfi sorrento
+dolomieten-oost 12.1,46.45,12.6,46.75 30 60 "Sextner Dolomieten" drei zinnen tre cime
+madonie-sicilie 13.85,37.75,14.2,37.95 20 40 "Madonie" sicilie
+gargano 15.75,41.7,16.2,41.95 20 40 "Gargano" puglia
+majella 13.9,42.0,14.25,42.25 20 40 "Majella" abruzzo
+zillertal-tux 11.55,47.05,11.95,47.3 25 50 "Tux – Hintertux" tux zillertal
+otztal 10.8,46.8,11.15,47.15 25 50 "Ötztal" otztal solden
+dachstein-schladming 13.5,47.35,13.95,47.55 25 50 "Schladming – Dachstein" schladming dachstein
+wachau-dunkelsteinerwald 15.2,48.2,15.6,48.45 20 40 "Wachau" wachau donau
+graubunden-davos 9.65,46.7,10.0,46.9 25 50 "Davos – Klosters" davos klosters
+appenzell-alpstein 9.25,47.2,9.55,47.35 20 40 "Alpstein" appenzell santis
+vierwaldstattermeer 8.3,46.9,8.7,47.1 25 50 "Vierwaldstättermeer" luzern pilatus rigi
+jura-zwitserland 6.6,46.85,7.1,47.2 25 50 "Zwitserse Jura" creux du van neuchatel
+zugspitze-garmisch 10.9,47.35,11.3,47.55 25 50 "Garmisch – Zugspitze" garmisch zugspitze
+bayerischer-wald 13.1,48.85,13.6,49.15 25 50 "Beierse Woud" bayerischer wald
+thuringer-wald 10.5,50.5,11.0,50.8 25 50 "Thüringer Wald" rennsteig
+rhon 9.8,50.35,10.2,50.6 20 40 "Rhön" rhon wasserkuppe
+moezel-hunsruck 6.9,49.75,7.4,50.1 25 50 "Moezel – Hunsrück" mosel moezel saar
+teutoburgerwald 8.6,51.75,9.0,52.05 20 40 "Teutoburgerwoud" hermannsweg
+ahrtal-westerwald 6.8,50.45,7.3,50.6 20 40 "Ahr" ahrsteig
+hoge-venen-eifel 5.95,50.45,6.35,50.65 25 50 "Hoge Venen – Monschau" hoge venen monschau
+kempen-meinweg 5.85,51.05,6.25,51.35 20 40 "Meinweg – Maasduinen" meinweg maasduinen nederland
+brabantse-wouden 5.1,51.45,5.6,51.65 20 40 "Brabantse Wal en Kempen" brabant kempen
+schwabische-alb 9.0,48.3,9.6,48.6 25 50 "Schwäbische Alb" albsteig
+elbsandstein-boheems 14.1,50.8,14.6,50.95 20 40 "Boheems Zwitserland" ceske svycarsko
+sumava 13.4,48.8,13.95,49.1 25 50 "Šumava" sumava bohemerwald
+tatra-zakopane 19.75,49.2,20.15,49.32 20 40 "Zakopane" zakopane tatra polen
+slovaaks-paradijs 20.2,48.85,20.6,49.0 20 40 "Slovaaks Paradijs" slovensky raj
+julische-alpen-soca 13.5,46.15,13.9,46.4 25 50 "Soča – Bovec" soca bovec slovenie
+plitvice-velebit-noord 15.3,44.7,15.8,45.0 20 40 "Plitvice – Noord-Velebit" plitvice kroatie
+prokletije 19.6,42.4,20.1,42.65 20 40 "Prokletije" valbona theth albanie
+pirin-bansko 23.3,41.7,23.6,41.9 20 40 "Bansko" bansko pirin
+meteora-pindus 21.0,39.65,21.5,40.05 20 40 "Pindus – Meteora" pindus zagori griekenland
+zagori 20.65,39.8,20.95,40.05 20 40 "Zagori" zagori vikos griekenland
+kreta-oost 25.3,35.0,25.9,35.3 20 40 "Kreta – Lasithi" kreta
+corfu 19.6,39.4,20.15,39.8 20 40 "Corfu" kerkyra griekenland
+madeira-oost -16.95,32.65,-16.65,32.8 15 30 "Madeira – oost" madeira
+algarve-monchique -8.7,37.2,-8.3,37.4 20 40 "Monchique" algarve
+arrabida-alentejo -8.2,37.85,-7.85,38.1 20 40 "Alentejo" alentejo
+brecon-black-mountains -3.2,51.85,-2.95,52.05 15 30 "Black Mountains" wales
+cairngorms -3.9,56.95,-3.3,57.25 25 50 "Cairngorms" schotland aviemore
+yorkshire-dales -2.4,54.1,-1.85,54.4 25 50 "Yorkshire Dales" yorkshire
+dartmoor -4.1,50.45,-3.7,50.7 20 40 "Dartmoor" devon
+connemara -10.0,53.4,-9.5,53.65 20 40 "Connemara" ierland
+kerry -10.0,51.85,-9.4,52.15 20 40 "Kerry – MacGillycuddy" ierland kerry
+hardangervidda 6.6,60.0,7.4,60.4 20 40 "Hardanger" noorwegen
+kungsleden-abisko 18.5,68.25,19.2,68.45 15 30 "Abisko" zweden kungsleden
+ijsland-laugavegur -19.6,63.65,-19.0,63.95 15 30 "Laugavegur" ijsland

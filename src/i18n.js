@@ -317,6 +317,24 @@ Object.assign(window.I18N,{
 "Gelopen met Sente":["Couru avec Sente","Run with Sente","Gelaufen mit Sente"],"Geen routes met deze filters.":["Aucun parcours avec ces filtres.","No routes with these filters.","Keine Routen mit diesen Filtern."],"Probeer een filter los te laten.":["Essaie de retirer un filtre.","Try removing a filter.","Versuche, einen Filter zu lösen."],
 "Wedstrijden":["Courses","Races","Wettkämpfe"],"Onverhard":["Non revêtu","Unpaved","Unbefestigt"],"onverhard":["non revêtu","unpaved","unbefestigt"],"#% onverhard":["#% non revêtu","#% unpaved","#% unbefestigt"],
 });
+Object.assign(window.I18N,{
+"✦ Je eerste Sente-loop":["✦ Ta première sortie Sente","✦ Your first Sente run","✦ Dein erster Sente-Lauf"],
+"✦ Eerste Sente-loop":["✦ Première sortie Sente","✦ First Sente run","✦ Erster Sente-Lauf"],
+"✦ #% nieuw pad voor jou":["✦ #% de sentier nouveau pour toi","✦ #% new trail for you","✦ #% neuer Weg für dich"],
+"✦ #% nieuw voor jou":["✦ #% nouveau pour toi","✦ #% new for you","✦ #% neu für dich"],
+"✦ #% nieuw":["✦ #% nouveau","✦ #% new","✦ #% neu"],
+"#% nieuw pad":["#% de sentier nouveau","#% new trail","#% neuer Weg"],
+"#% nieuw pad voor mij.":["#% de sentier nouveau pour moi.","#% new trail for me.","#% neuer Weg für mich."],
+"Vanaf nu zie je na elke loop hoeveel pad nieuw was.":["Désormais, tu verras après chaque sortie quelle part du parcours était nouvelle.","From now on you'll see after every run how much trail was new.","Ab jetzt siehst du nach jedem Lauf, wie viel Weg neu war."],
+"# km over paden die je nog nooit liep":["# km sur des sentiers que tu n'avais jamais courus","# km on trails you had never run","# km auf Wegen, die du noch nie gelaufen bist"],
+"Bekend terrein. Zoek een nieuwe lus via Plannen.":["Terrain connu. Trouve une nouvelle boucle via Planifier.","Familiar ground. Find a new loop in Plan.","Bekanntes Terrain. Finde eine neue Runde unter Planen."],
+"Deel je loop ›":["Partage ta sortie ›","Share your run ›","Teile deinen Lauf ›"],
+"niveau":["niveau","level","Niveau"],
+"Rustige paden, tot ±# km":["Sentiers faciles, jusqu'à ±# km","Easy trails, up to ±# km","Ruhige Wege, bis ±# km"],
+"Bospaden en heuvels, # tot # km":["Chemins forestiers et collines, # à # km","Forest trails and hills, # to # km","Waldwege und Hügel, # bis # km"],
+"Veel hoogtemeters, technisch":["Beaucoup de dénivelé, technique","Lots of climbing, technical","Viele Höhenmeter, technisch"],
+"Bergen, ultra, ruig terrein":["Montagne, ultra, terrain sauvage","Mountains, ultra, rough terrain","Berge, Ultra, raues Gelände"],
+"Extreem":["Extrême","Extreme","Extrem"]});
 // ---------- Sente in vier talen (Jonah 2026-12-20: "app ook in alle talen") ----------
 // Nederlands is de brontaal in de code. Elke zichtbare tekst (tekst, placeholder, aria-label, title) wordt bij het tonen vertaald
 // via I18N: sleutel = de Nederlandse tekst met elk getal vervangen door #, waarde = [fr, en, de]. Getallen worden teruggezet.

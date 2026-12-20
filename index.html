@@ -322,6 +322,24 @@ Object.assign(window.I18N,{
 "Gelopen met Sente":["Couru avec Sente","Run with Sente","Gelaufen mit Sente"],"Geen routes met deze filters.":["Aucun parcours avec ces filtres.","No routes with these filters.","Keine Routen mit diesen Filtern."],"Probeer een filter los te laten.":["Essaie de retirer un filtre.","Try removing a filter.","Versuche, einen Filter zu lösen."],
 "Wedstrijden":["Courses","Races","Wettkämpfe"],"Onverhard":["Non revêtu","Unpaved","Unbefestigt"],"onverhard":["non revêtu","unpaved","unbefestigt"],"#% onverhard":["#% non revêtu","#% unpaved","#% unbefestigt"],
 });
+Object.assign(window.I18N,{
+"✦ Je eerste Sente-loop":["✦ Ta première sortie Sente","✦ Your first Sente run","✦ Dein erster Sente-Lauf"],
+"✦ Eerste Sente-loop":["✦ Première sortie Sente","✦ First Sente run","✦ Erster Sente-Lauf"],
+"✦ #% nieuw pad voor jou":["✦ #% de sentier nouveau pour toi","✦ #% new trail for you","✦ #% neuer Weg für dich"],
+"✦ #% nieuw voor jou":["✦ #% nouveau pour toi","✦ #% new for you","✦ #% neu für dich"],
+"✦ #% nieuw":["✦ #% nouveau","✦ #% new","✦ #% neu"],
+"#% nieuw pad":["#% de sentier nouveau","#% new trail","#% neuer Weg"],
+"#% nieuw pad voor mij.":["#% de sentier nouveau pour moi.","#% new trail for me.","#% neuer Weg für mich."],
+"Vanaf nu zie je na elke loop hoeveel pad nieuw was.":["Désormais, tu verras après chaque sortie quelle part du parcours était nouvelle.","From now on you'll see after every run how much trail was new.","Ab jetzt siehst du nach jedem Lauf, wie viel Weg neu war."],
+"# km over paden die je nog nooit liep":["# km sur des sentiers que tu n'avais jamais courus","# km on trails you had never run","# km auf Wegen, die du noch nie gelaufen bist"],
+"Bekend terrein. Zoek een nieuwe lus via Plannen.":["Terrain connu. Trouve une nouvelle boucle via Planifier.","Familiar ground. Find a new loop in Plan.","Bekanntes Terrain. Finde eine neue Runde unter Planen."],
+"Deel je loop ›":["Partage ta sortie ›","Share your run ›","Teile deinen Lauf ›"],
+"niveau":["niveau","level","Niveau"],
+"Rustige paden, tot ±# km":["Sentiers faciles, jusqu'à ±# km","Easy trails, up to ±# km","Ruhige Wege, bis ±# km"],
+"Bospaden en heuvels, # tot # km":["Chemins forestiers et collines, # à # km","Forest trails and hills, # to # km","Waldwege und Hügel, # bis # km"],
+"Veel hoogtemeters, technisch":["Beaucoup de dénivelé, technique","Lots of climbing, technical","Viele Höhenmeter, technisch"],
+"Bergen, ultra, ruig terrein":["Montagne, ultra, terrain sauvage","Mountains, ultra, rough terrain","Berge, Ultra, raues Gelände"],
+"Extreem":["Extrême","Extreme","Extrem"]});
 // ---------- Sente in vier talen (Jonah 2026-12-20: "app ook in alle talen") ----------
 // Nederlands is de brontaal in de code. Elke zichtbare tekst (tekst, placeholder, aria-label, title) wordt bij het tonen vertaald
 // via I18N: sleutel = de Nederlandse tekst met elk getal vervangen door #, waarde = [fr, en, de]. Getallen worden teruggezet.
@@ -705,7 +723,8 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .dopt[aria-pressed=true]{border-color:#E8743B}
 .dopt b{font:700 18px "Space Grotesk",sans-serif;display:block}
 .dopt small{display:block;color:var(--mute);font-size:12px}
-.dopt .nw{color:#3fb950;font-weight:700}
+.dopt .nw{color:var(--acc);font-weight:700}.pnw{color:var(--acc)}
+.rnew{display:flex;gap:12px;align-items:center;text-align:left;background:#1a2d22;border:1px solid rgba(232,116,59,.45);border-radius:16px;padding:10px;color:var(--fg,#F4EFE6);font:inherit;width:100%}.rnew img{width:64px;height:114px;border-radius:10px;object-fit:cover;flex:none;background:#0f1b15}.rnew span{display:flex;flex-direction:column;gap:4px;min-width:0}.rnew b{font:700 18px 'Space Grotesk',sans-serif;color:var(--acc)}.rnew small{color:var(--mute);font-size:13px}.rnew em{font-style:normal;font-weight:600;font-size:14px}
 #v-plan{position:fixed;inset:0;z-index:1100;background:#0f1b15}
 #pmap{position:absolute;inset:0}
 .ptools{position:absolute;right:10px;top:calc(64px + var(--st));z-index:600;display:grid;gap:8px}
@@ -1025,11 +1044,12 @@ body.lyopen #car,body.lyopen #plnbig,body.lyopen #fab,body.lyopen .ibar{display:
 <div class="sheet" id="rsheet"><form id="rform" class="rsum">
   <div class="row"><h2 style="margin:0">Opname klaar</h2><button type="button" class="pill" id="rclose">Sluiten</button></div>
   <div class="wsum" id="rsumstats"></div>
+  <button type="button" class="rnew" id="rnewb"><img id="rnewimg" alt=""><span><b id="rnewt"></b><small id="rnews"></small><em>Deel je loop ›</em></span></button>
   <div id="rphotos"></div>
   <label>Naam<input class="inp" id="rname" maxlength="80"></label>
+  <button type="button" class="btn p" id="rshare">Deel in je verhaal (Instagram, Facebook…)</button>
   <label class="tgl"><span>Vermeld Sente in de beschrijving op Strava</span><input type="checkbox" id="rtag" checked></label>
   <button type="button" class="btn p" id="rstrava">Upload naar Strava</button><button type="button" class="cws" id="rcws" hidden aria-label="Connect with Strava"><img src="strava/btn_strava_connect_with_orange.svg" alt="Connect with Strava"></button><a id="rvos" class="vos" target="_blank" rel="noopener" hidden style="margin:-4px auto 6px;text-align:center;display:block">View on Strava</a>
-  <button type="button" class="btn p" id="rshare">Deel in je verhaal (Instagram, Facebook…)</button>
   <button type="button" class="btn s" id="rpub">🌍 Deel als publieke trailroute</button>
   <button type="button" class="btn s" id="rgpx">Download GPX (voor Komoot of Garmin)</button>
   <button type="button" class="btn s" id="rdel" style="color:#e5484d">Verwijder opname</button>
@@ -1271,7 +1291,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="106";
+const APPV="107";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2446,7 +2466,12 @@ function recSheet(id){const x=recs.get(id);if(!x)return;$("rsheet").classList.ad
   $("rstrava").textContent=x.strava?"✓ Op Strava":"Upload naar Strava";$("rstrava").disabled=!!x.strava;
   {const lk=!!store.get("strava.linked",null)||!!x.strava;$("rstrava").hidden=!lk;$("rcws").hidden=lk;vosSet(x.strava)}
   $("rinfo").textContent=sbUser?"Bewaard op dit toestel en in je Sente-account.":"Bewaard op dit toestel. Log in bij Lopers om je runs ook in je account te bewaren.";
-  recPhotosUI(x);if(sbUser&&!x.cloud)recCloud(x)}
+  recPhotosUI(x);if(sbUser&&!x.cloud)recCloud(x);recNewUI(x)}
+// Na elke loop: hoeveel pad was nieuw voor jou + meteen een voorbeeld van je deelkaart (elke loop wordt zo reclame)
+async function recNewUI(x){const b=$("rnewb");if(!x.pts||x.pts.length<2){b.hidden=true;return}b.hidden=false;const D=shareRec(x);
+  $("rnewt").textContent=D.first?"✦ Je eerste Sente-loop":`✦ ${Math.round(D.nw*100)}% nieuw pad voor jou`;
+  $("rnews").textContent=D.first?"Vanaf nu zie je na elke loop hoeveel pad nieuw was.":D.nw>=.05?`${nf(D.nwKm,1)} km over paden die je nog nooit liep`:"Bekend terrein. Zoek een nieuwe lus via Plannen.";
+  try{await document.fonts.ready}catch{}const im=$("rnewimg");im.src=shDraw(D,"story").toDataURL("image/jpeg",.7);const bg=await shBg(D,"story");if(bg&&$("rsheet").dataset.id===x.id)im.src=shDraw(D,"story",bg).toDataURL("image/jpeg",.7)}
 async function recCloud(x){try{await sbInit();const {error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:x.dur,elev_gain_m:x.up,started_at:new Date(x.t0).toISOString(),track:x.pts.map(p=>[p[0],p[1],p[2]]),ran_on:new Date(x.t0).toISOString().slice(0,10)});if(!error){x.cloud=1;recs.put(x)}}catch{}}
 function gpxOf(x){const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sente" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>${e(x.name)}</name><time>${new Date(x.t0).toISOString()}</time></metadata><trk><name>${e(x.name)}</name><type>running</type><trkseg>\n`+
@@ -2462,6 +2487,7 @@ async function stravaUpload(id){const x=recs.get(id);if(!x)return;
   if(error||data?.error){$("rstrava").textContent="Upload naar Strava";$("rstrava").disabled=false;toast("Upload lukte niet: "+(data?.error||"probeer later opnieuw"));return}
   x.strava=data.activity_id||true;recs.put(x);$("rstrava").textContent="✓ Op Strava";vosSet(x.strava);toast("Staat op Strava")}
 // Strava Brand Guidelines: link terug naar de activiteit, met de vaste tekst "View on Strava"
+if(location.hostname==="localhost")window.__trk0=()=>(R.find(x=>x.trk.length>200)||R[0]).trk;
 if(location.hostname==="localhost")window.__stravaTest=(o={})=>{if("user" in o){sbUser=o.user;sbProf=o.prof;sbData=o.data}if("linked" in o)store.set("strava.linked",o.linked);if(o.rec){recs.put(o.rec);recSheet(o.rec.id)}if(o.prof2){profTab="act";profRender($("runv"))}return R.length};
 function vosSet(id){const a=$("rvos");if(!a)return;const ok=id&&id!==true;a.hidden=!ok;if(ok)a.href="https://www.strava.com/activities/"+id}
 async function stravaGo(opt={}){if(!STRAVA_CLIENT_ID)return;if(!sbUser){toast("Log eerst in om met Strava te koppelen");location.hash="lopers";return}
@@ -2498,6 +2524,7 @@ $("rtag").onchange=()=>store.set("sente.stravatag",$("rtag").checked);
 $("rstrava").onclick=()=>stravaUpload($("rsheet").dataset.id);$("rcws").onclick=()=>stravaUpload($("rsheet").dataset.id);
 $("rpub").onclick=()=>{const x=recs.get($("rsheet").dataset.id);if(!x||!x.pts||x.pts.length<10){toast("Deze opname heeft te weinig gps-punten");return}pubSheet(x.pts,x.name,"sente")};
 if(location.hostname==="localhost")window.__shr=(i,rec)=>rec?openShareD(shareRec({name:"Ochtendloop",t0:Date.now(),dist:8400,dur:3000,up:210,pts:R[i].trk})):openShare(R[i]);
+$("rnewb").onclick=()=>$("rshare").click();
 $("rshare").onclick=()=>{const x=recs.get($("rsheet").dataset.id);if(x&&x.pts&&x.pts.length>1)openShareD(shareRec(x));else toast("Deze opname heeft nog geen spoor")};
 $("rgpx").onclick=()=>{const x=recs.get($("rsheet").dataset.id);if(!x)return;const b=new Blob([gpxOf(x)],{type:"application/gpx+xml"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(x.name||"sente").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+".gpx";document.body.appendChild(a);a.click();a.remove();toast("GPX gedownload. Importeer hem in Komoot via komoot.com > Plannen > GPX importeren.")};
 $("rdel").onclick=()=>{const id=$("rsheet").dataset.id;recs.del(id);$("rsheet").classList.remove("on");if(rec)recEnd(false);toast("Opname verwijderd")};
@@ -2681,8 +2708,14 @@ let pqT;$("pq").oninput=()=>{clearTimeout(pqT);const q=$("pq").value.trim();if(q
 
 // ---------- ontdekmodus: lussen langs paden die je nog niet liep ----------
 const KC=.00025;let known=null,knownLayer=null;
+function kAdd(K,t){for(let i=0;i<t.length;i++){const a=t[i],b=t[i+1]||a,n=Math.max(1,Math.ceil(hav(a,b)/.02));for(let k=0;k<n;k++){const la=a[0]+(b[0]-a[0])*k/n,lo=a[1]+(b[1]-a[1])*k/n;K.add(Math.round(la/KC)+"_"+Math.round(lo/KC/1.5))}}}
+const kHit=(K,la,lo)=>{const a=Math.round(la/KC),b=Math.round(lo/KC/1.5);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(K.has((a+i)+"_"+(b+j)))return true;return false};
+// Ontdekmodus als haak: hoeveel van deze loop was nieuw voor jou (t.o.v. je eigen eerdere opnames)
+function runNew(pts,id,t0){const K=new Set();recs.all().forEach(y=>{if(y.id!==id&&(y.t0||0)<t0&&y.pts&&y.pts.length>1)kAdd(K,y.pts)});
+  let n=0,tot=0;const m=[true];for(let i=1;i<pts.length;i++){const d=hav(pts[i-1],pts[i]);tot+=d;const nw=!kHit(K,pts[i][0],pts[i][1]);m.push(nw);if(nw)n+=d}
+  return{p:tot?n/tot:1,km:n,m,first:!K.size}}
 function knownSet(){if(known)return known;known=new Set();
-  const add=t=>{for(let i=0;i<t.length;i++){const a=t[i],b=t[i+1]||a,n=Math.max(1,Math.ceil(hav(a,b)/.02));for(let k=0;k<n;k++){const la=a[0]+(b[0]-a[0])*k/n,lo=a[1]+(b[1]-a[1])*k/n;known.add(Math.round(la/KC)+"_"+Math.round(lo/KC/1.5))}}};
+  const add=t=>kAdd(known,t);
   R.forEach(r=>add(r.trk));recs.all().forEach(x=>add(x.pts));return known}
 const isKnown=(la,lo)=>{const K=knownSet(),a=Math.round(la/KC),b=Math.round(lo/KC/1.5);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(K.has((a+i)+"_"+(b+j)))return true;return false};
 function newShare(t){let n=0,tot=0;for(let i=1;i<t.length;i++){const d=hav(t[i-1],t[i]);tot+=d;if(!isKnown(t[i][0],t[i][1]))n+=d}return tot?n/tot:0}
@@ -2753,9 +2786,9 @@ async function genLoops(){
   if(!res.length){if(!disc.retried){disc.retried=1;$("dopts").innerHTML=`<div class="dload">Even opnieuw proberen…</div>`;setTimeout(()=>{if(plan.mode==="disc")genLoops()},3000);return}disc.retried=0;$("dopts").innerHTML=`<div class="dload derr">Lussen zoeken lukt nu niet (geen verbinding met de routeserver).<span><button class="pill" id="pretry">↻ Opnieuw</button><button class="pill" id="pdraw2">Zelf tekenen</button></span></div>`;$("pretry").onclick=()=>genLoops();$("pdraw2").onclick=()=>$("pm-draw").click();return}disc.retried=0;
   const hmT={vlak:8,mix:25,klim:45}[store.get("plan.hm","mix")];res.forEach(x=>{const ds=deSpur(x.pts);if(ds.cut>0){x.pts=ds.pts;x.spur=ds.cut;x.mv=ds.start}});res.forEach(x=>{let d=0,up=0,ref=x.pts[0][2];for(let i=1;i<x.pts.length;i++){d+=hav(x.pts[i-1],x.pts[i]);const z=x.pts[i][2];if(z!=null&&ref!=null){if(z-ref>4){up+=z-ref;ref=z}else if(ref-z>4)ref=z}}x.d=d;x.up=Math.round(up);x.nw=newShare(x.pts);x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*.6+x.nw*.3-x.rt*.9-Math.abs(d-D)/D*.6-Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*.25});
   const near=(t)=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort((a,b)=>b.score-a.score);disc.opts=near(.1);if(disc.opts.length<3)disc.opts=[...disc.opts,...near(.2).filter(x=>!disc.opts.includes(x))];disc.opts=disc.opts.slice(0,3);if(!disc.opts.length)disc.opts=res.sort((a,b)=>Math.abs(a.d-D)-Math.abs(b.d-D)).slice(0,3);
-  $("dopts").innerHTML=disc.opts.map((x,i)=>`<button class="dopt" data-o="${i}" aria-pressed="${!i}"><b>${nf(x.d)} km · ${x.up} hm</b><small><span class="nw">${Math.round(x.unp*100)}% onverhard</span></small><small>${Math.round(x.nw*100)}% nieuw voor jou</small></button>`).join("")+`<button class="dopt dmore" id="pgen2" aria-label="Andere varianten"><b>↻</b><small>Andere varianten</small></button>`;$("pgen2").onclick=()=>$("pgen").click();
+  $("dopts").innerHTML=disc.opts.map((x,i)=>`<button class="dopt" data-o="${i}" aria-pressed="${!i}"><b>${nf(x.d)} km · ${x.up} hm</b><small><span class="nw">✦ ${Math.round(x.nw*100)}% nieuw voor jou</span></small><small>${Math.round(x.unp*100)}% onverhard</small></button>`).join("")+`<button class="dopt dmore" id="pgen2" aria-label="Andere varianten"><b>↻</b><small>Andere varianten</small></button>`;$("pgen2").onclick=()=>$("pgen").click();
   $("dopts").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));pickOpt(0)}
-function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{const t=Math.round(x.d*7.5+x.up/8);$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span>${nf(x.d)} km · ${x.up} hm · ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} · ${Math.round(x.unp*100)}% onverhard`}if(pickOpt._n++)pmin(true);$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
+function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{const t=Math.round(x.d*7.5+x.up/8);$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span>${nf(x.d)} km · ${x.up} hm · ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} · <b class="pnw">✦ ${Math.round(x.nw*100)}% nieuw</b>`}if(pickOpt._n++)pmin(true);$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
   plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];plan.legs=[{pts:x.pts,surf:x.surf}];planDraw();
   $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`;if(x.mv){if(disc.startMk)disc.startMk.setLatLng([x.pts[0][0],x.pts[0][1]]);if(i===0)toast(`Start ${x.mv} m verlegd naar het kruispunt, zo loop je geen stuk heen en terug`)}if(i===0&&x.unp<.5)toast("Rond deze start liggen weinig onverharde paden. Kies een start dichter bij bos of veld voor meer trail.");if(pmap.getContainer().offsetWidth)pmap.fitBounds(L.latLngBounds(x.pts.map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,document.querySelector("#v-plan .nbot").offsetHeight+20]})}
 function pmode(m){const dsc=m==="disc";
@@ -3364,36 +3397,68 @@ function WMT(g){const t=new Path2D(WMTP);g.save();g.beginPath();g.rect(-10,-121,
 let SH={d:null,f:"story",blob:null};
 function shareData(r){return{n:r.n,w:r.w,d:r.d,e:r.e,lv:LV[r.l],trk:r.trk,url:APPURL+"#route-"+r.id,run:false}}
 function shareRec(x){let t=x.pts.map(p=>[p[0],p[1],p[2]]);const cut=a=>{let s=0,i=1;for(;i<a.length&&s<.5;i++)s+=hav(a[i-1],a[i]);return a.slice(i)};if(t.length>20){const c=cut(cut(t).reverse()).reverse();if(c.length>5)t=c}
-  const r=x.route&&R.find(y=>y.id===x.route);return{n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString("nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:x.up,time:fmtT(x.dur),trk:t,url:r?APPURL+"#route-"+r.id:APPURL,run:true}}
-function shDraw(D,f){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov",cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
-  if(!ov){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#1F3A2E");gr.addColorStop(1,"#0f1b15");g.fillStyle=gr;g.fillRect(0,0,W,H);
+  const r=x.route&&R.find(y=>y.id===x.route);const N=runNew(t,x.id,x.t0);return{n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString(window.LANG||"nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:x.up,time:fmtT(x.dur),trk:t,url:r?APPURL+"#route-"+r.id:APPURL,run:true,nw:N.p,nwKm:N.km,mask:N.m,first:N.first}}
+function shProj(D,f){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov";const T=D.trk.filter(p=>p&&p.length>1);const c=Math.cos(T[0][0]*Math.PI/180),xs=T.map(p=>p[1]*c),ys=T.map(p=>p[0]),mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
+  const box=f==="sq"?[120,170,W-240,560]:ov?[120,260,W-240,900]:[110,300,W-220,880],[bx,by,bw,bh]=box,s=Math.min(bw/(Mx-mx||1e-6),bh/(My-my||1e-6)),ox=bx+(bw-(Mx-mx)*s)/2,oy=by+(bh-(My-my)*s)/2;
+  return{W,H,T,c,xs,ys,mx,My,s,ox,oy}}
+// Echte reliëfkaart onder de deelkaart: hoogtedata (zelfde bron als de 3D-kaart) als schaduwreliëf + hoogtelijnen in Sente-kleuren
+const BGC={};
+async function shBg(D,f){if(f==="ov"||!D||!D.trk||D.trk.length<2)return null;const key=f+"|"+D.n+"|"+D.trk.length+"|"+D.d;if(key in BGC)return BGC[key];
+  const P=shProj(D,f),q=2,w=P.W/q|0,h=P.H/q|0,lon=X=>(P.mx+(X-P.ox)/P.s)/P.c,lat=Y=>P.My-(Y-P.oy)/P.s;
+  const tx=(lo,z)=>(lo+180)/360*2**z,ty=(la,z)=>{la=Math.max(-84,Math.min(84,la));const r=la*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z};
+  const lo0=lon(0),lo1=lon(P.W),la0=lat(P.H),la1=lat(0);let z=Math.round(Math.log2(360/(256*((lo1-lo0)/w)))),x0,x1,y0,y1;z=Math.max(2,Math.min(13,z));
+  for(;;){x0=Math.floor(tx(lo0,z));x1=Math.floor(tx(lo1,z));y0=Math.floor(ty(la1,z));y1=Math.floor(ty(la0,z));if((x1-x0+1)*(y1-y0+1)<=20||z<=2)break;z--}
+  const tiles={},ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000),N=2**z;
+  try{const jobs=[];for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)jobs.push(fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${(x%N+N)%N}/${y}.png`,{signal:ac.signal}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(bm,0,0);tiles[x+"_"+y]=g.getImageData(0,0,256,256).data}));
+    await Promise.all(jobs)}catch{clearTimeout(to);return BGC[key]=null}clearTimeout(to);
+  const E=new Float32Array(w*h);let lo=1e9,hi=-1e9;
+  for(let j=0;j<h;j++){const fy=ty(lat((j+.5)*q),z),iy=Math.floor(fy),py=Math.min(255,(fy-iy)*256|0);for(let i=0;i<w;i++){const fx=tx(lon((i+.5)*q),z),ix=Math.floor(fx),d=tiles[ix+"_"+iy];let e=0;if(d){const o=(py*256+Math.min(255,(fx-ix)*256|0))*4;e=d[o]*256+d[o+1]+d[o+2]/256-32768}E[j*w+i]=e;if(e<lo)lo=e;if(e>hi)hi=e}}
+  const mpp=q*111320/P.s,rg=Math.max(1,hi-lo),iv=[5,10,20,25,50,100,200,250,500].find(v=>rg/v<=14)||1000,ex=Math.max(1,Math.min(4,60/(rg/(w*mpp)*1000+1)));
+  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),im=g.createImageData(w,h),o=im.data,az=315*Math.PI/180,al=40*Math.PI/180;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i,l=E[j*w+Math.max(0,i-1)],r=E[j*w+Math.min(w-1,i+1)],u=E[Math.max(0,j-1)*w+i],dn=E[Math.min(h-1,j+1)*w+i];
+    const dx=(r-l)/(2*mpp)*ex,dy=(dn-u)/(2*mpp)*ex,sl=Math.atan(Math.hypot(dx,dy)),asp=Math.atan2(dy,-dx);
+    let hs=Math.sin(al)*Math.cos(sl)+Math.cos(al)*Math.sin(sl)*Math.cos(az-Math.PI/2-asp);hs=Math.max(0,Math.min(1,hs));const t=(E[k]-lo)/rg;
+    const ln=Math.floor(E[k]/iv)!==Math.floor(r/iv)||Math.floor(E[k]/iv)!==Math.floor(dn/iv),v=.25+hs*.75;
+    o[k*4]=10+v*30+t*8+(ln?13:0);o[k*4+1]=20+v*48+t*10+(ln?14:0);o[k*4+2]=15+v*34+t*6+(ln?11:0);o[k*4+3]=255}
+  g.putImageData(im,0,0);const big=document.createElement("canvas");big.width=P.W;big.height=P.H;const G=big.getContext("2d");G.imageSmoothingEnabled=true;G.imageSmoothingQuality="high";G.drawImage(c,0,0,P.W,P.H);
+  return BGC[key]=big}
+function shDraw(D,f,bg){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov",cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d"),tt=x=>window.tr?tr(x):x;
+  if(!ov&&bg){g.drawImage(bg,0,0);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"rgba(15,27,21,.75)");gr.addColorStop(f==="sq"?.16:.12,"rgba(15,27,21,0)");gr.addColorStop(f==="sq"?.6:.56,"rgba(15,27,21,.05)");gr.addColorStop(f==="sq"?.74:.68,"rgba(15,27,21,.9)");gr.addColorStop(1,"rgba(15,27,21,.97)");g.fillStyle=gr;g.fillRect(0,0,W,H)}
+  else if(!ov){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#1F3A2E");gr.addColorStop(1,"#0f1b15");g.fillStyle=gr;g.fillRect(0,0,W,H);
     g.strokeStyle="rgba(244,239,230,.07)";g.lineWidth=2;for(let i=0;i<(H/100|0);i++){const y0=120+i*100;g.beginPath();g.moveTo(0,y0);g.bezierCurveTo(W*.3,y0-60+(i%2?70:-50),W*.7,y0+40-(i%2?60:-40),W,y0-10);g.stroke()}}
   const sh=ov?()=>{g.shadowColor="rgba(0,0,0,.55)";g.shadowBlur=14}:()=>{};const ns=()=>{g.shadowBlur=0;g.shadowColor="transparent"};
-  const T=D.trk.filter(p=>p&&p.length>1);const c=Math.cos(T[0][0]*Math.PI/180),xs=T.map(p=>p[1]*c),ys=T.map(p=>p[0]),mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
-  const box=f==="sq"?[120,170,W-240,560]:ov?[120,260,W-240,900]:[110,300,W-220,880],[bx,by,bw,bh]=box,s=Math.min(bw/(Mx-mx||1e-6),bh/(My-my||1e-6)),ox=bx+(bw-(Mx-mx)*s)/2,oy=by+(bh-(My-my)*s)/2;
+  const{T,xs,ys,mx,My,s,ox,oy}=shProj(D,f);
   const P=(i)=>[ox+(xs[i]-mx)*s,oy+(My-ys[i])*s];
-  g.lineJoin=g.lineCap="round";for(const[col,lw]of ov?[["rgba(0,0,0,.35)",30],["#fff",20],["#E8743B",12]]:[["rgba(0,0,0,.5)",34],["#E8743B",16]]){g.strokeStyle=col;g.lineWidth=f==="sq"?lw*.8:lw;g.beginPath();xs.forEach((_,i)=>{const[X,Y]=P(i);i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke()}
+  // nieuw pad = oranje, al eerder gelopen = crème (alleen bij een opname)
+  const M=D.mask&&D.mask.length===D.trk.length&&T.length===D.trk.length?D.mask:null,K=f==="sq"?.8:1;
+  g.lineJoin=g.lineCap="round";for(const[col,lw]of ov?[["rgba(0,0,0,.35)",30],["#fff",20],["#E8743B",12]]:[["rgba(0,0,0,.5)",34],["#E8743B",16]]){g.strokeStyle=col;g.lineWidth=lw*K;g.beginPath();xs.forEach((_,i)=>{const[X,Y]=P(i);i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke()}
+  if(M&&!D.first&&M.some(v=>!v)){g.strokeStyle=ov?"#fff":"#F4EFE6";g.lineWidth=(ov?12:16)*K;g.beginPath();for(let i=1;i<xs.length;i++)if(!M[i]){const[a,b]=P(i-1),[X,Y]=P(i);g.moveTo(a,b);g.lineTo(X,Y)}g.stroke()}
+  const pill=(x,y,hgt,fs,right)=>{if(D.nw==null)return;const t=D.first?tt("✦ Eerste Sente-loop"):"✦ "+tt(`${Math.round(D.nw*100)}% nieuw pad`);g.font=`700 ${fs}px 'Space Grotesk',sans-serif`;const tw=g.measureText(t).width,pw=tw+hgt*.9,X=right?x-pw:x;
+    g.fillStyle="#E8743B";g.beginPath();g.roundRect(X,y,pw,hgt,hgt/2);g.fill();g.fillStyle="#fff";g.fillText(t,X+hgt*.45,y+hgt*.68)};
   {const[X,Y]=P(0);g.fillStyle="#fff";g.beginPath();g.arc(X,Y,f==="sq"?16:22,0,7);g.fill()}
   // logo + woordmerk
   const lg=(x,y,k)=>{g.save();g.translate(x,y);g.scale(k,k);if(!ov){g.fillStyle="#1F3A2E";g.beginPath();g.roundRect(0,0,1024,1024,228);g.fill()}g.strokeStyle="#F4EFE6";g.lineWidth=112;g.lineCap="round";g.stroke(new Path2D("M690 240 C520 190 320 250 350 400 C380 550 670 490 670 640 C670 790 450 830 320 770"));g.fillStyle="#E8743B";g.beginPath();g.arc(700,240,62,0,7);g.fill();g.restore()};
-  const stats=[[nf(D.d),"km"],[String(D.e),"hm"],D.time?[D.time,"tijd"]:[D.lv||"","niveau"]];
+  const stats=[[nf(D.d),"km"],[String(D.e),"hm"],D.time?[D.time,tt("tijd")]:[D.lv||"",tt("niveau")]];
   if(f==="sq"){lg(70,60,.075);g.save();g.translate(165,122);g.scale(.31,.31);g.fillStyle="#F4EFE6";g.fill(new Path2D(WMP));WMT(g);g.restore();
     g.fillStyle="#fff";g.font="700 58px 'Space Grotesk',sans-serif";let n=D.n;while(g.measureText(n).width>W-140&&n.length>4)n=n.slice(0,-2)+"…";n=n.replace(/……$/,"…");g.fillText(n,70,830);
     stats.forEach(([v,l],i)=>{const x=70+i*330;g.fillStyle="#E8743B";g.font="700 64px 'Space Grotesk',sans-serif";g.fillText(v,x,930);g.fillStyle="#b9b3a6";g.font="500 30px Inter,sans-serif";g.fillText(l,x,972)});
-    g.fillStyle="#b9b3a6";g.font="600 28px Inter,sans-serif";g.fillText(D.run?"Gelopen met Sente":"Gevonden op Sente",70,1040);return cv}
+    g.fillStyle="#b9b3a6";g.font="600 28px Inter,sans-serif";g.fillText(tt(D.run?"Gelopen met Sente":"Gevonden op Sente"),70,1040);pill(W-70,996,62,34,true);return cv}
   sh();lg(90,110,.11);g.save();g.translate(230,190);g.scale(.42,.42);g.fillStyle="#F4EFE6";g.fill(new Path2D(WMP));WMT(g);g.restore();
-  g.fillStyle=ov?"#fff":"#b9b3a6";g.font="500 36px Inter,sans-serif";g.fillText(D.w||"",90,1290);
-  g.fillStyle="#fff";g.font="700 92px 'Space Grotesk',sans-serif";const words=String(D.n).split(" ");let line="",yy=1400;const lines=[];for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>W-180&&line){lines.push(line);line=w}else line=t}lines.push(line);
+  if(D.nw!=null){ns();pill(90,1196,72,40);sh()}
+  g.fillStyle=ov?"#fff":"#b9b3a6";g.font="500 36px Inter,sans-serif";g.fillText(D.w||"",90,D.nw!=null?1320:1290);
+  g.fillStyle="#fff";g.font="700 92px 'Space Grotesk',sans-serif";const words=String(D.n).split(" ");let line="",yy=D.nw!=null?1424:1400;const lines=[];for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>W-180&&line){lines.push(line);line=w}else line=t}lines.push(line);
   lines.slice(0,2).forEach((l,i)=>g.fillText(l,90,yy+i*100));yy+=Math.min(lines.length,2)*100+30;
   stats.forEach(([v,l],i)=>{const x=90+i*320;g.fillStyle=ov?"#fff":"#E8743B";g.font="700 76px 'Space Grotesk',sans-serif";g.fillText(v,x,yy+70);g.fillStyle=ov?"#fff":"#b9b3a6";g.font="500 34px Inter,sans-serif";g.fillText(l,x,yy+118)});
-  g.fillStyle=ov?"#fff":"#b9b3a6";g.font="600 34px Inter,sans-serif";g.fillText(D.run?"Gelopen met Sente":"Gevonden op Sente",90,yy+200);ns();
-  if(!ov){const p=T.map(t=>t[2]).filter(v=>v!=null);if(p.length>2){const lo=Math.min(...p),hi=Math.max(...p);g.fillStyle="rgba(232,116,59,.35)";g.beginPath();g.moveTo(0,H);p.forEach((v,i)=>g.lineTo(i/(p.length-1)*W,H-30-(v-lo)/((hi-lo)||1)*140));g.lineTo(W,H);g.fill()}}
+  g.fillStyle=ov?"#fff":"#b9b3a6";g.font="600 34px Inter,sans-serif";g.fillText(tt(D.run?"Gelopen met Sente":"Gevonden op Sente"),90,yy+200);ns();
+  if(!ov&&!bg){const p=T.map(t=>t[2]).filter(v=>v!=null);if(p.length>2){const lo=Math.min(...p),hi=Math.max(...p);g.fillStyle="rgba(232,116,59,.35)";g.beginPath();g.moveTo(0,H);p.forEach((v,i)=>g.lineTo(i/(p.length-1)*W,H-30-(v-lo)/((hi-lo)||1)*140));g.lineTo(W,H);g.fill()}}
   return cv}
-async function shRender(){try{await document.fonts.ready}catch{}const cv=shDraw(SH.d,SH.f);$("shprev").classList.toggle("ov",SH.f==="ov");$("shprev").classList.toggle("sq",SH.f==="sq");
+async function shRender(){try{await document.fonts.ready}catch{}const D=SH.d,f=SH.f;let cv=shDraw(D,f);$("shimg").src=cv.toDataURL("image/png");
+  const bg=await shBg(D,f);if(SH.d!==D||SH.f!==f)return;if(bg)cv=shDraw(D,f,bg);$("shprev").classList.toggle("ov",SH.f==="ov");$("shprev").classList.toggle("sq",SH.f==="sq");
   $("shimg").src=cv.toDataURL("image/png");SH.blob=await new Promise(ok=>cv.toBlob(ok,"image/png"));
   document.querySelectorAll("#sharesheet [data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===SH.f))}
+const tr2=x=>window.tr?tr(x):x;
 async function openShareD(D){SH.d=D;SH.f=store.get("share.f","story");
-  $("shtxt").value=D.run?`${D.n}: ${nf(D.d)} km en ${D.e} hm${D.time?" in "+D.time:""}. Gelopen met Sente 🌲 #trailrunning #sente`:`${D.n}: ${nf(D.d)} km en ${D.e} hoogtemeters bij ${D.w}. Gevonden op Sente 🌲 #trailrunning #sente ${D.url}`;
+  $("shtxt").value=D.run?`${D.n}: ${nf(D.d)} km · ${D.e} hm${D.time?" · "+D.time:""}.`+(D.nw!=null&&!D.first&&D.nw>=.05?" "+tr2(`${Math.round(D.nw*100)}% nieuw pad voor mij.`):"")+" "+tr2("Gelopen met Sente")+" 🌲 #trailrunning #sente":`${D.n}: ${nf(D.d)} km en ${D.e} hoogtemeters bij ${D.w}. Gevonden op Sente 🌲 #trailrunning #sente ${D.url}`;
   $("sharesheet").classList.add("on");await shRender()}
 function openShare(r){return openShareD(shareData(r))}
 document.querySelectorAll("#sharesheet [data-f]").forEach(b=>b.onclick=()=>{SH.f=b.dataset.f;store.set("share.f",SH.f);shRender()});
