@@ -398,6 +398,7 @@ Object.assign(window.I18N,{
 "Sta locatie toe in de instellingen van je telefoon (altijd of tijdens gebruik).":["Autorise la localisation dans les réglages de ton téléphone (toujours ou pendant l'utilisation).","Allow location in your phone's settings (always or while using the app).","Erlaube den Standort in den Einstellungen deines Handys (immer oder während der Nutzung)."],
 "Inloggen lukte niet. Probeer opnieuw.":["La connexion a échoué. Réessaie.","Login failed. Try again.","Anmelden hat nicht geklappt. Versuche es erneut."],
 "Account maken":["Créer un compte","Create account","Konto erstellen"]});
+Object.assign(window.I18N,{"Rustig doorlopen naar de finish":["Continue tranquillement jusqu'à l'arrivée","Easy running to the finish","Locker weiter bis ins Ziel"],"Keer om": ["Faites demi-tour", "Turn around", "Umdrehen"], "Houd rechts": ["Restez à droite", "Keep right", "Rechts halten"], "Houd links": ["Restez à gauche", "Keep left", "Links halten"], "Rechtsaf": ["À droite", "Turn right", "Rechts abbiegen"], "Linksaf": ["À gauche", "Turn left", "Links abbiegen"], "Scherp rechts": ["Virage serré à droite", "Sharp right", "Scharf rechts"], "Scherp links": ["Virage serré à gauche", "Sharp left", "Scharf links"], "Over # meter keer om": ["Dans # mètres, faites demi-tour", "In # metres, turn around", "In # Metern umdrehen"], "Nu keer om": ["Maintenant, faites demi-tour", "Now turn around", "Jetzt umdrehen"], "Over # meter houd rechts": ["Dans # mètres, restez à droite", "In # metres, keep right", "In # Metern rechts halten"], "Nu houd rechts": ["Maintenant, restez à droite", "Now keep right", "Jetzt rechts halten"], "Over # meter houd links": ["Dans # mètres, restez à gauche", "In # metres, keep left", "In # Metern links halten"], "Nu houd links": ["Maintenant, restez à gauche", "Now keep left", "Jetzt links halten"], "Over # meter rechtsaf": ["Dans # mètres, tournez à droite", "In # metres, turn right", "In # Metern rechts abbiegen"], "Nu rechtsaf": ["Maintenant, tournez à droite", "Now turn right", "Jetzt rechts abbiegen"], "Over # meter linksaf": ["Dans # mètres, tournez à gauche", "In # metres, turn left", "In # Metern links abbiegen"], "Nu linksaf": ["Maintenant, tournez à gauche", "Now turn left", "Jetzt links abbiegen"], "Over # meter scherp rechts": ["Dans # mètres, virage serré à droite", "In # metres, sharp right", "In # Metern scharf rechts"], "Nu scherp rechts": ["Maintenant, virage serré à droite", "Now sharp right", "Jetzt scharf rechts"], "Over # meter scherp links": ["Dans # mètres, virage serré à gauche", "In # metres, sharp left", "In # Metern scharf links"], "Nu scherp links": ["Maintenant, virage serré à gauche", "Now sharp left", "Jetzt scharf links"], "Nu": ["Maintenant", "Now", "Jetzt"], "over # m": ["dans # m", "in # m", "in # m"], "over # m · klimmen tot km #": ["dans # m · montée jusqu'au km #", "in # m · climb until km #", "in # m · Anstieg bis km #"], "Nu · klimmen tot km #": ["Maintenant · montée jusqu'au km #", "Now · climb until km #", "Jetzt · Anstieg bis km #"], "Het oranje spoor ligt # m van je": ["Le tracé orange est à # m de toi", "The orange track is # m away", "Die orange Spur ist # m entfernt"], "Je wijkt af van de route": ["Tu t'écartes du parcours", "You're off the route", "Du weichst von der Route ab"], "Je bent terug op de route": ["Tu es de retour sur le parcours", "You're back on the route", "Du bist zurück auf der Route"], "Kilometer #. Nog # kilometer.": ["Kilomètre #. Encore # kilomètres.", "Kilometre #. # kilometres to go.", "Kilometer #. Noch # Kilometer."], "Navigatie gestart. Volg het oranje spoor.": ["Navigation lancée. Suis le tracé orange.", "Navigation started. Follow the orange track.", "Navigation gestartet. Folge der orangen Spur."], "Je bent er. Proficiat!": ["Tu es arrivé. Bravo !", "You made it. Well done!", "Du bist angekommen. Glückwunsch!"], "Gesproken aanwijzingen staan aan": ["Instructions vocales activées", "Voice guidance is on", "Sprachansagen sind an"], "🔊 Stem": ["🔊 Voix", "🔊 Voice", "🔊 Stimme"], "Gesproken aanwijzingen": ["Instructions vocales", "Voice guidance", "Sprachansagen"]});
 // ---------- Sente in vier talen (Jonah 2026-12-20: "app ook in alle talen") ----------
 // Nederlands is de brontaal in de code. Elke zichtbare tekst (tekst, placeholder, aria-label, title) wordt bij het tonen vertaald
 // via I18N: sleutel = de Nederlandse tekst met elk getal vervangen door #, waarde = [fr, en, de]. Getallen worden teruggezet.
@@ -846,7 +847,7 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .tgl input{width:22px;height:22px;accent-color:#E8743B}
 .recfab{position:absolute;right:12px;bottom:calc(130px + var(--sb));z-index:500;background:#e5484d;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px #000a}
 .recfab i{width:12px;height:12px;border-radius:50%;background:#fff}
-.nact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#nvoice[aria-pressed=false]{opacity:.6}.nban svg{transition:transform .3s}
 .nact .btn{min-height:46px;font-size:14px}
 .nact .btn.on{background:var(--good);color:#04140b;border-color:var(--good)}
 .nrec{position:absolute;right:12px;bottom:calc(250px + var(--sb));z-index:600;height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--cream);color:#0f1b15;font-weight:700;box-shadow:0 6px 20px #000a}
@@ -1056,14 +1057,14 @@ body.lyopen #car,body.lyopen #plnbig,body.lyopen #fab,body.lyopen .ibar{display:
 <!-- NAVIGATIE -->
 <section class="view" id="v-nav" aria-label="Navigatie">
   <div id="nmap"></div>
-  <div class="nban" id="nban"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 20l7-4 7 4Z"/></svg><div><b id="nbt">Gps zoeken…</b><span id="nbs">Ga naar buiten voor een beter signaal</span></div></div>
+  <div class="nban" id="nban"><svg id="nbi" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 20l7-4 7 4Z"/></svg><div><b id="nbt">Gps zoeken…</b><span id="nbs">Ga naar buiten voor een beter signaal</span></div></div>
   <div class="nalert" id="nalert" hidden></div>
   <button class="nrec" id="nrec" hidden>Centreer</button>
   <div class="nbot">
     <div class="nbar"><i id="nprog"></i></div>
     <div class="nstats"><div><b id="ndone">0,0</b><small>km gelopen</small></div><div><b id="nleft">0,0</b><small>km te gaan</small></div><div><b id="nup">0</b><small>hm te klimmen</small></div></div>
     <div class="nstats"><div><b id="ntime">0:00</b><small>tijd</small></div><div><b id="npace">–</b><small>min/km</small></div><div><b id="nacc">–</b><small id="naccl">km tot water</small></div></div>
-    <div class="nact"><button class="btn s" id="ndemo">Demo</button><button class="btn s" id="nstop">Stop</button></div>
+    <div class="nact"><button class="btn s" id="nvoice" aria-pressed="true" aria-label="Gesproken aanwijzingen">🔊 Stem</button><button class="btn s" id="ndemo">Demo</button><button class="btn s" id="nstop">Stop</button></div>
   </div>
 </section>
 
@@ -1355,7 +1356,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="111";
+const APPV="112";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1648,7 +1649,7 @@ function clusterGo(g){clFocus=g.length<=TRK_N?new Set(g.map(r=>r.id)):null;selId
 // Jonah: staan er meerdere routes op het scherm, dan krijgt elke route een eigen, goed te onderscheiden kleur (ook op haar kaartje).
 const TPAL=["#E8743B","#36c9b4","#b48cff","#5fb0ff","#ff6f91","#9be15d","#f0a35e"];let TRC={};
 function trkColors(T){TRC={};const ids=[...T].sort();if(ids.length<2)return TRC;ids.forEach((id,i)=>TRC[id]=TPAL[i%TPAL.length]);return TRC}
-const rcol=r=>TCOL[r.id]||(r.sug?"#36c9b4":"#E8743B");
+const rcol=r=>TRC[r.id]||(r.sug?"#36c9b4":"#E8743B");
 function mlFC(){const T=trackIds();trkColors(T);trkKey=[...T].sort().join();return{type:"FeatureCollection",features:filtered().filter(r=>T.has(r.id)).map(r=>({type:"Feature",properties:{id:r.id,sug:r.sug?1:0,col:rcol(r)},geometry:{type:"LineString",coordinates:r.trk.map(p=>[p[1],p[0]])}}))}}
 function mlStarts(){return{type:"FeatureCollection",features:filtered().map(r=>({type:"Feature",properties:{id:r.id,sug:r.sug?1:0},geometry:{type:"Point",coordinates:[r.trk[0][1],r.trk[0][0]]}}))}}
 function mlRoutesAdd(m){const lay={"line-cap":"round","line-join":"round"};if(m.getSource("routes"))return;
@@ -2967,7 +2968,7 @@ function racesHtml(){const R0=upRaces().slice(0,12);if(!R0.length)return"";
 // ---------- in de app blijven (harde regel): eigen vensters i.p.v. externe sites ----------
 window.__fly=(la,lo)=>{if(dmap){$("dmap").scrollIntoView({behavior:"smooth"});dmap.flyTo([la,lo],16)}if(innerWidth>=1000&&map)map.flyTo([la,lo],16)};
 if(location.hostname==="localhost")window.__chk=i=>{const r=R[i],pts=r.trk.map(p=>[p[0]+.0001,p[1]-.0001,p[2]]),m=runMatch(pts);checkAsk(m,"opname");return m&&m.r.id===r.id?"match "+m.f.toFixed(2):"GEEN match"};
-if(location.hostname==="localhost")window.__t78={view:(a,b,z)=>map.setView([a,b],z),poi:(c,n,ll)=>mapPoiSheet(c,n,ll),st:()=>location.hash+" "+(plan&&plan.mode)+" "+JSON.stringify(disc&&disc.start),trk:()=>({n:trackIds().size,z:map.getZoom(),drawn:Object.values(lines).filter(x=>map.hasLayer(x[1])).length}),big:()=>{const e=[...document.querySelectorAll("#map .clu")].map(x=>({r:x.getBoundingClientRect(),n:+x.textContent||0})).sort((a,b)=>b.n-a.n)[0];if(e){const el=document.elementFromPoint(e.r.left+e.r.width/2,e.r.top+e.r.height/2);el&&el.click();return e.n}return 0},sel:id=>select(id,true),R:()=>R.length,places:()=>[...SUGIDX.map(x=>x.ll||[(x.b[1]+x.b[3])/2,(x.b[0]+x.b[2])/2]),...R.filter((_,i)=>i%15==0).map(r=>r.trk[0])].map(p=>[p[0],p[1]]),fill:id=>{const r=R.find(x=>x.id===id),b=L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),sz=({x:$("map").clientWidth,y:$("map").clientHeight}),a1=map.latLngToLayerPoint(b.getSouthWest()),a2=map.latLngToLayerPoint(b.getNorthEast());return{fr:Math.max(Math.abs(a2.x-a1.x)/sz.x,Math.abs(a2.y-a1.y)/(sz.y-380)),inv:map.getBounds().contains(b)}},sid:()=>selId,col:()=>Object.keys(TRC).length,names:()=>[...new Set([...R.flatMap(r=>[r.n,r.w,tr(r.n),tr(r.w)]),...RACES.flatMap(x=>[x.n,x.w])])]};
+if(location.hostname==="localhost")window.__t78={view:(a,b,z)=>map.setView([a,b],z),poi:(c,n,ll)=>mapPoiSheet(c,n,ll),st:()=>location.hash+" "+(plan&&plan.mode)+" "+JSON.stringify(disc&&disc.start),trk:()=>({n:trackIds().size,z:map.getZoom(),drawn:Object.values(lines).filter(x=>map.hasLayer(x[1])).length}),big:()=>{const e=[...document.querySelectorAll("#map .clu")].map(x=>({r:x.getBoundingClientRect(),n:+x.textContent||0})).sort((a,b)=>b.n-a.n)[0];if(e){const el=document.elementFromPoint(e.r.left+e.r.width/2,e.r.top+e.r.height/2);el&&el.click();return e.n}return 0},sel:id=>select(id,true),R:()=>R.length,places:()=>[...SUGIDX.map(x=>x.ll||[(x.b[1]+x.b[3])/2,(x.b[0]+x.b[2])/2]),...R.filter((_,i)=>i%15==0).map(r=>r.trk[0])].map(p=>[p[0],p[1]]),fill:id=>{const r=R.find(x=>x.id===id),b=L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),sz=({x:$("map").clientWidth,y:$("map").clientHeight}),a1=map.latLngToLayerPoint(b.getSouthWest()),a2=map.latLngToLayerPoint(b.getNorthEast());return{fr:Math.max(Math.abs(a2.x-a1.x)/sz.x,Math.abs(a2.y-a1.y)/(sz.y-380)),inv:map.getBounds().contains(b)}},sid:()=>selId,col:()=>Object.keys(TRC).length,lc:()=>[...trackIds()].map(id=>rcol(R.find(x=>x.id===id)||{id})),names:()=>[...new Set([...R.flatMap(r=>[r.n,r.w,tr(r.n),tr(r.w)]),...RACES.flatMap(x=>[x.n,x.w])])]};
 if(location.hostname==="localhost")window.__t80={scan:()=>R.map(r=>{const d=deSpur(r.trk);return{n:r.n,src:r.comm?"comm":r.mine?"mine":"ingebouwd",d:r.d,cut:+d.cut.toFixed(2),st:d.start}}).filter(x=>x.cut>0),crop:async()=>{const c=document.createElement("canvas");c.width=1200;c.height=800;const g=c.getContext("2d");g.fillStyle="#3d8bfd";g.fillRect(0,0,1200,800);g.fillStyle="#E8743B";g.beginPath();g.arc(900,300,200,0,7);g.fill();const b=await new Promise(r=>c.toBlob(r));window.__cr=cropAv(b);return 1},fit:i=>{const b=fitCourse("Test",R[i].trk);return (b instanceof Blob?b:new Blob([b])).arrayBuffer().then(a=>{const x=parseFit(a);return{n:x.pts.length,first:x.pts[0],src:R[i].trk[0],len:R[i].trk.length,name:x.name}})},retr:i=>retrace(R[i].trk),trof:n=>trofee(n)};
 function inApp(url,title){const sh=document.createElement("div");sh.className="sheet on iapp";sh.innerHTML=`<div class="rsum" style="padding:0;overflow:hidden;height:min(86vh,900px);display:flex;flex-direction:column"><div class="row" style="padding:12px 14px"><h2 style="margin:0">${esc(title)}</h2><button class="pill" id="iac">Sluiten</button></div><iframe src="${esc(url)}" style="flex:1;border:0;width:100%;background:#fff"></iframe></div>`;
   document.body.appendChild(sh);sh.querySelector("#iac").onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()}}
@@ -3094,6 +3095,21 @@ function routeArrows(trk,m){let acc=0;const g=L.layerGroup();for(let i=1;i<trk.l
   const a=trk[Math.max(0,i-2)],b=trk[Math.min(trk.length-1,i+2)],cl=Math.cos(a[0]*Math.PI/180),deg=Math.atan2((b[1]-a[1])*cl,b[0]-a[0])*180/Math.PI;
   L.marker([trk[i][0],trk[i][1]],{interactive:false,keyboard:false,icon:L.divIcon({className:"",html:`<div class="rarr" style="transform:rotate(${deg.toFixed(0)}deg)"></div>`,iconSize:[14,14],iconAnchor:[7,7]})}).addTo(g)}
   const upd=()=>{const on=m.getZoom()>=14;if(on&&!m.hasLayer(g))g.addTo(m);if(!on&&m.hasLayer(g))m.removeLayer(g)};m.on("zoomend",upd);upd();return g}
+// ---------- afslagen + gesproken aanwijzingen (Jonah: navigatie zoals Komoot) ----------
+// Afslagen uit de vorm van het spoor: richting 30 m voor en na elk punt, bevestigd op 50 m (gps-ruis in opgenomen sporen telt niet)
+function navTurns(r){const t=r.trk,km=r.km,out=[];if(!km||t.length<3)return out;
+  const brg=(a,b)=>{const cl=Math.cos(a[0]*Math.PI/180);return Math.atan2((b[1]-a[1])*cl,b[0]-a[0])*180/Math.PI},nd=d=>((d+540)%360)-180;
+  const at=(i,d)=>{let j=i;if(d>0){while(j<t.length-1&&km[j]-km[i]<d)j++}else{while(j>0&&km[i]-km[j]<-d)j--}return j};
+  for(let i=1;i<t.length-1;i++){if(km[i]<.04||km[km.length-1]-km[i]<.04)continue;const a=at(i,-.03),b=at(i,.03),a2=at(i,-.05),b2=at(i,.05);if(a===i||b===i)continue;
+    const d=nd(brg(t[i],t[b])-brg(t[a],t[i])),d2=nd(brg(t[i],t[b2])-brg(t[a2],t[i]));if(Math.abs(d)<45||Math.abs(d2)<30||Math.sign(d)!==Math.sign(d2))continue;
+    const p=out[out.length-1];if(p&&km[i]-p.km<.04){if(Math.abs(d)>Math.abs(p.a)){p.i=i;p.km=km[i];p.a=d}continue}out.push({i,km:km[i],a:d})}
+  return out}
+const turnTxt=a=>{const r=a>0,x=Math.abs(a);return x>=165?"Keer om":x<70?(r?"Houd rechts":"Houd links"):x<135?(r?"Rechtsaf":"Linksaf"):(r?"Scherp rechts":"Scherp links")};
+const VOX={on:store.get("nav.voice",true)};
+function say(t){if(!VOX.on||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(window.tr?tr(t):t);u.lang=({nl:"nl-BE",fr:"fr-FR",en:"en-GB",de:"de-DE"})[window.LANG||"nl"]||"en-GB";speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
+// iPhone laat spraak pas toe na een tik: bij de eerste tik in de app één stil woord uitspreken
+document.addEventListener("click",()=>{if(VOX.pr||!window.speechSynthesis)return;VOX.pr=1;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch{}},{capture:true});
+function navVoice(){const b=$("nvoice");if(b)b.setAttribute("aria-pressed",VOX.on)}
 function startNav(id){
   const r=R.find(x=>x.id===id);if(!r){location.hash="";return}
   stopNav();if(!window.L)return;
@@ -3106,7 +3122,7 @@ function startNav(id){
   const me=L.marker(ll[0],{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000});
   const toStart=L.polyline([ll[0],ll[0]],{color:"#4ea3ff",weight:4,dashArray:"6 8"});
   nmap.fitBounds(L.latLngBounds(ll),{padding:[30,30],paddingTopLeft:[0,110],paddingBottomRight:[0,270]});setTimeout(()=>nmap&&nmap.invalidateSize(),60);
-  nav={r,ll,p,cls:climbs(r),done,me,toStart,idx:null,off:0,alarmAt:0,mode:"wait",t0:null,follow:true,demo:null,acc:null,finished:false};
+  nav={r,ll,p,cls:climbs(r),turns:navTurns(r),said:{},kmSaid:0,done,me,toStart,idx:null,off:0,alarmAt:0,mode:"wait",t0:null,follow:true,demo:null,acc:null,finished:false};navVoice();
   try{const c=JSON.parse(localStorage.getItem("osm3."+r.id)||"null");(c?.poi||[]).forEach(q=>L.marker([q.lat,q.lon],{interactive:false,icon:L.divIcon({className:"",html:`<div class="poipin" style="background:${POIK[q.k][1]}">${POIK[q.k][2]}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(nmap))}catch{}
   nmap.on("dragstart",()=>{if(nav){nav.follow=false;$("nrec").hidden=false}});
   wake();document.addEventListener("visibilitychange",()=>{if(nav&&document.visibilityState==="visible")wake()});
@@ -3122,7 +3138,7 @@ function onPos(pt){
   n.me.setLatLng(pt);if(!n.me._map)n.me.addTo(n.nmap||nmap);
   const dStart=hav(pt,n.ll[0]);let near=nearestIdx(n.ll,pt,n.idx);
   if(n.mode!=="run"){
-    if(near.d<0.06&&(dStart<0.15||n.r.loop||near.i<5)){n.mode="run";n.t0=Date.now();n.idx=near.i;n.toStart.remove();beep()}
+    if(near.d<0.06&&(dStart<0.15||n.r.loop||near.i<5)){n.mode="run";n.t0=Date.now();n.idx=near.i;n.toStart.remove();beep();if(!n.demo)say("Navigatie gestart. Volg het oranje spoor.")}
     else{n.mode="approach";n.toStart.setLatLngs([pt,n.ll[0]]);if(!n.toStart._map)n.toStart.addTo(nmap);
       $("nban").classList.remove("alarm");$("nbt").textContent=`Loop naar de start: ${dStart<1?Math.round(dStart*1000)+" m":nf(dStart)+" km"}`;$("nbs").textContent="De navigatie start vanzelf zodra je op de route bent";
       if(n.follow)nmap.fitBounds(L.latLngBounds([pt,n.ll[0]]),{padding:[60,60],paddingTopLeft:[0,110],paddingBottomRight:[0,270],maxZoom:16});
@@ -3135,7 +3151,8 @@ function onPos(pt){
   n.off=off?n.off+1:0;
   n.done.setLatLngs(n.ll.slice(0,n.idx+1).concat([pt]));
   if(n.follow)nmap.setView(pt,REMOTE?Math.max(nmap.getZoom(),16):14,{animate:true});
-  if(n.idx>=n.ll.length-3&&hav(pt,n.ll[n.ll.length-1])<0.06&&!n.finished){n.finished=true;beep();setTimeout(beep,600)}
+  if(n.idx>=n.ll.length-3&&hav(pt,n.ll[n.ll.length-1])<0.06&&!n.finished){n.finished=true;beep();setTimeout(beep,600);say("Je bent er. Proficiat!")}
+  n.pt=pt;
   upd();
 }
 function upd(){
@@ -3150,9 +3167,20 @@ function upd(){
   else{$("nacc").textContent=n.demo?"demo":n.acc?Math.round(n.acc)+" m":"–";$("naccl").textContent="gps-precisie"}
   const nb=$("nban");
   if(n.mode!=="run")return;
-  if(n.off>=2){nb.classList.add("alarm");$("nbt").textContent="Je wijkt af van de route";$("nbs").textContent="Keer terug naar het oranje spoor";
+  const ic=$("nbi");if(ic)ic.style.transform="";
+  if(n.off>=2){nb.classList.add("alarm");$("nbt").textContent="Je wijkt af van de route";const dm=n.pt?Math.round(segDist(n.ll,n.pt,i)*1000):0;$("nbs").textContent=dm>20?`Het oranje spoor ligt ${dm} m van je`:"Keer terug naar het oranje spoor";
+    if(!n.wasOff){n.wasOff=true;say("Je wijkt af van de route")}
     if(Date.now()-n.alarmAt>15000){n.alarmAt=Date.now();beep();try{navigator.vibrate?.([300,150,300])}catch{}}return}
+  if(n.wasOff){n.wasOff=false;say("Je bent terug op de route")}
   nb.classList.remove("alarm");
+  // kilometers aankondigen
+  {const k=Math.floor(km);if(k>n.kmSaid&&k>=1&&!n.finished){n.kmSaid=k;const left=Math.max(0,r.d-km);if(!n.demo||k%2===0)say(`Kilometer ${k}. Nog ${left<10?nf(left):Math.round(left)} kilometer.`)}}
+  // volgende afslag
+  const nt=!n.finished&&n.turns.find(x=>x.km>km+.003);if(nt){const dm=(nt.km-km)*1000,lb=turnTxt(nt.a),st=n.said[nt.i]||0;
+    if(dm<=160&&dm>45&&st<1){n.said[nt.i]=1;say(`Over ${Math.round(dm/10)*10} meter ${lb.toLowerCase()}`)}
+    if(dm<=40&&st<2){n.said[nt.i]=2;say(`Nu ${lb.toLowerCase()}`);try{navigator.vibrate?.(120)}catch{}}
+    if(dm<=300){if(ic)ic.style.transform=`rotate(${Math.max(-150,Math.min(150,nt.a)).toFixed(0)}deg)`;$("nbt").textContent=lb;
+      const nx2=n.cls.find(c=>c.b>km);$("nbs").textContent=(dm<=40?"Nu":`over ${Math.round(dm/10)*10} m`)+(nx2&&nx2.a<=km?` · klimmen tot km ${nf(nx2.b)}`:"");return}}
   if(n.finished){$("nbt").textContent="Je bent er!";$("nbs").textContent=`${nf(r.d)} km en ${r.e} hm, proficiat`;return}
   const nx=n.cls.find(c=>c.b>km);
   if(nx&&nx.a<=km){$("nbt").textContent=`Klimmen: nog ${Math.max(0,Math.round(nx.up*(nx.b-km)/((nx.b-nx.a)||1)))} m`;$("nbs").textContent=`Gemiddeld ${nf(nx.g,0)}%, top bij km ${nf(nx.b)}`}
@@ -3160,11 +3188,12 @@ function upd(){
   else{$("nbt").textContent="Geen grote klim meer";$("nbs").textContent="Rustig doorlopen naar de finish"}
 }
 const climbTot=p=>p.slice(1).reduce((a,v,i)=>a+Math.max(0,v-p[i]),0);
-function stopNav(){try{if(nav){if(nav.watch!=null)navigator.geolocation.clearWatch(nav.watch);clearInterval(nav.tick);clearInterval(nav.demo);clearInterval(nav.alt);try{nav.wl?.release()}catch{}}}catch{}nav=null;if(nmap){const m=nmap;nmap=null;safeRemove(m)}$("nrec").hidden=true}
+function stopNav(){try{speechSynthesis?.cancel()}catch{}try{if(nav){if(nav.watch!=null)navigator.geolocation.clearWatch(nav.watch);clearInterval(nav.tick);clearInterval(nav.demo);clearInterval(nav.alt);try{nav.wl?.release()}catch{}}}catch{}nav=null;if(nmap){const m=nmap;nmap=null;safeRemove(m)}$("nrec").hidden=true}
 // Een kaart opruimen mag nooit de navigatie blokkeren (een fout hier maakte knoppen "dood")
 function safeRemove(m){try{meMaps.delete(m);m.off();m.remove()}catch(e){try{m.getContainer().innerHTML="";m.getContainer()._leaflet_id=null}catch{}}}
 let nmap=null;
 $("nrec").onclick=()=>{if(!nav)return;nav.follow=true;$("nrec").hidden=true;const pt=nav.me.getLatLng();nmap.setView(pt,REMOTE?Math.max(nmap.getZoom(),16):14)};
+$("nvoice").onclick=()=>{VOX.on=!VOX.on;store.set("nav.voice",VOX.on);navVoice();if(VOX.on)say("Gesproken aanwijzingen staan aan");else try{speechSynthesis.cancel()}catch{}};
 $("ndemo").onclick=()=>{const n=nav;if(!n)return;beep();
   if(n.demo){clearInterval(n.demo);n.demo=null;$("ndemo").textContent="Demo";return}
   $("ndemo").textContent="Stop demo";let f=n.r.km[n.idx??0]/n.r.d||0,offT=0;n.follow=true;

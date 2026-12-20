@@ -24,10 +24,11 @@ const MINSTYLE=JSON.stringify({version:8,sources:{},layers:[{id:'bg',type:'backg
      const C=r=>({x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2}),cc=(a,c)=>{a=C(a);c=C(c);return Math.hypot(a.x-c.x,a.y-c.y)<a.r+c.r-2},
        cr=(a,u)=>{a=C(a);const nx=Math.max(u.left,Math.min(a.x,u.right)),ny=Math.max(u.top,Math.min(a.y,u.bottom));return Math.hypot(a.x-nx,a.y-ny)<a.r-2};let bo=0,uo=0;
      for(let i=0;i<live.length;i++){for(let j=i+1;j<live.length;j++)if(cc(live[i],live[j]))bo++;{const h=U.find(u=>cr(live[i],u));if(h){uo++;window.__uo=[live[i].left,live[i].top,h.left,h.top,h.width,h.height].map(Math.round)}}}
-     return{t:t.n,d:t.drawn,bo,uo,nb:live.length}});
+     const lc=__t78.lc();return{t:t.n,d:t.drawn,bo,uo,nb:live.length,same:lc.length>=2&&new Set(lc).size<lc.length,lc}});
    let r=await chk();for(let k=0;k<2&&(r.bo||r.uo);k++){await w(1500);r=await chk()}// alleen blijvende overlap telt (niet midden in een animatie)
    maxSeen=Math.max(maxSeen,r.t);
    if(r.t>MAXT)bad.push(`${mode} ${la.toFixed(2)},${lo.toFixed(2)} z${z}: ${r.t} sporen tegelijk`);
+   if(r.same)bad.push(`${mode} ${la.toFixed(2)},${lo.toFixed(2)} z${z}: ${r.lc.length} routes met dezelfde kleur (${r.lc.join(' ')})`);
    if(r.bo)bad.push(`${mode} ${la.toFixed(2)},${lo.toFixed(2)} z${z}: ${r.bo}x bellen over elkaar`);
    if(r.uo)bad.push(`${mode} ${la.toFixed(2)},${lo.toFixed(2)} z${z}: bel onder een knop `+await pg.evaluate(()=>JSON.stringify(window.__uo)))}
   // tik op de grootste bel (zoals Jonah in de Veluwe): nooit een kluwen
@@ -40,4 +41,4 @@ const MINSTYLE=JSON.stringify({version:8,sources:{},layers:[{id:'bg',type:'backg
    const f=await pg.evaluate(id=>__t78.fill(id),id);if(!f.inv||f.fr<.45)bad.push(`${mode} tik op route ${id}: niet mooi in beeld (vult ${Math.round(f.fr*100)}%)`)
    await pg.evaluate(()=>{selId=null})}
   console.log(`  ${mode}${ml?' (MapLibre)':''}: ${n} standen bekeken, max ${maxSeen} sporen tegelijk`);await pg.close()}
- await b.close();if(bad.length){console.log('✗ kaarttest faalt:\n   '+[...new Set(bad)].slice(0,15).join('\n   '));process.exit(1)}console.log('Kaart ok: max 6 sporen, geen bellen over elkaar, tik op route toont hele route')})();
+ await b.close();if(bad.length){console.log('✗ kaarttest faalt:\n   '+[...new Set(bad)].slice(0,15).join('\n   '));process.exit(1)}console.log('Kaart ok: max 6 sporen, elk een eigen kleur, geen bellen over elkaar, tik op route toont hele route')})();
