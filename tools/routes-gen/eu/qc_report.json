@@ -267,45 +267,8 @@
 ]
 },
 "beaufortain": {
-"checked": 32,
-"removed": [
-{
-"id": "s333e19f818",
-"n": "Bourg-Saint-Maurice – Bassin de Compensation de Montrigon 39 km",
-"why": "militair terrein",
-"m": 2178
-},
-{
-"id": "s70edae6185",
-"n": "Les Chapelles – Reclus 77 km",
-"why": "militair terrein",
-"m": 1671
-},
-{
-"id": "s31551c7b12",
-"n": "Versoye-les-Granges – Reclus 79 km",
-"why": "militair terrein",
-"m": 2416
-},
-{
-"id": "s0f817819dc",
-"n": "Bourg-Saint-Maurice – Doron 100 km",
-"why": "militair terrein",
-"m": 4833
-},
-{
-"id": "s47d655e6f8",
-"n": "Granier – Lacs de la Tempête 100 km",
-"why": "militair terrein",
-"m": 4420
-},
-{
-"id": "sef2293ae8e",
-"n": "Queige – Arly 66 km",
-"why": "minder dan 70% onverhard",
-"m": 62
-}
-]
+"checked": 26,
+"removed": []
 },
 "berchtesgaden": {
 "checked": 30,
@@ -676,45 +639,8 @@
 ]
 },
 "eifel": {
-"checked": 120,
-"removed": [
-{
-"id": "sfce695a745",
-"n": "Ovifat – Rau de Bayehon 101 km",
-"why": "militair terrein",
-"m": 396
-},
-{
-"id": "sbba20007b1",
-"n": "Gerolstein – Kyll 7 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "sae14401fb3",
-"n": "Heimbach – Rur 9 km",
-"why": "minder dan 70% onverhard",
-"m": 61
-},
-{
-"id": "s7ac56cf505",
-"n": "Rurberg – Rursee 10 km",
-"why": "minder dan 70% onverhard",
-"m": 66
-},
-{
-"id": "s21651977e0",
-"n": "Neef – Fätschelbach 18 km",
-"why": "minder dan 70% onverhard",
-"m": 60
-},
-{
-"id": "s1baa99d103",
-"n": "Hollerath – Oleftalsperre 23 km",
-"why": "minder dan 70% onverhard",
-"m": 60
-}
-]
+"checked": 114,
+"removed": []
 },
 "engadin": {
 "checked": 35,
@@ -1028,57 +954,8 @@
 ]
 },
 "jura": {
-"checked": 70,
-"removed": [
-{
-"id": "s56e0e31290",
-"n": "Bellefontaine – Évalude 100 km",
-"why": "militair terrein",
-"m": 1949
-},
-{
-"id": "s15a0f7ef9b",
-"n": "Châtelblanc – Epoisats 100 km",
-"why": "militair terrein",
-"m": 9242
-},
-{
-"id": "sb1d49f7c78",
-"n": "Les Rousses – Orbe 104 km",
-"why": "militair terrein",
-"m": 1983
-},
-{
-"id": "see1213f732",
-"n": "Mouthe – Epoisats 105 km",
-"why": "militair terrein",
-"m": 8347
-},
-{
-"id": "sc284e6aeb4",
-"n": "Genolier – Serine 13 km",
-"why": "minder dan 70% onverhard",
-"m": 57
-},
-{
-"id": "s038d077ee1",
-"n": "Divonne-les-Bains – Divonne 20 km",
-"why": "minder dan 70% onverhard",
-"m": 66
-},
-{
-"id": "s6289e5c88e",
-"n": "Divonne-les-Bains – Boiron 38 km",
-"why": "minder dan 70% onverhard",
-"m": 66
-},
-{
-"id": "s0c859d0218",
-"n": "Bois-d'Amont – Brassus 40 km",
-"why": "minder dan 70% onverhard",
-"m": 67
-}
-]
+"checked": 62,
+"removed": []
 },
 "kreta-west": {
 "checked": 12,
@@ -2409,6 +2286,557 @@
 },
 "senja": {
 "checked": 3,
+"removed": []
+},
+"alpujarras": {
+"checked": 18,
+"removed": [
+{
+"id": "s2da2776f42",
+"n": "Pitres – Barranco del Castañar 13 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"aukstaitija": {
+"checked": 13,
+"removed": []
+},
+"azoren-sao-miguel": {
+"checked": 5,
+"removed": []
+},
+"bornholm": {
+"checked": 15,
+"removed": [
+{
+"id": "s099edc45ff",
+"n": "Boderne – Grødby Å 7 km",
+"why": "militair terrein",
+"m": 3259
+},
+{
+"id": "s0032a620ca",
+"n": "Hasle – Læså 90 km",
+"why": "militair terrein",
+"m": 2676
+},
+{
+"id": "s87b7ed62e3",
+"n": "Rø – Kobbeå 93 km",
+"why": "militair terrein",
+"m": 2679
+},
+{
+"id": "s835bf955a2",
+"n": "Nyker – Øle Å 100 km",
+"why": "militair terrein",
+"m": 4618
+}
+]
+},
+"dzukija": {
+"checked": 39,
+"removed": [
+{
+"id": "se2e64ae24b",
+"n": "Musteika – bossen 11 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2578
+},
+{
+"id": "s28b7d75109",
+"n": "Marcinkonys – Duobupis 13 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1364
+},
+{
+"id": "s0d2f87acdd",
+"n": "Musteika – bossen 20 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1785
+},
+{
+"id": "s8d62fbfa7a",
+"n": "Marcinkonys – Duobupis 20 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 6974
+},
+{
+"id": "s345bb777d9",
+"n": "Marcinkonys – Ež. Kastinis 31 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1374
+},
+{
+"id": "s34c861aebc",
+"n": "Mančiagirė – Ūla 43 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1050
+},
+{
+"id": "s68ed4ba247",
+"n": "Musteika – Skroblus 54 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7101
+},
+{
+"id": "se7d2c9cd8a",
+"n": "Kapiniškiai – Ūla 73 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8958
+},
+{
+"id": "sb159a3ecf9",
+"n": "Pauosupė – Ūla 90 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 11575
+},
+{
+"id": "s4f1c89dac8",
+"n": "Šunupis – Merkys 92 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3613
+},
+{
+"id": "s2c9d58a3d2",
+"n": "Mergežeris – Ūla 101 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9033
+}
+]
+},
+"fulufjallet-salen": {
+"checked": 18,
+"removed": []
+},
+"gauja-sigulda": {
+"checked": 15,
+"removed": []
+},
+"goteborg-bohuslan": {
+"checked": 54,
+"removed": [
+{
+"id": "s271b61eaf3",
+"n": "Göteborg – Axlemossen 10 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4917
+},
+{
+"id": "s221d91e373",
+"n": "Mölndal – Stora Delsjön 22 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 471
+},
+{
+"id": "s561421e0a6",
+"n": "Mölndal – Fisjön 28 km",
+"why": "militair terrein",
+"m": 3511
+},
+{
+"id": "s68f1f49a80",
+"n": "Mölndal – Fisjön 33 km",
+"why": "militair terrein",
+"m": 3133
+},
+{
+"id": "s61c15364fa",
+"n": "Mölndal – Yxsjön 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2039
+},
+{
+"id": "s1f3001afb6",
+"n": "Västra Låssby – Fisjön 80 km",
+"why": "militair terrein",
+"m": 3135
+},
+{
+"id": "seb80d9a15c",
+"n": "Torslanda – Stora Delsjön 90 km",
+"why": "militair terrein",
+"m": 2824
+},
+{
+"id": "sd2bc4ee181",
+"n": "Mysterna – Yxsjön 91 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2022
+},
+{
+"id": "s7d399f636d",
+"n": "Mölnlycke – Axlemossen 98 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3563
+},
+{
+"id": "s43047cabcb",
+"n": "Bönered – Västra Kniperedstjärnen 99 km",
+"why": "militair terrein",
+"m": 3530
+},
+{
+"id": "s4b28f81e2e",
+"n": "Skändla – Surtesjön 99 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3624
+},
+{
+"id": "s8a96ff0588",
+"n": "Nolvik – Osbäcken 25 km",
+"why": "minder dan 70% onverhard",
+"m": 58
+},
+{
+"id": "s7fd32cc549",
+"n": "Alafors – Surtesjön 106 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+}
+]
+},
+"kemeri-jurmala": {
+"checked": 9,
+"removed": []
+},
+"koli": {
+"checked": 10,
+"removed": []
+},
+"lahemaa": {
+"checked": 27,
+"removed": [
+{
+"id": "s468e17e72e",
+"n": "Pillapalu küla – bossen 8 km",
+"why": "militair terrein",
+"m": 6866
+},
+{
+"id": "saa9d9f942c",
+"n": "Kuusalu alevik – Loo jõgi 16 km",
+"why": "militair terrein",
+"m": 392
+},
+{
+"id": "sba7d267ce1",
+"n": "Liiapeksi küla – Umbjärv 23 km",
+"why": "militair terrein",
+"m": 6701
+},
+{
+"id": "s1cfc8a10bc",
+"n": "Suru küla – Umbjärv 26 km",
+"why": "militair terrein",
+"m": 4125
+},
+{
+"id": "sf45f27a738",
+"n": "Kuusalu alevik – Kursi oja 30 km",
+"why": "militair terrein",
+"m": 11833
+},
+{
+"id": "sc306960cd1",
+"n": "Pillapalu küla – Soodla jõgi 34 km",
+"why": "militair terrein",
+"m": 20540
+},
+{
+"id": "s9b0c4f55e6",
+"n": "Liiapeksi küla – Soodla jõgi 45 km",
+"why": "militair terrein",
+"m": 20542
+},
+{
+"id": "s8486a2a921",
+"n": "Raudoja küla – Umbjärv 58 km",
+"why": "militair terrein",
+"m": 5202
+}
+]
+},
+"lanzarote": {
+"checked": 25,
+"removed": []
+},
+"mols-bjerge": {
+"checked": 17,
+"removed": []
+},
+"noord-seeland": {
+"checked": 35,
+"removed": [
+{
+"id": "sedf8b29cd4",
+"n": "Hørsholm – Ubberød Dam 75 km",
+"why": "militair terrein",
+"m": 2781
+},
+{
+"id": "scda26d5510",
+"n": "Esrum – Usserød Å 90 km",
+"why": "militair terrein",
+"m": 2812
+},
+{
+"id": "s37c7e50123",
+"n": "Hillerød – Esrum Sø 93 km",
+"why": "militair terrein",
+"m": 401
+},
+{
+"id": "s3d1afdef04",
+"n": "Ny Hammersholt – Usserød Å 99 km",
+"why": "militair terrein",
+"m": 2811
+}
+]
+},
+"nuuksio-helsinki": {
+"checked": 59,
+"removed": []
+},
+"otepaa-haanja": {
+"checked": 11,
+"removed": [
+{
+"id": "scec89d0e49",
+"n": "Juba küla – Ura oja 10 km",
+"why": "militair terrein",
+"m": 2616
+},
+{
+"id": "s859af6cfc6",
+"n": "Juba küla – Ura oja 12 km",
+"why": "militair terrein",
+"m": 4502
+}
+]
+},
+"oulanka-ruka": {
+"checked": 17,
+"removed": []
+},
+"pallas-yllas": {
+"checked": 20,
+"removed": []
+},
+"picos-de-urbion": {
+"checked": 35,
+"removed": []
+},
+"repovesi": {
+"checked": 14,
+"removed": [
+{
+"id": "sf67ddfa2a3",
+"n": "Kääpälä – Naaranjärvi 8 km",
+"why": "militair terrein",
+"m": 7389
+},
+{
+"id": "sea4de7904f",
+"n": "Hevosoja – Annikanoja 9 km",
+"why": "militair terrein",
+"m": 5416
+},
+{
+"id": "sc2873ee436",
+"n": "Hillosensalmi – Ristijärvi 13 km",
+"why": "militair terrein",
+"m": 298
+},
+{
+"id": "sc8e96e0b9a",
+"n": "Hillosensalmi – Tervajärvi 17 km",
+"why": "militair terrein",
+"m": 6396
+},
+{
+"id": "sdb82a7aa0c",
+"n": "Pihlajasaari – Naaranjärvi 31 km",
+"why": "militair terrein",
+"m": 4925
+},
+{
+"id": "s6db349d447",
+"n": "Kääpälä – Torasjoki 41 km",
+"why": "militair terrein",
+"m": 7268
+},
+{
+"id": "sacb6b84fce",
+"n": "Käävänkylä – Tihvetjärvi 57 km",
+"why": "militair terrein",
+"m": 26995
+},
+{
+"id": "sadda8f50b6",
+"n": "Hillosensalmi – Kapiavesi 65 km",
+"why": "militair terrein",
+"m": 32616
+},
+{
+"id": "s16568402c8",
+"n": "Kääpälä – Tihvetjärvi 67 km",
+"why": "militair terrein",
+"m": 33822
+},
+{
+"id": "sbe597bce2e",
+"n": "Siikakoski – Tihvetjärvi 105 km",
+"why": "militair terrein",
+"m": 13670
+}
+]
+},
+"rold-skov": {
+"checked": 10,
+"removed": []
+},
+"sierra-de-cazorla": {
+"checked": 20,
+"removed": []
+},
+"silkeborg": {
+"checked": 33,
+"removed": [
+{
+"id": "sd55efb38d9",
+"n": "Them – Møllebæk 40 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s6c8df23907",
+"n": "Sinding – Bølling Sø 103 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+}
+]
+},
+"skane-kullaberg": {
+"checked": 80,
+"removed": [
+{
+"id": "s6d5920df72",
+"n": "Dalby – bossen 17 km",
+"why": "militair terrein",
+"m": 579
+},
+{
+"id": "s35695f8102",
+"n": "Södra Sandby – Rökepipan 34 km",
+"why": "militair terrein",
+"m": 11735
+},
+{
+"id": "s8c831a9a07",
+"n": "Hofterup – Saxtorpssjöarna 40 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2951
+},
+{
+"id": "s2815d0faf5",
+"n": "Hässleholm – bossen 8 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s596e3ae8cf",
+"n": "Helsingborg – Görslövsån 50 km",
+"why": "minder dan 70% onverhard",
+"m": 52
+}
+]
+},
+"soomaa": {
+"checked": 1,
+"removed": []
+},
+"stockholm-tyreso": {
+"checked": 42,
+"removed": [
+{
+"id": "sde6abc6380",
+"n": "Norrudden – Transjön 15 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 946
+},
+{
+"id": "s1cf8378b3e",
+"n": "Västerhaninge – Öran 17 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 348
+},
+{
+"id": "sde0dd7492c",
+"n": "Vidja – Öran 19 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 6260
+},
+{
+"id": "see94cc222a",
+"n": "Jordbro – Trehörningen 27 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5569
+},
+{
+"id": "s88c7563ce9",
+"n": "Vidja – Orlången 43 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7819
+},
+{
+"id": "sca86ca0d2a",
+"n": "Huddinge – Långsjön 57 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5753
+},
+{
+"id": "sa68a6bc234",
+"n": "Svartbäcken – Albysjön 59 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1321
+},
+{
+"id": "s9572fc4758",
+"n": "Huddinge – Järlasjön 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3494
+},
+{
+"id": "sb47e65ac6b",
+"n": "Drevviksstrand – Drevviken 80 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3141
+},
+{
+"id": "s70c9ff7b49",
+"n": "Västerhaninge – Gömmaren 94 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2393
+},
+{
+"id": "s232405abcf",
+"n": "Saltsjöbaden – Öringesjön 97 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2609
+},
+{
+"id": "sf933c00317",
+"n": "Huddinge – bossen 22 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"valle-d-aosta-cervino": {
+"checked": 17,
 "removed": []
 }
 }
