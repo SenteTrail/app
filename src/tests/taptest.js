@@ -35,6 +35,18 @@ const SCREENS=['kaart','ontdek','bewaard','lopers','plannen','opnemen'];
    if(dead){bad+=dead;console.log('✗',lbl,dead,'waarden reageren niet')}else console.log('✓ tik-op-wat-je-ziet',lbl,'('+n+')')};
  await goCheck('routepagina',async()=>{await pg.evaluate(()=>location.hash='route-'+document.querySelector('[data-cid]')?.dataset.cid||'')},['.dhead .big > div:nth-child(1)','.dhead .big > div:nth-child(2)','.dhead .big > div:nth-child(3)','.dhead .big > div:nth-child(4)','.dhead .where','.dhead .lvl']);
  await goCheck('profiel',async()=>{await pg.evaluate(()=>{location.hash='lopers'});await w(700);await pg.evaluate(()=>{const p={id:'u1',name:'Test',created_at:'2026-01-01'};__profTest({id:'u1',identities:[]},p,{profiles:[p],follows:[],runs:[],myRuns:[]})})},['.hdr .avl','.hdr h2','.hdr .meta','.fol span','.stg']);
+ // Jonah: "als ik ergens op druk ga ik ernaar": getallen, namen, foto's en labels moeten in iets aantikbaars zitten
+ const TAPPABLE='button,a,[data-go],[data-f],[data-u],[data-fl],[data-rt],[data-rec],[data-pt],[onclick],summary,label';
+ const deadCheck=async(lbl,sels)=>{const r=await pg.evaluate((S,T)=>{const out=[];S.forEach(q=>document.querySelectorAll(q).forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('[hidden]'))return;if(!e.closest(T))out.push(q+': '+(e.textContent||'').trim().slice(0,24))}));return out},sels,TAPPABLE);
+   if(r.length){bad+=r.length;console.log('✗ niets gebeurt bij tikken op',lbl,r)}else console.log('✓ alles aantikbaar op',lbl)};
+ await pg.evaluate(()=>{const p={id:'u1',name:'Test',created_at:'2026-01-01'},q={id:'u2',name:'Adam',created_at:'2026-12-20'};__profTest({id:'u1',identities:[]},p,{profiles:[p,q],follows:[{follower:'u1',followee:'u2'}],runs:[],myRuns:[]})});await w(500);
+ await deadCheck('profiel',['.pf .fol span','.pf .stg > div','.pf .chips2 > span','.pf .avl','.pf h2','.badges .bdg']);
+ await pg.evaluate(()=>document.querySelector('[data-pt="feed"]')?.click());await w(500);
+ await deadCheck('lopers',['#ptab .rn .av','#ptab .rn .tx b','#ptab .rn .tx small']);
+ await pg.evaluate(()=>document.querySelector('.pf [data-go="fols:out"]')?.click());await w(400);
+ if(!await pg.evaluate(()=>!!document.querySelector('#flsheet [data-u]'))){bad++;console.log('✗ volgend-lijst opent niet')}else{await pg.evaluate(()=>document.querySelector('#flsheet [data-u]').click());await w(300);
+   if(!await pg.evaluate(()=>!!document.querySelector('#rnsheet'))){bad++;console.log('✗ lopersprofiel opent niet')}else console.log('✓ volgend-lijst en lopersprofiel openen')}
+ await pg.evaluate(()=>document.querySelectorAll('#rnsheet,#flsheet').forEach(x=>x.remove()));
  // Uitlijning (Jonah): tekst in knoppen mag niet afgeknipt zijn en onderdelen mogen niet over elkaar liggen
  const clip=async lbl=>{const r=await pg.evaluate(()=>{const out=[];const vis=e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&!e.closest('[hidden]')};
    document.querySelectorAll('.view.on button, .cempty button, .sheet.on button').forEach(b=>{if(!vis(b)||b.closest('.leaflet-container,.maplibregl-map'))return;if(b.scrollWidth>b.clientWidth+2)out.push('afgeknipt: '+(b.id||b.textContent.trim().slice(0,20)))});
