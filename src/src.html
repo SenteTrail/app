@@ -202,7 +202,10 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .pmore summary{font-size:13px;color:var(--mute);cursor:pointer;padding:2px 0}.pmore[open] summary{margin-bottom:6px}
 .phas{align-items:center;gap:6px}#phead{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pdots{color:var(--acc);letter-spacing:1px;margin-right:6px;font-size:10px;vertical-align:2px}
 .pnav{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px/1 Inter,sans-serif;display:grid;place-items:center;padding:0}
-.derr{display:grid;gap:8px}.derr span{display:flex;gap:8px;justify-content:center}#pgen{height:40px;font-size:14px}.dload{padding:14px;border-radius:14px;background:#1a2d22;color:var(--mute);font-size:14px;flex:1}#pedit2{height:30px;padding:0 12px;font-size:13px}
+.derr{display:grid;gap:8px}.derr span{display:flex;gap:8px;justify-content:center}#pgen{height:40px;font-size:14px}.dload{padding:14px;border-radius:14px;background:#1a2d22;color:var(--mute);font-size:14px;flex:1}
+.dload.busy{display:flex;gap:12px;align-items:center;color:var(--fg,#F4EFE6);border:1px solid rgba(232,116,59,.45)}.dsp{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid rgba(232,116,59,.25);border-top-color:#E8743B;animation:dsp .8s linear infinite}
+.dlt{flex:1;min-width:0;display:grid;gap:4px}.dlt b{font-size:15px}.dlt small{color:var(--mute);font-size:12px}.dbar{display:block;height:5px;border-radius:3px;background:rgba(244,239,230,.12);overflow:hidden}.dbar i{display:block;height:100%;background:#E8743B;border-radius:3px;transition:width .4s}
+@keyframes dsp{to{transform:rotate(360deg)}}.pradar{stroke-dasharray:14 10;animation:pradar 1.4s linear infinite}.pradar2{stroke-dasharray:6 10;animation:pradar 2.2s linear infinite reverse;opacity:.7}@keyframes pradar{to{stroke-dashoffset:-48}}#pedit2{height:30px;padding:0 12px;font-size:13px}
 .rarr{width:12px;height:12px;background:#fff;clip-path:polygon(50% 0,100% 85%,50% 62%,0 85%);filter:drop-shadow(0 0 1px #000)}
 .pstb{display:flex;gap:6px;margin:8px 0}.pstb button{flex:1;height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:600;font-size:13px}.pstb button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b0f08}
 .lopts button{height:42px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600;text-align:start;padding:0 14px}
@@ -942,7 +945,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="115";
+const APPV="116";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2429,10 +2432,15 @@ function retrace(t){const g=new Map(),cell=p=>Math.round(p[0]/.0003)+"_"+Math.ro
 // Tussenpunt naar het dichtste pad of bospad trekken (uit de Sente-trailkaart), zodat de lus door bos en veld gaat
 async function snapTrail(p,maxKm){try{if(!TL.idx)TL.idx=fetch("l/index.json").then(r=>r.json()).then(a=>new Set(a)).catch(()=>new Set());const idx=await TL.idx,k=Math.floor(p[1]*10)+"_"+Math.floor(p[0]*10);if(!idx.has(k))return p;
   const d=await tlCell(k);if(!d)return p;let best=maxKm,bp=p;for(const c of[...(d.p||[]),...(d.t||[])])for(let i=0;i<c.length;i+=2){const h=hav(p,c[i]);if(h<best){best=h;bp=[c[i][0],c[i][1]]}}return bp}catch{return p}}
+// Jonah: "niet duidelijk dat hij een route aan het berekenen is": draaiende kring op de kaart + stappen en voortgang in het paneel
+function dLoad(t,f,sub){$("dopts").innerHTML=`<div class="dload busy" role="status"><span class="dsp" aria-hidden="true"></span><span class="dlt"><b>${t}</b>${sub?`<small>${sub}</small>`:""}<i class="dbar"><i style="width:${Math.round(Math.max(.04,Math.min(1,f))*100)}%"></i></i></span></div>`}
+function radar(st,km){radarOff();if(!pmap||!st)return;disc.radar=L.layerGroup([L.circle(st,{radius:km*1000,className:"pradar",color:"#E8743B",weight:3,fillColor:"#E8743B",fillOpacity:.08,interactive:false}),L.circle(st,{radius:km*450,className:"pradar2",color:"#F4EFE6",weight:2,fill:false,interactive:false})]).addTo(pmap);
+  try{pmap.fitBounds(L.latLng(st).toBounds(km*2300),{paddingTopLeft:[20,110],paddingBottomRight:[20,(document.querySelector("#v-plan .nbot")?.offsetHeight||260)+10],maxZoom:15})}catch{}}
+function radarOff(){if(disc.radar){try{pmap.removeLayer(disc.radar)}catch{}disc.radar=null}}
 async function genLoops(){
   const D=pkmV(),st=disc.start||[pmap.getCenter().lat,pmap.getCenter().lng];disc.lastD=D;disc.queued=false;
-  $("pgen").disabled=true;$("pgen").textContent="Lussen zoeken…";$("v-plan").classList.add("has");$("v-plan").classList.remove("srch");$("phead").textContent=`Lussen van ${D} km`;$("dopts").innerHTML=`<div class="dload">Sente zoekt lussen over onverharde paden…${D>60?" Lange lussen kunnen tot een minuut duren.":""}</div>`;
-  const R0=D/(2*Math.PI)*.85,cl=Math.cos(st[0]*Math.PI/180),cands=[];
+  $("pgen").disabled=true;$("pgen").textContent="Lussen zoeken…";$("v-plan").classList.add("has");$("v-plan").classList.remove("srch");$("phead").textContent=`Lussen van ${D} km`;const LS=D>60?"Lange lussen kunnen tot een minuut duren.":"";dLoad("Paden rond je start zoeken…",.05,LS);
+  const R0=D/(2*Math.PI)*.85,cl=Math.cos(st[0]*Math.PI/180),cands=[];radar(st,R0*1.9);
   // kies richtingen waar je het minst liep: score 12 richtingen op onbekend terrein
   const dirs=[...Array(12)].map((_,k)=>{const a=k/12*2*Math.PI;let u=0;for(let f=.3;f<=1.6;f+=.3){const la=st[0]+Math.cos(a)*R0*f/110.57,lo=st[1]+Math.sin(a)*R0*f/(111.32*cl);if(!isKnown(la,lo))u++}return{a,u}}).sort((x,y)=>y.u-x.u);
   const NC=D>60?4:7,NV=D>150?6:D>60?5:3;
@@ -2442,15 +2450,17 @@ async function genLoops(){
   // Jonah: "start vanaf locatie pakt er net naast": de routeserver begint op het dichtste pad. Plak het korte aansluitstuk
   // van je echte locatie naar dat pad vooraan en achteraan, zodat de lus precies op je locatie start en eindigt.
   const glue=x=>{if(!x||!x.pts||!x.pts.length)return x;const a=x.pts[0],z=x.pts[x.pts.length-1];if(hav(st,a)>.008)x.pts.unshift([st[0],st[1],a[2]]);if(hav(st,z)>.008)x.pts.push([st[0],st[1],z[2]]);return x};
-  let res=(await Promise.all(cands.map(c=>brLoop(c).then(glue).catch(()=>null)))).filter(Boolean);
+  let nDone=0;const tick=(tot,lbl,f0,f1)=>()=>{nDone++;if(plan.mode==="disc")dLoad(lbl(nDone,tot),f0+(f1-f0)*nDone/tot,LS)};
+  dLoad(`Lussen berekenen: 0 van ${cands.length}`,.12,LS);{const tk=tick(cands.length,(n,t)=>`Lussen berekenen: ${n} van ${t}`,.12,.8);
+  var res=(await Promise.all(cands.map(c=>brLoop(c).then(glue).catch(()=>null).finally(tk)))).filter(Boolean)}
   // Afstand bijsturen: liggen de lussen te ver van je keuze, dan schalen we de lus en rekenen opnieuw (doel ±10%)
   const lenOf=x=>{let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);return d};
-  if(res.length&&res.filter(x=>Math.abs(lenOf(x)-D)/D<=.1).length<2){$("dopts").innerHTML=`<div class="dload">Lussen bijstellen naar ${D} km…</div>`;
+  if(res.length&&res.filter(x=>Math.abs(lenOf(x)-D)/D<=.1).length<2){dLoad(`Lussen bijstellen naar ${D} km…`,.85,LS);
     const ds=res.map(lenOf).sort((a,b)=>a-b),med=ds[ds.length>>1]||D,k=Math.max(.5,Math.min(1.8,D/med));
     const sc=cands.map(c=>{return c.map((p,j)=>j===0||j===c.length-1?p:[st[0]+(p[0]-st[0])*k,st[1]+(p[1]-st[1])*k])});
     const res2=(await Promise.all(sc.map(c=>brLoop(c).then(glue).catch(()=>null)))).filter(Boolean);res=[...res,...res2]}
-  $("pgen").disabled=false;$("pgen").textContent="↻ Andere varianten";if(plan.mode!=="disc")return;disc.seed++;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
-  if(!res.length){if(!disc.retried){disc.retried=1;$("dopts").innerHTML=`<div class="dload">Even opnieuw proberen…</div>`;setTimeout(()=>{if(plan.mode==="disc")genLoops()},3000);return}disc.retried=0;$("dopts").innerHTML=`<div class="dload derr">Lussen zoeken lukt nu niet (geen verbinding met de routeserver).<span><button class="pill" id="pretry">↻ Opnieuw</button><button class="pill" id="pdraw2">Zelf tekenen</button></span></div>`;$("pretry").onclick=()=>genLoops();$("pdraw2").onclick=()=>$("pm-draw").click();return}disc.retried=0;
+  radarOff();$("pgen").disabled=false;$("pgen").textContent="↻ Andere varianten";if(plan.mode!=="disc")return;disc.seed++;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
+  if(!res.length){if(!disc.retried){disc.retried=1;dLoad("Even opnieuw proberen…",.1);setTimeout(()=>{if(plan.mode==="disc")genLoops()},3000);return}disc.retried=0;$("dopts").innerHTML=`<div class="dload derr">Lussen zoeken lukt nu niet (geen verbinding met de routeserver).<span><button class="pill" id="pretry">↻ Opnieuw</button><button class="pill" id="pdraw2">Zelf tekenen</button></span></div>`;$("pretry").onclick=()=>genLoops();$("pdraw2").onclick=()=>$("pm-draw").click();return}disc.retried=0;
   const hmT={vlak:8,mix:25,klim:45}[store.get("plan.hm","mix")];res.forEach(x=>{const ds=deSpur(x.pts);if(ds.cut>0){x.pts=ds.pts;x.spur=ds.cut;x.mv=ds.start}});res.forEach(x=>{let d=0,up=0,ref=x.pts[0][2];for(let i=1;i<x.pts.length;i++){d+=hav(x.pts[i-1],x.pts[i]);const z=x.pts[i][2];if(z!=null&&ref!=null){if(z-ref>4){up+=z-ref;ref=z}else if(ref-z>4)ref=z}}x.d=d;x.up=Math.round(up);x.nw=newShare(x.pts);x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*.6+x.nw*.3-x.rt*.9-Math.abs(d-D)/D*.6-Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*.25});
   const near=(t)=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort((a,b)=>b.score-a.score);disc.opts=near(.1);if(disc.opts.length<3)disc.opts=[...disc.opts,...near(.2).filter(x=>!disc.opts.includes(x))];disc.opts=disc.opts.slice(0,3);if(!disc.opts.length)disc.opts=res.sort((a,b)=>Math.abs(a.d-D)-Math.abs(b.d-D)).slice(0,3);
   $("dopts").innerHTML=disc.opts.map((x,i)=>`<button class="dopt" data-o="${i}" aria-pressed="${!i}"><b>${nf(x.d)} km · ${x.up} hm</b><small><span class="nw">✦ ${Math.round(x.nw*100)}% nieuw voor jou</span></small><small>${Math.round(x.unp*100)}% onverhard</small></button>`).join("")+`<button class="dopt dmore" id="pgen2" aria-label="Andere varianten"><b>↻</b><small>Andere varianten</small></button>`;$("pgen2").onclick=()=>$("pgen").click();
@@ -2458,7 +2468,7 @@ async function genLoops(){
 function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{const t=Math.round(x.d*7.5+x.up/8);$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span><span class="plx">Lus ${i+1} van ${disc.opts.length}</span><span class="pls"><span>${nf(x.d)} km · ${x.up} hm · ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}</span><b class="pnw"><i class="psep"> · </i>✦ ${Math.round(x.nw*100)}% nieuw</b></span>`}if(pickOpt._n++)pmin(true);$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
   plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];plan.legs=[{pts:x.pts,surf:x.surf}];planDraw();
   $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`;if(x.mv){if(disc.startMk)disc.startMk.setLatLng([x.pts[0][0],x.pts[0][1]]);if(i===0)toast(`Start ${x.mv} m verlegd naar het kruispunt, zo loop je geen stuk heen en terug`)}if(i===0&&x.unp<.5)toast("Rond deze start liggen weinig onverharde paden. Kies een start dichter bij bos of veld voor meer trail.");if(pmap.getContainer().offsetWidth)pmap.fitBounds(L.latLngBounds(x.pts.map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,document.querySelector("#v-plan .nbot").offsetHeight+20]})}
-function pmode(m){const dsc=m==="disc";
+function pmode(m){const dsc=m==="disc";radarOff();
   if(!dsc&&disc.startMk){pmap.removeLayer(disc.startMk);disc.startMk=null;disc.start=null;$("v-plan").classList.remove("has");$("dopts").innerHTML="";$("pstart").textContent="kies hieronder of tik op de kaart";$("phint").hidden=false}
   if(!dsc&&pmap&&pmap.getZoom()<14){const c=gpsPos?[gpsPos[0],gpsPos[1]]:pmap.getCenter();pmap.setView(c,14)}$("v-plan").classList.toggle("disc",dsc);pmin(!dsc);$("pm-disc").setAttribute("aria-pressed",dsc);$("pm-draw").setAttribute("aria-pressed",!dsc);$("pdisc").hidden=!dsc;
   document.querySelectorAll("#pundo,#ploop,#predo,#prev,#phere").forEach(b=>b.hidden=dsc);plan.mode=m;showKnown(true);if(!dsc)planDraw();else $("pst").textContent="Kies je start";store.set("plan.mode",m)}
