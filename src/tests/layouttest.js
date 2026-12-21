@@ -3,12 +3,12 @@
 // Gebruik: node src/tests/layouttest.js http://localhost:8777/test.html
 const p=require(process.env.PP||'puppeteer-core');
 const BASE=process.argv[2]||'http://localhost:8777/test.html';
-const WIDTHS=[320,360,375,390,430];
+const WIDTHS=(process.env.WW||'320,360,375,390,430').split(',').map(Number);
 const w=ms=>new Promise(r=>setTimeout(r,ms));
 const STATES=[
  ['kaart',async pg=>{await pg.evaluate(()=>location.hash='kaart')}],
  ['lagenmenu',async pg=>{await pg.evaluate(()=>{location.hash='kaart';setTimeout(()=>document.getElementById('lbtn')?.click()||document.querySelector('[aria-label*="agen"]')?.click(),300)})}],
- ['lege kaart',async pg=>{await pg.evaluate(()=>{location.hash='kaart';setTimeout(()=>window.__t78&&__t78.view(62.5,26.5,13),300)})}],
+ ['lege kaart',async pg=>{await pg.evaluate(()=>{location.hash='kaart';setTimeout(()=>window.__t78&&__t78.view(56.0,3.0,13),300)})}],
  ['ontdek',async pg=>{await pg.evaluate(()=>location.hash='ontdek')}],
  ['bewaard',async pg=>{await pg.evaluate(()=>location.hash='bewaard')}],
  ['profiel',async pg=>{await pg.evaluate(()=>{location.hash='lopers'});await w(600);await pg.evaluate(()=>{const p={id:'u1',name:'Jonah De Laet',region:'Antwerpen',bio:'Trail en ultra',created_at:'2026-01-01'};__profTest({id:'u1',identities:[]},p,{profiles:[p],follows:[],runs:[],myRuns:[]})})}],

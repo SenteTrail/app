@@ -28,6 +28,12 @@ def startcands():
     for (x,y),p in zip(X,raw):
       lon,lat=p[0],p[1]
       C.append((x,y,lon,lat,k,p[2],w))
+  # dunbevolkte gebieden (Scandinavië, Baltische landen): weinig parkings in de data, dus ook dorpskernen en hutten als start
+  if len(C)<int(os.environ.get("MINSTART","400")):
+    for k,w in(("place_locality",0.85),("place_neighborhood",0.7),("hut",0.9),("information",0.8),("camp_site",0.8),("bus_stop",0.7)):
+      if k not in FP:continue
+      X,raw=FP[k]
+      for (x,y),p in zip(X,raw):C.append((x,y,p[0],p[1],k,p[2],w))
   return C
 def trailiness(x,y,R=2500):
   ii=gtree.query_ball_point([x,y],R)

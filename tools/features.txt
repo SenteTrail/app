@@ -105,8 +105,17 @@ startHere(gpsPos||p)|kaart start op je locatie, ook als de gps sneller is dan de
 class="plx"|plannerbalk: "Lus 1 van 3" open, samenvatting op 2 regels dicht
 window.I18A=|routenamen als geheel vertaald (vallée de l'Ourthe, Ourthe hills)
 window.DLC=|datums en getallen in de taal van de gebruiker
+const tmin=|looptijd op eigen tempo (alle tijden via tmin)
+function paceSheet(|Jouw tempo: automatisch uit loopjes of zelf instellen
+function paceOnb(|tempovraag bij eerste kennismaking
+function paceAdd(|loopjes uit GPX/FIT tellen mee voor tempo
+function paceNudge(|af en toe één vraag voor het loopprofiel op de routepagina
+function paceStart(|loopprofiel: trailtijd, baantijd, weekvolume, VO2max
 function dLoad(|planner toont duidelijk dat hij zoekt
 raceLoad=()=>|officiële wedstrijdparcoursen (GPX van de organisator) laden
 function raceInfo|wedstrijdparcours: naam wedstrijd, editie, bron, privéterrein-waarschuwing
 function raceCourses|wedstrijdfiche toont de parcoursen van die wedstrijd
 srct race|label "🏁 Officieel parcours · wedstrijd" op kaartjes en routepagina
+async function healthSync(|loopjes uit Apple Health en Health Connect voor je tempo (store-app)
+window.__t80={loopFix|lus vanaf je locatie start en eindigt op je locatie (starttest)
+clShut=m=>|seizoenssluitingen (cl): route buiten het seizoen verborgen, in het seizoen waarschuwing

@@ -1,5 +1,5 @@
 exec(open("/tmp/eu/pipeline.py").read())
-CN={"BE":"België","NL":"Nederland","LU":"Luxemburg","DE":"Duitsland","FR":"Frankrijk","CH":"Zwitserland","AT":"Oostenrijk","IT":"Italië","ES":"Spanje","AD":"Andorra","SI":"Slovenië","PT":"Portugal","GB":"Verenigd Koninkrijk","CZ":"Tsjechië","PL":"Polen","NO":"Noorwegen","SE":"Zweden","HR":"Kroatië","LI":"Liechtenstein","MC":"Monaco","BG":"Bulgarije","RO":"Roemenië","ME":"Montenegro","BA":"Bosnië","GR":"Griekenland","SK":"Slowakije","FI":"Finland","IS":"IJsland","IE":"Ierland","GR":"Griekenland"}
+CN={"BE":"België","NL":"Nederland","LU":"Luxemburg","DE":"Duitsland","FR":"Frankrijk","CH":"Zwitserland","AT":"Oostenrijk","IT":"Italië","ES":"Spanje","AD":"Andorra","SI":"Slovenië","PT":"Portugal","GB":"Verenigd Koninkrijk","CZ":"Tsjechië","PL":"Polen","NO":"Noorwegen","DK":"Denemarken","EE":"Estland","LV":"Letland","LT":"Litouwen","SE":"Zweden","HR":"Kroatië","LI":"Liechtenstein","MC":"Monaco","BG":"Bulgarije","RO":"Roemenië","ME":"Montenegro","BA":"Bosnië","GR":"Griekenland","SK":"Slowakije","FI":"Finland","IS":"IJsland","IE":"Ierland","GR":"Griekenland"}
 res=pickle.load(open(D+"/cands.pkl","rb"))
 res=[r for r in res if r["a"].get("zmax",0)<3000]
 N=int(sys.argv[1]) if len(sys.argv)>1 else 50
@@ -62,7 +62,7 @@ for r in sel:
     q=[int(round(la*1e5)),int(round(lo*1e5)),int(z)]
     P+="".join(enc(q[k]-pp[k]) for k in range(3));pp=q
   sid="s"+hashlib.sha1(json.dumps(trk[::50]).encode()).hexdigest()[:10]
-  startkind={"parking":"Parking","railway_station":"Station","railway_halt":"Station"}[c[4]]
+  startkind={"parking":"Parking","railway_station":"Station","railway_halt":"Station","place_locality":"Dorpskern","place_neighborhood":"Dorpskern","hut":"Hut","information":"Startpunt","camp_site":"Camping","bus_stop":"Bushalte"}.get(c[4],"Startpunt")
   OUT.append(dict(id=sid,n=n,w=pl+", "+CN.get(cc,cc or ""),c=CN.get(cc,cc or "Europa"),d=round(a["D"],1),e=int(round(a["up"])),date="2026-12-20",sug=1,src="gen",
     lvl=a["lv"],off=round(st["off"],2),single=round(st["single"],2),forest=round(st["forest"],2),water=round(st["water"],2),
     start=dict(kind=startkind,name=c[5]),hi=a["hi"],safe=a["safe"],score=round(a["score"],1),p=P))

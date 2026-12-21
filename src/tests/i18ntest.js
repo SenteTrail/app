@@ -18,6 +18,8 @@ const STATES=[
  ['profiel',pg=>pg.evaluate(()=>location.hash='lopers')],
  ['planner',async pg=>{await pg.evaluate(()=>location.hash='plannen');await w(500);await pg.evaluate(()=>document.getElementById('pm-disc')?.click())}],
  ['tekenen',async pg=>{await pg.evaluate(()=>location.hash='plannen');await w(500);await pg.evaluate(()=>document.getElementById('pm-draw')?.click())}],
+ ['loopprofiel',pg=>pg.evaluate(()=>{__pace.paceSet({man:null,mp:null});__pace.paceSheet();document.querySelector('#tsheet details').open=true})],
+ ['tempovraag',pg=>pg.evaluate(()=>__pace.paceOnb())],
  ['opnemen',pg=>pg.evaluate(()=>location.hash='opnemen')],
  ['routepagina',pg=>pg.evaluate(()=>location.hash='route-'+(document.querySelector('[data-cid]')?.dataset.cid||''))],
  ['filters',pg=>pg.evaluate(()=>{location.hash='kaart';setTimeout(()=>[...document.querySelectorAll('#chips button')].pop()?.click(),300)})],

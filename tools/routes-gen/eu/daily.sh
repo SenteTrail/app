@@ -3,7 +3,7 @@
 # Gebruik vanuit de repo-root: tools/routes-gen/eu/daily.sh [N]
 set -e
 N=${1:-10};ROOT=$(pwd)
-pip install -q pyarrow shapely scipy 2>/dev/null || true
+pip install -q pyarrow shapely scipy unidecode 2>/dev/null || true
 mkdir -p /tmp/eu /tmp/reg /tmp/dem /tmp/eu/out
 cp tools/routes-gen/eu/*.py tools/routes-gen/eu/*.sh /tmp/eu/
 mv /tmp/eu/fetchdem.py /tmp/eu/fetchdem.py 2>/dev/null || true
@@ -19,4 +19,5 @@ grep -v '^#' tools/routes-gen/eu/queue.txt | while read -r n b s r rest; do
   rm -rf /tmp/reg/$n
   done=$((done+1))
 done
+python3 tools/routes-gen/eu/closures.py "$ROOT"
 python3 tools/routes-gen/eu/mkindex_repo.py "$ROOT"

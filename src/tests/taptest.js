@@ -40,7 +40,7 @@ const SCREENS=['kaart','ontdek','bewaard','lopers','plannen','opnemen'];
    document.querySelectorAll('.view.on button, .cempty button, .sheet.on button').forEach(b=>{if(!vis(b)||b.closest('.leaflet-container,.maplibregl-map'))return;if(b.scrollWidth>b.clientWidth+2)out.push('afgeknipt: '+(b.id||b.textContent.trim().slice(0,20)))});
    document.querySelectorAll('.cempty').forEach(c=>{const k=[...c.children].filter(vis).map(e=>e.getBoundingClientRect());for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++){const a=k[i],b=k[j];if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)out.push('overlap in lege-kaart-pil')}});return out});
    if(r.length){bad+=r.length;console.log('✗ uitlijning',lbl,r)}else console.log('✓ uitlijning',lbl)};
- await pg.evaluate(()=>location.hash='kaart');await w(800);await pg.evaluate(()=>window.__t78&&__t78.view(62.5,26.5,13));await w(1500);
+ await pg.evaluate(()=>location.hash='kaart');await w(800);await pg.evaluate(()=>window.__t78&&__t78.view(56.0,3.0,13));await w(1500);
  if(!await pg.evaluate(()=>!!document.querySelector('.cempty'))){bad++;console.log('✗ lege-kaart-pil ontbreekt')}await clip('lege kaart');
  for(const s of ['ontdek','plannen'])await (async()=>{await pg.evaluate(h=>location.hash=h,s);await w(900);await clip(s)})();
  // Heen-en-terug (Jonah): geen doodlopende stukjes in lussen, ook niet aan de start

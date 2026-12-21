@@ -1,4 +1,39 @@
 # Volgende gebieden voor Sente-suggesties: naam "w,s,e,n" startpunten routes "Weergavenaam" zoekwoorden
+rondane 9.3,61.7,10.3,62.1 40 80 "Rondane" rondane noorwegen norway
+hardangervidda 7.0,59.9,8.4,60.5 40 80 "Hardangervidda" hardanger noorwegen norway
+trollheimen 8.4,62.5,9.6,62.9 40 80 "Trollheimen – Sunndal" trollheimen sunndal noorwegen
+lyngen-tromso 18.6,69.4,20.4,69.9 40 80 "Tromsø – Lyngen" tromso tromsø lyngen noorwegen
+bergen-voss 5.2,60.2,6.6,60.8 40 80 "Bergen – Voss" bergen voss noorwegen
+oslomarka 10.4,59.85,11.0,60.2 40 80 "Oslomarka" oslo nordmarka noorwegen
+stavanger-preikestolen 5.6,58.8,6.6,59.2 40 80 "Stavanger – Preikestolen" stavanger preikestolen lysefjord noorwegen
+senja 16.8,69.0,18.2,69.6 30 60 "Senja" senja noorwegen
+abisko-kebnekaise 18.0,67.8,19.6,68.5 40 80 "Abisko – Kebnekaise" abisko kebnekaise kungsleden zweden sweden
+jamtland-are 12.4,63.0,13.6,63.6 40 80 "Åre – Jämtland" are åre jamtland zweden
+hoga-kusten 18.0,62.7,18.9,63.3 30 60 "Höga Kusten" hoga kusten zweden
+stockholm-tyreso 17.9,59.0,18.5,59.4 30 60 "Stockholm – Tyresta" stockholm tyresta zweden
+skane-kullaberg 12.4,55.6,13.9,56.4 40 80 "Skåne – Kullaberg" skane skåne kullaberg zweden
+fulufjallet-salen 12.4,61.0,13.6,61.8 30 60 "Fulufjället – Sälen" fulufjallet salen zweden
+goteborg-bohuslan 11.6,57.6,12.3,58.4 30 60 "Göteborg – Bohuslän" goteborg göteborg bohuslan zweden
+nuuksio-helsinki 24.3,60.2,25.2,60.5 30 60 "Nuuksio – Helsinki" nuuksio helsinki finland
+koli 29.5,62.8,30.4,63.3 30 60 "Koli" koli karelie finland
+pallas-yllas 23.6,67.5,24.6,68.3 30 60 "Pallas – Ylläs" pallas yllas ylläs lapland finland
+oulanka-ruka 28.9,66.0,29.7,66.5 30 60 "Oulanka – Ruka" oulanka ruka karhunkierros finland
+saariselka 27.0,68.2,27.9,68.6 30 60 "Saariselkä" saariselka saariselkä urho kekkonen finland
+repovesi 26.6,61.0,27.2,61.3 25 50 "Repovesi" repovesi finland
+mols-bjerge 10.4,56.1,10.8,56.35 25 50 "Mols Bjerge" mols bjerge aarhus denemarken denmark
+rold-skov 9.7,56.7,10.1,56.9 25 50 "Rold Skov – Rebild" rold rebild denemarken
+silkeborg 9.3,56.0,9.8,56.25 25 50 "Silkeborg – Søhøjlandet" silkeborg denemarken
+bornholm 14.65,54.98,15.2,55.3 25 50 "Bornholm" bornholm denemarken
+noord-seeland 12.0,55.85,12.6,56.1 25 50 "Noord-Seeland" seeland sjaelland kopenhagen denemarken
+lahemaa 25.4,59.3,26.3,59.65 30 60 "Lahemaa" lahemaa tallinn estland estonia
+otepaa-haanja 26.3,57.6,27.2,58.15 30 60 "Otepää – Haanja" otepaa otepää haanja estland
+soomaa 24.6,58.3,25.3,58.55 20 40 "Soomaa" soomaa estland
+gauja-sigulda 24.6,57.05,25.4,57.4 30 60 "Gauja – Sigulda" gauja sigulda letland latvia
+kemeri-jurmala 23.3,56.85,23.8,57.05 20 40 "Ķemeri – Jūrmala" kemeri jurmala riga letland
+aukstaitija 25.8,55.25,26.4,55.6 25 50 "Aukštaitija" aukstaitija ignalina litouwen lithuania
+dzukija 24.1,53.9,24.8,54.3 25 50 "Dzūkija" dzukija druskininkai litouwen
+landmannalaugar -19.8,63.6,-18.8,64.1 30 60 "Landmannalaugar – Þórsmörk" landmannalaugar thorsmork laugavegur ijsland iceland
+hengill-reykjavik -21.9,63.95,-21.0,64.25 25 50 "Hengill – Reykjavík" hengill reykjavik ijsland
 mont-ventoux-luberon 5.0,43.75,5.6,44.25 30 60 "Mont Ventoux – Luberon" ventoux luberon provence
 haut-languedoc 2.6,43.45,3.2,43.75 25 50 "Haut-Languedoc" caroux languedoc
 massif-des-maures-esterel 6.3,43.2,6.95,43.5 25 50 "Esterel – Maures" esterel maures cote d azur

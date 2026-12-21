@@ -72,7 +72,7 @@ print("water",time.time()-t0,flush=True)
 # ---- infra POI's
 inf=pq.read_table(D+"/inf.parquet").to_pylist()
 for r in inf:
-  if r["class"] in("viewpoint","drinking_water","fountain","parking","railway_station","railway_halt","toilets","mobile_phone_tower","information"):
+  if r["class"] in("viewpoint","drinking_water","fountain","parking","railway_station","railway_halt","toilets","mobile_phone_tower","information","camp_site","bus_stop"):
     g=shapely.from_wkb(r["geometry"]);c=g.representative_point() if g.geom_type!="Point" else g
     nm=(r.get("names") or {}).get("primary") if r.get("names") else None
     feat[r["class"]].append((c.x,c.y,nm))
@@ -80,6 +80,8 @@ pl=pq.read_table(D+"/pl.parquet").to_pylist()
 for r in pl:
   if r["basic_category"] in("restaurant","cafe","bar","casual_eatery","food_and_beverage_store","bakery","grocery_store","supermarket","sporting_goods_store") and (r["confidence"] or 0)>0.6 and r.get("operating_status") in (None,"open"):
     g=shapely.from_wkb(r["geometry"]);feat["food" if r["basic_category"]!="sporting_goods_store" else "sportshop"].append((g.x,g.y,(r.get("names") or {}).get("primary")))
+  elif r["basic_category"] in("lodging","campground","mountain_hut") and (r["confidence"] or 0)>0.5:
+    g=shapely.from_wkb(r["geometry"]);feat["hut"].append((g.x,g.y,(r.get("names") or {}).get("primary")))
 div=pq.read_table(D+"/div.parquet").to_pylist()
 for r in div:
   if r["subtype"] in("locality","neighborhood","microhood","localadmin") :
