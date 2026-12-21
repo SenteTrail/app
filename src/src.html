@@ -253,6 +253,7 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .lfb{position:relative;display:flex;align-items:center;gap:6px;height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;width:auto}.lfb svg{width:20px;height:20px}
 .lfn{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--acc)}.lfn[hidden]{display:none}
 .filters[hidden]{display:none}
+.evdot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid #0f1b15}.evdot[hidden]{display:none}
 .nalert[hidden]{display:none!important}.nalert{position:absolute;bottom:290px;left:10px;right:10px;z-index:600;background:#141f19f2;border:2px solid var(--c);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px #000a}
 .nalert i{font-style:normal;font-size:24px;flex:none}.nalert span{flex:1;min-width:0}.nalert b{display:block;font-size:15px}.nalert small{display:block;font-size:12px;color:var(--mute)}
 .nalert a{flex:none;background:#e5484d;color:#fff;font:700 15px "Space Grotesk",sans-serif;border-radius:12px;padding:8px 10px;text-decoration:none}
@@ -1085,7 +1086,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="120";
+const APPV="121";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3042,7 +3043,7 @@ async function sbAfterLogin(){
   // gelopen routes van dit toestel meenemen
   if(location.hash==="#lopers"||location.hash==="")renderRunners();
 }
-async function sbRefresh(){if(!sb||!sbUser)return;
+async function sbRefresh(){if(!sb||!sbUser)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
   const [p,f,r]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500)]);
   sb.from("strava_tokens").select("athlete_id").maybeSingle().then(x=>{if(!x.error)store.set("strava.linked",x.data?1:null);if(x.data)stravaHook()},()=>{});
   sbData={profiles:p.data||[],follows:f.data||[],runs:r.data||[],myRuns:(r.data||[]).filter(x=>x.user_id===sbUser.id)};paceDirty();
@@ -3114,11 +3115,11 @@ function profRender(el){
   const BAD=[["👟","Eerste run",T.n>=1],["🔟","10 km in één run",A.some(a=>a.km>=10)],["⛰️","1000 hm in één run",A.some(a=>a.up>=1000)],["🏔️","Ultra (42+ km)",A.some(a=>a.km>=42.2)],["💯","100 km totaal",T.km>=100],["🧭","Ontdekker: eigen route gepland",mine.some(m=>String(m.id).startsWith("p"))],["🔥","3 runs deze week",W.n>=3],["🔎","Padcontroleur: route gecheckt",store.get("chk.n",0)>=1],["🏅","Pathfinder: 10 routes gecheckt",store.get("chk.n",0)>=10]];
   const linkS=store.get("strava.linked",null);
   el.innerHTML=`<div class="pf"><svg class="bg" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 150 C80 110 120 170 200 120 S320 60 400 100" fill="none" stroke="#E8743B" stroke-width="2"/><path d="M0 175 C90 140 150 190 230 150 S340 100 400 130" fill="none" stroke="#F4EFE6" stroke-width="1" opacity=".5"/></svg>
-    <div class="pfb"><button class="ibtn" id="pedit" aria-label="Bewerk profiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="ibtn" id="pset" aria-label="Instellingen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <div class="pfb"><button class="ibtn" data-go="events" aria-label="Meldingen" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="evdot" id="evdot" ${evNew()?"":"hidden"}></i></button><button class="ibtn" id="pedit" aria-label="Bewerk profiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="ibtn" id="pset" aria-label="Instellingen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <div class="hdr"><button class="avtap" data-go="photo" aria-label="Wijzig je profielfoto">${avHtml(pr,nm,"avl",1)}<i class="avcam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button><div><h2 data-go="edit:pen">${esc(nm)}</h2><div class="meta" data-go="edit:per">${pr.region?esc(pr.region)+" · ":"＋ regio · "}Bij Sente sinds ${new Date(pr.created_at||Date.now()).getFullYear()}</div></div></div>
     ${pr.bio?`<p class="bio" data-go="edit:peb">${esc(pr.bio)}</p>`:`<p class="bio" data-go="edit:peb" style="opacity:.55">＋ Vertel iets over jezelf</p>`}
     <div class="fol"><span data-go="fols:in"><b>${nFol}</b> ${nFol===1?"volger":"volgers"}</span><span data-go="fols:out"><b>${nIng}</b> volgend</span><span data-go="acts"><b>${T.n}</b> runs</span></div>
-    <div class="chips2"><span data-go="premium" class="prc">✦ ${premLabel()}</span>${pr.utmb_url||pr.utmb_index?`<span data-go="edit:peu" style="cursor:pointer">🏁 ${pr.utmb_index?"Index "+pr.utmb_index:"Wedstrijdprofiel"}</span>`:`<span id="putmb" data-go="edit:peu" style="cursor:pointer">＋ Koppel je UTMB-profiel</span>`}${linkS?`<span data-go="settings">✓ Strava gekoppeld</span>`:""}${nMade?`<span data-go="watch">⭐ Maker van ${nMade} Sente-route${nMade>1?"s":""}</span>`:""}</div></div>
+    <div class="chips2"><span data-go="premium" class="prc">✦ ${premLabel()}</span><span data-go="idea" style="cursor:pointer">💡 Idee of suggestie</span>${pr.utmb_url||pr.utmb_index?`<span data-go="edit:peu" style="cursor:pointer">🏁 ${pr.utmb_index?"Index "+pr.utmb_index:"Wedstrijdprofiel"}</span>`:`<span id="putmb" data-go="edit:peu" style="cursor:pointer">＋ Koppel je UTMB-profiel</span>`}${linkS?`<span data-go="settings">✓ Strava gekoppeld</span>`:""}${nMade?`<span data-go="watch">⭐ Maker van ${nMade} Sente-route${nMade>1?"s":""}</span>`:""}</div></div>
     <button class="trof" id="pwup" style="width:100%;text-align:start;margin-top:10px;color:inherit;font:inherit">${(()=>{const n=myCommN(),T=trofee(n);return`${T.t?MEDAL(TCOL[TROF.indexOf(T.t)]):MEDAL("#8a9a8e")}<span><b>${T.t?T.t[1]:"Deel je horloge-routes"}</b><small>${T.nx?(n?`Nog ${T.nx[0]-n} tot ${T.nx[1]} · `:"")+"Garmin, Suunto, Coros: laad je trailroutes op":"Hoogste trofee behaald"}</small></span>`})()}</button>
    <div class="seg2" role="tablist"><button data-pt="act" aria-pressed="${profTab==="act"}">Jij</button><button data-pt="feed" aria-pressed="${profTab==="feed"}">Lopers</button></div>
    <div id="ptab"></div>`;
@@ -3142,6 +3143,7 @@ function profRender(el){
         <button data-go="lang"><span>🌐 Taal</span><span class="sample" style="margin:0" translate="no">${LANGN[LANG]} ›</span></button>
         <button data-go="pace"><span>⏱️ Jouw tempo</span><span class="sample" style="margin:0">Voor je looptijden ›</span></button>
         <button id="secs"><span>🛟 Noodcontacten</span><span class="sample" style="margin:0">Instellen ›</span></button>
+        <button data-go="idea"><span>💡 Idee of suggestie</span><span class="sample" style="margin:0">›</span></button>
         <button id="shelp"><span>💬 Hulp en contact</span><span class="sample" style="margin:0">Chat ›</span></button>
         <button data-go="privacy"><span>Privacy</span><span class="sample" style="margin:0">Runs zichtbaar voor volgers · 500 m thuiszone ›</span></button>
         <a href="javascript:void 0" onclick="inApp('site/privacy.html','Privacybeleid')" style="text-decoration:none"><span>Privacybeleid</span><span>›</span></a>
@@ -3183,6 +3185,37 @@ function profRender(el){
 }
 if(location.hostname==="localhost")window.__profTest=(u,p,d,rc)=>{sbUser=u;sbProf=p;sbData=d;sb={from:()=>({}),functions:{invoke:async()=>({})}};rc&&recs.put(rc);profRender($("runv"))};
 const avOf=(p,me)=>p&&(p.avatar_url||(me&&sbUser&&!p.avatar_off?(sbUser.user_metadata?.avatar_url||sbUser.user_metadata?.picture):null))||null;
+// ---------- meldingen (Jonah 21/12: "van alles wat er gebeurt een melding", volgers voor iedereen) en ideeën ----------
+const EVK={account:["👋","Nieuw account"],follow:["➕","Nieuwe volger"],check:["✓","Route gecheckt"],report:["⚠️","Gemelde toestand"],route:["🌍","Nieuwe publieke route"],support:["💬","Supportvraag"],idea:["💡","Idee of suggestie"]};
+let EVS=[];const evSeen=()=>store.get("ev.seen",0),evOff=()=>store.get("ev.off",[]);
+const evNew=()=>EVS.filter(e=>Date.parse(e.created_at)>evSeen()&&!evOff().includes(e.kind)).length;
+async function evLoad(){if(!sb||!sbUser)return;try{const {data,error}=await sb.from("events").select("id,kind,actor,target,ref,summary,created_at").order("created_at",{ascending:false}).limit(60);if(error||!data)return;
+  const last=store.get("ev.last",0),fresh=data.filter(e=>Date.parse(e.created_at)>last&&!evOff().includes(e.kind)&&e.actor!==sbUser.id);EVS=data;
+  if(data[0])store.set("ev.last",Date.parse(data[0].created_at));
+  if(last&&fresh.length){const e=fresh[0],k=EVK[e.kind]||["🔔","Melding"];const t=fresh.length>1?`${fresh.length} nieuwe meldingen`:k[1],b=fresh.length>1?fresh.slice(0,3).map(x=>(EVK[x.kind]||["",""])[1]).join(", "):(e.summary||"");
+    if(document.hidden)notify(t,b);else toast(`${k[0]} ${t}${fresh.length===1&&e.summary?": "+e.summary.slice(0,60):""}`)}
+  const d=$("evdot");if(d)d.hidden=!evNew()}catch{}}
+setInterval(()=>{if(sbUser)evLoad()},120e3);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&sbUser)evLoad()});
+function evSheet(){if(!sbUser){toast("Log in om meldingen te zien");return}const sh=document.createElement("div");sh.className="sheet on";sh.id="evsheet";document.body.appendChild(sh);const founder=!!(sbProf&&sbProf.founder);
+  const P=Object.fromEntries((sbData.profiles||[]).map(x=>[x.id,x]));
+  const draw=()=>{const off=evOff(),L=EVS.filter(e=>!off.includes(e.kind));sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px;max-height:88vh;overflow:auto"><div class="row"><h2 style="margin:0">Meldingen</h2><button class="pill" data-x>Sluiten</button></div>
+   ${founder?`<div id="evst" class="sample" style="margin:0"></div><div class="chips" style="padding:0;flex-wrap:wrap">${Object.entries(EVK).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${!off.includes(k)}">${v[0]} ${v[1]}</button>`).join("")}</div><p class="sample" style="margin:0;font-size:12px">Tik een soort aan of uit. Aan = je krijgt er een melding van op je telefoon.</p>`:""}
+   ${L.length?L.map(e=>{const k=EVK[e.kind]||["🔔","Melding"],who=e.actor&&P[e.actor]?P[e.actor].name:"",r=e.ref&&R.find(x=>x.id===e.ref);return`<button class="rn" data-e="${e.id}" style="width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 0;border-bottom:1px solid var(--line)"><span style="font-size:20px;width:32px;text-align:center">${k[0]}</span><span class="tx"><b>${esc(k[1])}${who?" · "+esc(who):""}</b><small>${esc((r?dispN(r)+" · ":"")+(e.summary||""))} · ${fdate(e.created_at)}</small></span></button>`}).join(""):`<p class="sample" style="margin:0">${founder?"Nog geen meldingen. Nieuwe accounts, volgers, checks, meldingen, routes, supportvragen en ideeën komen hier.":"Nog geen meldingen. Als iemand je volgt, zie je het hier."}</p>`}</div>`;
+   sh.querySelector("[data-x]").onclick=()=>sh.remove();
+   sh.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,o=evOff();store.set("ev.off",o.includes(k)?o.filter(x=>x!==k):[...o,k]);draw()});
+   sh.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const e=EVS.find(x=>String(x.id)===b.dataset.e);if(!e)return;const r=e.ref&&R.find(x=>x.id===e.ref);
+     if(r){sh.remove();location.hash="route-"+r.id}else if(e.actor&&P[e.actor]&&e.kind!=="idea"){sh.remove();runnerSheet(e.actor)}else if(e.summary)toast(e.summary.slice(0,180))});
+   if(founder&&sb.rpc)Promise.resolve(sb.rpc("owner_stats")).then(({data})=>{const x=$("evst");if(x&&data)x.textContent=`${data.accounts} accounts · ${data.new7} nieuw deze week · ${data.active7} actieve lopers deze week · ${data.ideas7} ideeën`}).catch(()=>{})};
+  sh.onclick=e=>{if(e.target===sh)sh.remove()};store.set("ev.seen",Date.now());const d=$("evdot");if(d)d.hidden=true;draw();evLoad().then(()=>{if(sh.isConnected)draw()})}
+function ideaSheet(){const sh=document.createElement("div");sh.className="sheet on";sh.id="idsheet";document.body.appendChild(sh);
+  sh.innerHTML=`<form class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">💡 Idee of suggestie</h2><button type="button" class="pill" data-x>Sluiten</button></div>
+   <p class="sample" style="margin:0">Wat kan Sente beter? Een route, een knop, iets dat je mist. Jonah leest alles zelf.</p>
+   <textarea class="inp" id="idt" rows="5" maxlength="2000" placeholder="Jouw idee…" aria-label="Jouw idee" style="min-height:120px"></textarea>
+   <button class="btn p" style="margin:0">Verstuur</button></form>`;
+  sh.querySelector("[data-x]").onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
+  sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const t=$("idt").value.trim();if(t.length<3){toast("Schrijf eerst je idee");return}const b=sh.querySelector(".btn.p");b.disabled=true;
+    try{await sbInit();const {error}=await sb.from("ideas").insert({text:t,lang:window.LANG||"nl",user_id:sbUser?sbUser.id:null});if(error)throw error;sh.remove();toast("Bedankt! Je idee is verstuurd.")}
+    catch(err){b.disabled=false;toast(/te veel/.test(String(err&&err.message))?"Je stuurde vandaag al veel ideeën. Morgen kan het weer.":"Versturen lukte niet. Probeer straks opnieuw.")}}}
 // Jonah 21/12: "als ik ergens op druk ga ik ernaar": lopersprofiel en volgerslijsten
 function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]).find(p=>p.id===id);if(!x){toast("Profiel niet gevonden");return}
   const me2=sbUser.id,fol=()=>sbData.follows.some(f=>f.follower===me2&&f.followee===id),nF=sbData.follows.filter(f=>f.followee===id).length,nI=sbData.follows.filter(f=>f.follower===id).length;
@@ -3576,6 +3609,8 @@ const GO={
   photo:()=>{if(!sbUser){location.hash="lopers";return}const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=async()=>{const f=i.files[0];if(f)await uploadAv(f)};i.click()},
   edit:a=>{if(!curPr)return;profEdit(curPr);setTimeout(()=>{const f=$(a);if(f){f.focus();f.scrollIntoView({block:"center"})}},120)},
   fols:a=>folSheet(a),
+  events:()=>evSheet(),
+  idea:()=>ideaSheet(),
   runner:a=>runnerSheet(a),
   ptab:a=>{profTab=a;const el=$("runv");if(el)profRender(el)},
   acts:()=>{const s=$("asheet");if(s)s.classList.add("on");else{profTab="act";profRender($("runv"));$("asheet")?.classList.add("on")}},

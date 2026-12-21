@@ -123,3 +123,5 @@ srct race|label "🏁 Officieel parcours · wedstrijd" op kaartjes en routepagin
 async function healthSync(|loopjes uit Apple Health en Health Connect voor je tempo (store-app)
 window.__t80={loopFix|lus vanaf je locatie start en eindigt op je locatie (starttest)
 clShut=m=>|seizoenssluitingen (cl): route buiten het seizoen verborgen, in het seizoen waarschuwing
+function evSheet(|meldingen: activiteitenlijst voor de oprichter, volgers voor iedereen
+function ideaSheet(|knop Idee of suggestie (tabel ideas)
