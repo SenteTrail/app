@@ -82,7 +82,7 @@ id="wsave"
 const glue=x=>
 const DOMAIN_LIVE=true
 overpass.kumi.systems
-hw==="footway"||hw==="steps"||hw==="cycleway"
+return/^grade[2-5]$/.test(tt)?"single":"verhard"|voetpaden en fietspaden zonder ondergrond tellen als verhard (nu in wayCls, bewaakt door eletest.js)
 const LANGN=
 window.trWalk|app vertaald (NL/FR/EN/DE)
 function runNew(|ieuw pad na elke loop
@@ -112,6 +112,10 @@ function paceAdd(|loopjes uit GPX/FIT tellen mee voor tempo
 function paceNudge(|af en toe één vraag voor het loopprofiel op de routepagina
 function paceStart(|loopprofiel: trailtijd, baantijd, weekvolume, VO2max
 function dLoad(|planner toont duidelijk dat hij zoekt
+async function healthSync(|loopjes uit Apple Health en Health Connect voor je tempo (store-app)
+function eleCalc(|één hoogteberekening overal (planner, routepagina, GPX, horloge)
+async function demSet(|planner gebruikt het open terreinmodel voor hoogte
+function wayCls(|ondergrond juist ingedeeld (unpaved telt als onverhard)
 raceLoad=()=>|officiële wedstrijdparcoursen (GPX van de organisator) laden
 function raceInfo|wedstrijdparcours: naam wedstrijd, editie, bron, privéterrein-waarschuwing
 function raceCourses|wedstrijdfiche toont de parcoursen van die wedstrijd

@@ -2,6 +2,9 @@
 import pyarrow.parquet as pq, numpy as np, shapely, pickle, math, json, collections, time
 from PIL import Image, ImageDraw
 from scipy import ndimage
+import os,sys
+sys.path.insert(0,"/tmp/eu");sys.path.insert(0,"tools/routes-gen")
+from recalc_surf import pieces
 t0=time.time()
 LAT0,LON0=50.0,5.0;KX=math.cos(math.radians(LAT0))*111320;KY=110574
 X0,Y0,X1,Y1=4.3,49.45,6.45,50.7
@@ -87,8 +90,6 @@ for r in div:
 print({k:len(v) for k,v in feat.items()},flush=True)
 # ---- segmenten -> graaf
 seg=pq.read_table("/tmp/ov/seg.parquet").to_pylist()
-PAVED={"paved","asphalt","concrete","paving_stones","sett","cobblestone","metal","chipseal","concrete:plates","concrete:lanes"}
-UNP={"unpaved","gravel","fine_gravel","compacted","dirt","ground","earth","grass","mud","sand","rock","pebblestone","woodchips","grass_paver"}
 EXCL={"motorway","trunk"}
 SMALLPAVED={"residential","unclassified","service","living_street","cycleway","pedestrian","unknown"}
 nid={};nodes=[];E=[]
@@ -111,15 +112,9 @@ for r in seg:
   if len(co)<2:continue
   x,y=P(co[:,0],co[:,1]);d=np.r_[0,np.cumsum(np.hypot(np.diff(x),np.diff(y)))];L=d[-1]
   if L<=0:continue
-  surf=[s["value"] for s in (r["road_surface"] or []) if not s.get("between")]
-  s=surf[0] if surf else ""
   c=r["class"]
-  if s in PAVED:off=0
-  elif s in UNP:off=1
-  elif c in("path","bridleway","steps","track"):off=1
-  else:off=0
-  single=1 if off and c in("path","bridleway","steps","footway") else 0
-  if c=="track" and s in("dirt","ground","earth","grass","mud"):single=0
+  # zelfde indeling als wayCls in de app, per stuk weg en met OSM-tracktype (zie recalc_surf.py)
+  pcs=pieces(r)
   busy={"primary":3,"secondary":2,"tertiary":1}.get(c,0)
   flags=r["road_flags"] or []
   bridge=any("is_bridge" in (f.get("values") or []) for f in flags)
@@ -134,6 +129,7 @@ for r in seg:
     lon=xs/KX+LON0;lat=ys/KY+LAT0
     u=node(a["connector_id"],lon[0],lat[0]);v=node(b["connector_id"],lon[-1],lat[-1])
     if u==v:continue
+    qa,qb=a["at"],b["at"];off=sum(max(0,min(qb,p[1])-max(qa,p[0]))*p[2] for p in pcs)/(qb-qa);single=sum(max(0,min(qb,p[1])-max(qa,p[0]))*p[3] for p in pcs)/(qb-qa)
     E.append((u,v,fb-fa,c,off,single,busy,bridge,np.c_[xs,ys].astype(np.float32),nm))
 print("edges",len(E),"nodes",len(nodes),skipped,time.time()-t0,flush=True)
 # ---- per-edge attributen uit rasters

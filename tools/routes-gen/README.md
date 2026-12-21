@@ -20,3 +20,16 @@ De app laadt dat bestand en toont de routes als **Sente-suggestie (nog niet gech
 - ≥70% onverhard, max 4% heen-en-terug, max ~100 m + 2,5 m/km langs secondary/primary, max 25 m/km langs tertiary.
 - Niveau: Beginner / Trail / Expert / Extreem (km-effort = km + hm/100, steilte, techniek: rotsen, kliffen, steile afdalingen, smalle paden).
 - Veiligheid: verste punt van verharde weg, gekruiste wegen (uitstappen), drinkwater, bevoorrading, geschat gsm-bereik (afstand tot zendmasten), waarschuwingen (rotsranden, afdalingen >20%, oversteek drukke weg, afgelegen).
+
+## Hoogtemeters
+`python3 tools/routes-gen/recalc_ele.py [regio ...]` herrekent `e` van bestaande suggesties met dezelfde methode als de app (`eleCalc` in `src/src.html`). Wijzig je de methode in de app, pas dan ook `elev()` in `pipeline.py` aan en draai dit script opnieuw. `node src/tests/eletest.js` bewaakt de uitkomst bij elke release.
+
+## Ondergrond (onverhard en smalle paden)
+Eén indeling voor app en suggesties: `wayCls` in `src/src.html` en `cls` in `recalc_surf.py` (samen aanpassen). `surface` beslist; zonder `surface` is
+`tracktype=grade1` verhard, andere paden en bos- of veldwegen onverhard, voet- en fietspaden verhard. Overture heeft geen tracktype en geeft de ondergrond soms per stuk
+weg (`between`): `tracktype_scan.py` haalt tracktype uit de open OSM-planeet op S3 (kopie in `/mnt/project-files/sente-routes/tracktype.npz`),
+`build_graph.py` rekent per stuk. `python3 tools/routes-gen/recalc_surf.py [regio ...]` herrekent `off` en `single` van bestaande suggesties (`--dry` = enkel tonen).
+
+## Onzekere cijfers (Jonah: "beter niet tonen dan fout")
+`unk` = deel van de route waarvan de ondergrond nergens staat (`recalc_surf.py`); boven 0,3 toont de app geen percentage onverhard maar "Ondergrond deels onbekend".
+`eu` = 1 als Copernicus GLO-30, een onafhankelijk radarmodel, meer dan 20% en 40 m afwijkt (`check_ele.py`); de app toont dan "±". `daily.sh` doet beide voor nieuwe gebieden.

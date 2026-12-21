@@ -4,7 +4,7 @@ set -e
 export REG=$1 BBOX=$2 D=/tmp/reg/$1 AWS_CA_BUNDLE=/root/.ccr/ca-bundle.crt
 mkdir -p $D /tmp/eu/out
 cd $D
-[ -f seg.parquet ] || python3 /tmp/eu/ovx.py transportation segment id,subtype,class,subclass,road_surface,access_restrictions,connectors,routes,geometry,names,road_flags seg.parquet
+[ -f seg.parquet ] || python3 /tmp/eu/ovx.py transportation segment id,subtype,class,subclass,road_surface,access_restrictions,connectors,routes,geometry,names,road_flags,sources seg.parquet
 [ -f land.parquet ] || python3 /tmp/eu/ovx.py base land id,subtype,class,names,elevation,geometry land.parquet
 [ -f lc.parquet ] || python3 /tmp/eu/ovx.py base land_cover id,subtype,geometry lc.parquet
 [ -f wa.parquet ] || python3 /tmp/eu/ovx.py base water id,subtype,class,names,geometry wa.parquet

@@ -9,8 +9,8 @@ OFF=np.array([e["off"] for e in E]);SING=np.array([e["single"] for e in E]);BUSY
 FOR=np.array([e["forest"] for e in E]);WAT=np.array([max(e["water"],e["stream"]*.6) for e in E]);REM=np.array([e["remote"] for e in E])
 CLS=[e["c"] for e in E]
 def factor():
-  f=np.where(OFF==1,np.where(SING==1,1.0,1.12),2.6)
-  f=np.where((OFF==0)&np.isin(CLS,["service","cycleway","footway","pedestrian"]),2.2,f)
+  f=np.where(OFF>.5,np.where(SING>.5,1.0,1.12),2.6)
+  f=np.where((OFF<=.5)&np.isin(CLS,["service","cycleway","footway","pedestrian"]),2.2,f)
   f=np.where(BUSY==1,4.5,f);f=np.where(BUSY==2,12,f);f=np.where(BUSY==3,30,f)
   f=np.where(np.array(CLS)=="steps",1.3,f)
   f=f*(1-.18*FOR)*(1-.10*WAT)*(1-.08*REM)
@@ -19,7 +19,7 @@ F=factor();FMIN=float(F.min())
 adj=[[] for _ in range(len(NX))]
 for i in range(NE):adj[EU[i]].append((EV[i],i));adj[EV[i]].append((EU[i],i))
 # knopen aan goede paden
-good=np.zeros(len(NX),bool);good[EU[OFF==1]]=True;good[EV[OFF==1]]=True
+good=np.zeros(len(NX),bool);good[EU[OFF>.5]]=True;good[EV[OFF>.5]]=True
 gidx=np.nonzero(good)[0];gtree=cKDTree(np.c_[NX[gidx],NY[gidx]])
 def astar(s,t,pen):
   tx,ty=NX[t],NY[t];h=lambda n:math.hypot(NX[n]-tx,NY[n]-ty)*FMIN

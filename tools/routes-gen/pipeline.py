@@ -85,11 +85,12 @@ def resample(xy,d,step):
   return np.c_[np.interp(s,d,xy[:,0]),np.interp(s,d,xy[:,1])],s
 def elev(xy):
   lon=xy[:,0]/KX+LON0;lat=xy[:,1]/KY+LAT0;z=dem(lat,lon)
-  k=5;zs=np.convolve(np.r_[[z[0]]*(k//2),z,[z[-1]]*(k//2)],np.ones(k)/k,mode="valid")
+  # zelfde methode als eleCalc in src/src.html: gemiddelde over 140 m, klim telt vanaf 2 m
+  k=7;zs=np.convolve(np.r_[[z[0]]*(k//2),z,[z[-1]]*(k//2)],np.ones(k)/k,mode="valid")
   up=0;ref=zs[0]
   for v in zs[1:]:
-    if v>ref+3:up+=v-ref;ref=v
-    elif v<ref-3:ref=v
+    if v>ref+2:up+=v-ref;ref=v
+    elif v<ref-2:ref=v
   return lat,lon,zs,up
 def near(kind,xy,R):
   if kind not in FT:return []

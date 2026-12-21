@@ -22,6 +22,7 @@ python3 src/build.py --test
 # website mee bijwerken (routes, wedstrijden, aantallen) uit de app-data
 if command -v node >/dev/null && [ -f site/tools/build.js ];then { node site/tools/prep.js >/dev/null && node site/tools/build.js | tail -1; } || { echo "✗ website bouwen faalt"; rm -f .release.lock; exit 1; };fi
 python3 tools/check.py
+if command -v node >/dev/null;then node src/tests/eletest.js | grep -v "^✓" || [ ${PIPESTATUS[0]} -eq 0 ] || { echo "✗ routecijfers kloppen niet meer (hoogtemeters of ondergrond)";exit 1; };fi
 if [ -d /tmp/pp/node_modules ];then
   [ -e lf ] || ln -s /home/user/sente/lf lf
   (python3 -m http.server 8777 >/dev/null 2>&1 & echo $! > /tmp/rel_http.pid);sleep 1
