@@ -106,3 +106,7 @@ class="plx"|plannerbalk: "Lus 1 van 3" open, samenvatting op 2 regels dicht
 window.I18A=|routenamen als geheel vertaald (vallée de l'Ourthe, Ourthe hills)
 window.DLC=|datums en getallen in de taal van de gebruiker
 function dLoad(|planner toont duidelijk dat hij zoekt
+raceLoad=()=>|officiële wedstrijdparcoursen (GPX van de organisator) laden
+function raceInfo|wedstrijdparcours: naam wedstrijd, editie, bron, privéterrein-waarschuwing
+function raceCourses|wedstrijdfiche toont de parcoursen van die wedstrijd
+srct race|label "🏁 Officieel parcours · wedstrijd" op kaartjes en routepagina
