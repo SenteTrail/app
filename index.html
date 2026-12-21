@@ -1893,7 +1893,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="121";
+const APPV="122";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2062,7 +2062,8 @@ function renderCarousel(){
   let V=filtered().filter(r=>r.trk.some((p,i)=>i%6==0&&b.contains([p[0],p[1]])));
   const c=map.getCenter(),me0=gpsPos&&b.contains([gpsPos[0],gpsPos[1]])?gpsPos:[c.lat,c.lng];V.sort((a,b2)=>rankR(b2,me0)-rankR(a,me0));
   if(clFocus){const F=R.filter(r=>clFocus.has(r.id));if(F.length)V=[...F,...V.filter(r=>!clFocus.has(r.id)&&r.id===selId)]}
-  if(selId&&!V.some(r=>r.id===selId)){const s=R.find(r=>r.id===selId);if(s)V.unshift(s)}
+  // Jonah: kaartjes volgen het kaartbeeld. Een gekozen route die ver buiten beeld ligt, laat los.
+  if(selId&&!V.some(r=>r.id===selId)){const s=R.find(r=>r.id===selId),bp=b.pad(1);if(s&&s.trk.some((p,i)=>i%6==0&&bp.contains([p[0],p[1]])))V.unshift(s);else selId=null}
   V=V.slice(0,25);const key=V.map(r=>r.id+(TRC[r.id]||"")).join()+"|"+selId+"|"+favs.length;if(key===carKey)return;carKey=key;
   $("car").innerHTML=V.length?V.map(r=>ccard(r,r.id===selId)).join(""):`<div class="cempty"><span>Geen routes hier</span><button id="cloops">Maak lussen hier</button><button id="cnear" class="g">Dichtste route</button></div>`;
   // kaartjes veranderd: bellen opnieuw schikken zodat er geen onder een kaartje valt
@@ -2296,7 +2297,9 @@ const gpsCbs=[];
 // Je eigen locatie op elke kaart in de app (planner, routepagina…)
 const meMaps=new Set();function meTrack(m){meMaps.add(m);meAll()}
 function meAll(){if(!gpsPos)return;meMaps.forEach(m=>{if(!m._container||!m._loaded)return;const ll=[gpsPos[0],gpsPos[1]];
-  if(!m._me)m._me=L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(m);else m._me.setLatLng(ll)})}
+  if(!m._me)m._me=L.marker(ll,{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(m);else m._me.setLatLng(ll);
+  // niets over niets: in de planner valt je locatiestip samen met de start, dan toont alleen de start
+  try{const sm=typeof pmap!=="undefined"&&m===pmap&&disc&&disc.startMk;m._me.setOpacity(sm&&hav(ll,[sm.getLatLng().lat,sm.getLatLng().lng])<.03?0:1)}catch{}})}
 // Locatie al toegestaan? Dan meteen tonen, zonder te vragen.
 let startMoved=false,startT0=Date.now();
 function startHere(p){if(!map&&!startMoved&&Date.now()-startT0<20000){setTimeout(()=>startHere(gpsPos||p),400);return}if(startMoved||Date.now()-startT0>20000||selId||/^#(route|r-|volg)/.test(location.hash)||!map)return;startMoved=true;map.setView([p[0],p[1]],Math.max(10,Math.min(map.getZoom(),11)))}
@@ -3349,7 +3352,10 @@ function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){toast("Plan ee
   const sf={};plan.legs.forEach(l=>(l.surf||[]).forEach(([c,km])=>sf[c]=+((sf[c]||0)+km).toFixed(3)));
   const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:2,date:today(),surf:Object.keys(sf).length?sf:undefined,trk:t.map((q,i)=>[+q[0].toFixed(6),+q[1].toFixed(6),plan.z[i]!=null?Math.round(plan.z[i]):0])};
   mine=[...mine,m];if(!store.set("mine",mine)){toast("Kon niet bewaren op dit toestel");return null}
-  build();renderCountries();renderList();return m}
+  build();renderCountries();renderList();
+  // Jonah: lus heette "bij Boom" terwijl ze in Reet start: echte plaatsnaam van het startpunt opzoeken en de naam bijwerken
+  placeOf(st[0],st[1]).then(pl=>{if(!pl||!pl.place)return;const x=mine.find(q=>q.id===m.id);if(!x||x.n!==nm)return;x.n=`${nm.startsWith("Nieuwe lus")?"Lus":"Mijn route"} bij ${pl.place}`;x.w=pl.place+(pl.country?", "+(CTRY_NL[pl.country]||pl.country):"");store.set("mine",mine);build();renderList();if(location.hash==="#route-"+m.id)renderDetail(m.id)}).catch(()=>{});
+  return m}
 $("psave").onclick=()=>{const m=planSave();if(!m)return;planReset();toast("Route bewaard bij Bewaard");location.hash="route-"+m.id};
 $("pnav").onclick=()=>{const m=planSave();if(!m)return;planReset();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}location.hash="nav-"+m.id};
 $("pwatch").onclick=()=>{const m=planSave();if(!m)return;const r=R.find(x=>x.id===m.id);if(r)watchSheet(r);toast("Route bewaard, nu naar je horloge")};
@@ -3379,7 +3385,7 @@ function showKnown(on){if(knownLayer){pmap.removeLayer(knownLayer);knownLayer=nu
 let disc={seed:0,opts:[],start:null,startMk:null,me:false};
 // Start kiezen = meteen lussen maken (Jonah: automatisch, vanaf je locatie of een punt op de kaart)
 function discStart(ll,label,me){disc.start=ll;disc.me=!!me;disc.seed=0;if(disc.startMk)pmap.removeLayer(disc.startMk);
-  disc.startMk=L.marker(ll,{icon:L.divIcon({className:"",html:`<div class="wpt s"></div>`,iconSize:[18,18],iconAnchor:[9,9]})}).addTo(pmap);
+  disc.startMk=L.marker(ll,{icon:L.divIcon({className:"",html:`<div class="wpt s"></div>`,iconSize:[18,18],iconAnchor:[9,9]})}).addTo(pmap);setTimeout(meAll,0);
   $("phint").hidden=true;$("pstart").textContent=label;$("pme").setAttribute("aria-pressed",!!me);$("ptap").setAttribute("aria-pressed",!me);
   if(!$("pgen").disabled)genLoops();else disc.queued=true}
 function discMe(){if(gpsPos){discStart([gpsPos[0],gpsPos[1]],"start = jouw locatie",1);pmap.setView([gpsPos[0],gpsPos[1]],Math.max(pmap.getZoom(),13));return}
