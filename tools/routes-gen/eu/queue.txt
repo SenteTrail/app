@@ -7,7 +7,7 @@ pyreneeen-cauterets -0.4,42.75,0.1,43.05 30 60 "Cauterets – Gavarnie" cauteret
 alsace-noord 7.1,48.6,7.6,49.05 30 60 "Noord-Vogezen" vosges du nord elzas
 aubrac-margeride 2.7,44.5,3.3,44.85 25 50 "Aubrac" aubrac margeride
 beaufortain 6.4,45.55,6.85,45.8 25 50 "Beaufortain" beaufortain savoie
-aigüestortes 0.7,42.45,1.2,42.7 25 50 "Aigüestortes" aiguestortes catalonie pyreneeen
+aiguestortes 0.7,42.45,1.2,42.7 25 50 "Aigüestortes" aiguestortes catalonie pyreneeen
 sierra-de-guara -0.3,42.15,0.15,42.4 25 50 "Sierra de Guara" guara aragon
 la-gomera -17.35,28.0,-17.08,28.22 20 40 "La Gomera" canarische eilanden gomera
 lanzarote -13.9,28.85,-13.4,29.25 20 40 "Lanzarote" canarische eilanden
