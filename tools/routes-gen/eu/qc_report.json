@@ -11184,5 +11184,730 @@
 "m": 1400
 }
 ]
+},
+"amalfi-sorrento": {
+"checked": 10,
+"removed": [
+{
+"id": "s5e08b9f649",
+"n": "Agerola – Penise 7 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1820
+},
+{
+"id": "s0a345c9d6d",
+"n": "Agerola – Rio Canneto 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3780
+},
+{
+"id": "se57ab7386c",
+"n": "Positano – Porta 23 km",
+"why": "alpien pad (T4)",
+"m": 4520
+},
+{
+"id": "s7d5fabb14e",
+"n": "Castellammare di Stabia – Vallone Porto 39 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3160
+},
+{
+"id": "s31b7efb241",
+"n": "Vico Equense – Rivo D'arco 46 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8580
+},
+{
+"id": "s0778869e5d",
+"n": "Pucara – Reginna Major 103 km",
+"why": "alpien pad (T4)",
+"m": 10500
+}
+]
+},
+"dachstein-schladming": {
+"checked": 22,
+"removed": [
+{
+"id": "s02864303d5",
+"n": "Weißenbach – Ramsaubach 40 km",
+"why": "gletsjer",
+"m": 811
+},
+{
+"id": "sb3bb5f162a",
+"n": "Schladming – Gradenbach 70 km",
+"why": "gletsjer",
+"m": 801
+},
+{
+"id": "s4040de5533",
+"n": "Rohrmoos – Enns 74 km",
+"why": "gletsjer",
+"m": 4092
+},
+{
+"id": "s71bbf57797",
+"n": "Rohrmoos – Grubbach 19 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 520
+},
+{
+"id": "s0b9ae06d1d",
+"n": "Assach – Gradenbach 55 km",
+"why": "alpien pad (T4)",
+"m": 9680
+},
+{
+"id": "s062d6235dc",
+"n": "Weißenbach – Gradenbach 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 13580
+},
+{
+"id": "secc1e4cb52",
+"n": "Vorberg – Schildlehenbach 64 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 14100
+},
+{
+"id": "sb3b937fa32",
+"n": "Forstau – Warme Mandling 72 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11940
+},
+{
+"id": "s8f5528e643",
+"n": "Assach – Gradenbach 78 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11560
+},
+{
+"id": "sd7478a96df",
+"n": "Ramsau am Dachstein – Enns 79 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7580
+},
+{
+"id": "sc215dc7b58",
+"n": "Weißenbach – Hauserbach 80 km",
+"why": "alpien pad (T4)",
+"m": 13260
+},
+{
+"id": "sbd306ab4f7",
+"n": "Michaelerberg – Enns 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 13100
+}
+]
+},
+"dolomieten-oost": {
+"checked": 42,
+"removed": [
+{
+"id": "sec37eee276",
+"n": "Toblach – Rienz 22 km",
+"why": "militair terrein",
+"m": 367
+},
+{
+"id": "s57fac9742a",
+"n": "San Marco – Rio Antelao 38 km",
+"why": "gletsjer",
+"m": 120
+},
+{
+"id": "se7dd230357",
+"n": "Giralba – Ru de la Vedessana 77 km",
+"why": "gletsjer",
+"m": 119
+},
+{
+"id": "s083152097f",
+"n": "Giralba – Valle del Cadino di Longeres 23 km",
+"why": "alpien pad (T4)",
+"m": 3080
+},
+{
+"id": "s7b37d6d5e7",
+"n": "San Vito di Cadore – Torrente Boite 24 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7460
+},
+{
+"id": "s0b2b27c96c",
+"n": "Giralba – Valle del Cadino di Longeres 40 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2200
+},
+{
+"id": "s7a51c35274",
+"n": "Moos – Giralba 52 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3820
+},
+{
+"id": "s86b6a5accd",
+"n": "Giralba – bergen 55 km",
+"why": "alpien pad (T4)",
+"m": 1580
+},
+{
+"id": "sccaaeb60cd",
+"n": "Schluderbach – Valle di Rimbianco 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4840
+},
+{
+"id": "s92b13de278",
+"n": "Misurina – Valle di Rimbianco 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7720
+},
+{
+"id": "s9d0d9bd017",
+"n": "Cortina d'Ampezzo – Boite 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1820
+},
+{
+"id": "sd55577969c",
+"n": "Lozzo di Cadore – Giralba 67 km",
+"why": "alpien pad (T4)",
+"m": 7160
+},
+{
+"id": "s50268a0886",
+"n": "Toblach – Rienz 71 km",
+"why": "alpien pad (T4)",
+"m": 7180
+},
+{
+"id": "sc8b7cda4ea",
+"n": "Terme di Valgrande – Lago di Santa Caterina 77 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3560
+},
+{
+"id": "s7eae2194ff",
+"n": "San Marco – Valle del Cadino di Longeres 79 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4580
+},
+{
+"id": "s71bb05f0b8",
+"n": "Sexten – Valle di Rimbianco 79 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6200
+},
+{
+"id": "sfcfc1544e3",
+"n": "Misurina – Lago di Misurina 90 km",
+"why": "alpien pad (T4)",
+"m": 2320
+},
+{
+"id": "s5279ab0256",
+"n": "Padola – Lago di Santa Caterina 97 km",
+"why": "alpien pad (T4)",
+"m": 3660
+},
+{
+"id": "sef15029aec",
+"n": "Schluderbach – Valle di Rimbianco 99 km",
+"why": "alpien pad (T4)",
+"m": 3900
+},
+{
+"id": "sc999a6063f",
+"n": "Schluderbach – Rienz 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8860
+},
+{
+"id": "s00f6a76fb9",
+"n": "San Nicolò di Comelico – Torrente Molinà 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7780
+},
+{
+"id": "sdb4f4431a6",
+"n": "Sexten – Stollabach 107 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9980
+},
+{
+"id": "sf1f8cb7501",
+"n": "Giralba – Lago di Santa Caterina 109 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3820
+},
+{
+"id": "sbccde6387e",
+"n": "Danta di Cadore – Valle di Rimbianco 109 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4100
+}
+]
+},
+"gargano": {
+"checked": 13,
+"removed": []
+},
+"madonie-sicilie": {
+"checked": 8,
+"removed": []
+},
+"majella": {
+"checked": 19,
+"removed": [
+{
+"id": "s27ac44648f",
+"n": "Sant'Eufemia a Maiella – Fosso di Santo Spirito (Torrente Capo la Vena) 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6640
+},
+{
+"id": "sdd9d70ed5e",
+"n": "Rapino – Foro 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1520
+},
+{
+"id": "s0066cf1f97",
+"n": "Roccamorice – Foro 57 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "s3139f56316",
+"n": "Caramanico Terme – Orfento 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5240
+},
+{
+"id": "s14b5b1b960",
+"n": "Pennapiedimonte – Orfento 74 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2040
+},
+{
+"id": "s7d7d3a25d2",
+"n": "Sant'Eufemia a Maiella – Orfento 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9260
+},
+{
+"id": "s702367f320",
+"n": "Lama dei Peligni – Orfento 98 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4660
+},
+{
+"id": "s9db71d71af",
+"n": "Lama dei Peligni – Fosso del Bruno 102 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9980
+},
+{
+"id": "s07604df98d",
+"n": "Pacentro – Fiume Orta 103 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 7420
+},
+{
+"id": "s52dc02539c",
+"n": "Pacentro – bossen 10 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"otztal": {
+"checked": 28,
+"removed": [
+{
+"id": "se4a46451cf",
+"n": "Sankt Leonhard im Pitztal – Pitze 34 km",
+"why": "gletsjer",
+"m": 157
+},
+{
+"id": "sa06440e8e9",
+"n": "Winklen – Hauertalbach 44 km",
+"why": "gletsjer",
+"m": 159
+},
+{
+"id": "sdaa08e6661",
+"n": "Sankt Leonhard im Pitztal – Pitze 56 km",
+"why": "gletsjer",
+"m": 157
+},
+{
+"id": "sf0fab59adb",
+"n": "Längenfeld – Hauertalbach 61 km",
+"why": "gletsjer",
+"m": 156
+},
+{
+"id": "sc8a987266b",
+"n": "Sölden – Pitze 100 km",
+"why": "gletsjer",
+"m": 156
+},
+{
+"id": "s9ad190a8d2",
+"n": "Sankt Leonhard im Pitztal – Pitze 11 km",
+"why": "alpien pad (T4)",
+"m": 2740
+},
+{
+"id": "s08b09d9b54",
+"n": "Sölden – Geiersbach 11 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1360
+},
+{
+"id": "sede2cd005a",
+"n": "Zwieselstein – Gurgler Ache 31 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3780
+},
+{
+"id": "s3e4dfe2ba9",
+"n": "Plangeross – Ötztaler Ache 40 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5480
+},
+{
+"id": "s4e6cb0557d",
+"n": "Plangeross – Pitze 50 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9140
+},
+{
+"id": "s7342e7538e",
+"n": "Obergurgl – Gurgler Ache 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s254848bf51",
+"n": "Plangeross – Pitze 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 17440
+},
+{
+"id": "s2ab85f41b6",
+"n": "Huben – Horlachbach 97 km",
+"why": "alpien pad (T4)",
+"m": 13960
+}
+]
+},
+"val-grande-ossola": {
+"checked": 49,
+"removed": [
+{
+"id": "sc8e9e08bbc",
+"n": "Cicogna – Rio Pogallo 17 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 644
+},
+{
+"id": "s8a5c80632a",
+"n": "Cambiasca – Rio Pianezzoli 50 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1419
+},
+{
+"id": "s17fec4ba21",
+"n": "Malesco – Torrente Loana 81 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 487
+},
+{
+"id": "s6da6115301",
+"n": "Cicogna – Rio Val Gabbio 97 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 500
+},
+{
+"id": "s67a579e4e1",
+"n": "Druogno – Rio Pianezzoli 97 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3667
+},
+{
+"id": "s6ced17fd2a",
+"n": "Mergozzo – Rio Pogallo 98 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1957
+},
+{
+"id": "sb7229003f0",
+"n": "Premosello-Chiovenda – Riale del Ponte 12 km",
+"why": "alpien pad (T4)",
+"m": 460
+},
+{
+"id": "s2c7380914e",
+"n": "Crevoladossola – Bogna 17 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1460
+},
+{
+"id": "s6a3b1388ad",
+"n": "Cossogno – Valle del Noci 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+},
+{
+"id": "s08eaaf3166",
+"n": "Dissimo – Rio degli Orti 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1480
+},
+{
+"id": "s59812ba78a",
+"n": "Malesco – Il Fiume 24 km",
+"why": "alpien pad (T4)",
+"m": 1620
+},
+{
+"id": "s1196faab4b",
+"n": "Cambiasca – Torrente San Giovanni 24 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1180
+},
+{
+"id": "sf647098ca0",
+"n": "Mergozzo – Val del Gelso 26 km",
+"why": "alpien pad (T4)",
+"m": 420
+},
+{
+"id": "s5937807315",
+"n": "Alpe Cortemezzo – Rio Bagnone 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 940
+},
+{
+"id": "s78a899c584",
+"n": "Aurano – Torrente San Giovanni 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1580
+},
+{
+"id": "s65ad48d23a",
+"n": "Domodossola – Bogna 30 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4200
+},
+{
+"id": "sadfa9261fe",
+"n": "Orasso – Rio Orasso 32 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3260
+},
+{
+"id": "sa00438aa3c",
+"n": "Beura – Rio Val Gabbio 38 km",
+"why": "alpien pad (T4)",
+"m": 2480
+},
+{
+"id": "s7ebb56734a",
+"n": "Pallanzeno – Torrente Brevettola 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1180
+},
+{
+"id": "sc212edb71c",
+"n": "Varzo – Diveria 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s127f0c700a",
+"n": "Pieve Vergonte – Rio Marmazza 43 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9820
+},
+{
+"id": "s3a2067adf1",
+"n": "Premosello-Chiovenda – Val Fredda 44 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9620
+},
+{
+"id": "s690bbebea9",
+"n": "Orasso – Rio Pianezzoli 55 km",
+"why": "alpien pad (T4)",
+"m": 3540
+},
+{
+"id": "s553b5bd89b",
+"n": "Malesco – Rio Pogallo 55 km",
+"why": "alpien pad (T4)",
+"m": 3720
+},
+{
+"id": "s3c45fbad96",
+"n": "Finero – Rio del Basso 62 km",
+"why": "alpien pad (T4)",
+"m": 14240
+},
+{
+"id": "sa9dc8d03a4",
+"n": "Oira – Toce 71 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8760
+},
+{
+"id": "se7b2d3da55",
+"n": "Pieve Vergonte – Rio Colma 73 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12540
+},
+{
+"id": "sa1b8057997",
+"n": "Arizzano – Rio Ballona 76 km",
+"why": "alpien pad (T4)",
+"m": 6380
+},
+{
+"id": "s88e5df00e0",
+"n": "Aurano – Rio Pogallo 81 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8380
+},
+{
+"id": "sb8cc893f2f",
+"n": "Trontano – Toce 81 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11660
+},
+{
+"id": "sb62040c385",
+"n": "Crevoladossola – Toce 83 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 13960
+},
+{
+"id": "s57f3bea382",
+"n": "Spruga – Isorno 90 km",
+"why": "alpien pad (T4)",
+"m": 5900
+},
+{
+"id": "se3dbf74958",
+"n": "Toceno – Rio Pianezzoli 93 km",
+"why": "alpien pad (T4)",
+"m": 5200
+},
+{
+"id": "sb96620afec",
+"n": "Cuzzago – Toce 94 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3940
+},
+{
+"id": "s4e91d74aef",
+"n": "Cossogno – Rio Val Gabbio 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 17980
+},
+{
+"id": "se6df5ca966",
+"n": "Trontano – Toce 105 km",
+"why": "alpien pad (T4)",
+"m": 16040
+},
+{
+"id": "s94f220f492",
+"n": "Beura – Toce 107 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 18520
+},
+{
+"id": "se0a24fcdc7",
+"n": "Alpe Cortemezzo – Rio Pianezzoli 107 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 17080
+}
+]
+},
+"wachau-dunkelsteinerwald": {
+"checked": 20,
+"removed": []
+},
+"zillertal-tux": {
+"checked": 24,
+"removed": [
+{
+"id": "s30025a4800",
+"n": "Ochsenbrandalm – Grafennsbach 44 km",
+"why": "militair terrein",
+"m": 3514
+},
+{
+"id": "se704cb0d97",
+"n": "Madseit – Tuxbach 52 km",
+"why": "militair terrein",
+"m": 16718
+},
+{
+"id": "se3260c5391",
+"n": "Ochsenbrandalm – Voldertalbach 55 km",
+"why": "militair terrein",
+"m": 12599
+},
+{
+"id": "sa127f4d3d3",
+"n": "Wattenberg – Tuxbach 101 km",
+"why": "militair terrein",
+"m": 4234
+},
+{
+"id": "s4aa245794b",
+"n": "Ramsau im Zillertal – Ziller 108 km",
+"why": "militair terrein",
+"m": 7161
+},
+{
+"id": "s4142183f68",
+"n": "Finkenberg – Zemmbach 53 km",
+"why": "alpien pad (T4)",
+"m": 2920
+},
+{
+"id": "sc85b9405f8",
+"n": "Zellbergeben – Ziller 58 km",
+"why": "alpien pad (T4)",
+"m": 1640
+},
+{
+"id": "s62b894a3ce",
+"n": "Lanersbach – Zemmbach 77 km",
+"why": "alpien pad (T4)",
+"m": 7000
+},
+{
+"id": "s5d563b72b8",
+"n": "Ginzling – Stilluppbach 95 km",
+"why": "alpien pad (T4)",
+"m": 9480
+},
+{
+"id": "se877346688",
+"n": "Schwendau – Stilluppbach 106 km",
+"why": "alpien pad (T4)",
+"m": 14940
+}
+]
 }
 }
