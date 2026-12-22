@@ -35,9 +35,12 @@ def get(k):
 # (Leersum 196 m klim tegen 47 m in de lasermeting AHN). 2: Apuaanse Alpen en noorden van Toscane
 # (bron wijkt mediaan 13 m af van beide andere modellen en geeft 18% te veel klim). Zelfde als DEMGAP in src/src.html: [zuid, west, noord, oost].
 GAP=((51.9,5.3,53.6,7.05),(43.9,9.6,44.5,10.6))
+# Letland: de officiële lasermeting (20 m) zit er wel in, maar te grof voor zoom 13. Zelfde als DEMOK in src/src.html.
+OKBOX=((56.45,20.9,57.6,27.4),)
 def fine(k):
   n=2**(Z+1);la=math.degrees(math.atan(math.sinh(math.pi*(1-2*(k[1]+.5)/n))));lo=(k[0]+.5)/n*360-180
   if any(g[0]<la<g[2] and g[1]<lo<g[3] for g in GAP):return False
+  if any(g[0]<la<g[2] and g[1]<lo<g[3] for g in OKBOX):return True
   # bestaat er een tegel op zoom 13? dan is de bron daar een precieze nationale meting
   f=f"{CACHE}/f_{k[0]}_{k[1]}"
   if os.path.exists(f):return open(f).read()=="1"
@@ -73,6 +76,27 @@ def terr(la,lo):
     for k in set(zip((p>>8).tolist(),(q>>8).tolist()))-set(C):tget(k);t=np.asarray(Image.open(f"{TD}/{k[0]}_{k[1]}.png").convert("RGB")).astype(float);C[k]=t[:,:,0]*256+t[:,:,1]+t[:,:,2]/256-32768
     o+=w*np.array([C[u>>8,v>>8][v&255,u&255] for u,v in zip(p,q)])
   return o
+# Nederlands gat: de officiële lasermeting AHN zelf (PDOK, open data), om de 5 m langs de route. None als de route deels buiten Nederland ligt.
+AHN="https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=1.0.0&request=GetCoverage&coverage=dtm_05m&crs=EPSG:28992&bbox={},{},{},{}&width=200&height=200&format=image/tiff"
+def ahn(t):
+  from pyproj import Transformer
+  la,lo=grid(t,5)
+  if not all(GAP[0][0]<v<GAP[0][2] for v in(la.min(),la.max())) or not all(GAP[0][1]-.1<v<GAP[0][3] for v in(lo.min(),lo.max())):return None
+  X,Y=map(np.asarray,Transformer.from_crs(4326,28992,always_xy=True).transform(lo,la));K=list(zip((X//1000).astype(int).tolist(),(Y//1000).astype(int).tolist()))
+  def g(k):
+    f=f"{CACHE}/ahn_{k[0]}_{k[1]}.tif"
+    for a in range(4):
+      try:
+        if not os.path.exists(f):
+          d=urllib.request.urlopen(urllib.request.Request(AHN.format(k[0]*1000,k[1]*1000,k[0]*1000+1000,k[1]*1000+1000),headers=UA),timeout=60).read();Image.open(io.BytesIO(d)).load();open(f+".t","wb").write(d);os.replace(f+".t",f)
+        return k,np.array(Image.open(f)).astype(float)
+      except Exception:pass
+    return k,None
+  with ThreadPoolExecutor(6) as ex:B=dict(ex.map(g,set(K)))
+  if any(v is None for v in B.values()):return None
+  z=np.array([B[k][min(199,int(((k[1]+1)*1000-y)/5)),min(199,int((x-k[0]*1000)/5))] for k,x,y in zip(K,X,Y)]);ok=(z>-20)&(z<400)
+  if ok.mean()<.95:return None
+  return gain(np.interp(np.arange(len(z)),np.flatnonzero(ok),z[ok]),13)
 def fkeys(X,Y):return set(zip((np.floor(X)//(PX//2)).astype(int).tolist(),(np.floor(Y)//(PX//2)).astype(int).tolist()))
 def gain(z,k=3,th=1):
   s=np.convolve(np.pad(z,k//2,mode="edge"),np.ones(k)/k,mode="valid");u=0;r=s[0]
@@ -88,7 +112,9 @@ def one(f):
     t=tiles(*g)
     if len(C)>60:C={k:v for k,v in C.items() if k in t}
     for k in t-set(C):C[k]=load(k)
-    ok=all(FN[k] for k in ks);co+=not ok;n=gain(sample(*g,C) if ok else terr(*ll))
+    ok=all(FN[k] for k in ks);co+=not ok;n=gain(sample(*g,C)) if ok else None;tr=dec(r["p"]) if "p" in r else r["trk"]
+    if n is None and GAP[0][0]<tr[0][0]<GAP[0][2] and GAP[0][1]-.1<tr[0][1]<GAP[0][3]:n=ahn(tr)
+    if n is None:n=gain(terr(*ll))
     if own(r):q.append(n/max(1,r["e"]));r["e"]=n
   json.dump(R,open(f,"w"),ensure_ascii=False,separators=(",",":"));return os.path.basename(f),len(R),q,co
 if __name__=="__main__":

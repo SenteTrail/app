@@ -3,7 +3,7 @@
 # Gebruik vanuit de repo-root: tools/routes-gen/eu/daily.sh [N]
 set -e
 N=${1:-10};ROOT=$(pwd)
-pip install -q pyarrow shapely scipy rasterio unidecode 2>/dev/null || true
+pip install -q pyarrow shapely scipy rasterio pyproj unidecode 2>/dev/null || true
 mkdir -p /tmp/eu /tmp/reg /tmp/dem /tmp/eu/out
 cp tools/routes-gen/eu/*.py tools/routes-gen/eu/*.sh tools/routes-gen/recalc_ele.py tools/routes-gen/recalc_surf.py /tmp/eu/
 # OSM-tracktype (verharde bospaden): uit de gedeelde map, anders opnieuw uit de open OSM-planeet op S3 (ongeveer 6 min)

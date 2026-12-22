@@ -6,7 +6,7 @@ import json,os,sys,glob,math,urllib.request,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from recalc_ele import dec,grid,gain,xy,fkeys,fine,terr,ROOT
+from recalc_ele import dec,grid,gain,xy,fkeys,fine,terr,ahn,GAP,ROOT
 C=os.environ.get("COPCACHE","/tmp/cop");os.makedirs(C,exist_ok=True)
 def name(la,lo):return "Copernicus_DSM_COG_10_%s%02d_00_%s%03d_00_DEM"%("N" if la>=0 else "S",abs(la),"E" if lo>=0 else "W",abs(lo))
 def get(k):
@@ -34,6 +34,8 @@ def one(f):
     G=grid(dec(r["p"]) if "p" in r else r["trk"]);z=sample(*G);e=r["e"];g=gain(z,5,2) if np.isfinite(z).all() else None;ok=all(fine(k) for k in fkeys(*xy(*G)));t=gain(terr(*G)) if ok else None
     off=lambda v,p:0 if v is None or abs(v-e)<=40 or abs(v-e)<=p*max(v,e) else (1 if v>e else -1)
     bad=off(g,.25)*off(t,.25)>0 if ok else g is None or off(gain(z,7,2),.25)!=0
+    q=(dec(r["p"]) if "p" in r else r["trk"])
+    if bad and not ok and GAP[0][0]<q[0][0]<GAP[0][2] and GAP[0][1]-.1<q[0][1]<GAP[0][3] and ahn(q) is not None:bad=False# komt uit de lasermeting AHN zelf
     r.pop("eu",None)
     if bad:r["eu"]=1
     o.append((r["id"],r["n"],r["d"],r["e"],g,int(bad)))

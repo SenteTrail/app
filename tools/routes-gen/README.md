@@ -29,6 +29,8 @@ Mapterhorn daar alleen Copernicus, dat boomtoppen als klim telt: dan AWS Terrain
 Gekozen op 127 eigen gemeten lopen (22/12/2026): nieuw/gemeten 0,99 in heuvels en 0,92 op vlak land (was 0,93 en 0,63). Nagekeken op bronnen die niet meededen:
 170 wedstrijden met hoogtemeters van de organisator (meer dan 15% ernaast: van 22% naar 11%) en de 1 m-lasermeting van Vlaanderen op 14 parcoursen (verschil tot 4%).
 Uitzonderingen: het noorden van Toscane (bron wijkt sterk af) en Nederland boven de Rijn en oost van Utrecht (`GAP` in `recalc_ele.py`, `DEMGAP` in `src/src.html`) heeft in Mapterhorn toch Copernicus; daar ook AWS. Nagekeken met AHN.
+Suggesties in dat Nederlandse vak rekent `recalc_ele.py` rechtstreeks op de AHN-lasermeting (PDOK); de planner in de app gebruikt er AWS. Letland (`OKBOX`/`DEMOK`) heeft wel de officiële
+lasermeting, op 20 m, en telt als precies. Zonder open lasermeting in de bron: Litouwen, IJsland, Ierland, Kroatië, Montenegro, Bulgarije en Griekenland.
 Zet Mapterhorn dat recht, dan mag het vak weg. Zo'n gat herken je aan een mediaan verschil met Copernicus onder 0,6 m in bosgebied.
 `node src/tests/eletest.js` bewaakt de uitkomst bij elke release.
 

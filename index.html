@@ -1948,7 +1948,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="130";
+const APPV="131";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3314,8 +3314,8 @@ function demTile(s,x,y){const S=DEMS[s],k=s+x+"_"+y;if(!DEMT.has(k)){if(DEMT.siz
 // Bestaat er een zoomniveau dieper, dan is het een precieze nationale meting; anders alleen Copernicus, en dat telt boomtoppen als klim.
 // DEMGAP [zuid, west, noord, oost]: hier klopt Mapterhorn niet. In dit deel van Nederland zit toch Copernicus (nagemeten met de lasermeting AHN),
 // in de Apuaanse Alpen wijkt de bron ver af van beide andere modellen. Zelfde lijst als GAP in tools/routes-gen/recalc_ele.py.
-const DEMGAP=[[51.9,5.3,53.6,7.05],[43.9,9.6,44.5,10.6]];
-function demFine(x,y){const N=2**(DEMZ+1),la=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/N)))*180/Math.PI,lo=(x+.5)/N*360-180;if(DEMGAP.some(g=>la>g[0]&&la<g[2]&&lo>g[1]&&lo<g[3]))return false;const k=x+"_"+y;if(!DEMF.has(k)){if(DEMF.size>600)DEMF.clear();DEMF.set(k,brFetch(`https://tiles.mapterhorn.com/${DEMZ+1}/${x}/${y}.webp`,{method:"HEAD"},6000).then(r=>{if(!r.ok&&r.status!==404)throw 0;return r.ok}).catch(()=>{DEMF.delete(k);return false}))}return DEMF.get(k)}
+const DEMGAP=[[51.9,5.3,53.6,7.05],[43.9,9.6,44.5,10.6]],DEMOK=[[56.45,20.9,57.6,27.4]];// DEMOK: Letland heeft de officiële lasermeting op 20 m, te grof voor zoom 13 maar wel juist
+function demFine(x,y){const N=2**(DEMZ+1),la=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/N)))*180/Math.PI,lo=(x+.5)/N*360-180;if(DEMGAP.some(g=>la>g[0]&&la<g[2]&&lo>g[1]&&lo<g[3]))return false;if(DEMOK.some(g=>la>g[0]&&la<g[2]&&lo>g[1]&&lo<g[3]))return true;const k=x+"_"+y;if(!DEMF.has(k)){if(DEMF.size>600)DEMF.clear();DEMF.set(k,brFetch(`https://tiles.mapterhorn.com/${DEMZ+1}/${x}/${y}.webp`,{method:"HEAD"},6000).then(r=>{if(!r.ok&&r.status!==404)throw 0;return r.ok}).catch(()=>{DEMF.delete(k);return false}))}return DEMF.get(k)}
 async function demRead(s,pts){const n=DEMS[s].n,sh=Math.log2(n),N=2**DEMZ*n,X=pts.map(p=>{const r=p[0]*Math.PI/180;return[(p[1]+180)/360*N-.5,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N-.5]}),T=new Map(),F=new Map();
   for(const [x,y] of X){for(const a of[0,1])for(const b of[0,1]){const i=(Math.floor(x)+a)>>sh,j=(Math.floor(y)+b)>>sh;T.set(i+"_"+j,[i,j])}const i=Math.floor(x)>>(sh-1),j=Math.floor(y)>>(sh-1);F.set(i+"_"+j,[i,j])}
   if(T.size>85)throw 0;if(s==="m"&&!(await Promise.all([...F.values()].map(([i,j])=>demFine(i,j)))).every(Boolean))throw 0;
