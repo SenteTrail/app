@@ -103,16 +103,324 @@
 "n": "Sankt Vith – Amblève 108 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s748f02d0e6",
+"n": "La Reid – Eau Rouge 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 420
+},
+{
+"id": "s23067274e0",
+"n": "Sosoye – Molignée 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 720
+},
+{
+"id": "s51369d2ef5",
+"n": "Nadrin – Ourthe 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 220
+},
+{
+"id": "s85562b1b6b",
+"n": "Bohan – Semois 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 720
+},
+{
+"id": "s9ae0840bca",
+"n": "Tintange – Sûre 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
+},
+{
+"id": "s15f7b76929",
+"n": "La Roche-en-Ardenne – Ourthe 24 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 560
+},
+{
+"id": "sbf13350757",
+"n": "Anseremme – Meuse 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1000
+},
+{
+"id": "s9d0848838d",
+"n": "Felenne – Houille 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1140
+},
+{
+"id": "s1641a2e855",
+"n": "Sugny – Semois 32 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "s5b444daad2",
+"n": "Redu – Lesse 38 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
+},
+{
+"id": "s196486ec9e",
+"n": "Hastière-Lavaux – Flavion 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "s8241389ea2",
+"n": "Francorchamps – Hoëgne 51 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 580
+},
+{
+"id": "s483bb65fa7",
+"n": "Vresse-sur-Semois – Semois 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1120
+},
+{
+"id": "s4841179f1d",
+"n": "Recht – Mont-le-Soie 63 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 520
+},
+{
+"id": "s2cf40a19b7",
+"n": "Houffalize – Ourthe orientale 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 200
+},
+{
+"id": "s7c0bdaceac",
+"n": "Gives – Hoyoux 75 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+},
+{
+"id": "s3d15732aa1",
+"n": "Cerfontaine – Eau Blanche 79 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 600
+},
+{
+"id": "sd95a84367a",
+"n": "Doische – Houille 82 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1660
+},
+{
+"id": "sd7b0e6b74f",
+"n": "Redu – Lesse 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
+},
+{
+"id": "sb78bdc814b",
+"n": "Fraiture – Amblève 93 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 720
+},
+{
+"id": "se58b669d03",
+"n": "Fauvillers – Rulles 100 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 540
+},
+{
+"id": "sd94cc2782e",
+"n": "Morville – Houille 101 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1620
+},
+{
+"id": "s337ff03c9a",
+"n": "Morville – Houille 103 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
 }
 ]
 },
 "jotunheimen": {
 "checked": 17,
-"removed": []
+"removed": [
+{
+"id": "s2e638dce21",
+"n": "Gjendesheim – bergen 12 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1220
+},
+{
+"id": "sdec4acae7b",
+"n": "Nørdre Høydalen – Bøvre 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3220
+},
+{
+"id": "sf0a7df6b43",
+"n": "Spiterstulen – Visa 25 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5620
+},
+{
+"id": "sbc56a44b96",
+"n": "Spiterstulen – Veo 29 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2420
+},
+{
+"id": "s9de33befed",
+"n": "Galdbygde – Visa 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 10340
+},
+{
+"id": "s784546898f",
+"n": "Lykkjestølane – Bygdin 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8180
+},
+{
+"id": "s1d066a0e50",
+"n": "Gjendesheim – Muru 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1200
+},
+{
+"id": "sa0df5562fb",
+"n": "Spiterstulen – Visa 78 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5240
+},
+{
+"id": "sb055316361",
+"n": "Eidsbugarden – Muru 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3980
+}
+]
 },
 "aiguestortes": {
 "checked": 34,
-"removed": []
+"removed": [
+{
+"id": "s90126b5e88",
+"n": "Espot – Estany de Sant Maurici 26 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8120
+},
+{
+"id": "s16cd22b1de",
+"n": "Senet de Barravés – Estany de Besiberri 34 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7040
+},
+{
+"id": "s077a391f6b",
+"n": "la Bonaigua de Baix – Estany Negre de Dalt 38 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 760
+},
+{
+"id": "s43b93c065b",
+"n": "Espot – Estany Negre de Dalt 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1400
+},
+{
+"id": "s5b8f89efed",
+"n": "Garòs – Arriu de Ruda 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 420
+},
+{
+"id": "sc76a467874",
+"n": "Baqueira – Arriu d'Aiguamòg 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2820
+},
+{
+"id": "sb1812dc738",
+"n": "la Bonaigua de Baix – Arriu d'Aiguamòg 44 km",
+"why": "alpien pad (T4)",
+"m": 3200
+},
+{
+"id": "s5440465526",
+"n": "València d'Àneu – Estany de Sant Maurici 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1020
+},
+{
+"id": "scdf206f045",
+"n": "Caldes de Boí – Riu de Sant Nicolau 52 km",
+"why": "alpien pad (T4)",
+"m": 2080
+},
+{
+"id": "s6449c00e2a",
+"n": "Esterri d'Àneu – Pantà de Borén 53 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2260
+},
+{
+"id": "s7b9d388233",
+"n": "Barruera – Noguera de Tor 67 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2400
+},
+{
+"id": "s078107b671",
+"n": "Senet de Barravés – Embalse de Baserca 68 km",
+"why": "alpien pad (T4)",
+"m": 5080
+},
+{
+"id": "sdb435bf2fa",
+"n": "la Bonaigua de Baix – Arriu d'Aiguamòg 71 km",
+"why": "alpien pad (T4)",
+"m": 4300
+},
+{
+"id": "sb7450b05f4",
+"n": "Baqueira – Riu de Sant Nicolau 81 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3200
+},
+{
+"id": "sad55c6bb81",
+"n": "Espot – Arriu d'Aiguamòg 87 km",
+"why": "alpien pad (T4)",
+"m": 6760
+},
+{
+"id": "sdf2f5c3527",
+"n": "Barruera – Embalse de Baserca 90 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 420
+},
+{
+"id": "seeecba5cee",
+"n": "les Bordes de Llessui – Estany Tort 91 km",
+"why": "alpien pad (T4)",
+"m": 3220
+},
+{
+"id": "s8f48d1538f",
+"n": "Esterri d'Àneu – Estany Tort 97 km",
+"why": "alpien pad (T4)",
+"m": 3220
+},
+{
+"id": "sd2d08d803f",
+"n": "la Bonaigua de Baix – Riu de Sant Nicolau 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4300
+}
+]
 },
 "allgau": {
 "checked": 70,
@@ -152,12 +460,115 @@
 "n": "Rohrmoos – Bolgenach 33 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s9724ce38f3",
+"n": "Diepolz – Börlasbach 11 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "s24bd53d1e3",
+"n": "Sonthofen – Starzlach 14 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 460
+},
+{
+"id": "sc72a2132b8",
+"n": "Diepolz – Kirchholzbach 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 820
+},
+{
+"id": "sadcf38d15e",
+"n": "Röfleuten – Vils 18 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2940
+},
+{
+"id": "s273fa7f1e3",
+"n": "Jungholz – Vils 25 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
+},
+{
+"id": "s185c714ff3",
+"n": "Jungholz – Grüntensee 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "sbf1fdf81be",
+"n": "Wiedemannsdorf – Großer Alpsee 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 260
+},
+{
+"id": "sb74c3d7a97",
+"n": "Obermaiselstein – Weiler Ach 46 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2280
+},
+{
+"id": "s9e3aad41ee",
+"n": "Altstädten – Ostrach 53 km",
+"why": "alpien pad (T4)",
+"m": 3100
+},
+{
+"id": "s0f0b3cf71f",
+"n": "Tannheim – Tiroler Lech 80 km",
+"why": "alpien pad (T4)",
+"m": 2460
+},
+{
+"id": "scc9a2e82db",
+"n": "Sonthofen – Iller 88 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1640
+},
+{
+"id": "secefada687",
+"n": "Oberstdorf – Jochbach 90 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6700
+},
+{
+"id": "s8092948d56",
+"n": "Oberstaufen – Weißach 95 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1100
+},
+{
+"id": "s8a679188ca",
+"n": "Oberstdorf – Stillach 100 km",
+"why": "alpien pad (T4)",
+"m": 11800
+},
+{
+"id": "s15ba713d81",
+"n": "Wilhams – Weiler Ach 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1180
+},
+{
+"id": "s247261bf89",
+"n": "Riefensberg – Obere Argen 106 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 460
 }
 ]
 },
 "alsace-noord": {
 "checked": 58,
-"removed": []
+"removed": [
+{
+"id": "s37d3e904a6",
+"n": "Volksberg – Zinsel du Nord 89 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+}
+]
 },
 "annecy-chablais": {
 "checked": 80,
@@ -167,16 +578,426 @@
 "n": "Sevrier – Trois Fontaines 19 km",
 "why": "militair terrein",
 "m": 343
+},
+{
+"id": "scbc3d34655",
+"n": "Collonges-sous-Salève – Drize 11 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1080
+},
+{
+"id": "s3118993c0a",
+"n": "Entremont – Nant des Brassets 13 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1060
+},
+{
+"id": "scc097fe57b",
+"n": "Montmin – bergen 15 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1560
+},
+{
+"id": "s223f7a4651",
+"n": "Morillon – Giffre 30 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1240
+},
+{
+"id": "s77aa8062d3",
+"n": "Entremont – Overan 37 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1320
+},
+{
+"id": "s824ecfef9d",
+"n": "La Balme-de-Thuy – Fier 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1000
+},
+{
+"id": "s95908b1801",
+"n": "Sallanches – Arve 45 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1400
+},
+{
+"id": "s5824aa67fa",
+"n": "Montmin – Lac d'Annecy 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1940
+},
+{
+"id": "sa2749c7e53",
+"n": "Matringes – Foron 57 km",
+"why": "alpien pad (T4)",
+"m": 1480
+},
+{
+"id": "sce505eefa9",
+"n": "Cluses – Arve 73 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4080
+},
+{
+"id": "sc0f161de77",
+"n": "Marnaz – Borne 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1600
+},
+{
+"id": "s130b142ca1",
+"n": "Sevrier – Lac d'Annecy 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1180
+},
+{
+"id": "s3b517f3099",
+"n": "Sallanches – Arve 77 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5460
+},
+{
+"id": "s7967f24124",
+"n": "Marnaz – Arve 80 km",
+"why": "alpien pad (T4)",
+"m": 2380
+},
+{
+"id": "sc558178e8a",
+"n": "La Cluiseraz – Arve 88 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2060
+},
+{
+"id": "s51a9515418",
+"n": "Manigod – Petit Foron 101 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1700
+},
+{
+"id": "s5bff193535",
+"n": "Taninges – Giffre 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7780
+},
+{
+"id": "sd6b7791006",
+"n": "Morillon – Giffre 104 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6720
+},
+{
+"id": "s053cd5aae6",
+"n": "Les Gets – Giffre 105 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2900
+},
+{
+"id": "s025c902ec5",
+"n": "Sallanches – Arve 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2720
+},
+{
+"id": "s11e4d43f42",
+"n": "Morillon – Giffre 106 km",
+"why": "alpien pad (T4)",
+"m": 4360
 }
 ]
 },
 "aosta-gran-paradiso": {
 "checked": 67,
-"removed": []
+"removed": [
+{
+"id": "s6ab40cb84c",
+"n": "Raty – Torrente Ayasse 20 km",
+"why": "alpien pad (T4)",
+"m": 2720
+},
+{
+"id": "s5614c7fe0b",
+"n": "Raty – Torrent de Gran Comba 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2960
+},
+{
+"id": "sf3d21476c7",
+"n": "Échevennoz-Dessus – Torrente Artanavaz 27 km",
+"why": "alpien pad (T4)",
+"m": 2220
+},
+{
+"id": "s0dfbc617d1",
+"n": "La Ville – Torrente Chalamy 27 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 360
+},
+{
+"id": "s29a59e8f72",
+"n": "La Ville – Torrente Chalamy 29 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 320
+},
+{
+"id": "se404b5da62",
+"n": "Arensod – Torrente Clou-Neuf 29 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5240
+},
+{
+"id": "s540b45b7b9",
+"n": "Chez-Percher – Torrent de Morgnoz 32 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3700
+},
+{
+"id": "s0e1e3873ee",
+"n": "Raty – Torrente di Savoney 33 km",
+"why": "alpien pad (T4)",
+"m": 5520
+},
+{
+"id": "sc52414872f",
+"n": "Épaillon – Torrente Marmore 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "s34d183412b",
+"n": "Jovençan – Torrente di Vertosan 42 km",
+"why": "alpien pad (T4)",
+"m": 1840
+},
+{
+"id": "scddd0f2e4f",
+"n": "La Ville – Torrente Chalamy 46 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6960
+},
+{
+"id": "s18cd6adc8e",
+"n": "Septumian – Dora Baltea 51 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 900
+},
+{
+"id": "scdd69902f8",
+"n": "Jovençan – Torrente di Vertosan 53 km",
+"why": "alpien pad (T4)",
+"m": 1800
+},
+{
+"id": "s37ced09be9",
+"n": "Raty – Lago de la Croix 64 km",
+"why": "alpien pad (T4)",
+"m": 13020
+},
+{
+"id": "s9a6c2c5275",
+"n": "Pontey – Dora Baltea 67 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3380
+},
+{
+"id": "sb1f8566266",
+"n": "Le Villair – Dora Baltea 68 km",
+"why": "alpien pad (T4)",
+"m": 4560
+},
+{
+"id": "saea2ec8b4c",
+"n": "Pollein – Torrente Grauson 69 km",
+"why": "alpien pad (T4)",
+"m": 7520
+},
+{
+"id": "s87bfa13d7b",
+"n": "Épaillon – Ru Courtaud 71 km",
+"why": "alpien pad (T4)",
+"m": 2600
+},
+{
+"id": "saccbb244d1",
+"n": "Épaillon – Torrente Marmore 74 km",
+"why": "alpien pad (T4)",
+"m": 3780
+},
+{
+"id": "s5c5cc3ecea",
+"n": "Échevennoz-Dessus – Torrente Artanavaz 79 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 14020
+},
+{
+"id": "s4be120f9b0",
+"n": "Le Villair – Torrente di Licony 79 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8560
+},
+{
+"id": "s21b5dfe4f5",
+"n": "Quart – Torrente Buthier 81 km",
+"why": "alpien pad (T4)",
+"m": 9520
+},
+{
+"id": "s270277a193",
+"n": "Laiché – Torrente Chalamy 82 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2160
+},
+{
+"id": "s7cd235fb90",
+"n": "Sylvenoire – Grand Eyvia 83 km",
+"why": "alpien pad (T4)",
+"m": 13020
+},
+{
+"id": "sf156dc11ce",
+"n": "Pila – Torrent d'Urtier 91 km",
+"why": "alpien pad (T4)",
+"m": 9460
+},
+{
+"id": "sed7caa7352",
+"n": "Cogne – Torrent d'Urtier 95 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9860
+},
+{
+"id": "sa4fcfe7d80",
+"n": "Vetan Villette – Dora di Rhêmes 105 km",
+"why": "alpien pad (T4)",
+"m": 11140
+}
+]
 },
 "apuaanse-alpen": {
 "checked": 31,
-"removed": []
+"removed": [
+{
+"id": "s128bc58a16",
+"n": "Sassi – Fosso Cacapietre 7 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 380
+},
+{
+"id": "s64651fdf56",
+"n": "Minucciano – Torrente Serchio di Gramolazzo 9 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1960
+},
+{
+"id": "s0b411fa9e4",
+"n": "Vagli Sopra – Fosso Tambura 20 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5900
+},
+{
+"id": "sadc4b0435a",
+"n": "Terrinca – Canale delle Lame 22 km",
+"why": "alpien pad (T4)",
+"m": 2020
+},
+{
+"id": "s6cd43a2217",
+"n": "Fornovolasco – Torrente Caraglione 25 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3120
+},
+{
+"id": "s54cefd9602",
+"n": "Gramolazzo – Lago di Gramolazzo 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "se82013059f",
+"n": "Minazzana – Fiume Serra 28 km",
+"why": "alpien pad (T4)",
+"m": 1580
+},
+{
+"id": "s511191cb9c",
+"n": "Terrinca – Canale dell'Oreto 34 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1560
+},
+{
+"id": "sb483d363b6",
+"n": "Resceto – Fosso Tambura 39 km",
+"why": "alpien pad (T4)",
+"m": 8620
+},
+{
+"id": "sadcce95375",
+"n": "Casette – Torrente Carrione 50 km",
+"why": "alpien pad (T4)",
+"m": 4080
+},
+{
+"id": "s6af3c726a0",
+"n": "Gallicano – Rio Usceto 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4020
+},
+{
+"id": "s2d991b89f3",
+"n": "Vagli Sopra – Fosso Tassetora 53 km",
+"why": "alpien pad (T4)",
+"m": 4420
+},
+{
+"id": "sc69c8554ea",
+"n": "Sassi – Canale Grosso 67 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7880
+},
+{
+"id": "saa421a8fb2",
+"n": "Pariana – Fiume Serra 68 km",
+"why": "alpien pad (T4)",
+"m": 10020
+},
+{
+"id": "scb69dc640d",
+"n": "Roggio – Fosso Tassetora 71 km",
+"why": "alpien pad (T4)",
+"m": 3520
+},
+{
+"id": "sf14532b38e",
+"n": "Careggine – Fosso di Materceta 74 km",
+"why": "alpien pad (T4)",
+"m": 6980
+},
+{
+"id": "sda11721707",
+"n": "Careggine – Canale Grignetola 77 km",
+"why": "alpien pad (T4)",
+"m": 3620
+},
+{
+"id": "s78804330de",
+"n": "Renella – Fiume Versilia 90 km",
+"why": "alpien pad (T4)",
+"m": 8440
+},
+{
+"id": "s0616561a5b",
+"n": "Redicesi – Fosso Tassetora 93 km",
+"why": "alpien pad (T4)",
+"m": 6060
+},
+{
+"id": "se2fd1e730a",
+"n": "Minazzana – Torrente Pescaglia 99 km",
+"why": "alpien pad (T4)",
+"m": 4960
+}
+]
 },
 "aubrac-margeride": {
 "checked": 22,
@@ -192,6 +1013,24 @@
 "n": "Brion – bergen 25 km",
 "why": "minder dan 70% onverhard",
 "m": 59
+},
+{
+"id": "s5e0642261a",
+"n": "Aubrac – Mousseaux 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3620
+},
+{
+"id": "sec83a0195e",
+"n": "Le Buisson – Biourière 78 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 660
+},
+{
+"id": "sb41c1a245a",
+"n": "Nasbinals – Nuech 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3620
 }
 ]
 },
@@ -263,12 +1102,79 @@
 "n": "La Bourboule – Clamousse 106 km",
 "why": "minder dan 70% onverhard",
 "m": 67
+},
+{
+"id": "sf8fcb72fc4",
+"n": "Mont-Dore – Dordogne 10 km",
+"why": "alpien pad (T4)",
+"m": 680
+},
+{
+"id": "s0cf6198541",
+"n": "La Tour-d'Auvergne – Gagne 56 km",
+"why": "alpien pad (T4)",
+"m": 660
+},
+{
+"id": "s81e8b52cbf",
+"n": "Chambon-sur-Lac – Sioule 99 km",
+"why": "alpien pad (T4)",
+"m": 1620
 }
 ]
 },
 "beaufortain": {
 "checked": 26,
-"removed": []
+"removed": [
+{
+"id": "s5b2120747d",
+"n": "La Bâthie – Nant du Dard 8 km",
+"why": "alpien pad (T4)",
+"m": 700
+},
+{
+"id": "s32f3d7f79f",
+"n": "Versoye-les-Granges – Torrent des Glaciers 26 km",
+"why": "alpien pad (T4)",
+"m": 2800
+},
+{
+"id": "s0ab4f1f0c8",
+"n": "Granier – Torrent du Cormet d'Arêches 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1140
+},
+{
+"id": "s92213c099e",
+"n": "Beaufort – Doron 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2540
+},
+{
+"id": "s1b63d75a3d",
+"n": "L'Ami – Torrent de Poncellamont 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3720
+},
+{
+"id": "s64a6dd5b29",
+"n": "Treicol – Lacs de la Tempête 71 km",
+"why": "alpien pad (T4)",
+"m": 2880
+},
+{
+"id": "s200c8f5674",
+"n": "Villard-sur-Doron – Doron 93 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2020
+},
+{
+"id": "s968f4c26bd",
+"n": "La Bâthie – Lacs de la Tempête 108 km",
+"why": "alpien pad (T4)",
+"m": 3400
+}
+]
 },
 "berchtesgaden": {
 "checked": 30,
@@ -284,6 +1190,108 @@
 "n": "Unterjettenberg – Ramsauer Ache 56 km",
 "why": "militair terrein",
 "m": 330
+},
+{
+"id": "s2ad5132344",
+"n": "Berchtesgaden – Berchtesgadener Ache 21 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 920
+},
+{
+"id": "sb0e5fbd178",
+"n": "Bischofswiesen – Almbach 25 km",
+"why": "alpien pad (T4)",
+"m": 3920
+},
+{
+"id": "sff21df0176",
+"n": "Bad Reichenhall – Saalach 27 km",
+"why": "alpien pad (T4)",
+"m": 2580
+},
+{
+"id": "s89772f4438",
+"n": "Marktschellenberg – Berchtesgadener Ache 32 km",
+"why": "alpien pad (T4)",
+"m": 3760
+},
+{
+"id": "s6f60561854",
+"n": "Bischofswiesen – Bischofswiesener Ache 34 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2840
+},
+{
+"id": "s07def9d691",
+"n": "Ramsau bei Berchtesgaden – Ramsauer Ache 44 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 10360
+},
+{
+"id": "s8b80f81894",
+"n": "Schönau am Königssee – Königsseer Ache 48 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 14080
+},
+{
+"id": "s1d18eb877b",
+"n": "Ramsau bei Berchtesgaden – Königssee 58 km",
+"why": "alpien pad (T4)",
+"m": 20540
+},
+{
+"id": "s04d322a316",
+"n": "Berchtesgaden – Königsseer Ache 59 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7860
+},
+{
+"id": "s68e48b1049",
+"n": "Unterau – Königsseer Ache 67 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 13000
+},
+{
+"id": "s5d769ff110",
+"n": "Ramsau bei Berchtesgaden – Königssee 73 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 17200
+},
+{
+"id": "s7a4c11ffa3",
+"n": "Bischofswiesen – Bischofswiesener Ache 77 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11880
+},
+{
+"id": "s05a57f34d1",
+"n": "Bischofswiesen – Königssee 80 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 10860
+},
+{
+"id": "s17e1ffbd47",
+"n": "Bad Reichenhall – Berchtesgadener Ache 82 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12680
+},
+{
+"id": "s07d5a3db4c",
+"n": "Puch bei Hallein – Königsseeache 88 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5600
+},
+{
+"id": "s1a52de3fde",
+"n": "Marktschellenberg – Raingrabenbach 92 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6140
+},
+{
+"id": "s7bcbdcb2e3",
+"n": "Bad Dürrnberg – Almbach 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12100
 }
 ]
 },
@@ -295,6 +1303,48 @@
 "n": "Trengereid – Skulstadelva 23 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 2000
+},
+{
+"id": "sdebc92b71f",
+"n": "Bergen – Jordalsvatnet 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 960
+},
+{
+"id": "s7b782f5051",
+"n": "Breiviken – Tarlebøvatnet 35 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 600
+},
+{
+"id": "sd15756deba",
+"n": "Indre Arna – Gullfjellet 68 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1940
+},
+{
+"id": "sc5dd7d53e4",
+"n": "Kaland – Osavatnet 78 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1580
+},
+{
+"id": "s82e047e26a",
+"n": "Sælen – Gullfjellet 95 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2360
+},
+{
+"id": "s653ad5c9f8",
+"n": "Blomsterdalen – Øvredalselva 98 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1980
+},
+{
+"id": "s0ff0325a1d",
+"n": "Hausdal – Gullfjellet 108 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1980
 }
 ]
 },
@@ -396,6 +1446,210 @@
 "n": "Thun – Thunersee 80 km",
 "why": "minder dan 70% onverhard",
 "m": 66
+},
+{
+"id": "s1c767bb1b0",
+"n": "Steinenberg – Dündebach 14 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1100
+},
+{
+"id": "s8e12858d59",
+"n": "Gimmelwald – Schiltbach 21 km",
+"why": "alpien pad (T4)",
+"m": 1080
+},
+{
+"id": "s4aee40d758",
+"n": "Merligen – Thunersee 23 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1480
+},
+{
+"id": "s7852b1f9d7",
+"n": "Lauterbrunnen – Weisse Lütschine 25 km",
+"why": "alpien pad (T4)",
+"m": 940
+},
+{
+"id": "s5b028e0994",
+"n": "Habkern – Sundbach 25 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 440
+},
+{
+"id": "s37bfab9dd1",
+"n": "Adelboden – Engstlige 25 km",
+"why": "alpien pad (T4)",
+"m": 4640
+},
+{
+"id": "s6dd6eace1d",
+"n": "Meiringen – Louwenen 29 km",
+"why": "alpien pad (T4)",
+"m": 2720
+},
+{
+"id": "s4ab2cb1fa3",
+"n": "Erlenbach im Simmental – Alpbach 34 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 760
+},
+{
+"id": "s68b5e8bf91",
+"n": "Beatenberg – Thunersee 35 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3860
+},
+{
+"id": "s3d92d1f33d",
+"n": "Frutigen – Kander 39 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1480
+},
+{
+"id": "s0efcf784bf",
+"n": "Kleine Scheidegg – Schwarze Lütschine 40 km",
+"why": "alpien pad (T4)",
+"m": 2380
+},
+{
+"id": "s9c5f0b10c7",
+"n": "Innertkirchen – Reichenbach 41 km",
+"why": "alpien pad (T4)",
+"m": 2900
+},
+{
+"id": "sd6f028fe1e",
+"n": "Brienzwiler – Oltschibach 42 km",
+"why": "alpien pad (T4)",
+"m": 2920
+},
+{
+"id": "sd8c058f308",
+"n": "Lütschental – Schwarze Lütschine 42 km",
+"why": "alpien pad (T4)",
+"m": 1280
+},
+{
+"id": "sb7aa0fc9ef",
+"n": "Merligen – Grönbach 43 km",
+"why": "alpien pad (T4)",
+"m": 2560
+},
+{
+"id": "sfd6fe6f77c",
+"n": "Oberried am Brienzersee – Brienzersee 45 km",
+"why": "alpien pad (T4)",
+"m": 1700
+},
+{
+"id": "s27f48d2c55",
+"n": "Innertkirchen – Sagenbächli 45 km",
+"why": "alpien pad (T4)",
+"m": 740
+},
+{
+"id": "s893d335057",
+"n": "Innertkirchen – Styrigbach 54 km",
+"why": "alpien pad (T4)",
+"m": 1720
+},
+{
+"id": "s0941dd3e9e",
+"n": "Erlenbach im Simmental – Chirel 57 km",
+"why": "alpien pad (T4)",
+"m": 1400
+},
+{
+"id": "sa5a7cda23c",
+"n": "Oberried am Brienzersee – Brienzersee 59 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6000
+},
+{
+"id": "s496fcda7c0",
+"n": "Brienzwiler – Reichenbach 59 km",
+"why": "alpien pad (T4)",
+"m": 660
+},
+{
+"id": "s9b5802733b",
+"n": "Meiringen – Ausgleichsbecken Innertkirchen 59 km",
+"why": "alpien pad (T4)",
+"m": 2040
+},
+{
+"id": "sfdde253e35",
+"n": "Steinenberg – Kander 73 km",
+"why": "alpien pad (T4)",
+"m": 5740
+},
+{
+"id": "sa4adba61ed",
+"n": "Reichenbach im Kandertal – Kander 74 km",
+"why": "alpien pad (T4)",
+"m": 3460
+},
+{
+"id": "s637e6019cf",
+"n": "Habkern – Brienzersee 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9720
+},
+{
+"id": "sba0659f299",
+"n": "Steinenberg – Sousbach 76 km",
+"why": "alpien pad (T4)",
+"m": 2180
+},
+{
+"id": "s39144bfc31",
+"n": "Innertkirchen – Reichenbach 77 km",
+"why": "alpien pad (T4)",
+"m": 2980
+},
+{
+"id": "sf066a92642",
+"n": "Lütschental – Reichenbach 98 km",
+"why": "alpien pad (T4)",
+"m": 6380
+},
+{
+"id": "sf1948e2391",
+"n": "Entschwil – Thunersee 99 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3240
+},
+{
+"id": "sc47230a1e8",
+"n": "Niederstocken – Thunersee 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2420
+},
+{
+"id": "s909ce64251",
+"n": "Steinenberg – Thunersee 103 km",
+"why": "alpien pad (T4)",
+"m": 3220
+},
+{
+"id": "s060259a350",
+"n": "Heiligenschwendi – Kander 104 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2640
+},
+{
+"id": "sd283eae27d",
+"n": "Reichenbach im Kandertal – Thunersee 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4400
+},
+{
+"id": "s34aae16b3c",
+"n": "Kiental – Thunersee 110 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4880
 }
 ]
 },
@@ -419,6 +1673,18 @@
 "n": "Pen y Cae – Llyn y Fan Fawr 101 km",
 "why": "militair terrein",
 "m": 5950
+},
+{
+"id": "s47be843ba5",
+"n": "Brecon – Nant Sere 10 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3180
+},
+{
+"id": "s133b68b26f",
+"n": "Talybont-on-Usk – Taf Fechan 21 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
 }
 ]
 },
@@ -460,6 +1726,12 @@
 "n": "Esquibien – bossen 43 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "sbadea52ef6",
+"n": "Penneac'h – bossen 26 km",
+"why": "alpien pad (T4)",
+"m": 380
 }
 ]
 },
@@ -477,6 +1749,66 @@
 "n": "Sinaia – Ialomița 38 km",
 "why": "militair terrein",
 "m": 218
+},
+{
+"id": "sa307f5f6cc",
+"n": "Bușteni – Valea Cerbului 10 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1000
+},
+{
+"id": "s6705be511e",
+"n": "Bușteni – Valea Jepilor 14 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2400
+},
+{
+"id": "s41263a63dc",
+"n": "Bușteni – Comorile de Mijloc 17 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2060
+},
+{
+"id": "s7c5f565e10",
+"n": "Moieciu de Sus – Pârâul Stăncioiu 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4200
+},
+{
+"id": "sc3466a4140",
+"n": "Bușteni – Ialomița 27 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5200
+},
+{
+"id": "s3366a508cd",
+"n": "Șimon – Valea Lungă 38 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1240
+},
+{
+"id": "s5b0d051592",
+"n": "Șimon – Valea Gaura 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2400
+},
+{
+"id": "s123aecff4a",
+"n": "Moieciu de Sus – Valea Mălăiești 46 km",
+"why": "alpien pad (T4)",
+"m": 2560
+},
+{
+"id": "s9c95598a23",
+"n": "Sinaia – Valea Brăteiului 72 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4940
+},
+{
+"id": "sac4fdb2ba2",
+"n": "Sinaia – Valea Brăteiului 95 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7600
 }
 ]
 },
@@ -488,6 +1820,78 @@
 "n": "Saint-Sauveur-Camprieu – Croix de Fer 18 km",
 "why": "minder dan 70% onverhard",
 "m": 49
+},
+{
+"id": "s5817197f43",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1660
+},
+{
+"id": "s9b38dddc82",
+"n": "Valleraugue – Puyelong 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 880
+},
+{
+"id": "seefefe9f0e",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3760
+},
+{
+"id": "s31af0fde1a",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1560
+},
+{
+"id": "s3ad9080ecd",
+"n": "Salagosse – Arre 53 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 480
+},
+{
+"id": "s106598b984",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 65 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5540
+},
+{
+"id": "s8550e31300",
+"n": "Thoiras – Crespenou 69 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1300
+},
+{
+"id": "sfcc898d1d0",
+"n": "Lasalle – Salindrenque 71 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2000
+},
+{
+"id": "sb3360bf469",
+"n": "Fressac – Argentesse 79 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1160
+},
+{
+"id": "sca92db68c9",
+"n": "Fressac – Vidourle 89 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3620
+},
+{
+"id": "s10f4c3d20c",
+"n": "Thoiras – Vidourle 98 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1260
+},
+{
+"id": "s09ce9cfdae",
+"n": "Arphy – Arre 107 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2340
 }
 ]
 },
@@ -499,6 +1903,222 @@
 "n": "Le Praz – Doron 75 km",
 "why": "militair terrein",
 "m": 4416
+},
+{
+"id": "seca49b9c2a",
+"n": "Fully – bossen 8 km",
+"why": "alpien pad (T4)",
+"m": 1120
+},
+{
+"id": "s74c022537a",
+"n": "La Tzoumaz – Grand Bisse de Saxon 9 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1240
+},
+{
+"id": "sa529fb92f6",
+"n": "La Tzoumaz – Grand Bisse de Saxon 11 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 540
+},
+{
+"id": "s04f3b16e3e",
+"n": "Le Châble – Dranse de Bagnes 13 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "sc4b9561b78",
+"n": "Le Châble – Dranse de Bagnes 21 km",
+"why": "alpien pad (T4)",
+"m": 620
+},
+{
+"id": "s245291525e",
+"n": "Trient – Bisse du Trient 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 900
+},
+{
+"id": "s2b6239f474",
+"n": "Orsières – Dranse d'Entremont 22 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1880
+},
+{
+"id": "se151bca7ac",
+"n": "Collonges – Trient 27 km",
+"why": "alpien pad (T4)",
+"m": 880
+},
+{
+"id": "s5ebc510569",
+"n": "Trient – Bisse du Trient 28 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 940
+},
+{
+"id": "sbe6a176fa7",
+"n": "Servoz – Arve 41 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7160
+},
+{
+"id": "s8722f820ed",
+"n": "La Thuile – Dora di La Thuile 42 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3120
+},
+{
+"id": "s2a6ac089ca",
+"n": "Saint-Gervais-les-Bains – Arve 44 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9220
+},
+{
+"id": "sb5976e542b",
+"n": "Sembrancher – Dranse 45 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1880
+},
+{
+"id": "sb74cb59072",
+"n": "Saint-Oyen – Lac du Grand Saint-Bernard 50 km",
+"why": "alpien pad (T4)",
+"m": 2520
+},
+{
+"id": "s2b3e5fd7ae",
+"n": "La Combe – Lac de la Vogealle 53 km",
+"why": "alpien pad (T4)",
+"m": 4300
+},
+{
+"id": "s104ef851cc",
+"n": "La Tzoumaz – Ancien Bisse du Levron 56 km",
+"why": "alpien pad (T4)",
+"m": 900
+},
+{
+"id": "sd623b1b73e",
+"n": "Servoz – Diosaz 60 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2000
+},
+{
+"id": "s8e55bcff35",
+"n": "Passy – Giffre des Fonts 66 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4920
+},
+{
+"id": "s9d87312a84",
+"n": "Pré-Saint-Didier – Dora Baltea 69 km",
+"why": "alpien pad (T4)",
+"m": 4120
+},
+{
+"id": "sd33d26d6bf",
+"n": "Bovernier – Dranse 70 km",
+"why": "alpien pad (T4)",
+"m": 2100
+},
+{
+"id": "seca22accf3",
+"n": "Argentière – Giffre des Fonts 72 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1860
+},
+{
+"id": "s3a7ab8c369",
+"n": "Cluses – Arve 78 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4080
+},
+{
+"id": "sb756aab41c",
+"n": "Châlets de Frénalay – Giffre 80 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12300
+},
+{
+"id": "sdc1e6a2b0d",
+"n": "Magland – Arve 91 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4480
+},
+{
+"id": "s0bd811ea49",
+"n": "Bovernier – Dranse 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 11860
+},
+{
+"id": "scf63b8f3f4",
+"n": "La Giettaz-en-Aravis – Arve 92 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4740
+},
+{
+"id": "s6f095f2bbb",
+"n": "Saint-Gervais-les-Bains – Arve 96 km",
+"why": "alpien pad (T4)",
+"m": 6760
+},
+{
+"id": "sf5716573cb",
+"n": "Le Leutaz – Arve 97 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7540
+},
+{
+"id": "s4cc18b74e7",
+"n": "Cordon – Torrent de Sales 98 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3360
+},
+{
+"id": "sddaa6f27df",
+"n": "Trient – Clévieux 99 km",
+"why": "alpien pad (T4)",
+"m": 6280
+},
+{
+"id": "sd4c3b7c6a3",
+"n": "Megève – Arve 100 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 10720
+},
+{
+"id": "s4f588cafeb",
+"n": "Magland – Arve 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1940
+},
+{
+"id": "seaaf0bbd66",
+"n": "Vallorcine – Giffre 103 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1900
+},
+{
+"id": "s55c4cbbaf1",
+"n": "Mieussy – Arve 103 km",
+"why": "alpien pad (T4)",
+"m": 3540
+},
+{
+"id": "s3c68553d73",
+"n": "Le Crozat – Arve 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 540
+},
+{
+"id": "s6f7fe8bf84",
+"n": "Cordon – Petit Foron 107 km",
+"why": "alpien pad (T4)",
+"m": 6060
 }
 ]
 },
@@ -510,6 +2130,102 @@
 "n": "Lerici – Canale dei Sardi 13 km",
 "why": "minder dan 70% onverhard",
 "m": 68
+},
+{
+"id": "s97f1487633",
+"n": "Biassa – bossen 12 km",
+"why": "alpien pad (T4)",
+"m": 520
+},
+{
+"id": "s679bb5167a",
+"n": "Sesta Godano – Rio Durla 13 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 820
+},
+{
+"id": "sfc7ffec854",
+"n": "Maissana – Lagorara 13 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "sefde0da363",
+"n": "Pianesia – bossen 15 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1520
+},
+{
+"id": "s2fa8c837b0",
+"n": "Beverino Castello – Fiume Vara 20 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 720
+},
+{
+"id": "se4fe684199",
+"n": "Corniglia – Torrente Vernazzola 22 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1720
+},
+{
+"id": "s8bf1daa1cd",
+"n": "Maissana – Lagorara 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 780
+},
+{
+"id": "s50dc2d3145",
+"n": "Sesta Godano – Rio di Porta 37 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4000
+},
+{
+"id": "s9befdc1761",
+"n": "Bargone – Lago del Bocco di Bargone (prosciugato) 39 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 920
+},
+{
+"id": "s9bf3929e93",
+"n": "Framura – Torrente Ghiararo 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1120
+},
+{
+"id": "saf4c56a6eb",
+"n": "Suvero – Canale di Suvero 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2880
+},
+{
+"id": "se7bd51bea9",
+"n": "Monterosso al Mare – Redarena 43 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1860
+},
+{
+"id": "s98922ba41e",
+"n": "Biassa – Gueri 51 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1140
+},
+{
+"id": "sfa520c5444",
+"n": "Framura – Torrente Deiva 70 km",
+"why": "alpien pad (T4)",
+"m": 1820
+},
+{
+"id": "s742df2d7c3",
+"n": "Mattarana – Cantarana 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 800
+},
+{
+"id": "sd43201cf23",
+"n": "Moneglia – Rupinaro 89 km",
+"why": "alpien pad (T4)",
+"m": 1400
 }
 ]
 },
@@ -533,12 +2249,373 @@
 "n": "Dervio – Lago di Como 31 km",
 "why": "minder dan 70% onverhard",
 "m": 66
+},
+{
+"id": "sa95221fd59",
+"n": "Premana – Val da Zük 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 220
+},
+{
+"id": "sddbe77e621",
+"n": "Valsecca – Torrente Val Marcia 12 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2040
+},
+{
+"id": "s701f468245",
+"n": "Albogasio – Lago di Lugano 12 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1780
+},
+{
+"id": "s3d5265a20e",
+"n": "Magreglio – Lambro 13 km",
+"why": "alpien pad (T4)",
+"m": 1340
+},
+{
+"id": "s9f2b107b50",
+"n": "Moggio – Torrente Valle di Artavaggio (Vallone) 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2020
+},
+{
+"id": "s89957c56de",
+"n": "Albogasio – Torrente Valle Riccola 20 km",
+"why": "alpien pad (T4)",
+"m": 1380
+},
+{
+"id": "sb08d8c3e4a",
+"n": "Valsecca – Torrente Gallavesa 22 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7780
+},
+{
+"id": "s69bf76fdd7",
+"n": "Laghetto – Lago di Como 26 km",
+"why": "alpien pad (T4)",
+"m": 3680
+},
+{
+"id": "s466da19a06",
+"n": "Ballabio – Torrente Bione 28 km",
+"why": "alpien pad (T4)",
+"m": 2380
+},
+{
+"id": "s6c905b0692",
+"n": "Laglio – Lago di Como 28 km",
+"why": "alpien pad (T4)",
+"m": 2580
+},
+{
+"id": "sa74bae896f",
+"n": "Magreglio – Lambro 29 km",
+"why": "alpien pad (T4)",
+"m": 2260
+},
+{
+"id": "s4092c263a6",
+"n": "Moggio – Torrente Valle di Artavaggio (Vallone) 29 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2600
+},
+{
+"id": "s40d6e5d5b2",
+"n": "Mandello del Lario – Torrente Valle Meria 38 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1900
+},
+{
+"id": "s9717ace7f8",
+"n": "Verceia – Torrente Ratti 38 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9240
+},
+{
+"id": "sd594e7b93f",
+"n": "Canzo – Lago di Como 39 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4160
+},
+{
+"id": "s8b4ff11710",
+"n": "Premana – Torrente Varrone 49 km",
+"why": "alpien pad (T4)",
+"m": 3680
+},
+{
+"id": "se61f4d538b",
+"n": "Verceia – Torrente Valle Ladrogno 55 km",
+"why": "alpien pad (T4)",
+"m": 10240
+},
+{
+"id": "sfbcbd94a20",
+"n": "Taceno – Torrente Varrone 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5280
+},
+{
+"id": "s6d9412b3e0",
+"n": "Cortenova – Torrente Grigna 57 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 10540
+},
+{
+"id": "sff6babd988",
+"n": "Ballabio – Torrente Imagna 58 km",
+"why": "alpien pad (T4)",
+"m": 2400
+},
+{
+"id": "sd69d3b6982",
+"n": "Laglio – Lago di Como 59 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 700
+},
+{
+"id": "s6562760a4b",
+"n": "Valtorta – Torrente Val Asinina 72 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4940
+},
+{
+"id": "s8de8495eb4",
+"n": "Varenna – Torrente Troggia 74 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6300
+},
+{
+"id": "s21bc8c182b",
+"n": "Introbio – Torrente Troggia 75 km",
+"why": "alpien pad (T4)",
+"m": 4120
+},
+{
+"id": "s26c9a7d572",
+"n": "Albavilla – Lago di Como 82 km",
+"why": "alpien pad (T4)",
+"m": 2380
+},
+{
+"id": "s686a69f867",
+"n": "Dervio – Torrente Troggia 88 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9200
+},
+{
+"id": "sa351072d81",
+"n": "Brunate – Lago di Como 89 km",
+"why": "alpien pad (T4)",
+"m": 1840
+},
+{
+"id": "s3415cf902f",
+"n": "Laghetto – Torrente Troggia 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3420
+},
+{
+"id": "sb0ce997b73",
+"n": "Vercurago – Lago di Como 94 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7020
+},
+{
+"id": "sc4dee6bcde",
+"n": "Malgrate – Lago di Como 99 km",
+"why": "alpien pad (T4)",
+"m": 7700
+},
+{
+"id": "sf70478a564",
+"n": "Delebio – Canale di Daggio 99 km",
+"why": "alpien pad (T4)",
+"m": 8680
+},
+{
+"id": "scd6fb0c2c4",
+"n": "Blessagno – Torrente Valle Riccola 99 km",
+"why": "alpien pad (T4)",
+"m": 3980
+},
+{
+"id": "s11ce12162f",
+"n": "Dongo – Lago di Como 106 km",
+"why": "alpien pad (T4)",
+"m": 5180
+},
+{
+"id": "sa1a553b9fd",
+"n": "Suello – Lago di Como 107 km",
+"why": "alpien pad (T4)",
+"m": 5340
+},
+{
+"id": "s15bed8a4f2",
+"n": "Bene Lario – Lago di Carmena 108 km",
+"why": "alpien pad (T4)",
+"m": 3620
 }
 ]
 },
 "corsica": {
 "checked": 70,
-"removed": []
+"removed": [
+{
+"id": "s442d909141",
+"n": "Ghisoni – Ravin de Pizzolo 10 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3160
+},
+{
+"id": "s364c251711",
+"n": "Zonza – Argazavu 11 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3420
+},
+{
+"id": "se7928fa52a",
+"n": "Cristinacce – Luzzichelli 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3180
+},
+{
+"id": "sbd36486dfc",
+"n": "Ota – Rivière de Porto 16 km",
+"why": "alpien pad (T4)",
+"m": 660
+},
+{
+"id": "s9985182482",
+"n": "Quenza – Codi 19 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1240
+},
+{
+"id": "sb33eaa5c6c",
+"n": "Ghisoni – Tomba 19 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1260
+},
+{
+"id": "sd79833726d",
+"n": "Cristinacce – Casterica 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2600
+},
+{
+"id": "s0c4dd063be",
+"n": "Ghisoni – Prunelli 23 km",
+"why": "alpien pad (T4)",
+"m": 2440
+},
+{
+"id": "s476e6a5c3a",
+"n": "Corbara – Giuvaghju 31 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
+},
+{
+"id": "s709ab1e8b7",
+"n": "Zonza – Cavo 33 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2040
+},
+{
+"id": "s26b901c5d1",
+"n": "Mausoléo – Rivière de Tartagine 33 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2040
+},
+{
+"id": "sf9cb53e91e",
+"n": "Prugna – San Petru 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2680
+},
+{
+"id": "sf425b31f6b",
+"n": "Solaro – Cipitosa 49 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1440
+},
+{
+"id": "see99d6b213",
+"n": "Barghiana – Fango 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
+},
+{
+"id": "sf00ceb9ec6",
+"n": "Bocognano – Agnone 55 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4940
+},
+{
+"id": "s2035a6202b",
+"n": "Santo-Pietro-di-Venaco – Restonica 57 km",
+"why": "alpien pad (T4)",
+"m": 7560
+},
+{
+"id": "sb00634fd0c",
+"n": "Poggiolo – Zoicu 57 km",
+"why": "alpien pad (T4)",
+"m": 6700
+},
+{
+"id": "sd50bf72c8a",
+"n": "Casamaccioli – Tavignanu 59 km",
+"why": "alpien pad (T4)",
+"m": 7280
+},
+{
+"id": "s6708b161db",
+"n": "Corbara – Fiume di Regino 68 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3120
+},
+{
+"id": "sf81fff9bec",
+"n": "Calasima – Fango 71 km",
+"why": "alpien pad (T4)",
+"m": 7940
+},
+{
+"id": "sca492729b4",
+"n": "Calasima – Golu 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3540
+},
+{
+"id": "s8f46d137a9",
+"n": "Paisolu d'Aïtone – Golu 85 km",
+"why": "alpien pad (T4)",
+"m": 3200
+},
+{
+"id": "s8408cb7d67",
+"n": "Guagno – Tavignanu 86 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 7300
+},
+{
+"id": "s97d5694a24",
+"n": "Vizzavona Gare – Restonica 100 km",
+"why": "alpien pad (T4)",
+"m": 7260
+},
+{
+"id": "s21d588c0a0",
+"n": "Mausoléo – Rivière de Tartagine 109 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 10740
+}
+]
 },
 "dolomieten": {
 "checked": 120,
@@ -572,12 +2649,295 @@
 "n": "Vahrn – Eisack 24 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s1e76e7bc03",
+"n": "Tesero – Via Cerin 17 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2660
+},
+{
+"id": "s422ea138f3",
+"n": "Socol – Lago Fedèra 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 480
+},
+{
+"id": "s95250f309e",
+"n": "San Ćiascian – Rü de Pocol 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 520
+},
+{
+"id": "s22727b803f",
+"n": "Predazzo – Torrente Avisio 27 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1700
+},
+{
+"id": "scf063a2035",
+"n": "Penìa – Lago di Fedaia 27 km",
+"why": "alpien pad (T4)",
+"m": 2900
+},
+{
+"id": "s1ba73fde9f",
+"n": "Olang – Brunstbach 28 km",
+"why": "alpien pad (T4)",
+"m": 4900
+},
+{
+"id": "sddf9c795b0",
+"n": "Urtijëi – Derjon 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1280
+},
+{
+"id": "sa3e223fa07",
+"n": "San Ćiascian – Rü de Störes 31 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2160
+},
+{
+"id": "sf48fd079f6",
+"n": "Socol – Torrente Boite 38 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7480
+},
+{
+"id": "s9ca47d4e1f",
+"n": "La Ila – Gran Ega 41 km",
+"why": "alpien pad (T4)",
+"m": 2400
+},
+{
+"id": "sbffb110f8f",
+"n": "Santa Cristina Gherdëina – Ruf de Ncisles 43 km",
+"why": "alpien pad (T4)",
+"m": 840
+},
+{
+"id": "s68589bc2a9",
+"n": "Cencenighe Agordino – Torrente Corpassa 43 km",
+"why": "alpien pad (T4)",
+"m": 1260
+},
+{
+"id": "s69082109cd",
+"n": "La Ila – Gran Ega 45 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3000
+},
+{
+"id": "s0f5fbce3bd",
+"n": "Welschnofen – Pikolinbach 45 km",
+"why": "alpien pad (T4)",
+"m": 3560
+},
+{
+"id": "s3d37c6b1ab",
+"n": "La Ila – Gran Ega 45 km (2)",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6240
+},
+{
+"id": "s5368107d07",
+"n": "Pecol – Lago di Alleghe 50 km",
+"why": "alpien pad (T4)",
+"m": 3600
+},
+{
+"id": "sc75d910e07",
+"n": "Alleghe – Lago di Alleghe 51 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6420
+},
+{
+"id": "s2a1fd79318",
+"n": "Welschnofen – Schlernbach 53 km",
+"why": "alpien pad (T4)",
+"m": 5420
+},
+{
+"id": "s1eb95a39cf",
+"n": "Mazzin – Torrente Avisio 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1920
+},
+{
+"id": "s1bb36e8708",
+"n": "Fiames – Rio Travenanzes 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6140
+},
+{
+"id": "sd578517be9",
+"n": "Pralongo – Torrente Malisia 56 km",
+"why": "alpien pad (T4)",
+"m": 10220
+},
+{
+"id": "s844848348c",
+"n": "Santa Cristina Gherdëina – Ruf de Ncisles 57 km",
+"why": "alpien pad (T4)",
+"m": 800
+},
+{
+"id": "s383ec84729",
+"n": "Urtijëi – Ruf de Frea 59 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2120
+},
+{
+"id": "s950f0ea4c2",
+"n": "Toblach – Silvesterbach 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5680
+},
+{
+"id": "sf814434b5d",
+"n": "Chiave – Rio Travenanzes 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2180
+},
+{
+"id": "s5aa9998c3a",
+"n": "La Ila – Gran Ega 72 km",
+"why": "alpien pad (T4)",
+"m": 1140
+},
+{
+"id": "sde7dd45455",
+"n": "St. Magdalena – Ruf di Strënc 72 km",
+"why": "alpien pad (T4)",
+"m": 5040
+},
+{
+"id": "s894b0d5301",
+"n": "Santa Fosca – Lago Pian del Conte 74 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5760
+},
+{
+"id": "s069ed4af5c",
+"n": "Fiames – Rio Travenanzes 74 km",
+"why": "alpien pad (T4)",
+"m": 3260
+},
+{
+"id": "s3a9f4b8689",
+"n": "Fiames – Rio Travenanzes 74 km (2)",
+"why": "alpien pad (T4)",
+"m": 2000
+},
+{
+"id": "s3632ee8000",
+"n": "Bellamonte – Lago di Cavia 75 km",
+"why": "alpien pad (T4)",
+"m": 1560
+},
+{
+"id": "sde1f1c0385",
+"n": "Seis am Schlern – Ruf De Udai 75 km",
+"why": "alpien pad (T4)",
+"m": 760
+},
+{
+"id": "sd83a6d13ac",
+"n": "Canale d'Agordo – Torrente Biois 75 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2100
+},
+{
+"id": "s8384315ec7",
+"n": "Mazzin – Torrente Avisio 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2340
+},
+{
+"id": "sc6a73d83fa",
+"n": "Penìa – Derjon 77 km",
+"why": "alpien pad (T4)",
+"m": 11480
+},
+{
+"id": "s28cb0565e9",
+"n": "Socol – Lago del Sorapíss 81 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5480
+},
+{
+"id": "s5b88066259",
+"n": "Socol – Lago di Valle di Cadore 93 km",
+"why": "alpien pad (T4)",
+"m": 5980
+},
+{
+"id": "s6d06cce3d0",
+"n": "Vigo di Fassa – Karer See 98 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2160
+},
+{
+"id": "s1664eba611",
+"n": "Moos – Valle di Rimbianco 98 km",
+"why": "alpien pad (T4)",
+"m": 5320
+},
+{
+"id": "sf136aaa80b",
+"n": "Vigo di Fassa – Derjon 99 km",
+"why": "alpien pad (T4)",
+"m": 1760
+},
+{
+"id": "s7cb44b3932",
+"n": "Sottoguda – Lago Fedèra 100 km",
+"why": "alpien pad (T4)",
+"m": 3640
+},
+{
+"id": "sc8a2f81198",
+"n": "Giralba – Rienz 100 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5380
+},
+{
+"id": "s108751d35c",
+"n": "Schalders – Schalderer Bach 100 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1340
+},
+{
+"id": "s17e7a20e0f",
+"n": "Moena – Lago Juribrutto 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5620
+},
+{
+"id": "seed6730d5b",
+"n": "Toblach – Sarlbach 105 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 13160
+},
+{
+"id": "s81ceb294c2",
+"n": "San Ćiascian – Lago di Alleghe 109 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1720
 }
 ]
 },
 "durmitor": {
 "checked": 8,
-"removed": []
+"removed": [
+{
+"id": "s72fd29c5e6",
+"n": "Žabljak – Jablan Jezero 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3320
+}
+]
 },
 "ecrins-briancon": {
 "checked": 61,
@@ -635,12 +2995,163 @@
 "n": "La Salle-les-Alpes – Guisane 96 km",
 "why": "militair terrein",
 "m": 14189
+},
+{
+"id": "s80f7ecbe09",
+"n": "Puy-Saint-Pierre – Torrent de Sachas 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 400
+},
+{
+"id": "sd42e8b4c22",
+"n": "Roubion – Clarée 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1980
+},
+{
+"id": "s1dd580a3c7",
+"n": "Névache – Vallée Étroite 31 km",
+"why": "alpien pad (T4)",
+"m": 4680
+},
+{
+"id": "se5a6d875e4",
+"n": "Névache – Vallée Étroite 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 960
+},
+{
+"id": "safe7aa5922",
+"n": "La Chalanchette – Clarée 43 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
+},
+{
+"id": "s6b7cfe1102",
+"n": "Villar-Saint-Pancrace – Lac de l'Orceyrette 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2980
+},
+{
+"id": "s56d7eede81",
+"n": "Vallouise – Onde 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3840
+},
+{
+"id": "s7011e89c15",
+"n": "La Chalanchette – Clarée 52 km",
+"why": "alpien pad (T4)",
+"m": 4220
+},
+{
+"id": "sf0a1b07f43",
+"n": "Puy-Saint-Vincent – Onde 53 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4880
+},
+{
+"id": "s0271669679",
+"n": "L'Argentière-la-Bessée – Torrent de Bouchouse 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6300
+},
+{
+"id": "s90b66145a0",
+"n": "Le Villaret – Durance 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6280
+},
+{
+"id": "s636a8136ae",
+"n": "Montgenèvre – Guisane 100 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1680
+},
+{
+"id": "s771c49b573",
+"n": "Puy-Saint-Pierre – Guisane 102 km",
+"why": "alpien pad (T4)",
+"m": 5160
 }
 ]
 },
 "eifel": {
 "checked": 114,
-"removed": []
+"removed": [
+{
+"id": "sd9ed0cdec5",
+"n": "Adenau – Gilgenbach 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 800
+},
+{
+"id": "saec3efddba",
+"n": "Binzenbach – Sahrbach 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 380
+},
+{
+"id": "s24d90467da",
+"n": "Hauset – Göhl 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 420
+},
+{
+"id": "s5fb5529ce8",
+"n": "Heimbach – Rursee 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "sf903ecc913",
+"n": "Merzbach – Steinbachtalsperre 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 200
+},
+{
+"id": "s231433b136",
+"n": "Kempenich – Ahr 72 km",
+"why": "alpien pad (T4)",
+"m": 800
+},
+{
+"id": "se05d2ff605",
+"n": "Imgenbroich – Rursee 81 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "s7dcfa4bccc",
+"n": "Neef – Ueßbach 81 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
+},
+{
+"id": "s75d76d25f9",
+"n": "Witterschlick – Ahr 100 km",
+"why": "alpien pad (T4)",
+"m": 800
+},
+{
+"id": "sc04465fc6f",
+"n": "Lutzerath – Ueßbach 100 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 620
+},
+{
+"id": "s0eda5e91ba",
+"n": "Raeren – Perlenbachtalsperre 102 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 900
+},
+{
+"id": "sb473fdd350",
+"n": "Raeren – Perlenbachtalsperre 108 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 860
+}
+]
 },
 "engadin": {
 "checked": 35,
@@ -668,6 +3179,66 @@
 "n": "St. Moritz – St. Moritzersee/Lej da San Murezzan 13 km",
 "why": "minder dan 70% onverhard",
 "m": 66
+},
+{
+"id": "scb10bf5c26",
+"n": "Samedan – Inn 31 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1400
+},
+{
+"id": "sc205bc7873",
+"n": "Bever – Beverin 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2440
+},
+{
+"id": "sd108328f2d",
+"n": "Silvaplana – Ova dal Vallun 43 km",
+"why": "alpien pad (T4)",
+"m": 6840
+},
+{
+"id": "s67413496d2",
+"n": "Plaun da Lej – Aua da Sett 49 km",
+"why": "alpien pad (T4)",
+"m": 4560
+},
+{
+"id": "sa3963e3103",
+"n": "Maloja – Lej da Silvaplauna 51 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 880
+},
+{
+"id": "sc01be8745c",
+"n": "Sils im Engadin – Lej da Silvaplauna 57 km",
+"why": "alpien pad (T4)",
+"m": 6800
+},
+{
+"id": "s449b700fe0",
+"n": "La Punt Chamues-ch – Beverin 76 km",
+"why": "alpien pad (T4)",
+"m": 11740
+},
+{
+"id": "s90a8dafad5",
+"n": "Champfèr – Lej da Champfèr 90 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8540
+},
+{
+"id": "s8ef0e64f59",
+"n": "Pontresina – Ova da Bernina 93 km",
+"why": "alpien pad (T4)",
+"m": 560
+},
+{
+"id": "s43e26e1ac5",
+"n": "Bever – Alva da Tuors 95 km",
+"why": "alpien pad (T4)",
+"m": 11980
 }
 ]
 },
@@ -679,6 +3250,30 @@
 "n": "Solicchiata – Vallone delle Quarantore 21 km",
 "why": "militair terrein",
 "m": 597
+},
+{
+"id": "s7e6658eb8c",
+"n": "Zafferana Etnea – bossen 10 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 540
+},
+{
+"id": "s2a8f47b049",
+"n": "Moio Alcantara – Fiume Alcantara 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1000
+},
+{
+"id": "sbeddfe11f3",
+"n": "Solicchiata – Fiume Flascio 100 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3480
+},
+{
+"id": "s8fd8cbf1a0",
+"n": "Milo – Torrente Milia 110 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1400
 }
 ]
 },
@@ -690,6 +3285,30 @@
 "n": "Le Coudray-Montceaux – Seine Barrage des Vives Eaux 71 km",
 "why": "militair terrein",
 "m": 1352
+},
+{
+"id": "s8323e96463",
+"n": "Arbonne-la-Forêt – bossen 13 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 200
+},
+{
+"id": "s9f4c0f0c60",
+"n": "Écuelles – Loing 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
+},
+{
+"id": "sfd599e7175",
+"n": "Grez-sur-Loing – Loing 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 400
+},
+{
+"id": "s96df7bb595",
+"n": "Soisy-sur-École – Seine 81 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
 }
 ]
 },
@@ -707,6 +3326,48 @@
 "n": "Leutenbach – Ehrenbach 10 km",
 "why": "minder dan 70% onverhard",
 "m": 64
+},
+{
+"id": "s1e723d8c77",
+"n": "Muggendorf – Aufseß 12 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 200
+},
+{
+"id": "se78bbd16fd",
+"n": "Obertrubach – Trubach 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 480
+},
+{
+"id": "s226e30c322",
+"n": "Hiltpoltstein – Trubach 30 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "sd6f080ea32",
+"n": "Wannbach – Wasserwiesenbach 31 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 260
+},
+{
+"id": "s44cd45a028",
+"n": "Obertrubach – Püttlach 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 200
+},
+{
+"id": "s8908d944f1",
+"n": "Waischenfeld – Wiesent 77 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 200
+},
+{
+"id": "s49ff2797cf",
+"n": "Kirchahorn – Wiesent 108 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1120
 }
 ]
 },
@@ -730,6 +3391,246 @@
 "n": "Navene – Lago di Garda 22 km",
 "why": "minder dan 70% onverhard",
 "m": 64
+},
+{
+"id": "s02f1f88d12",
+"n": "Molina di Ledro – Torrente San Giovanni 16 km",
+"why": "alpien pad (T4)",
+"m": 1080
+},
+{
+"id": "s3f461d63f2",
+"n": "San Michele – Torrente San Michele 21 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 660
+},
+{
+"id": "s90ff9c063e",
+"n": "Padergnone – Lago di Toblino 24 km",
+"why": "alpien pad (T4)",
+"m": 1480
+},
+{
+"id": "sef829bdf79",
+"n": "Bolognano – Sarca 26 km",
+"why": "alpien pad (T4)",
+"m": 1360
+},
+{
+"id": "s3f5809731c",
+"n": "Padergnone – Lago di Toblino 27 km",
+"why": "alpien pad (T4)",
+"m": 4460
+},
+{
+"id": "s0c536921a4",
+"n": "Pieve di Ledro – Torrente val Casarino 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2540
+},
+{
+"id": "s5db191829a",
+"n": "Molina di Ledro – Torrente San Giovanni 28 km",
+"why": "alpien pad (T4)",
+"m": 3300
+},
+{
+"id": "sd604f76c94",
+"n": "Bolognano – Sarca 29 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 720
+},
+{
+"id": "s339f1587de",
+"n": "Tiarno di Sopra – Rio Sacher 29 km",
+"why": "alpien pad (T4)",
+"m": 960
+},
+{
+"id": "s71b9a3ee88",
+"n": "Tremalzo – Torrente Valle Pra delle Noci 30 km",
+"why": "alpien pad (T4)",
+"m": 940
+},
+{
+"id": "s16fadcad70",
+"n": "Molveno – Lago di Molveno 33 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2480
+},
+{
+"id": "sb30149e46f",
+"n": "Molina di Ledro – Torrente val Casarino 34 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2380
+},
+{
+"id": "s9656c94aa9",
+"n": "Calavino – Sarca 40 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5420
+},
+{
+"id": "s0988b08691",
+"n": "Pregasina – Lago di Garda 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1900
+},
+{
+"id": "s29efad2b3e",
+"n": "Dro – Sarca 42 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 480
+},
+{
+"id": "s3552aa11ab",
+"n": "Ronzo-Chienis – Torrente Ir 43 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 520
+},
+{
+"id": "sa4d88d7dff",
+"n": "San Lorenzo in Banale – Lago di Toblino 43 km",
+"why": "alpien pad (T4)",
+"m": 2540
+},
+{
+"id": "sa3a94ae87c",
+"n": "Vesio – Torrente val Casarino 44 km",
+"why": "alpien pad (T4)",
+"m": 2360
+},
+{
+"id": "s6fc2dcbc51",
+"n": "Tenno – Rio Val dei Vesì 48 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "s0a95179de6",
+"n": "Pregasina – Lago di Garda 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1160
+},
+{
+"id": "sd3ae624439",
+"n": "Tiarno di Sopra – Rio Giumella 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 940
+},
+{
+"id": "s9437d513de",
+"n": "Cavedine – Sarca 52 km",
+"why": "alpien pad (T4)",
+"m": 1740
+},
+{
+"id": "sd95304e2c1",
+"n": "Drena – Sarca 55 km",
+"why": "alpien pad (T4)",
+"m": 1080
+},
+{
+"id": "s3e0840f5d0",
+"n": "San Michele – Torrente San Michele 56 km",
+"why": "alpien pad (T4)",
+"m": 2760
+},
+{
+"id": "saf22d4eba0",
+"n": "Sarche – Sarca 56 km",
+"why": "alpien pad (T4)",
+"m": 5220
+},
+{
+"id": "s767ec52d23",
+"n": "Pregasina – Rio Giumella 57 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4420
+},
+{
+"id": "s885f0b2bf6",
+"n": "Padergnone – Roggia Grande 58 km",
+"why": "alpien pad (T4)",
+"m": 2940
+},
+{
+"id": "s115d43ab11",
+"n": "Cavedine – Sarca 63 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2460
+},
+{
+"id": "sfd2604aae2",
+"n": "Tiarno di Sopra – Lago di Garda 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1400
+},
+{
+"id": "scdb01f7800",
+"n": "Sarche – Sarca 71 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2800
+},
+{
+"id": "s00f1896ad7",
+"n": "Molina di Ledro – Torrente San Michele 75 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8840
+},
+{
+"id": "s9b049b7f81",
+"n": "Lenzumo – Lago di Garda 81 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4740
+},
+{
+"id": "sca261b76d0",
+"n": "Ragoli – Sarca 96 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5780
+},
+{
+"id": "s0cc43d0bee",
+"n": "Pelugo – Bedù 96 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4860
+},
+{
+"id": "s750fb1cda0",
+"n": "San Michele – Fiume Chiese 99 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8940
+},
+{
+"id": "s38118f759a",
+"n": "Drena – Sarca 103 km",
+"why": "alpien pad (T4)",
+"m": 6360
+},
+{
+"id": "s646a348c5a",
+"n": "Torbole – Lago di Garda 104 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4240
+},
+{
+"id": "s9b26bffb2b",
+"n": "Drena – Sarca 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1360
+},
+{
+"id": "s8794252a46",
+"n": "Ronzo-Chienis – Lago di Garda 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3300
+},
+{
+"id": "s63a72b66bd",
+"n": "Torbole – Lago di Garda 106 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8660
 }
 ]
 },
@@ -771,6 +3672,18 @@
 "n": "Torneiros – Rio Homem 82 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 6657
+},
+{
+"id": "s6988c176e5",
+"n": "Louredo – Rio Arado 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 220
+},
+{
+"id": "s59f65952ed",
+"n": "Campo do Gerês – Rio do Camalhão 29 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1260
 }
 ]
 },
@@ -794,6 +3707,66 @@
 "n": "Rivière-sur-Tarn – Bourg 28 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "sab7ec4c7c3",
+"n": "Saint-Sauveur-Camprieu – Béthuzon 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 860
+},
+{
+"id": "sf14939e3f4",
+"n": "Mas-Saint-Chély – Tarn 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
+},
+{
+"id": "sa8f28355e3",
+"n": "Montbrun – Tarn 56 km",
+"why": "alpien pad (T4)",
+"m": 420
+},
+{
+"id": "sa1db152718",
+"n": "Rivière-sur-Tarn – Tarn 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1040
+},
+{
+"id": "s1c1b114b30",
+"n": "La Malène – Tarn 68 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "sc2dea539de",
+"n": "Novis – Jonte 72 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 420
+},
+{
+"id": "scc5b52dae0",
+"n": "Novis – Barbade 75 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 480
+},
+{
+"id": "s4a5c7121c1",
+"n": "Aguessac – Tarn 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1820
+},
+{
+"id": "s9b2ea14c77",
+"n": "Gatuzières – Jonte 78 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1460
+},
+{
+"id": "sac0c25f3d9",
+"n": "Hures-la-Parade – Béthuzon 93 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3300
 }
 ]
 },
@@ -805,12 +3778,121 @@
 "n": "Agüimes – Barranco de Guayadeque 14 km",
 "why": "minder dan 70% onverhard",
 "m": 59
+},
+{
+"id": "s12c5ade2b3",
+"n": "Ingenio – Barranco del Tabuco 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 580
+},
+{
+"id": "s6dcc6330e6",
+"n": "Cruz de Tejeda – Barranco de la Virgen 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2640
+},
+{
+"id": "sdb49ebaa5a",
+"n": "La Aldea de San Nicolás – Barranco del Hoyo 30 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3980
+},
+{
+"id": "sf6ecc2c8a3",
+"n": "Moya – Barranco de la Virgen 53 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1140
+},
+{
+"id": "s349ec01378",
+"n": "Agaete – Barranco del Risco 66 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1640
+},
+{
+"id": "sb60e3f84da",
+"n": "Mogán – Barranquillo de la Palmita 66 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4380
+},
+{
+"id": "sd56f3594a0",
+"n": "Cruz de Tejeda – Barranco de los Cernícalos 80 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3720
+},
+{
+"id": "s30b156c6ea",
+"n": "Ingenio – Barranco de Guayadeque 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2020
+},
+{
+"id": "scbf5eb8887",
+"n": "Era del Cardón – Barranco de Tirajana 98 km",
+"why": "alpien pad (T4)",
+"m": 2780
+},
+{
+"id": "sdfd3fc91cd",
+"n": "Los Palmitos – Barranco de Tirajana 103 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4140
+},
+{
+"id": "sb62da91aa9",
+"n": "Soria – Barranco de Fataga 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8720
 }
 ]
 },
 "gran-sasso": {
 "checked": 19,
-"removed": []
+"removed": [
+{
+"id": "se4c99897e6",
+"n": "Prati di Tivo – Rio Arno 25 km",
+"why": "alpien pad (T4)",
+"m": 2280
+},
+{
+"id": "s9d39df8a64",
+"n": "Casale San Nicola – Lago Racollo 26 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4060
+},
+{
+"id": "s05c76542fa",
+"n": "Fonte Cerreto – Fosso della Valle dell'Inferno 28 km",
+"why": "alpien pad (T4)",
+"m": 3720
+},
+{
+"id": "s8341a344dd",
+"n": "Collebrincioni – Vera 31 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s87b65075de",
+"n": "Camarda – Raiale 44 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6580
+},
+{
+"id": "saa68e296db",
+"n": "Camarda – Raiale 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5180
+},
+{
+"id": "s1a353a2f57",
+"n": "Castel del Monte – Fosso della Valle 95 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5360
+}
+]
 },
 "gredos": {
 "checked": 17,
@@ -820,6 +3902,54 @@
 "n": "El Arenal – Río Zarzoso 8 km",
 "why": "minder dan 70% onverhard",
 "m": 63
+},
+{
+"id": "s1c54070859",
+"n": "Navacepeda de Tormes – Garganta de Gredos 21 km",
+"why": "alpien pad (T4)",
+"m": 3240
+},
+{
+"id": "se0ad262835",
+"n": "El Raso – Garganta del Hornito 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 220
+},
+{
+"id": "sec1bfcc4e3",
+"n": "Navacepeda de Tormes – Garganta de Navamediana 68 km",
+"why": "alpien pad (T4)",
+"m": 2660
+},
+{
+"id": "s04a34cb78d",
+"n": "Navarredonda de Gredos – Río Barbellido 80 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2020
+},
+{
+"id": "sa384768efa",
+"n": "Guisando – Garganta de Gredos 95 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5500
+},
+{
+"id": "sc4232b5074",
+"n": "Zapardiel de la Ribera – Garganta del Pinar 99 km",
+"why": "alpien pad (T4)",
+"m": 3660
+},
+{
+"id": "s24fb858209",
+"n": "Hoyos del Espino – Garganta de Gredos 105 km",
+"why": "alpien pad (T4)",
+"m": 3000
+},
+{
+"id": "s2c78baf289",
+"n": "El Raso – Garganta de Bohoyo 107 km",
+"why": "alpien pad (T4)",
+"m": 5660
 }
 ]
 },
@@ -843,6 +3973,24 @@
 "n": "Maurset – Fljoto 102 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 902
+},
+{
+"id": "s0d282d85c8",
+"n": "Mogen – Krossvatn 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2300
+},
+{
+"id": "s1638b1210e",
+"n": "Vikstul – Ossjøen 90 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3300
+},
+{
+"id": "s3db5c49e14",
+"n": "Ustaoset – Halnefjorden 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4780
 }
 ]
 },
@@ -866,6 +4014,90 @@
 "n": "Stadt Elbingerode (Harz) – Kulk 12 km",
 "why": "minder dan 70% onverhard",
 "m": 67
+},
+{
+"id": "s9ded672d8f",
+"n": "Braunlage – Warme Bode 8 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 220
+},
+{
+"id": "s2b539665e9",
+"n": "Wernigerode – Holtemme 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 400
+},
+{
+"id": "s565218f9b3",
+"n": "Torfhaus – Große Romke 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 560
+},
+{
+"id": "s4ceedfd03c",
+"n": "Lonau – Sieber 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
+},
+{
+"id": "s9e0fbf064c",
+"n": "Drübeck – Ilse 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 620
+},
+{
+"id": "s35624a7d9d",
+"n": "Oker – bossen 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 220
+},
+{
+"id": "s96736ada0b",
+"n": "Torfhaus – Ecker 46 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s602ac9e884",
+"n": "Sieber – Oder 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 380
+},
+{
+"id": "s2a413b29c6",
+"n": "Bergstadt Altenau – Oker 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "s7895a30cda",
+"n": "Clausthal-Zellerfeld – Oder 72 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 480
+},
+{
+"id": "s0bddf7e029",
+"n": "Lonau – Oder 74 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 380
+},
+{
+"id": "scf37cfc0f2",
+"n": "Sankt Andreasberg – Sösestausee 78 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 400
+},
+{
+"id": "s9de328e366",
+"n": "Riefensbeek-Kamschlacken – Ilse 101 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 760
+},
+{
+"id": "s1477eb0fbb",
+"n": "Clausthal-Zellerfeld – Oker 102 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1620
 }
 ]
 },
@@ -883,6 +4115,132 @@
 "n": "Combes – Vernet 9 km",
 "why": "minder dan 70% onverhard",
 "m": 66
+},
+{
+"id": "sea1584bf79",
+"n": "Mons – Héric 12 km",
+"why": "alpien pad (T4)",
+"m": 2740
+},
+{
+"id": "s5e189c463b",
+"n": "Prémian – Bureau 21 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1060
+},
+{
+"id": "s81ab9d449a",
+"n": "Berlou – Rieuberlou 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 940
+},
+{
+"id": "s13f47ddfa2",
+"n": "Graissessac – Espaze 24 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 200
+},
+{
+"id": "s7700366981",
+"n": "Saint-Pons-de-Thomières – Jaur 25 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "s5043b7a873",
+"n": "Mons – Arles 27 km",
+"why": "alpien pad (T4)",
+"m": 5640
+},
+{
+"id": "s23aae96a8e",
+"n": "Vieussan – Sécadou 32 km",
+"why": "alpien pad (T4)",
+"m": 1800
+},
+{
+"id": "sa0e7465ff2",
+"n": "Le Soulié – Bureau 35 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2720
+},
+{
+"id": "sf04c8eaa02",
+"n": "Olargues – Jaur 38 km",
+"why": "alpien pad (T4)",
+"m": 1780
+},
+{
+"id": "s931bfcbf9c",
+"n": "Saint-Gervais-sur-Mare – Casselouvre 39 km",
+"why": "alpien pad (T4)",
+"m": 2700
+},
+{
+"id": "s1b811c6d59",
+"n": "Le Pradal – Mare 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1160
+},
+{
+"id": "s5dd7ac990f",
+"n": "Courniou – Arn 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1780
+},
+{
+"id": "s41a66a4faa",
+"n": "Rosis – Cros 49 km",
+"why": "alpien pad (T4)",
+"m": 3560
+},
+{
+"id": "s5c9b545eba",
+"n": "Combes – Mare 51 km",
+"why": "alpien pad (T4)",
+"m": 4800
+},
+{
+"id": "s898e0c2b18",
+"n": "Colombières-sur-Orb – Arénasses 53 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 220
+},
+{
+"id": "s895c673c9d",
+"n": "Saint-Pons-de-Thomières – Jaur 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "sff122ce93d",
+"n": "Roquebrun – Peilhan 80 km",
+"why": "alpien pad (T4)",
+"m": 4720
+},
+{
+"id": "sfdd2ee2fab",
+"n": "Saint-Vincent-d'Olargues – Tourre 80 km",
+"why": "alpien pad (T4)",
+"m": 3320
+},
+{
+"id": "s3c06bc6ba9",
+"n": "Castanet-le-Haut – Orque 98 km",
+"why": "alpien pad (T4)",
+"m": 5840
+},
+{
+"id": "saf29ba5d2d",
+"n": "Nages – Bouissou 101 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2460
+},
+{
+"id": "s4f29f7aa35",
+"n": "Saint-Nazaire-de-Ladarez – Héric 102 km",
+"why": "alpien pad (T4)",
+"m": 2760
 }
 ]
 },
@@ -906,6 +4264,72 @@
 "n": "Zakopane – Olczyski Potok 33 km",
 "why": "minder dan 70% onverhard",
 "m": 66
+},
+{
+"id": "s47a6f3f30e",
+"n": "Ždiar – Ždiarsky potok 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+},
+{
+"id": "s8b66cef909",
+"n": "Ždiar – Javorinka 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s65b7d14647",
+"n": "Zakopane – Czarny Staw Gąsienicowy 58 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1300
+},
+{
+"id": "sb37927275c",
+"n": "Vysoké Tatry – Studený potok 69 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1900
+},
+{
+"id": "s4898341cfe",
+"n": "Ždiar – Kežmarská Biela voda 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "s2747da6f6b",
+"n": "Tatranská Javorina – Biela voda/Białka 88 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "sb0febadb22",
+"n": "Biały Potok – Oravica 100 km",
+"why": "alpien pad (T4)",
+"m": 2320
+},
+{
+"id": "scdc270b626",
+"n": "Małe Ciche – Sucha Woda Gąsienicowa 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6460
+},
+{
+"id": "s00a123e234",
+"n": "Štrbské Pleso – Czarny Staw pod Rysami 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5320
+},
+{
+"id": "sd92900b4ea",
+"n": "Kościelisko – Račková 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7160
+},
+{
+"id": "s51c5512ed0",
+"n": "Małe Ciche – Poroniec 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1660
 }
 ]
 },
@@ -929,6 +4353,42 @@
 "n": "Heiligenblut am Großglockner – Möll 10 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s074803def8",
+"n": "Berg – Ködnitzbach 20 km",
+"why": "alpien pad (T4)",
+"m": 820
+},
+{
+"id": "sa546fb6bad",
+"n": "Großdorf – Kalserbach 31 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1780
+},
+{
+"id": "s5c2ff8edf8",
+"n": "Virgen – Tauernbach 31 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5600
+},
+{
+"id": "sc74489842d",
+"n": "Winkl – Ködnitzbach 52 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6640
+},
+{
+"id": "s0c813a26c2",
+"n": "Berg – Frosnitzbach 55 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12700
+},
+{
+"id": "s201fe998c0",
+"n": "Klaunz – Tauernbach 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12720
 }
 ]
 },
@@ -950,20 +4410,455 @@
 "n": "Podlonk – bergen 9 km",
 "why": "minder dan 70% onverhard",
 "m": 66
+},
+{
+"id": "saf9668a70b",
+"n": "Tolmin – Tolminka 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 740
+},
+{
+"id": "s7f36d2a599",
+"n": "Podkoren – bergen 13 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1320
+},
+{
+"id": "s534d88a89a",
+"n": "Jesenice – bossen 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1580
+},
+{
+"id": "s7c48aff758",
+"n": "Jesenice – Jesenica 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 440
+},
+{
+"id": "s269159d49d",
+"n": "Drežniške Ravne – Obevnik 14 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1900
+},
+{
+"id": "sa0818d30c2",
+"n": "Kobarid – Idrija 15 km",
+"why": "alpien pad (T4)",
+"m": 360
+},
+{
+"id": "s0506b415ec",
+"n": "Fusine in Valromana – Lago di Fusine superiore 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2140
+},
+{
+"id": "s352bed987a",
+"n": "Bärental – Sdernica/Zdrtnjak 21 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 580
+},
+{
+"id": "s45351fae0f",
+"n": "Pogöriach – Aichwaldsee 24 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1680
+},
+{
+"id": "sd9059b4f84",
+"n": "Bärental – Javornik 26 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1780
+},
+{
+"id": "sa70beb66fd",
+"n": "Tolmin – Soča 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1580
+},
+{
+"id": "s518b5b3544",
+"n": "Bärental – Strugarcabach 28 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3140
+},
+{
+"id": "sca4c76186f",
+"n": "Žirovnica – Završniško jezero 29 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3880
+},
+{
+"id": "sca5764c4bc",
+"n": "Drežniške Ravne – Ročica 32 km",
+"why": "alpien pad (T4)",
+"m": 1080
+},
+{
+"id": "s4fa06743b0",
+"n": "Čadrg – Dobrenjščica 32 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3380
+},
+{
+"id": "s1a4a04bfd5",
+"n": "Zgornja Radovna – Triglavska Bistrica 34 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9180
+},
+{
+"id": "s1f79193765",
+"n": "Kranjska Gora – Rio Vaisonz 38 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6860
+},
+{
+"id": "scc9fb20f0c",
+"n": "Rut – Velika Suha 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "s07bb1ab580",
+"n": "Ribčev Laz – Bohinjsko jezero 39 km",
+"why": "alpien pad (T4)",
+"m": 1880
+},
+{
+"id": "se72e34f949",
+"n": "Kurja vas – Mostnica 40 km",
+"why": "alpien pad (T4)",
+"m": 5680
+},
+{
+"id": "s7d68d8a921",
+"n": "Gozd Martuljek – Sava Dolinka 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8740
+},
+{
+"id": "s249719155c",
+"n": "Gozd Martuljek – Triglavska Bistrica 42 km",
+"why": "alpien pad (T4)",
+"m": 10720
+},
+{
+"id": "se765fe4b33",
+"n": "Trenta – Soča 43 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2860
+},
+{
+"id": "sce7f97792d",
+"n": "Fusine in Valromana – Lago di Fusine inferiore 42 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7280
+},
+{
+"id": "s9a338ce98b",
+"n": "Gozd Martuljek – Pišnica 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8480
+},
+{
+"id": "s0eebf15e29",
+"n": "Ukanc – Bohinjsko jezero 47 km",
+"why": "alpien pad (T4)",
+"m": 3240
+},
+{
+"id": "s197340c74d",
+"n": "Dovje – Jerman 51 km",
+"why": "alpien pad (T4)",
+"m": 10560
+},
+{
+"id": "s42a0e4ad44",
+"n": "Zgornja Radovna – Triglavska Bistrica 51 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6480
+},
+{
+"id": "s81b4b626ab",
+"n": "Kurja vas – Triglavska Bistrica 52 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5600
+},
+{
+"id": "s7812b983ac",
+"n": "Rosenbach/Podrožca – Belca 52 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3860
+},
+{
+"id": "sf3f429f7e5",
+"n": "Ukanc – Soča 53 km",
+"why": "alpien pad (T4)",
+"m": 6860
+},
+{
+"id": "s83aa9f7cc2",
+"n": "Soča – bergen 56 km",
+"why": "alpien pad (T4)",
+"m": 7720
+},
+{
+"id": "s74a28171c3",
+"n": "Podkoren – Mala Pišnica 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6140
+},
+{
+"id": "s59d3c0f9ad",
+"n": "Drežniške Ravne – Soča 56 km",
+"why": "alpien pad (T4)",
+"m": 4180
+},
+{
+"id": "s37f291754c",
+"n": "Kurja vas – Krmarica 58 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9320
+},
+{
+"id": "scba60f621e",
+"n": "Podjelje – Bohinjsko jezero 66 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3280
+},
+{
+"id": "se95abde20f",
+"n": "Kranjska Gora – Pišnica 71 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4940
+},
+{
+"id": "sfa5fc4c808",
+"n": "Kranjska Gora – Lago di Fusine superiore 72 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8200
+},
+{
+"id": "sfcb54ea467",
+"n": "Soča – bergen 75 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5940
+},
+{
+"id": "s4d54dc2654",
+"n": "Čadrg – Bohinjsko jezero 76 km",
+"why": "alpien pad (T4)",
+"m": 8680
+},
+{
+"id": "s7404123dcf",
+"n": "Jesenice – Završnica 79 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2300
+},
+{
+"id": "s1a4bf61beb",
+"n": "Pogöriach – Jerman 80 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2140
+},
+{
+"id": "s8903b3cad4",
+"n": "Soča – Koritnica 90 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8720
+},
+{
+"id": "s5f105b0c6e",
+"n": "Kobarid – Soča 95 km",
+"why": "alpien pad (T4)",
+"m": 6680
+},
+{
+"id": "s5e45bf3a9e",
+"n": "Podkoren – Kotarica 97 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11300
+},
+{
+"id": "s52ea8327cd",
+"n": "Tarvisio – Rio del Lago 98 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8220
+},
+{
+"id": "sbe0111196b",
+"n": "Gozd Martuljek – Sava Dolinka 98 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8580
+},
+{
+"id": "s0597474019",
+"n": "Dovje – Soča 99 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8480
+},
+{
+"id": "s8512a07931",
+"n": "Soča – bergen 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 13000
+},
+{
+"id": "sa6585b08a9",
+"n": "Trenta – Soča 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7820
+},
+{
+"id": "s89dcb37884",
+"n": "Gailitz – Rio Freddo 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5520
+},
+{
+"id": "s1683fbda00",
+"n": "Podjelje – Sava Bohinjka 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 13000
+},
+{
+"id": "sfaf3343d4b",
+"n": "Kurja vas – Dvojno jezero 103 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 16880
+},
+{
+"id": "sefa95d905e",
+"n": "Podjelje – Močila 104 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9360
+},
+{
+"id": "s7db2a23751",
+"n": "Trenta – Soča 105 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11000
+},
+{
+"id": "s6af739163a",
+"n": "Tolmin – Soča 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9960
+},
+{
+"id": "s472eb24985",
+"n": "Čadrg – Soča 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9140
+},
+{
+"id": "s8f1a5180fb",
+"n": "Zgornja Radovna – Belca 108 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6300
+},
+{
+"id": "s78d24a7dc1",
+"n": "Fusine in Valromana – Lago di Fusine inferiore 108 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 10840
+},
+{
+"id": "s0931700e44",
+"n": "Kranjska Gora – Bartolo 108 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12640
 }
 ]
 },
 "jura": {
 "checked": 62,
-"removed": []
+"removed": [
+{
+"id": "sff21a8ea16",
+"n": "Saint-Cergue – bergen 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 940
+},
+{
+"id": "s7129b57610",
+"n": "Morez – Bief de la Chaille 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 740
+},
+{
+"id": "se0c4bad8de",
+"n": "Saint-Cergue – Valserine 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2340
+}
+]
 },
 "kreta-west": {
 "checked": 12,
-"removed": []
+"removed": [
+{
+"id": "se0902f0e7b",
+"n": "Seliniotikos Gyros – bergen 28 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7440
+},
+{
+"id": "s80a90d0d0e",
+"n": "Anopoli – bergen 46 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3920
+},
+{
+"id": "s22dc895031",
+"n": "Agios Ioannis – bergen 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3740
+},
+{
+"id": "s87a9e10792",
+"n": "Agios Ioannis – Papa Lagos 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3600
+},
+{
+"id": "sa421d1c6cb",
+"n": "Sougia – bergen 53 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8400
+},
+{
+"id": "s9797a36fe5",
+"n": "Seliniotikos Gyros – bergen 60 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6800
+},
+{
+"id": "scec2f1d2ba",
+"n": "Anopoli – bergen 72 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2520
+},
+{
+"id": "s8d454ca2a6",
+"n": "Epanochori – bergen 103 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 18360
+}
+]
 },
 "krkonose": {
 "checked": 36,
-"removed": []
+"removed": [
+{
+"id": "saee739b3a0",
+"n": "Poniklá – Jizera 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 540
+}
+]
 },
 "la-gomera": {
 "checked": 12,
@@ -973,6 +4868,18 @@
 "n": "Hermigua – Barranco del Cedro 11 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "sc9d2206153",
+"n": "El Cercado – Barranco del Mono 42 km",
+"why": "alpien pad (T4)",
+"m": 4540
+},
+{
+"id": "s0c92b871bc",
+"n": "El Atajo – Barranco de la Guancha 110 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1440
 }
 ]
 },
@@ -990,6 +4897,12 @@
 "n": "San José – Barranco Amargavino 25 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "sc1dc1cb7b7",
+"n": "Los Llanos de Aridane – Barranco de San Mauro 81 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 7640
 }
 ]
 },
@@ -1001,12 +4914,97 @@
 "n": "Broughton in Furness – River Lickle 10 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s8324def669",
+"n": "Wasdale Head – Lingmell Gill 11 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 260
+},
+{
+"id": "s14962bd96d",
+"n": "Wasdale Head – Lingmell Beck 11 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1540
+},
+{
+"id": "s754db1249e",
+"n": "Patterdale – Sticks Gill 20 km",
+"why": "alpien pad (T4)",
+"m": 1140
+},
+{
+"id": "sec789a6b4e",
+"n": "Nether Wasdale – Wast Water 34 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 700
+},
+{
+"id": "s98aa092c4e",
+"n": "Legburthwaite – Thirlmere 41 km",
+"why": "alpien pad (T4)",
+"m": 720
+},
+{
+"id": "s299f1445b9",
+"n": "Nether Wasdale – River Duddon 52 km",
+"why": "alpien pad (T4)",
+"m": 4100
+},
+{
+"id": "sf775cf4c0f",
+"n": "Keswick – Thirlmere 59 km",
+"why": "alpien pad (T4)",
+"m": 400
+},
+{
+"id": "sc228d993c1",
+"n": "Eskdale Green – River Duddon 70 km",
+"why": "alpien pad (T4)",
+"m": 920
+},
+{
+"id": "s31de8b3401",
+"n": "Grange – River Esk 96 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2420
+},
+{
+"id": "sa0f0b70852",
+"n": "Thornthwaite – Langstrath Beck 97 km",
+"why": "alpien pad (T4)",
+"m": 920
+},
+{
+"id": "sb9b2ab00b3",
+"n": "St. John's Castlerigg and Wythburn – River Liza 103 km",
+"why": "alpien pad (T4)",
+"m": 2200
+},
+{
+"id": "s4651162a0e",
+"n": "Keswick – River Esk 108 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 320
 }
 ]
 },
 "lofoten": {
-"checked": 7,
-"removed": []
+"checked": 11,
+"removed": [
+{
+"id": "sd3a108e8c4",
+"n": "Svolvær – Stor-Kongsvatnet 21 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 360
+},
+{
+"id": "s07a2f9b012",
+"n": "Bøstad – Bøstadelva 8 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
 },
 "luxemburg-mullerthal": {
 "checked": 63,
@@ -1052,12 +5050,49 @@
 "n": "Remich – Leuk 58 km",
 "why": "minder dan 70% onverhard",
 "m": 68
+},
+{
+"id": "sff31552f21",
+"n": "Hussigny-Godbrange – Moulaine 13 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "s6dfa4a42eb",
+"n": "Hussigny-Godbrange – Côte Rouge 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "sb06709cd96",
+"n": "Helmsange – Mamer 32 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 200
+},
+{
+"id": "s845235c89e",
+"n": "Scheidgen – Aesbech 35 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1160
 }
 ]
 },
 "lyngen-tromso": {
 "checked": 8,
-"removed": []
+"removed": [
+{
+"id": "s7699e4e039",
+"n": "Tromsø – Tromsdalselva 36 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 11420
+},
+{
+"id": "s55c8e92a19",
+"n": "Tromsø – Tromsdalselva 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 7820
+}
+]
 },
 "madeira": {
 "checked": 27,
@@ -1079,6 +5114,84 @@
 "n": "Campanário – Levada do Norte 42 km",
 "why": "minder dan 70% onverhard",
 "m": 68
+},
+{
+"id": "sa77056754f",
+"n": "Ribeira Seca – bossen 8 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3120
+},
+{
+"id": "scf26034d2c",
+"n": "Ribeira da Janela – Ribeira da Lage 9 km",
+"why": "alpien pad (T4)",
+"m": 560
+},
+{
+"id": "s83114fad1b",
+"n": "Estrela – Ribeira Grande 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s7020084a81",
+"n": "Ilha – Ribeira da Silveira 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 520
+},
+{
+"id": "s77ce885a59",
+"n": "Ginjas – Ribeiro Frio 23 km",
+"why": "alpien pad (T4)",
+"m": 1940
+},
+{
+"id": "s5965699ead",
+"n": "Ponta do Pargo – Ribeiro dos Moinhos 23 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 360
+},
+{
+"id": "s727ee97816",
+"n": "Ribeira da Janela – Ribeira Funda 25 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4660
+},
+{
+"id": "s72ad8240ba",
+"n": "Lugar de Baixo – Ribeira de Santiago 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2260
+},
+{
+"id": "s197b6b08b5",
+"n": "São Vicente – Ribeira do Passo 29 km",
+"why": "alpien pad (T4)",
+"m": 1200
+},
+{
+"id": "s00ae88e836",
+"n": "Ribeiro Frio – Ribeira da Fajã da Nogueira 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5120
+},
+{
+"id": "s284fc4abd4",
+"n": "Arco da Calheta – Ribeira da Tabua 57 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2280
+},
+{
+"id": "s2508bd7771",
+"n": "Curral das Freiras – Ribeira dos Socorridos 69 km",
+"why": "alpien pad (T4)",
+"m": 760
+},
+{
+"id": "sd4d9710440",
+"n": "Ponta Delgada – Ribeira dos Socorridos 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5360
 }
 ]
 },
@@ -1102,12 +5215,139 @@
 "n": "Sa Calobra – Torrent de Coanegra 101 km",
 "why": "minder dan 70% onverhard",
 "m": 67
+},
+{
+"id": "s21f72f7f30",
+"n": "Valldemossa – Torrent d'Avall 17 km",
+"why": "alpien pad (T4)",
+"m": 620
+},
+{
+"id": "s351c8a600c",
+"n": "Fornalutx – Embassament de Cúber 19 km",
+"why": "alpien pad (T4)",
+"m": 1700
+},
+{
+"id": "s285cb8a7ea",
+"n": "Deià – Torrent des Racó 32 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1740
+},
+{
+"id": "s547db891f7",
+"n": "Lluc – Torrent des Picarols 38 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3060
+},
+{
+"id": "sdc68cf991c",
+"n": "Lloseta – Torrent de Solleric 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1840
+},
+{
+"id": "s5515b53481",
+"n": "Mancor de la Vall – Torrent de sa Coveta Negra 40 km",
+"why": "alpien pad (T4)",
+"m": 1440
+},
+{
+"id": "s6c97fc3156",
+"n": "Alaró – Torrent de Biniaraix 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1440
+},
+{
+"id": "s43d0180ce9",
+"n": "Deià – Torrent de Raixa 52 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1740
+},
+{
+"id": "sf34bffcb06",
+"n": "Campanet – Torrent des Bosc 52 km",
+"why": "alpien pad (T4)",
+"m": 2420
+},
+{
+"id": "s1206f73b76",
+"n": "Sóller – Torrent de Biniaraix 54 km",
+"why": "alpien pad (T4)",
+"m": 4000
+},
+{
+"id": "s4c07e22e44",
+"n": "sa Pobla – Torrent d'en Carròs 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3720
+},
+{
+"id": "s05877e01fb",
+"n": "Campanet – Torrent de Biniarroi 56 km",
+"why": "alpien pad (T4)",
+"m": 2660
+},
+{
+"id": "s7c9561c557",
+"n": "Bunyola – Torrent Major 58 km",
+"why": "alpien pad (T4)",
+"m": 640
+},
+{
+"id": "sbae36430e0",
+"n": "Fornalutx – Embassament de Cúber 69 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6380
+},
+{
+"id": "sa9442727b3",
+"n": "Alaró – Coma de s'Ermita 92 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5440
+},
+{
+"id": "sf91ac54d19",
+"n": "Fornalutx – Embassament de Cúber 105 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2400
+},
+{
+"id": "s85b7634f6a",
+"n": "Búger – Torrent de Sant Miquel 107 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5380
+},
+{
+"id": "se5af9dfc42",
+"n": "Lluc – Torrent de s'Estorell 107 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4740
 }
 ]
 },
 "massif-des-maures-esterel": {
 "checked": 32,
-"removed": []
+"removed": [
+{
+"id": "sab1e622578",
+"n": "Agay – Ravin du Gratadis 30 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 760
+},
+{
+"id": "s7c80a0985a",
+"n": "Le Muy – Couloubrier 39 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 840
+},
+{
+"id": "s1fbc89f903",
+"n": "Saint-Raphaël – Maraval 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 760
+}
+]
 },
 "mercantour-nice": {
 "checked": 70,
@@ -1123,16 +5363,228 @@
 "n": "La Villette – Gordolasque 104 km",
 "why": "gletsjer",
 "m": 115
+},
+{
+"id": "s1a9937f48c",
+"n": "Sant'Anna Valdieri – Torrente Gesso della Valletta 10 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 240
+},
+{
+"id": "s52f0dd28b4",
+"n": "Bagni di Vinadio – Torrente Corborant 23 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3220
+},
+{
+"id": "s4e6102df8e",
+"n": "Bagni di Vinadio – Torrente Corborant 24 km",
+"why": "alpien pad (T4)",
+"m": 3780
+},
+{
+"id": "s40f83d8c21",
+"n": "Bagni di Vinadio – Torrente Corborant 26 km",
+"why": "alpien pad (T4)",
+"m": 2480
+},
+{
+"id": "sab4bc639a1",
+"n": "Les Cluots – Gordolasque 27 km",
+"why": "alpien pad (T4)",
+"m": 1920
+},
+{
+"id": "sab403b754a",
+"n": "Terme di Valdieri – Valasco 27 km",
+"why": "alpien pad (T4)",
+"m": 2480
+},
+{
+"id": "s2bd0598a60",
+"n": "Les Cluots – Lac Du Basto 33 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3900
+},
+{
+"id": "se36439c1ea",
+"n": "Vernante – Torrente Valleggia 40 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1160
+},
+{
+"id": "s0c6b183d05",
+"n": "Castérino – Vallon de Caramagna 51 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 900
+},
+{
+"id": "sba48ffd7f6",
+"n": "Mesches – Lac des Mesches 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2860
+},
+{
+"id": "s89309fedf6",
+"n": "Bagni di Vinadio – Torrente Corborant 57 km",
+"why": "alpien pad (T4)",
+"m": 7300
+},
+{
+"id": "s1ae95d77db",
+"n": "Roubion – Tinée 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 580
+},
+{
+"id": "s4755610c24",
+"n": "Mesches – Gordolasque 68 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3640
+},
+{
+"id": "sc7e1b3ab18",
+"n": "San Giacomo – Torrente Gesso della Barra 72 km",
+"why": "alpien pad (T4)",
+"m": 6520
+},
+{
+"id": "se971cb2f80",
+"n": "Terme di Valdieri – Lac des Adus 75 km",
+"why": "alpien pad (T4)",
+"m": 4340
+},
+{
+"id": "sd659339e46",
+"n": "San Giacomo – Torrente Gesso della Valletta 90 km",
+"why": "alpien pad (T4)",
+"m": 8840
+},
+{
+"id": "sebdd6db398",
+"n": "Saorge – Caïros 92 km",
+"why": "alpien pad (T4)",
+"m": 5060
+},
+{
+"id": "s4357865906",
+"n": "Vernante – Vermenagna 95 km",
+"why": "alpien pad (T4)",
+"m": 6980
+},
+{
+"id": "sec019d9d37",
+"n": "Roquebillière – Gordolasque 95 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "sa491b9d1ba",
+"n": "San Giacomo – Gordolasque 100 km",
+"why": "alpien pad (T4)",
+"m": 7720
+},
+{
+"id": "s915b25b4c2",
+"n": "Les Cluots – Gordolasque 101 km",
+"why": "alpien pad (T4)",
+"m": 8920
+},
+{
+"id": "sfd25a891d2",
+"n": "Marie – Lac Petit 104 km",
+"why": "alpien pad (T4)",
+"m": 2280
+},
+{
+"id": "s7a6c71c34a",
+"n": "Entracque – Lacs Jumeaux 105 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5180
+},
+{
+"id": "s2c8dee82be",
+"n": "Saint-Martin-Vésubie – Canal d'arrosage de Sarsa 111 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2220
 }
 ]
 },
 "mont-ventoux-luberon": {
 "checked": 60,
-"removed": []
+"removed": [
+{
+"id": "s10610f521d",
+"n": "Beaumont du Ventoux – Toulourenc 56 km",
+"why": "alpien pad (T4)",
+"m": 4080
+}
+]
 },
 "monti-sibillini": {
 "checked": 13,
-"removed": []
+"removed": [
+{
+"id": "s5d6774173f",
+"n": "Capovalle – Ambro 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 900
+},
+{
+"id": "sf992ad7b29",
+"n": "Castelsantangelo sul Nera – bergen 15 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1040
+},
+{
+"id": "s2f5bb613e8",
+"n": "Foce – Fosso del Miracolo 27 km",
+"why": "alpien pad (T4)",
+"m": 6900
+},
+{
+"id": "s161c90582b",
+"n": "Foce – Fiume Aso 35 km",
+"why": "alpien pad (T4)",
+"m": 5680
+},
+{
+"id": "s42dfa21651",
+"n": "Capovalle – Torrente Fiastrone 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6140
+},
+{
+"id": "s3ca76a48a4",
+"n": "Ussita – Torrente Fiastrone 57 km",
+"why": "alpien pad (T4)",
+"m": 4700
+},
+{
+"id": "sb381d20bec",
+"n": "Castelsantangelo sul Nera – Fosso della Riguardata 73 km",
+"why": "alpien pad (T4)",
+"m": 3740
+},
+{
+"id": "s543a3fb962",
+"n": "Castelluccio – Tenna 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4960
+},
+{
+"id": "s9cb74e3c10",
+"n": "Castelluccio – Fosso Brecciaro 79 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1200
+},
+{
+"id": "s6b67231f3e",
+"n": "Castelsantangelo sul Nera – Fosso del Balzo 103 km",
+"why": "alpien pad (T4)",
+"m": 4780
+}
+]
 },
 "montseny-garrotxa": {
 "checked": 70,
@@ -1154,6 +5606,60 @@
 "n": "Lliors – El Congost 98 km",
 "why": "militair terrein",
 "m": 196
+},
+{
+"id": "sa06856da68",
+"n": "Sant Privat d'en Bas – Rec de les Olletes 8 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 360
+},
+{
+"id": "s600d76f66d",
+"n": "Sant Privat d'en Bas – Rec de les Olletes 16 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 480
+},
+{
+"id": "s91cf22f419",
+"n": "Lliors – Riera de la Bessa 31 km",
+"why": "alpien pad (T4)",
+"m": 740
+},
+{
+"id": "s975ac5b83e",
+"n": "Arbúcies – Riera de Palau 40 km",
+"why": "alpien pad (T4)",
+"m": 740
+},
+{
+"id": "s859c96cc74",
+"n": "Sant Esteve de Llémena – Torrent d'en Pijoan 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 500
+},
+{
+"id": "sa6d94885fb",
+"n": "les Planes d'Hostoles – Riera de les Gorgues 73 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 840
+},
+{
+"id": "s0628f58a15",
+"n": "Amer – Pantà de Susqueda 90 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 480
+},
+{
+"id": "sa2aeea53ba",
+"n": "Seva – Tordera 94 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2820
+},
+{
+"id": "s6c371b209c",
+"n": "Gualba – Tordera 99 km",
+"why": "alpien pad (T4)",
+"m": 2760
 }
 ]
 },
@@ -1165,12 +5671,61 @@
 "n": "Monistrol de Calders – Riera de Calders 7 km",
 "why": "minder dan 70% onverhard",
 "m": 57
+},
+{
+"id": "s25c18de507",
+"n": "Monistrol de Calders – Riera de Calders 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
+},
+{
+"id": "s4df1f606f4",
+"n": "Monistrol de Montserrat – El Llobregat 23 km",
+"why": "alpien pad (T4)",
+"m": 580
+},
+{
+"id": "sbba4732a21",
+"n": "Castellbell i el Vilar – Torrent de Santa Maria 53 km",
+"why": "alpien pad (T4)",
+"m": 580
+},
+{
+"id": "s9c9771caa0",
+"n": "el Pont de Vilomara – Torrent del Sot de l'Infern 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 560
+},
+{
+"id": "s733577e2d4",
+"n": "la Pobla de Claramunt – Anoia 73 km",
+"why": "alpien pad (T4)",
+"m": 520
+},
+{
+"id": "s891ddc29ee",
+"n": "Rubí – El Ripoll 74 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1040
+},
+{
+"id": "s8a6e4b075f",
+"n": "Masquefa – Riu de Bitlles 99 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1220
 }
 ]
 },
 "morvan-bourgogne": {
 "checked": 46,
-"removed": []
+"removed": [
+{
+"id": "sccc350c442",
+"n": "Fâchin – Garat 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 580
+}
+]
 },
 "olympus": {
 "checked": 15,
@@ -1192,6 +5747,24 @@
 "n": "Kontariotissa – Xirolakki 19 km",
 "why": "minder dan 70% onverhard",
 "m": 59
+},
+{
+"id": "sce29c77212",
+"n": "Litochoro – Enipeas 21 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2080
+},
+{
+"id": "sbec905fe62",
+"n": "Litochoro – Enipeas 25 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2800
+},
+{
+"id": "s876d046dd9",
+"n": "Litochoro – Enipeas 68 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1200
 }
 ]
 },
@@ -1215,6 +5788,96 @@
 "n": "Espierba – Gave d'Estaubé 101 km",
 "why": "gletsjer",
 "m": 113
+},
+{
+"id": "s61b46c911a",
+"n": "Gavarnie – Gave des Tourettes 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "sd81df0eba6",
+"n": "Aragnouet – Neste de la Géla 19 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2800
+},
+{
+"id": "s16e98f3dd2",
+"n": "Gavarnie – Gave de Touyères 21 km",
+"why": "alpien pad (T4)",
+"m": 6500
+},
+{
+"id": "sf93062c875",
+"n": "Gavarnie – Rio La Larri 24 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1040
+},
+{
+"id": "sd19ff93425",
+"n": "Torla-Ordesa – Rio Ara 25 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5120
+},
+{
+"id": "s43495c1919",
+"n": "Espierba – Río Cinca 32 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9960
+},
+{
+"id": "s128cd581f8",
+"n": "Gistaín/Chistén – Rio Cinqueta 32 km",
+"why": "alpien pad (T4)",
+"m": 3540
+},
+{
+"id": "se1ffc88f5b",
+"n": "Torla-Ordesa – Rio Ara 44 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6040
+},
+{
+"id": "sba28e5e590",
+"n": "Escuaín – Río Bellós 53 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1100
+},
+{
+"id": "s27afa0fb65",
+"n": "Bielsa – Rio Yaga 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4700
+},
+{
+"id": "sb5097ce186",
+"n": "Torla-Ordesa – Rio Ara 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6120
+},
+{
+"id": "sa70e5d7b85",
+"n": "Gavarnie – Gave d'Ossou 73 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3580
+},
+{
+"id": "sbcd1de773b",
+"n": "Gavarnie – Rio Arazas 93 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9760
+},
+{
+"id": "sd38cca6ff5",
+"n": "Espierba – Rio Arazas 100 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5700
+},
+{
+"id": "s4159033900",
+"n": "Gavarnie – Rio Ara 107 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8780
 }
 ]
 },
@@ -1562,6 +6225,24 @@
 "n": "Lørenskog – Movannsbekken 102 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 1797
+},
+{
+"id": "sfb1ba661f2",
+"n": "Lørenskog – Ellingsrudelva 35 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1260
+},
+{
+"id": "s3b6e393de5",
+"n": "Sørkedalen – Fåd 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1500
+},
+{
+"id": "s4e695ceabf",
+"n": "Sørkedalen – Skjærsjøelva 60 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1380
 }
 ]
 },
@@ -1573,6 +6254,114 @@
 "n": "Ascain – Untxin 75 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s708e9dfa76",
+"n": "Berrandotz – Irazelaiko erreka 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 580
+},
+{
+"id": "s6806e3fc72",
+"n": "Pelüsagaïna – Burdinkurutxetako erreka 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1180
+},
+{
+"id": "s5578c4b580",
+"n": "Almandoz – Goldaburuko erreka 21 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3380
+},
+{
+"id": "s3e02c2e0d9",
+"n": "Zinahatzu – Bizkondeko erreka 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1540
+},
+{
+"id": "s5db6f71b5c",
+"n": "Narbarte – Baztan ibaia 24 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2180
+},
+{
+"id": "s292719c270",
+"n": "Elizondo – Baztan 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
+},
+{
+"id": "s4ea0d5dc2b",
+"n": "Zinahatzu – Sobarreko erreka 32 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1120
+},
+{
+"id": "sb825099a6f",
+"n": "Elizondo – Baztan 43 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 560
+},
+{
+"id": "s89b9490177",
+"n": "Urdazubi – Baztan 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2080
+},
+{
+"id": "s6b7c26574b",
+"n": "Bozate – Nive des Aldudes 57 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
+},
+{
+"id": "s56a2ac3e58",
+"n": "Aldudes – Urdos 67 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 900
+},
+{
+"id": "s3c8832fe40",
+"n": "Bozate – Baztan ibaia 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2320
+},
+{
+"id": "s2f75cd1008",
+"n": "Elgorriaga – Ezkurra 96 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "s3fb9a4c39c",
+"n": "Bera – Baztan 97 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 720
+},
+{
+"id": "s5dbfa87780",
+"n": "Etxalar – Bidasoa ibaia 100 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 700
+},
+{
+"id": "sc9d74fe2fc",
+"n": "Narbarte – Baztan 102 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2120
+},
+{
+"id": "s65f29f97ca",
+"n": "Saint-Martin-d'Arrossa – Nive 103 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 960
+},
+{
+"id": "s76dec8b271",
+"n": "Banca – Baztan 109 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 920
 }
 ]
 },
@@ -1584,12 +6373,55 @@
 "n": "Low Bradfield – Strines Dike 16 km",
 "why": "minder dan 70% onverhard",
 "m": 65
+},
+{
+"id": "sf5691805ca",
+"n": "Ringinglow – Derwent 32 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 620
+},
+{
+"id": "sd687d6ff7f",
+"n": "Glossop – River Ashop 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1980
+},
+{
+"id": "sa28a1cf95e",
+"n": "Chapel-en-le-Frith – River Derwent 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2180
+},
+{
+"id": "s92ef7e77bd",
+"n": "Glossop – River Etherow 98 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 580
 }
 ]
 },
 "pfalzerwald": {
 "checked": 70,
-"removed": []
+"removed": [
+{
+"id": "sbd34012826",
+"n": "Hertlingshausen – Hochspeyerbach 34 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
+},
+{
+"id": "s6d12b64472",
+"n": "Hertlingshausen – Isenach 35 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 960
+},
+{
+"id": "s2754559888",
+"n": "Schopp – Moosalbe 98 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 400
+}
+]
 },
 "picos-de-europa": {
 "checked": 42,
@@ -1599,6 +6431,156 @@
 "n": "Tama – Río Rubejo 13 km",
 "why": "minder dan 70% onverhard",
 "m": 61
+},
+{
+"id": "s10ad448e1c",
+"n": "Maraña – Río de Maraña 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1020
+},
+{
+"id": "s6e55444c5a",
+"n": "San Juan de Beleño – Riego Carboneu 10 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2360
+},
+{
+"id": "s8e02f38d36",
+"n": "Caín de Valdeón – Río Cares 11 km",
+"why": "alpien pad (T4)",
+"m": 1660
+},
+{
+"id": "sa959c1db84",
+"n": "Gamonéu – Riega de Vega Texu 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4860
+},
+{
+"id": "s4eb428eeec",
+"n": "Caín de Valdeón – Riega las Hojas 16 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6560
+},
+{
+"id": "s996f2b7d17",
+"n": "Sotres – Rio Duje 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8040
+},
+{
+"id": "sdd7649ed0a",
+"n": "Gamonéu – Lago Enol 23 km",
+"why": "alpien pad (T4)",
+"m": 4360
+},
+{
+"id": "s61ada1213b",
+"n": "Maraña – Río de Maraña 24 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1720
+},
+{
+"id": "saff5872b2a",
+"n": "Camaleño – Arroyo La Vega 26 km",
+"why": "alpien pad (T4)",
+"m": 2500
+},
+{
+"id": "s584d29eb3c",
+"n": "Bulnes de Abajo – Riega del Tejo 27 km",
+"why": "alpien pad (T4)",
+"m": 18660
+},
+{
+"id": "s7491d16cf3",
+"n": "San Juan de Beleño – Río Taranes 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4440
+},
+{
+"id": "s4ff8d9af63",
+"n": "Casielles – Río Suergu 28 km",
+"why": "alpien pad (T4)",
+"m": 1560
+},
+{
+"id": "s57e3a54237",
+"n": "Espinama – Río Salvorón 29 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6140
+},
+{
+"id": "s688b1c7b19",
+"n": "Caín de Valdeón – Río Cares 30 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8940
+},
+{
+"id": "s01ae3978d7",
+"n": "Sotres – Rio Duje 35 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5680
+},
+{
+"id": "s1294edc05d",
+"n": "Villaverde – Río Frío 47 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3800
+},
+{
+"id": "sf0a0b73b6c",
+"n": "Camaleño – Rio Duje 52 km",
+"why": "alpien pad (T4)",
+"m": 2220
+},
+{
+"id": "s584abf9cc5",
+"n": "Espinama – Río Deva 52 km",
+"why": "alpien pad (T4)",
+"m": 6200
+},
+{
+"id": "s703cdb46b3",
+"n": "Potes – Río Deva 56 km",
+"why": "alpien pad (T4)",
+"m": 2680
+},
+{
+"id": "s2fc329ed42",
+"n": "Sotres – Río Cares 60 km",
+"why": "alpien pad (T4)",
+"m": 9960
+},
+{
+"id": "sc553a38811",
+"n": "Cosgaya – Río Cubo 67 km",
+"why": "alpien pad (T4)",
+"m": 11380
+},
+{
+"id": "s6f203a3ee6",
+"n": "Bulnes de Abajo – Rio Duje 72 km",
+"why": "alpien pad (T4)",
+"m": 9240
+},
+{
+"id": "s45088a682b",
+"n": "Gamonéu – Río Cares 75 km",
+"why": "alpien pad (T4)",
+"m": 3880
+},
+{
+"id": "s0bfb64153d",
+"n": "Potes – Rio Duje 77 km",
+"why": "alpien pad (T4)",
+"m": 5880
+},
+{
+"id": "s5761bd7abd",
+"n": "Llánaves de la Reina – Río Deva 94 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6700
 }
 ]
 },
@@ -1622,6 +6604,156 @@
 "n": "Slovenj Gradec – Paka 93 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "sff3d00a077",
+"n": "Kope – bergen 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 620
+},
+{
+"id": "s2501d44007",
+"n": "Ambrož pod Krvavcem – Lukenjski graben 11 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2360
+},
+{
+"id": "s3f5d88e9bb",
+"n": "Ebriach/Obirsko – Wildensteiner Bach 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s6414effe9a",
+"n": "Stahovica – Kamniška Bistrica 21 km",
+"why": "alpien pad (T4)",
+"m": 440
+},
+{
+"id": "sa5c1c2dd46",
+"n": "Logarska Dolina – Sedelšček 30 km",
+"why": "alpien pad (T4)",
+"m": 5340
+},
+{
+"id": "s2bca310f56",
+"n": "Planina Dolga njiva – Kamniška Bistrica 34 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4260
+},
+{
+"id": "scf9971ed13",
+"n": "Wildenstein – Wildensteiner Bach 39 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 740
+},
+{
+"id": "s28f32ed08f",
+"n": "Logarska Dolina – Kamniška Bela 41 km",
+"why": "alpien pad (T4)",
+"m": 4900
+},
+{
+"id": "s5c2ed6d833",
+"n": "Podolševa – Kamniška Bela 48 km",
+"why": "alpien pad (T4)",
+"m": 3780
+},
+{
+"id": "s4b92ea17d0",
+"n": "Stahovica – Kamniška Bistrica 48 km",
+"why": "alpien pad (T4)",
+"m": 3240
+},
+{
+"id": "s1e1e3e958c",
+"n": "Mežica – Podritschnigbach 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 780
+},
+{
+"id": "s6673551202",
+"n": "Ambrož pod Krvavcem – Kamniška Bistrica 51 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5220
+},
+{
+"id": "sb62afbe6b1",
+"n": "Podvolovljek – Kamniška Bistrica 54 km",
+"why": "alpien pad (T4)",
+"m": 4380
+},
+{
+"id": "sd54d442ab1",
+"n": "Kope – Mislinja 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 600
+},
+{
+"id": "sc95a9f7b69",
+"n": "Ebriach/Obirsko – Trögernbach 69 km",
+"why": "alpien pad (T4)",
+"m": 4620
+},
+{
+"id": "s38fc78a6a7",
+"n": "Ebriach/Obirsko – Koschlakbach 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1160
+},
+{
+"id": "s5621468c1c",
+"n": "Bad Eisenkappel/Železna Kapla – Vellach/Bela 78 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 700
+},
+{
+"id": "s0972a5c55c",
+"n": "Wildenstein – Drau 88 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 580
+},
+{
+"id": "s5e989a2218",
+"n": "Ebriach/Obirsko – Kamniška Bistrica 100 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6040
+},
+{
+"id": "s75af32e709",
+"n": "Raduha – Meža 105 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3340
+},
+{
+"id": "s4c896b3dbb",
+"n": "Podolševa – Dupljenik 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11260
+},
+{
+"id": "scf7fd9dbaf",
+"n": "Bad Eisenkappel/Železna Kapla – Kamniška Bela 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4820
+},
+{
+"id": "s17a5b04327",
+"n": "Solčava – Lučka Bela 107 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2520
+},
+{
+"id": "s918e55213a",
+"n": "Prevalje – Meža 107 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 840
+},
+{
+"id": "s4d3d2a4184",
+"n": "Podolševa – Savinja 111 km",
+"why": "alpien pad (T4)",
+"m": 4400
 }
 ]
 },
@@ -1651,27 +6783,613 @@
 "n": "Ribes de Freser – El Segadell 9 km",
 "why": "minder dan 70% onverhard",
 "m": 67
+},
+{
+"id": "s8c943c4495",
+"n": "Encamp – Riu Aixec 13 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 340
+},
+{
+"id": "s68604a4185",
+"n": "Sérac d'Ustou – Hoque de Lubac 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1860
+},
+{
+"id": "seea2e09114",
+"n": "el Vilar d'Urtx – Torrent de les Pereres 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 260
+},
+{
+"id": "s708d929a5a",
+"n": "Viliella – Torrent dels Cortals 17 km",
+"why": "alpien pad (T4)",
+"m": 1400
+},
+{
+"id": "s6bad57e4e4",
+"n": "Quanca – Pantà de Graus 27 km",
+"why": "alpien pad (T4)",
+"m": 3560
+},
+{
+"id": "sc7d208d1f0",
+"n": "Les Cabannes – Ariège 32 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1480
+},
+{
+"id": "sd883344fa5",
+"n": "Encamp – Estany de l'Illa 35 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3420
+},
+{
+"id": "sceac224fda",
+"n": "La Bouillouse – Lac des Bouillouses 37 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2620
+},
+{
+"id": "sfa97e64494",
+"n": "Montgarri – Arriu deth Horcalh 38 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2940
+},
+{
+"id": "sd5292deb34",
+"n": "Riu de Cerdanya – Riu de l'Ingla 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2020
+},
+{
+"id": "s493a349620",
+"n": "Planoles – El Rigat 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 720
+},
+{
+"id": "s77d34db1c1",
+"n": "Montgarri – Eth Unhòla 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2960
+},
+{
+"id": "s789fe9f025",
+"n": "La Bouillouse – Têt 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s79ec96a4e6",
+"n": "Espot – Riu Escrita 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3680
+},
+{
+"id": "sd5d084f658",
+"n": "la Bonaigua de Baix – Lac de Clòto de Baish 46 km",
+"why": "alpien pad (T4)",
+"m": 3200
+},
+{
+"id": "s3cb5d2941e",
+"n": "el Serrat – Riu de Rialb 46 km",
+"why": "alpien pad (T4)",
+"m": 5840
+},
+{
+"id": "s961f6042b4",
+"n": "el Serrat – Valira d'Orient 46 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2840
+},
+{
+"id": "s55d34f8ebc",
+"n": "Meranges – Riu de Querol 46 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3080
+},
+{
+"id": "s740f557d0d",
+"n": "L'Artigue – Escale 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 10440
+},
+{
+"id": "s55c3c29ebb",
+"n": "el Serrat – Riu de Rialb 52 km",
+"why": "alpien pad (T4)",
+"m": 13560
+},
+{
+"id": "s7da26e75bf",
+"n": "Espot – Riu d'Àrreu 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1500
+},
+{
+"id": "sb3db6be1fb",
+"n": "Isil – Estany de l'Illa 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9020
+},
+{
+"id": "sbde894fde9",
+"n": "Arinsal – Riu de Rialb 56 km",
+"why": "alpien pad (T4)",
+"m": 9100
+},
+{
+"id": "s1f333aef3f",
+"n": "Montgarri – Era Noguèra Palharesa 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5280
+},
+{
+"id": "s533001121e",
+"n": "Quanca – Riu de Lladorre 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 10580
+},
+{
+"id": "sdfb2741ad0",
+"n": "el Serrat – Riu Tristaina/Valira del Nord 59 km",
+"why": "alpien pad (T4)",
+"m": 6120
+},
+{
+"id": "sbe03c291a1",
+"n": "L'Artigue – Riu de Broate 59 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4680
+},
+{
+"id": "s603b825323",
+"n": "Porté-Puymorens – Ariège 68 km",
+"why": "alpien pad (T4)",
+"m": 7120
+},
+{
+"id": "sd776be8ca9",
+"n": "Encamp – Valira del Nord 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 800
+},
+{
+"id": "s0958901db1",
+"n": "Bordes d'Artamont – Noguera de Lladorre 71 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9620
+},
+{
+"id": "s91f6813e67",
+"n": "Espot – Pantà de la Torrassa 72 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2240
+},
+{
+"id": "s4701d76022",
+"n": "Thuès-Entre-Valls – Têt 72 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6620
+},
+{
+"id": "s0f40c27fc6",
+"n": "Encamp – Valira del Nord 74 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
+},
+{
+"id": "s32ea858daf",
+"n": "Riu de Cerdanya – Plaça del Castell 75 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1200
+},
+{
+"id": "s3c8a7a0646",
+"n": "Orlu – Oriège 78 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4200
+},
+{
+"id": "scbce1b872e",
+"n": "Artigues – Lac des Bouillouses 78 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3380
+},
+{
+"id": "s3f617eac1f",
+"n": "Savignac-les-Ormeaux – Oriège 79 km",
+"why": "alpien pad (T4)",
+"m": 4100
+},
+{
+"id": "sf54bedc4cf",
+"n": "Arànser – Ariège 86 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 7140
+},
+{
+"id": "s5d8d311775",
+"n": "el Vilar d'Urtx – Plaça del Castell 91 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2160
+},
+{
+"id": "sec58202354",
+"n": "Arinsal – Riu de Setúria 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1200
+},
+{
+"id": "s4beaa6189b",
+"n": "Porté-Puymorens – Carol 92 km",
+"why": "alpien pad (T4)",
+"m": 5400
+},
+{
+"id": "s8d17bf09ef",
+"n": "L'Hospitalet-près-l'Andorre – Oriège 93 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3460
+},
+{
+"id": "sff3b37ef99",
+"n": "Quanca – Riu de Tavascan 93 km",
+"why": "alpien pad (T4)",
+"m": 14760
+},
+{
+"id": "sa546bb7b1f",
+"n": "Víllec – Plaça del Castell 94 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1020
+},
+{
+"id": "s7690959f57",
+"n": "Viliella – Valira d'Orient 94 km",
+"why": "alpien pad (T4)",
+"m": 4560
+},
+{
+"id": "sf59dc47586",
+"n": "Bordes d'Artamont – Riu de Lladorre 95 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2440
+},
+{
+"id": "sd56617a113",
+"n": "Viliella – Plaça del Castell 96 km",
+"why": "alpien pad (T4)",
+"m": 1420
+},
+{
+"id": "sd029571a1f",
+"n": "Bixessarri – Riu de Salòria 99 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3380
+},
+{
+"id": "s4ff960ff28",
+"n": "Baiasca – Pantà de la Torrassa 102 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2540
+},
+{
+"id": "sff458a73e1",
+"n": "Mérens-les-Vals – Aston 103 km",
+"why": "alpien pad (T4)",
+"m": 6860
+},
+{
+"id": "sb35b75c630",
+"n": "Montgarri – Riu d'Àrreu 104 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12040
+},
+{
+"id": "se2f7c2be14",
+"n": "Tor – Riu de Rialb 104 km",
+"why": "alpien pad (T4)",
+"m": 14220
+},
+{
+"id": "sc3da788ba7",
+"n": "Viliella – Plaça del Castell 105 km",
+"why": "alpien pad (T4)",
+"m": 1460
+},
+{
+"id": "s3261502181",
+"n": "L'Artigue – Vicdessos 107 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8300
+},
+{
+"id": "s8b896c3197",
+"n": "Isil – Noguera Pallaresa 110 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5700
 }
 ]
 },
 "pyreneeen-cauterets": {
 "checked": 29,
-"removed": []
+"removed": [
+{
+"id": "saab4a8f82f",
+"n": "Sallent de Gállego – Río Aguas Limpias 15 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1720
+},
+{
+"id": "s424cb471e4",
+"n": "Sallent de Gállego – Río Aguas Limpias 17 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1720
+},
+{
+"id": "s91886b14cb",
+"n": "Fabrèges – Lac d'Artouste 21 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6180
+},
+{
+"id": "s2707f99c2e",
+"n": "Chèze – Bataillé 23 km",
+"why": "alpien pad (T4)",
+"m": 2620
+},
+{
+"id": "s3dbed7d92c",
+"n": "Argelès-Gazost – Gave d'Azun 24 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1440
+},
+{
+"id": "s57d56ad310",
+"n": "Estaing – Gave du Marcadau 54 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2740
+},
+{
+"id": "s64ba1e7780",
+"n": "Luz-Saint-Sauveur – Gave de Lutour 55 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4160
+},
+{
+"id": "s742fcea2ab",
+"n": "Gèdre – Gave de Gavarnie 57 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3860
+},
+{
+"id": "sffb62bb148",
+"n": "Estaing – Lac de Migouélou 58 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11820
+},
+{
+"id": "s40b321adba",
+"n": "Cauterets – Gave de Lutour 66 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3420
+},
+{
+"id": "sa64821980c",
+"n": "Estaing – Gave de Labat de Bun 97 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3720
+},
+{
+"id": "s5a66492e37",
+"n": "Arbéost – Gave de Soussouéou 105 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2040
+}
+]
 },
 "pyreneeen-luchon": {
 "checked": 44,
-"removed": []
+"removed": [
+{
+"id": "s7ec9098719",
+"n": "Caubous – Neste d'Oueil 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 920
+},
+{
+"id": "s5b7e10b954",
+"n": "Génos – Neste du Louron 26 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1800
+},
+{
+"id": "se06d537dc3",
+"n": "Gouaux-de-Larboust – Neste d'Oô 29 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1940
+},
+{
+"id": "s123d61b489",
+"n": "Bossòst – Arriu Garona 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1720
+},
+{
+"id": "s60a239cdec",
+"n": "Canejan – Arriu Garona 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2880
+},
+{
+"id": "s8c6d73dfb3",
+"n": "Eth Pradet – Arriu de Varradòs 75 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1160
+},
+{
+"id": "s26e1c25f22",
+"n": "Garin – Neste d'Oô 77 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11880
+},
+{
+"id": "sa89bd15c89",
+"n": "Bordères-Louron – Ourse de Sost 87 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 920
+},
+{
+"id": "s5ea1a1262d",
+"n": "Caubous – Pique 90 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6460
+},
+{
+"id": "s5d21251cea",
+"n": "Cases des Mines de Liat – Arriu de Varradòs 91 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 540
+},
+{
+"id": "sf6fb81b80c",
+"n": "Vilamòs – Arriu Joeu 93 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5540
+},
+{
+"id": "s560a0c93d3",
+"n": "Saint-Mamet – Arriu Joeu 96 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8860
+},
+{
+"id": "s0ccd3e7450",
+"n": "Ardengost – Pin 99 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 960
+}
+]
 },
 "queyras": {
 "checked": 23,
-"removed": []
+"removed": [
+{
+"id": "s95ba69e6f2",
+"n": "Ristolas – Guil 23 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 900
+},
+{
+"id": "s4e1b5fd705",
+"n": "Ristolas – Torrent de Combe Morelle 34 km",
+"why": "alpien pad (T4)",
+"m": 1860
+},
+{
+"id": "s225ece536f",
+"n": "Guillestre – Cristillan 43 km",
+"why": "alpien pad (T4)",
+"m": 5620
+},
+{
+"id": "s5e8f8b33d5",
+"n": "Pontechianale – Aigue Agnelle 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 540
+},
+{
+"id": "s465ed299b7",
+"n": "L'Echaillon – Torrent de la Rivière 51 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6120
+},
+{
+"id": "s01c30e8363",
+"n": "Abriès – Torrent du Col Saint-Martin 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6040
+},
+{
+"id": "s6829781baf",
+"n": "Saint-Véran – Guil 78 km",
+"why": "alpien pad (T4)",
+"m": 1820
+}
+]
 },
 "rila-pirin": {
 "checked": 29,
-"removed": []
+"removed": [
+{
+"id": "s958d1a2372",
+"n": "Bansko – Eltepskata voda 11 km",
+"why": "alpien pad (T4)",
+"m": 1560
+},
+{
+"id": "s869f175baa",
+"n": "Bansko – R. Banderitsa 28 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3020
+},
+{
+"id": "s521642dfe5",
+"n": "Semkovo – Karaalanitsa 38 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 960
+},
+{
+"id": "s4e58651395",
+"n": "metokh Pchelino – Rilska reka 41 km",
+"why": "alpien pad (T4)",
+"m": 340
+},
+{
+"id": "sf86fe12a91",
+"n": "Bansko – Banderitsa 42 km",
+"why": "alpien pad (T4)",
+"m": 2220
+},
+{
+"id": "sf79d59eceb",
+"n": "metokh Pchelino – Popovokapski ezera 44 km",
+"why": "alpien pad (T4)",
+"m": 1740
+},
+{
+"id": "sb69cf32a69",
+"n": "metokh Pchelino – Rilska reka 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9240
+},
+{
+"id": "s81ac785c29",
+"n": "metokh Pchelino – Rilska reka 57 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2280
+},
+{
+"id": "s4e389caf79",
+"n": "Godlevo – Klinchovitsa 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1080
+},
+{
+"id": "sde49cb4ef7",
+"n": "Bansko – Banderitsa 75 km",
+"why": "alpien pad (T4)",
+"m": 3240
+}
+]
 },
 "romsdal": {
-"checked": 8,
+"checked": 11,
 "removed": []
 },
 "ronda-grazalema": {
@@ -1688,6 +7406,24 @@
 "n": "Ronda – Río Guadiaro 40 km",
 "why": "militair terrein",
 "m": 1067
+},
+{
+"id": "s3df16ee766",
+"n": "El Bosque – Rio Tavizna 32 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4620
+},
+{
+"id": "se1e78a072b",
+"n": "Parauta – Arroyo del Realejo 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4020
+},
+{
+"id": "sc6fd6016a1",
+"n": "Júzcar – Rio Genal 98 km",
+"why": "alpien pad (T4)",
+"m": 6500
 }
 ]
 },
@@ -1771,6 +7507,102 @@
 "n": "Bjørnhollia – Storsteinåe 109 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 1487
+},
+{
+"id": "s83627f6a7d",
+"n": "Kvamsnysætrin – Buåa 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1100
+},
+{
+"id": "s646927030b",
+"n": "Putten seter – Bråkdalsbekken 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
+},
+{
+"id": "s880d217848",
+"n": "Eiriksrud – Bergedalsbekken 20 km",
+"why": "alpien pad (T4)",
+"m": 440
+},
+{
+"id": "s3afaec885b",
+"n": "Straumbu – Stubben 26 km",
+"why": "alpien pad (T4)",
+"m": 1200
+},
+{
+"id": "s6830e0e298",
+"n": "Putten seter – Vesleula 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 440
+},
+{
+"id": "s851099ddee",
+"n": "Eiriksrud – Rondholbekken 32 km",
+"why": "alpien pad (T4)",
+"m": 3620
+},
+{
+"id": "s5e11632064",
+"n": "Elgevasslien – Atna 33 km",
+"why": "alpien pad (T4)",
+"m": 4400
+},
+{
+"id": "sa4b0c46141",
+"n": "Putten seter – Høvringsåe 35 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 440
+},
+{
+"id": "s90767d38c4",
+"n": "Elgevasslien – Bergedalsbekken 38 km",
+"why": "alpien pad (T4)",
+"m": 1080
+},
+{
+"id": "s0e0696b84c",
+"n": "Pungen – Storula 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 440
+},
+{
+"id": "sa471a3e20b",
+"n": "Pungen – Storula 54 km",
+"why": "alpien pad (T4)",
+"m": 2460
+},
+{
+"id": "sbc43d58a9f",
+"n": "Pungen – Storula 70 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3020
+},
+{
+"id": "s7f7539e142",
+"n": "Kvamsnysætrin – Frya 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3040
+},
+{
+"id": "s4958ecfe99",
+"n": "Verkjessætre – Storsteinåe 77 km",
+"why": "alpien pad (T4)",
+"m": 1540
+},
+{
+"id": "sb0201e100e",
+"n": "Bjørnhollia – Musvolåe 78 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3060
+},
+{
+"id": "s34bbf6d787",
+"n": "Pungen – Storula 92 km",
+"why": "alpien pad (T4)",
+"m": 2440
 }
 ]
 },
@@ -1794,12 +7626,205 @@
 "n": "Krietzschwitz – Polenz 89 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "sa67578d97a",
+"n": "Vysoká Lípa – Koutský potok 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2120
+},
+{
+"id": "sa284ae691c",
+"n": "Ulbersdorf – Sebnitz 24 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "s7740e9e041",
+"n": "Hohburkersdorf – Polenz 27 km",
+"why": "alpien pad (T4)",
+"m": 600
+},
+{
+"id": "sc38d5005c7",
+"n": "Ulbersdorf – Polenz 43 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1780
+},
+{
+"id": "sd48a93e489",
+"n": "Rosenthal – Rosenthaler Bach 50 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1080
+},
+{
+"id": "se68d8967c8",
+"n": "Pirna – Bahre 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1080
+},
+{
+"id": "sa4bdefae79",
+"n": "Rathen – Bahre 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1760
+},
+{
+"id": "sc26d17e799",
+"n": "Stará Oleška – Kirnitzsch 80 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 800
+},
+{
+"id": "sc8c51c82a3",
+"n": "Arnoltice – Kirnitzsch 83 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 880
+},
+{
+"id": "sbe9c07a058",
+"n": "Hohburkersdorf – Sebnitz 91 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3280
 }
 ]
 },
 "salzkammergut": {
 "checked": 49,
-"removed": []
+"removed": [
+{
+"id": "s168b1304af",
+"n": "Bad Goisern am Hallstättersee – Eichenwaldgrabenbach 12 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 560
+},
+{
+"id": "s662fae798e",
+"n": "Altaussee – Altausseer See 19 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2800
+},
+{
+"id": "s4b50dbcca6",
+"n": "Obertraun – Koppentraun 27 km",
+"why": "alpien pad (T4)",
+"m": 7880
+},
+{
+"id": "s03090ecb53",
+"n": "Hintertal – Elendgraben 31 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 600
+},
+{
+"id": "s4d4198e56a",
+"n": "Strobl – Ischl 35 km",
+"why": "alpien pad (T4)",
+"m": 860
+},
+{
+"id": "sb396e6c6a2",
+"n": "Unterkainisch – Koppentraun 39 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 13260
+},
+{
+"id": "sdc00dfd10b",
+"n": "Perneck – Rettenbach 41 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 900
+},
+{
+"id": "s63964da1ea",
+"n": "Gosau – Edelbachgraben 42 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4920
+},
+{
+"id": "s4578ff2359",
+"n": "Gosau – Staubecken Gosauschmied 54 km",
+"why": "alpien pad (T4)",
+"m": 6980
+},
+{
+"id": "se48bc198ca",
+"n": "Strobl – Weißenbach 54 km",
+"why": "alpien pad (T4)",
+"m": 3320
+},
+{
+"id": "s36d94ccc9f",
+"n": "Oberburgau – Wolfgangsee 68 km",
+"why": "alpien pad (T4)",
+"m": 2500
+},
+{
+"id": "s6fc546d944",
+"n": "Mitterweißenbach – Traun 68 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6640
+},
+{
+"id": "sd0b7ca1935",
+"n": "St. Agatha – Hallstätter See 72 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6920
+},
+{
+"id": "s147c17dd2f",
+"n": "Hintertal – Weißenbach 75 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4940
+},
+{
+"id": "s5e5f91245c",
+"n": "Perneck – Traun 94 km",
+"why": "alpien pad (T4)",
+"m": 7160
+},
+{
+"id": "s71fe548721",
+"n": "Bad Ischl – Rettenbach 94 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5720
+},
+{
+"id": "sf47e6fb92a",
+"n": "Rußbachsaag – Lammer 96 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 7180
+},
+{
+"id": "s0602047f0e",
+"n": "Altaussee – Grundlseer Traun 99 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9520
+},
+{
+"id": "s1761c439df",
+"n": "Äußere Kainisch – Kainischtraun 99 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7460
+},
+{
+"id": "sea3145d1ec",
+"n": "Unterach am Attersee – Ischl 99 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12320
+},
+{
+"id": "sbf53a7f1f3",
+"n": "Ebensee am Traunsee – Traun 100 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6380
+},
+{
+"id": "sb62b150461",
+"n": "Neukirchen bei Altmünster – Traun 106 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3940
+}
+]
 },
 "sardinie-oost": {
 "checked": 35,
@@ -1815,6 +7840,96 @@
 "n": "Mamujada/Mamoiada – Fiume Cedrino 91 km",
 "why": "minder dan 70% onverhard",
 "m": 67
+},
+{
+"id": "scf9f778e44",
+"n": "Cala Gonone – Riu Littu 8 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 500
+},
+{
+"id": "sf0c9360334",
+"n": "Ulìana/Oliena – Riu Puzzone 14 km",
+"why": "alpien pad (T4)",
+"m": 820
+},
+{
+"id": "s699f0b7ffd",
+"n": "Cala Gonone – Riu Bacu Bidunie 15 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4560
+},
+{
+"id": "s6ff71590fc",
+"n": "Orthullè/Urzulei – Bacu S'Orruargiu 21 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4960
+},
+{
+"id": "s6541d48616",
+"n": "Cala Gonone – Riu sos Dollores 22 km",
+"why": "alpien pad (T4)",
+"m": 1240
+},
+{
+"id": "sde93e11441",
+"n": "Ulìana/Oliena – Riu su Cadulone 25 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3960
+},
+{
+"id": "s9dac509a5c",
+"n": "Cala Gonone – Riu Tirriperedu 28 km",
+"why": "alpien pad (T4)",
+"m": 2120
+},
+{
+"id": "s7913d5b4a5",
+"n": "Orgòsolo/Orgosolo – Fiume Cedrino 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4320
+},
+{
+"id": "s1e0c94691b",
+"n": "Orthullè/Urzulei – Bacu S'Orruargiu 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5840
+},
+{
+"id": "sf432a7d969",
+"n": "Baunei – Bacu Selole 88 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7740
+},
+{
+"id": "scabdec4614",
+"n": "Orthullè/Urzulei – Riu Titione 94 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2620
+},
+{
+"id": "sa130014906",
+"n": "Ulìana/Oliena – Lago del Cedrino 95 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1800
+},
+{
+"id": "s8a17575b2b",
+"n": "'Onne/Fonni – Lago di Olai 96 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2720
+},
+{
+"id": "sd5e472a96b",
+"n": "Cala Gonone – Bacu Dulcolce 97 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5640
+},
+{
+"id": "s2112675261",
+"n": "Orthullè/Urzulei – Bacu Trungalu 105 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7960
 }
 ]
 },
@@ -1838,12 +7953,97 @@
 "n": "Grönebach – Hille 10 km",
 "why": "minder dan 70% onverhard",
 "m": 55
+},
+{
+"id": "s8bdf5168c6",
+"n": "Altastenberg – Renau 12 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+},
+{
+"id": "s7bf6409421",
+"n": "Girkhausen – Sonneborn 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "s2b91c3f4c3",
+"n": "Bracht – Lenne 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 780
+},
+{
+"id": "se414bfda95",
+"n": "Züschen – Hille 46 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 260
+},
+{
+"id": "s0bdbe605d6",
+"n": "Silbach – Elpe 59 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 260
+},
+{
+"id": "s74eaa8a0c4",
+"n": "Willingen – Elpe 93 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 840
+},
+{
+"id": "sbd9e98f248",
+"n": "Oberkirchen – Orke 98 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+},
+{
+"id": "s590e187f41",
+"n": "Huxel – Orke 106 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
 }
 ]
 },
 "schotse-hooglanden": {
 "checked": 13,
-"removed": []
+"removed": [
+{
+"id": "s517c23e6dd",
+"n": "Ballachulish – River Laroch 18 km",
+"why": "alpien pad (T4)",
+"m": 2180
+},
+{
+"id": "sde7a72ff1c",
+"n": "Elleric – River Etive 23 km",
+"why": "alpien pad (T4)",
+"m": 860
+},
+{
+"id": "sd8d01ad4e2",
+"n": "Tomacharich – Allt a' Mhuilinn 39 km",
+"why": "alpien pad (T4)",
+"m": 2060
+},
+{
+"id": "se3f8c5287e",
+"n": "Kinlochleven – Abhainn Rath 81 km",
+"why": "alpien pad (T4)",
+"m": 480
+},
+{
+"id": "s05ab275247",
+"n": "Fort William – River Nevis 93 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4580
+},
+{
+"id": "s160aaf2ca6",
+"n": "Spean Bridge – Allt Leachdach 102 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5900
+}
+]
 },
 "schwarzwald": {
 "checked": 100,
@@ -1853,20 +8053,227 @@
 "n": "Schmieheim – Dorfbach 8 km",
 "why": "minder dan 70% onverhard",
 "m": 63
+},
+{
+"id": "s78733874ae",
+"n": "Littenweiler – Hinterwalddobel 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 260
+},
+{
+"id": "s556f693c16",
+"n": "Triberg – Gutach 25 km",
+"why": "alpien pad (T4)",
+"m": 340
+},
+{
+"id": "s7e4dc371f5",
+"n": "Todtnauberg – Zastlerbach 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 800
+},
+{
+"id": "s3d9a5f3d4f",
+"n": "Simonswald – Wilde Gutach 33 km",
+"why": "alpien pad (T4)",
+"m": 360
+},
+{
+"id": "s088c291a29",
+"n": "Sölden – Möhlin 35 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+},
+{
+"id": "s7cf9f465e3",
+"n": "Sölden – Rainbächli 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "s0a78ad383e",
+"n": "Buchenbach – Rotbach 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1060
+},
+{
+"id": "s0ea1d69b33",
+"n": "Merzhausen – Valentinsdobel 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 260
+},
+{
+"id": "sb21760b4c4",
+"n": "Furtwangen – Gutach 67 km",
+"why": "alpien pad (T4)",
+"m": 900
+},
+{
+"id": "s137d88e680",
+"n": "Merzhausen – Brugga 79 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "s40c8a7af34",
+"n": "Neuenweg – Neumagen 96 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
 }
 ]
 },
 "serra-da-estrela": {
 "checked": 15,
-"removed": []
+"removed": [
+{
+"id": "s4fe74899cc",
+"n": "Manteigas – Rio Zêzere 36 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5000
+},
+{
+"id": "se25211aefb",
+"n": "Loriga – Rio Alvoco 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "s9ecb0a1597",
+"n": "Teixeira – Albufeira do Covão do Forno 95 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3680
+}
+]
 },
 "sierra-de-guara": {
 "checked": 18,
-"removed": []
+"removed": [
+{
+"id": "s75a070b47a",
+"n": "Morrano – Río Alcanadre 20 km",
+"why": "alpien pad (T4)",
+"m": 2240
+},
+{
+"id": "sd0261525d3",
+"n": "Bárcabo – Rio Vero 23 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 360
+},
+{
+"id": "s8169232af7",
+"n": "Bárcabo – Rio Vero 40 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 380
+},
+{
+"id": "s074876bd0a",
+"n": "Bárcabo – Rio Vero 54 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 360
+},
+{
+"id": "s102339190f",
+"n": "San Saturnino – Río Alcanadre 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1600
+},
+{
+"id": "s11a785e0b9",
+"n": "Lecina – Rio Vero 55 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 360
+},
+{
+"id": "s3add6c9036",
+"n": "Aguas – Embalse de Vadiello 80 km",
+"why": "alpien pad (T4)",
+"m": 7020
+}
+]
 },
 "sierra-nevada": {
 "checked": 25,
-"removed": []
+"removed": [
+{
+"id": "sd996fbef1c",
+"n": "Aldeire – Barranco Maja Caco 8 km",
+"why": "alpien pad (T4)",
+"m": 660
+},
+{
+"id": "s47642a213a",
+"n": "Aldeire – Arroyo del Palancón 33 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8380
+},
+{
+"id": "se84bbd8e64",
+"n": "Trevélez – Río Trevélez 44 km",
+"why": "alpien pad (T4)",
+"m": 8200
+},
+{
+"id": "sb6879eb152",
+"n": "Güéjar Sierra – Río Genil 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2600
+},
+{
+"id": "s10973a5723",
+"n": "Pinos Genil – Embalse de Canales 59 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5300
+},
+{
+"id": "s5d4dbbd1b2",
+"n": "Monachil – Embalse de Canales 71 km",
+"why": "alpien pad (T4)",
+"m": 6000
+},
+{
+"id": "se574e0f84e",
+"n": "Laroles – Río de Mairena 73 km",
+"why": "alpien pad (T4)",
+"m": 9960
+},
+{
+"id": "s9bb5e1af6f",
+"n": "Pradollano – Embalse de Canales 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4260
+},
+{
+"id": "se50901be22",
+"n": "Cenes de la Vega – Río Dílar 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1460
+},
+{
+"id": "sbed0690920",
+"n": "Güéjar Sierra – Río Darro 86 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6880
+},
+{
+"id": "se2296b1987",
+"n": "Güéjar Sierra – Río de Aguas Blancas 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 6220
+},
+{
+"id": "s0ed9e5cbf3",
+"n": "Pradollano – Río Genil 102 km",
+"why": "alpien pad (T4)",
+"m": 9860
+},
+{
+"id": "sd6ad514c99",
+"n": "Válor – Río Trevélez 107 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8060
+}
+]
 },
 "sintra-arrabida": {
 "checked": 18,
@@ -1894,6 +8301,12 @@
 "n": "Vila Nogueira de Azeitão – Ribeira da Ferraria 76 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 764
+},
+{
+"id": "s86bfc1cea1",
+"n": "Fernão Ferro – Ribeira da Pateira 103 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 920
 }
 ]
 },
@@ -1905,12 +8318,241 @@
 "n": "Pentre Gwynfryn – Afon Gain 102 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s1b2dc1b791",
+"n": "Trawsfynydd – Afon Prysor 21 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1080
+},
+{
+"id": "sf5048ad08b",
+"n": "Nantgwynant – Afon Trawsnant 25 km",
+"why": "alpien pad (T4)",
+"m": 1420
+},
+{
+"id": "sbc71eec716",
+"n": "Trawsfynydd – Afon Crawcwellt 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1600
+},
+{
+"id": "s8b4e5764fc",
+"n": "Nant Peris – Llyn Llydaw 30 km",
+"why": "alpien pad (T4)",
+"m": 2620
+},
+{
+"id": "sce69999b58",
+"n": "Beddgelert – Blaen Nanmor 43 km",
+"why": "alpien pad (T4)",
+"m": 1080
+},
+{
+"id": "sa27cde71c6",
+"n": "Llanberis – Afon Arddu 44 km",
+"why": "alpien pad (T4)",
+"m": 3440
+},
+{
+"id": "sa55e7fc253",
+"n": "Nant Peris – Afon Lloer 50 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1020
+},
+{
+"id": "s38feb7bc9d",
+"n": "Dinorwig – Afon Lloer 51 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1540
+},
+{
+"id": "s9e2b400d95",
+"n": "Pentre Gwynfryn – Leat 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3360
+},
+{
+"id": "s0b9bb01ce8",
+"n": "Trawsfynydd – Afon Gamlan 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2040
+},
+{
+"id": "s8368ffb77f",
+"n": "Bronaber – Gloyw Lyn 57 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1140
+},
+{
+"id": "s24faf74d1b",
+"n": "Dolwyddelan – Afon Llugwy 57 km",
+"why": "alpien pad (T4)",
+"m": 700
+},
+{
+"id": "s9b802ed9c6",
+"n": "Coed Ystumgwern – Afon Crawcwellt 59 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1320
+},
+{
+"id": "se9ea582ab1",
+"n": "Pont Cyfyng – Afon Llugwy 69 km",
+"why": "alpien pad (T4)",
+"m": 1060
+},
+{
+"id": "sdc9579dbec",
+"n": "Nant Peris – Afon Llugwy 75 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1020
+},
+{
+"id": "s0df1a2dc13",
+"n": "Pont Cyfyng – Afon Llugwy 88 km",
+"why": "alpien pad (T4)",
+"m": 1780
+},
+{
+"id": "s159324feb8",
+"n": "Harlech – Gloyw Lyn 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1340
+},
+{
+"id": "s413d275838",
+"n": "Llanberis – Afon Llugwy 108 km",
+"why": "alpien pad (T4)",
+"m": 1400
 }
 ]
 },
 "stubai-innsbruck": {
 "checked": 48,
-"removed": []
+"removed": [
+{
+"id": "sf886623c3a",
+"n": "Medraz – Ruetz 26 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4880
+},
+{
+"id": "s59fd458548",
+"n": "Trins – Gschnitzbach 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 460
+},
+{
+"id": "sb45e7c1287",
+"n": "Matrei am Brenner – Waldraster Bach 31 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2720
+},
+{
+"id": "sa0d83d2488",
+"n": "Hatting – Enterbach 34 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4760
+},
+{
+"id": "sd13d193d7f",
+"n": "Gries im Sellrain – Melach 34 km",
+"why": "alpien pad (T4)",
+"m": 7760
+},
+{
+"id": "se7f2d73f8d",
+"n": "Aldrans – Langebach 39 km",
+"why": "alpien pad (T4)",
+"m": 1320
+},
+{
+"id": "sb526a5928f",
+"n": "Trins – Finetzbach 44 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5320
+},
+{
+"id": "sd05c63d021",
+"n": "Neustift im Stubaital – Ruetz 51 km",
+"why": "alpien pad (T4)",
+"m": 11860
+},
+{
+"id": "sd1e1d60be0",
+"n": "Aldrans – Axamer Bach 55 km",
+"why": "alpien pad (T4)",
+"m": 2520
+},
+{
+"id": "s8a1187aaaa",
+"n": "Seduck – Oberbergbach 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 18980
+},
+{
+"id": "sa2c536a93d",
+"n": "Unterperfuss – Niederbach 69 km",
+"why": "alpien pad (T4)",
+"m": 2420
+},
+{
+"id": "sffaf0476d1",
+"n": "Praxmar – Sendersbach 70 km",
+"why": "alpien pad (T4)",
+"m": 21960
+},
+{
+"id": "s9f8954275f",
+"n": "Seduck – Gschnitzbach 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 11560
+},
+{
+"id": "s2b7c36d8dc",
+"n": "Milders – Ruetz 75 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 19140
+},
+{
+"id": "seab7c8988f",
+"n": "Hatting – Melach 75 km",
+"why": "alpien pad (T4)",
+"m": 20940
+},
+{
+"id": "sb789c2cb9e",
+"n": "Gries im Sellrain – Melach 81 km",
+"why": "alpien pad (T4)",
+"m": 4260
+},
+{
+"id": "s95c3c12a80",
+"n": "Natters – Schlickerbach 91 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 7400
+},
+{
+"id": "s807903da73",
+"n": "St. Peter – Oberbergbach 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2660
+},
+{
+"id": "sd77363f933",
+"n": "Ranggen – Taxer-See-Bach 102 km",
+"why": "alpien pad (T4)",
+"m": 21900
+},
+{
+"id": "sa6f975001e",
+"n": "Sellrain – Melach 102 km",
+"why": "alpien pad (T4)",
+"m": 11260
+}
+]
 },
 "tenerife": {
 "checked": 70,
@@ -1920,6 +8562,156 @@
 "n": "Miraverde – Barranco del Medio 30 km",
 "why": "minder dan 70% onverhard",
 "m": 67
+},
+{
+"id": "s411b650948",
+"n": "La Guancha – Barranco de la Gotera 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 440
+},
+{
+"id": "s51194608fa",
+"n": "Jardina – Barranco de Tahodio 19 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2740
+},
+{
+"id": "s4df3b7e9a5",
+"n": "La Era – Barranco la Asomada 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1520
+},
+{
+"id": "s4aabfebc0a",
+"n": "San Antonio – Barranco Acentejo o de San Antonio 22 km (2)",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
+},
+{
+"id": "sd10f1ef2d3",
+"n": "Los Realejos – Barranco Godínez 29 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1040
+},
+{
+"id": "sc6726c63ef",
+"n": "Candelaria – Barranco Torres 33 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5360
+},
+{
+"id": "sd4d4b99529",
+"n": "Rodrigo – Barranco Bijagua o de Abejones 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1500
+},
+{
+"id": "s5fc10dcf0d",
+"n": "Rodrigo – Barranco La Puente 41 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1940
+},
+{
+"id": "s1fe6234868",
+"n": "Guaza – Barranco de Badajoz 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3600
+},
+{
+"id": "s41e772c72e",
+"n": "Guía de Isora – Barranco de Chabañoche 43 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2680
+},
+{
+"id": "s08e149e07f",
+"n": "Icod El Alto – Barranco del Roque 48 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1420
+},
+{
+"id": "s12ca1e8019",
+"n": "Rodrigo – Barranco Risco del Muerto 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1840
+},
+{
+"id": "sdbd924b15b",
+"n": "Miraverde – Hoya de las Ortigas 57 km",
+"why": "alpien pad (T4)",
+"m": 5440
+},
+{
+"id": "s4a575854e9",
+"n": "Santa Cruz de Tenerife – Valle Brosque 57 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2040
+},
+{
+"id": "s253bb947fd",
+"n": "Taganana – Barranco del Río 57 km",
+"why": "alpien pad (T4)",
+"m": 3220
+},
+{
+"id": "s23d0225ec6",
+"n": "Adeje – Barranco Seco 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2720
+},
+{
+"id": "s45ba78e5ff",
+"n": "La Era – Barranco del Rey 77 km",
+"why": "alpien pad (T4)",
+"m": 500
+},
+{
+"id": "s4173534eb8",
+"n": "Los Cristianos – Barranco de Las Galletas 79 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 360
+},
+{
+"id": "sb45213dc66",
+"n": "Miraverde – Hoya de las Ortigas 93 km",
+"why": "alpien pad (T4)",
+"m": 2840
+},
+{
+"id": "sffbed60353",
+"n": "El Cabezo – Barranco del Rey 94 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1440
+},
+{
+"id": "sc647a82896",
+"n": "La Era – Barranco del Rey 99 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1860
+},
+{
+"id": "s6ee8125edb",
+"n": "Los Realejos – Barranco de Gordejuela 99 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1360
+},
+{
+"id": "s0c021acb6c",
+"n": "La Guancha – Lomo del Dornajito 101 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2400
+},
+{
+"id": "sbdf11ea435",
+"n": "Rodrigo – Los Barrancos 108 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3240
+},
+{
+"id": "s557207d1e3",
+"n": "Guía de Isora – Barranco Hondo 109 km",
+"why": "alpien pad (T4)",
+"m": 2460
 }
 ]
 },
@@ -1949,6 +8741,180 @@
 "n": "Giornico – Ticino 25 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s20f4b39ac8",
+"n": "Magadino – Lago Maggiore 22 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1320
+},
+{
+"id": "sbaa521cb0a",
+"n": "Iragna – Riale D'iragna 23 km",
+"why": "alpien pad (T4)",
+"m": 1540
+},
+{
+"id": "sa5713c8d57",
+"n": "Maggia – Riale del Salto 24 km",
+"why": "alpien pad (T4)",
+"m": 2300
+},
+{
+"id": "s54e9bebe2b",
+"n": "Bodio TI – Ticino 27 km",
+"why": "alpien pad (T4)",
+"m": 2320
+},
+{
+"id": "s9b888b6807",
+"n": "Gnosca – Ticino 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3620
+},
+{
+"id": "se5a858bbfd",
+"n": "Magadino – Lago Maggiore 32 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3160
+},
+{
+"id": "s60abae2774",
+"n": "Lavertezzo – Verzasca 41 km",
+"why": "alpien pad (T4)",
+"m": 2860
+},
+{
+"id": "s0dd854d5c0",
+"n": "Someo – Riale del Salto 41 km",
+"why": "alpien pad (T4)",
+"m": 1940
+},
+{
+"id": "s0a8be55f8e",
+"n": "Lavertezzo – Verzasca 43 km",
+"why": "alpien pad (T4)",
+"m": 2520
+},
+{
+"id": "s66f86f771b",
+"n": "Sonogno – Verzasca 50 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6320
+},
+{
+"id": "s984f95e602",
+"n": "Loco – Melezza 50 km",
+"why": "alpien pad (T4)",
+"m": 1260
+},
+{
+"id": "s56f797d973",
+"n": "Someo – Maggia 53 km",
+"why": "alpien pad (T4)",
+"m": 900
+},
+{
+"id": "s0699c29e4f",
+"n": "Vogorno – Verzasca 56 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6600
+},
+{
+"id": "s30149487e3",
+"n": "Gnosca – Verzasca 57 km",
+"why": "alpien pad (T4)",
+"m": 6660
+},
+{
+"id": "s49af215ecb",
+"n": "Brione – Verzasca 70 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8560
+},
+{
+"id": "sc7bb067150",
+"n": "Maggia – bergen 72 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 800
+},
+{
+"id": "s47bdd158bd",
+"n": "Gordola – Verzasca 72 km",
+"why": "alpien pad (T4)",
+"m": 2340
+},
+{
+"id": "sf6b8ed01ce",
+"n": "Cugnasco – Verzasca 74 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3660
+},
+{
+"id": "s44e6d5bb2d",
+"n": "Gordevio – Maggia 77 km",
+"why": "alpien pad (T4)",
+"m": 6520
+},
+{
+"id": "s4a2f98941f",
+"n": "Bodio TI – Nala 78 km",
+"why": "alpien pad (T4)",
+"m": 3820
+},
+{
+"id": "sb5965a9567",
+"n": "Brione – Verzasca 78 km",
+"why": "alpien pad (T4)",
+"m": 4140
+},
+{
+"id": "s9b9ac687b3",
+"n": "Orselina – Verzasca 80 km",
+"why": "alpien pad (T4)",
+"m": 4520
+},
+{
+"id": "sdbf40c060c",
+"n": "Contone – Ticino 90 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4600
+},
+{
+"id": "s253fc1bfdc",
+"n": "Sant'Antonino – Verzasca 97 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1520
+},
+{
+"id": "sb0b50ef4a7",
+"n": "Lavizzara – Riale Prato 97 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 20280
+},
+{
+"id": "sc017c97b19",
+"n": "Iragna – Ticino 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6940
+},
+{
+"id": "s895761b252",
+"n": "Malvaglia – Brenno 104 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12560
+},
+{
+"id": "sa66ee73498",
+"n": "Giornico – Verzasca 104 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3440
+},
+{
+"id": "sf9dc4fa342",
+"n": "Verscio – Maggia 105 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12140
 }
 ]
 },
@@ -2008,6 +8974,240 @@
 "n": "Fritzens – Thaurer Langenbach 40 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s3d2661e576",
+"n": "Absam – Halltalbach 14 km",
+"why": "alpien pad (T4)",
+"m": 3080
+},
+{
+"id": "sd4bacf211e",
+"n": "Seefeld in Tirol – Hagelbach 16 km",
+"why": "alpien pad (T4)",
+"m": 680
+},
+{
+"id": "s6d88a1b993",
+"n": "Innsbruck – Rumer Bach 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1620
+},
+{
+"id": "s944f773a43",
+"n": "Scharnitz – Isar 17 km",
+"why": "alpien pad (T4)",
+"m": 2580
+},
+{
+"id": "sb4b13b948b",
+"n": "Seefeld in Tirol – Aulandbachl 19 km",
+"why": "alpien pad (T4)",
+"m": 660
+},
+{
+"id": "s9fd35c1c42",
+"n": "Scharnitz – Gießenbach 22 km",
+"why": "alpien pad (T4)",
+"m": 1500
+},
+{
+"id": "s896647d0ac",
+"n": "Axams – Halslbach 23 km",
+"why": "alpien pad (T4)",
+"m": 3520
+},
+{
+"id": "s32fbf4cfc0",
+"n": "Zirl – Brandenbach 23 km",
+"why": "alpien pad (T4)",
+"m": 2720
+},
+{
+"id": "sdc5a6ae5f8",
+"n": "Fulpmes – Ruetz 27 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2180
+},
+{
+"id": "s3614645fed",
+"n": "Scharnitz – Leutascher Ache 27 km",
+"why": "alpien pad (T4)",
+"m": 7860
+},
+{
+"id": "s3575880b42",
+"n": "Matrei am Brenner – Waldraster Bach 30 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2520
+},
+{
+"id": "seb35a321fb",
+"n": "Leutasch – Leutascher Ache 32 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 8700
+},
+{
+"id": "s834d38da36",
+"n": "Fulpmes – Ruetz 33 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2460
+},
+{
+"id": "s1dc65d2c14",
+"n": "St. Peter – Falkasanerbach 37 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1580
+},
+{
+"id": "s8782eb82fd",
+"n": "Sellrain – Melach 38 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5380
+},
+{
+"id": "sed722af928",
+"n": "Völs – Kristenbach 38 km",
+"why": "alpien pad (T4)",
+"m": 2440
+},
+{
+"id": "s60e6f1e093",
+"n": "Rinn – Voldertalbach 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3160
+},
+{
+"id": "sd4a658ab54",
+"n": "Hatting – Melach 40 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3880
+},
+{
+"id": "sd82f61bd40",
+"n": "Finsing – Ziller 41 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2180
+},
+{
+"id": "s1b66526968",
+"n": "Schwaz – Stallenbach 44 km",
+"why": "alpien pad (T4)",
+"m": 1400
+},
+{
+"id": "s0fa0728e68",
+"n": "Steinach am Brenner – Martairbach 53 km",
+"why": "alpien pad (T4)",
+"m": 4420
+},
+{
+"id": "s44de24c71c",
+"n": "Zirl – Gleirschbach 55 km",
+"why": "alpien pad (T4)",
+"m": 3400
+},
+{
+"id": "s8d1576b43e",
+"n": "Leutasch – Leutascher Ache 55 km",
+"why": "alpien pad (T4)",
+"m": 1380
+},
+{
+"id": "sabbda0fa4b",
+"n": "Pfaffenhofen – Leitenbach 56 km",
+"why": "alpien pad (T4)",
+"m": 3840
+},
+{
+"id": "s428ef91c78",
+"n": "Seefeld in Tirol – Leutascher Ache 57 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5040
+},
+{
+"id": "safa4897e61",
+"n": "Völs – Sendersbach 73 km",
+"why": "alpien pad (T4)",
+"m": 2720
+},
+{
+"id": "s1a3016a607",
+"n": "Axams – Marchbach 73 km",
+"why": "alpien pad (T4)",
+"m": 2700
+},
+{
+"id": "sf75b10763c",
+"n": "Sellrain – Taxer-See-Bach 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 19680
+},
+{
+"id": "s9859603f2b",
+"n": "Fritzens – Vomperbach 79 km",
+"why": "alpien pad (T4)",
+"m": 7200
+},
+{
+"id": "s7748a99980",
+"n": "Völs – Gleirschbach 81 km",
+"why": "alpien pad (T4)",
+"m": 11700
+},
+{
+"id": "sf0018699f7",
+"n": "Mayrhofen – Floitenbach 83 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 16320
+},
+{
+"id": "sdd68050992",
+"n": "Sistrans – Falkasanerbach 90 km",
+"why": "alpien pad (T4)",
+"m": 5360
+},
+{
+"id": "sf61f162fe5",
+"n": "Pfaffenhofen – Gießenbach 93 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 11640
+},
+{
+"id": "sa32e03d3b6",
+"n": "Fritzens – Isar 97 km",
+"why": "alpien pad (T4)",
+"m": 3060
+},
+{
+"id": "s18bcc235c6",
+"n": "Pfaffenhofen – Partnach 102 km",
+"why": "alpien pad (T4)",
+"m": 9280
+},
+{
+"id": "sa41e1c3b8e",
+"n": "Steinach am Brenner – Voldertalbach 103 km",
+"why": "alpien pad (T4)",
+"m": 5880
+},
+{
+"id": "sa760cbaa42",
+"n": "Pfaffenhofen – Horlachbach 103 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 13720
+},
+{
+"id": "s3075ad9a53",
+"n": "Mutters – Oberbergbach 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 11520
+},
+{
+"id": "s7555d9922d",
+"n": "Mayrhofen – Zemmbach 107 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4800
 }
 ]
 },
@@ -2053,11 +9253,85 @@
 },
 "vanoise": {
 "checked": 23,
-"removed": []
+"removed": [
+{
+"id": "sf616d67244",
+"n": "Notre-Dame-du-Pré – Lac des Grenouilles 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "sb0123bfffd",
+"n": "Courchevel Moriond – Doron de Pralognan 70 km",
+"why": "alpien pad (T4)",
+"m": 2120
+},
+{
+"id": "s4128a46bec",
+"n": "Termignon – Lacs des Lozières 72 km",
+"why": "alpien pad (T4)",
+"m": 2660
+},
+{
+"id": "se5955acfed",
+"n": "Val-d'Isère – Doron de Champagny 96 km",
+"why": "alpien pad (T4)",
+"m": 2000
+},
+{
+"id": "s55fe819db0",
+"n": "Montagny – Ponturin 97 km",
+"why": "alpien pad (T4)",
+"m": 2140
+},
+{
+"id": "s1d856cf733",
+"n": "Plagne Centre – Torrent de la Leisse 103 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 440
+},
+{
+"id": "s174ea2c1cd",
+"n": "Champagny-le-haut – Arc 109 km",
+"why": "alpien pad (T4)",
+"m": 2160
+}
+]
 },
 "velebit-paklenica": {
 "checked": 13,
-"removed": []
+"removed": [
+{
+"id": "s173ff0a7b8",
+"n": "Ražanac – bossen 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1040
+},
+{
+"id": "s5aabe78d03",
+"n": "Raduč – bergen 17 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4800
+},
+{
+"id": "sa7ab10eab9",
+"n": "Tribanj – bossen 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5300
+},
+{
+"id": "sa692768f5d",
+"n": "Raduč – Velika Paklenica 33 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2420
+},
+{
+"id": "sf98db36027",
+"n": "Seline – Mala Paklenica 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8540
+}
+]
 },
 "vercors-chartreuse": {
 "checked": 80,
@@ -2073,6 +9347,306 @@
 "n": "Chamrousse – Romanche 59 km",
 "why": "militair terrein",
 "m": 2067
+},
+{
+"id": "s7db442f51a",
+"n": "Le Sappey-en-Chartreuse – Vence 9 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 520
+},
+{
+"id": "s6325a85797",
+"n": "Saint-Nizier-du-Moucherotte – Arcelles 13 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2060
+},
+{
+"id": "s9c06c91990",
+"n": "Saint-Laurent-du-Pont – Guiers Mort 17 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1960
+},
+{
+"id": "s0c347b20a6",
+"n": "Le Sappey-en-Chartreuse – Vence 17 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1440
+},
+{
+"id": "sc991137726",
+"n": "Sassenage – Furon 19 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1180
+},
+{
+"id": "sea0761fa22",
+"n": "Saint-Hilaire-du-Touvet – Rajas 19 km",
+"why": "alpien pad (T4)",
+"m": 1920
+},
+{
+"id": "sc4f809b39b",
+"n": "La Morte – Serriou 20 km",
+"why": "alpien pad (T4)",
+"m": 1700
+},
+{
+"id": "s88c99d0bbe",
+"n": "Le Sappey-en-Chartreuse – Vence 22 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3480
+},
+{
+"id": "s04dc2ad875",
+"n": "Saint-Nizier-du-Moucherotte – Bessay 22 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2620
+},
+{
+"id": "sdb2ad844b5",
+"n": "Autrans – Périnière 24 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 540
+},
+{
+"id": "s3180ae9f0c",
+"n": "Laffrey – Lac Mort 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1360
+},
+{
+"id": "s7b7a29df44",
+"n": "Saint-Pierre-de-Chartreuse – Guiers Mort 26 km",
+"why": "alpien pad (T4)",
+"m": 3060
+},
+{
+"id": "s12a03ee5f3",
+"n": "Lans-en-Vercors – Bourne 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2140
+},
+{
+"id": "sd87c5ec659",
+"n": "Laffrey – Grand Lac de Laffrey 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1440
+},
+{
+"id": "see53384d5c",
+"n": "Saint-Pierre-de-Chartreuse – Corbelliers 27 km",
+"why": "alpien pad (T4)",
+"m": 1600
+},
+{
+"id": "sd13d41e6e9",
+"n": "La Motte-d'Aveillans – Vaulx 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1060
+},
+{
+"id": "s86b43bc7d9",
+"n": "Château-Bernard – Lac de la Moucherolle 29 km",
+"why": "alpien pad (T4)",
+"m": 1780
+},
+{
+"id": "s969ed80cb4",
+"n": "Saint-Nazaire-les-Eymes – Meunières 30 km",
+"why": "alpien pad (T4)",
+"m": 1920
+},
+{
+"id": "s94f5a2e684",
+"n": "Saint-Hilaire-du-Touvet – Meunières 32 km",
+"why": "alpien pad (T4)",
+"m": 1440
+},
+{
+"id": "s0e2c3f92c7",
+"n": "Sassenage – Furon 34 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1920
+},
+{
+"id": "s74a40ea10d",
+"n": "Fontanil-Cornillon – Beauregard 35 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2780
+},
+{
+"id": "s84310eff44",
+"n": "Autrans – Tourtonnière 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2540
+},
+{
+"id": "sa309e8b697",
+"n": "La Motte-d'Aveillans – Vaulx 39 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1200
+},
+{
+"id": "s7b1feb94de",
+"n": "Sassenage – Furon 40 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3940
+},
+{
+"id": "s6226329ff2",
+"n": "Sassenage – Furon 41 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2800
+},
+{
+"id": "s146c62f983",
+"n": "Le Sappey-en-Chartreuse – Vence 41 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4240
+},
+{
+"id": "s4b2119babf",
+"n": "Saint-Laurent-du-Pont – Guiers Mort 42 km",
+"why": "alpien pad (T4)",
+"m": 6240
+},
+{
+"id": "s5e103e49b0",
+"n": "Villard-de-Lans – Font Noire 43 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2640
+},
+{
+"id": "sfa0010dac3",
+"n": "Saint-Nazaire-les-Eymes – Vence 43 km",
+"why": "alpien pad (T4)",
+"m": 2240
+},
+{
+"id": "sf5194dc30d",
+"n": "Saint-Pierre-de-Chartreuse – Guiers Mort 45 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2160
+},
+{
+"id": "sd9dab13cd5",
+"n": "Échirolles – Drac 45 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3600
+},
+{
+"id": "s8c0d19c4a9",
+"n": "Saint-Laurent-du-Pont – Guiers Mort 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1460
+},
+{
+"id": "s7324431266",
+"n": "Voreppe – Isère 51 km",
+"why": "alpien pad (T4)",
+"m": 4240
+},
+{
+"id": "s4e99fcf901",
+"n": "Château-Bernard – Fauge 55 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1680
+},
+{
+"id": "s0957d4d9b8",
+"n": "La Morte – Romanche 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1060
+},
+{
+"id": "s5909ecd904",
+"n": "Saint-Hilaire-du-Touvet – Guiers Vif 57 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2120
+},
+{
+"id": "s07e6f0ed90",
+"n": "Grenoble – Drac 59 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3160
+},
+{
+"id": "sc7b8f9246e",
+"n": "Tor – Lacs Robert 69 km",
+"why": "alpien pad (T4)",
+"m": 2220
+},
+{
+"id": "s9873bd78eb",
+"n": "La Ruchère – Malissard 73 km",
+"why": "alpien pad (T4)",
+"m": 3460
+},
+{
+"id": "s3e1dc98283",
+"n": "Voreppe – Voroize 75 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3840
+},
+{
+"id": "sba22d9954d",
+"n": "Saint-Paul-de-Varces – Rivaux 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6200
+},
+{
+"id": "sc54f909a25",
+"n": "Saint-Nazaire-les-Eymes – Vence 77 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 9560
+},
+{
+"id": "s55d6881aee",
+"n": "Voreppe – Voroize 80 km",
+"why": "alpien pad (T4)",
+"m": 3600
+},
+{
+"id": "s8c7dabc4bb",
+"n": "Saint-Laurent-du-Pont – Guiers Vif 80 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4960
+},
+{
+"id": "s4cfb7716ea",
+"n": "La Ruchère – Vence 97 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5040
+},
+{
+"id": "s84e284c508",
+"n": "La Chapelle-en-Vercors – Grosse Eau 97 km",
+"why": "alpien pad (T4)",
+"m": 2880
+},
+{
+"id": "s702225bb76",
+"n": "Monestier-de-Clermont – Grosse Eau 100 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2480
+},
+{
+"id": "sd26e67e9af",
+"n": "Gières – Isère 101 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 4660
+},
+{
+"id": "s4c60431d86",
+"n": "Saint-Quentin-sur-Isère – Isère 102 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 3340
+},
+{
+"id": "s81814d2418",
+"n": "Chamrousse – Drac 107 km",
+"why": "alpien pad (T4)",
+"m": 4400
 }
 ]
 },
@@ -2132,16 +9706,84 @@
 "n": "Sillans-la-Cascade – Cassole 91 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s70099f79f7",
+"n": "Mons – Siagne 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1060
+},
+{
+"id": "s948897a8fa",
+"n": "Annot – Coulomp 54 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 480
 }
 ]
 },
 "vogezen": {
 "checked": 120,
-"removed": []
+"removed": [
+{
+"id": "s9b4232dc91",
+"n": "La Schlucht – Hellerunzbach 15 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 540
+},
+{
+"id": "s1154765a57",
+"n": "Murbach – Rimbach 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1080
+},
+{
+"id": "s55bf403bf3",
+"n": "Gérardmer – Goutte des Rupts 26 km",
+"why": "alpien pad (T4)",
+"m": 380
+},
+{
+"id": "s063009de6c",
+"n": "Xonrupt-Longemer – Vologne 43 km",
+"why": "alpien pad (T4)",
+"m": 320
+},
+{
+"id": "s151dfe3a10",
+"n": "Xonrupt-Longemer – Kolbenfecht 52 km",
+"why": "alpien pad (T4)",
+"m": 460
+},
+{
+"id": "sfd6c9fb568",
+"n": "Sainte-Marie-aux-Mines – Strengbach 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
+},
+{
+"id": "s96113e912f",
+"n": "La Bresse – Lac de Gérardmer 73 km",
+"why": "alpien pad (T4)",
+"m": 2240
+},
+{
+"id": "se197d1d341",
+"n": "Willer-sur-Thur – Altrainrunz 99 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2500
+}
+]
 },
 "wicklow": {
 "checked": 8,
-"removed": []
+"removed": [
+{
+"id": "sc8f569b2f1",
+"n": "Glenmalure – Avonbeg 57 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5280
+}
+]
 },
 "zermatt-wallis2": {
 "checked": 41,
@@ -2151,6 +9793,90 @@
 "n": "Grächen – Matter Vispa 56 km",
 "why": "gletsjer",
 "m": 277
+},
+{
+"id": "sfe2536ae87",
+"n": "Saas-Almagell – Leebach 10 km",
+"why": "alpien pad (T4)",
+"m": 1000
+},
+{
+"id": "s9b5e3b7b16",
+"n": "Zinal – Navizence 13 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 740
+},
+{
+"id": "s39693089ab",
+"n": "Arolla – Borgne d'Arolla 14 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2880
+},
+{
+"id": "seed7e2afac",
+"n": "Saas-Grund – Saaser Vispa 15 km",
+"why": "alpien pad (T4)",
+"m": 1000
+},
+{
+"id": "s4844f4ad9d",
+"n": "Herbriggen – Matter Vispa 19 km",
+"why": "alpien pad (T4)",
+"m": 3000
+},
+{
+"id": "s2dcf1fae09",
+"n": "Täsch – Matter Vispa 21 km",
+"why": "alpien pad (T4)",
+"m": 1100
+},
+{
+"id": "s296a91902a",
+"n": "Kulm – Ritzibach 23 km",
+"why": "alpien pad (T4)",
+"m": 1780
+},
+{
+"id": "se406b45c18",
+"n": "Sankt Niklaus – Matter Vispa 23 km",
+"why": "alpien pad (T4)",
+"m": 2820
+},
+{
+"id": "s76484a88dc",
+"n": "Grimentz – Torrent du Marais 43 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2840
+},
+{
+"id": "s7bc2d5821c",
+"n": "Gruben – Turtmänna 45 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 12560
+},
+{
+"id": "s2743936e69",
+"n": "Macugnaga – Stausee Mattmark 55 km",
+"why": "alpien pad (T4)",
+"m": 11800
+},
+{
+"id": "s5e987598db",
+"n": "Saint-Luc – Bisse de Ricard 55 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 2760
+},
+{
+"id": "se18c4d5086",
+"n": "Vernamiège – Illbach 79 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 820
+},
+{
+"id": "s2922e77490",
+"n": "Kulm – Chrummbach 93 km",
+"why": "alpien pad (T4)",
+"m": 19800
 }
 ]
 },
@@ -2258,6 +9984,30 @@
 "n": "Overloon – Niers 107 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s9a7946b648",
+"n": "Eygelshoven – Merkelbekerbeek 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 740
+},
+{
+"id": "sb5392d9053",
+"n": "Dilsen – Bosbeek 75 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1900
+},
+{
+"id": "s3a3967f3b7",
+"n": "Geleen – Roode Beek 82 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+},
+{
+"id": "s3bcc9dc3e9",
+"n": "Geleen – Sibbersloot 109 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 600
 }
 ]
 },
@@ -2269,12 +10019,79 @@
 "n": "Hommersåk – Frøylandsvatnet 30 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s7f3c506792",
+"n": "Vatne – Revsåna 12 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 1000
 }
 ]
 },
 "abisko-kebnekaise": {
 "checked": 25,
-"removed": []
+"removed": [
+{
+"id": "see67879731",
+"n": "Abisko – Abiskojokk 26 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+},
+{
+"id": "s37732c8d6c",
+"n": "Kebnekaise Fjällstation – Gaskkasjohka 28 km",
+"why": "alpien pad (T4)",
+"m": 1940
+},
+{
+"id": "s908e2ca6b4",
+"n": "Kebnekaise Fjällstation – Kittelbäcken 33 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5580
+},
+{
+"id": "sf97390a728",
+"n": "Abisko – Abiskojokk 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5180
+},
+{
+"id": "s9133542d5d",
+"n": "Rovvidievvá – Gasskamus Gorsajávri 67 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 13920
+},
+{
+"id": "s9708d3f26a",
+"n": "Rovvidievvá – Abiskojokk 69 km",
+"why": "alpien pad (T4)",
+"m": 7760
+},
+{
+"id": "s13dd05ce3a",
+"n": "Kebnekaise Fjällstation – Tarfalajokk 69 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6100
+},
+{
+"id": "secc30db064",
+"n": "Riksgränsen – Bajimus Gorsajávri 73 km",
+"why": "alpien pad (T4)",
+"m": 9940
+},
+{
+"id": "s6c02084720",
+"n": "Rovvidievvá – Bajimus Gorsajávri 93 km",
+"why": "alpien pad (T4)",
+"m": 28100
+},
+{
+"id": "s774accb513",
+"n": "Rovvidievvá – Abiskojokk 96 km",
+"why": "alpien pad (T4)",
+"m": 16340
+}
+]
 },
 "hoga-kusten": {
 "checked": 9,
@@ -2282,7 +10099,68 @@
 },
 "jamtland-are": {
 "checked": 42,
-"removed": []
+"removed": [
+{
+"id": "s6476c030a9",
+"n": "Åre Björnen – Vikbäcken 10 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s4ba0d717b4",
+"n": "Åre – Susabäcken 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "s3f9e40de06",
+"n": "Duved – Mångån 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3000
+},
+{
+"id": "s2d57d09bea",
+"n": "Vallbo – Vålån 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2180
+},
+{
+"id": "s831bafc13a",
+"n": "Åre – Byxtjärnen 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "sa30aa9ebab",
+"n": "Huså – Ullån 28 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2240
+},
+{
+"id": "se2e10ac77c",
+"n": "Vålådalen – Vålån 51 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "sc81ff4216a",
+"n": "Vålådalen – Vålån 59 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 980
+},
+{
+"id": "s497c1ea4d2",
+"n": "Vallbo – Vålån 66 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 620
+},
+{
+"id": "saeb4abfdf3",
+"n": "Vålådalen – Vålån 92 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 640
+}
+]
 },
 "senja": {
 "checked": 3,
@@ -2296,6 +10174,24 @@
 "n": "Pitres – Barranco del Castañar 13 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s1f820406a1",
+"n": "Carataunas – Río Chico 49 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "sb79b80b59a",
+"n": "Bubión – Río Poqueira 55 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 4240
+},
+{
+"id": "se405cdd98b",
+"n": "Juviles – Río Trevélez 90 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2540
 }
 ]
 },
@@ -2305,7 +10201,14 @@
 },
 "azoren-sao-miguel": {
 "checked": 5,
-"removed": []
+"removed": [
+{
+"id": "sf1b4310301",
+"n": "Furnas – bossen 9 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1380
+}
+]
 },
 "bornholm": {
 "checked": 15,
@@ -2495,6 +10398,66 @@
 "n": "Alafors – Surtesjön 106 km",
 "why": "minder dan 70% onverhard",
 "m": 68
+},
+{
+"id": "s7083a50dab",
+"n": "Partille – Bergsjön 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "s193340b57c",
+"n": "Partille – Långevattnet 17 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "s9028cd9c66",
+"n": "Uddevalla – Stora Köperödssjön 24 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 500
+},
+{
+"id": "s0595791d33",
+"n": "Partille – Stora Kåsjön 34 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 780
+},
+{
+"id": "s8263a47998",
+"n": "Surte – Stora Mölnesjön 53 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "sddb24a3a61",
+"n": "Surte – Surtesjön 59 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1140
+},
+{
+"id": "see98d9baae",
+"n": "Surte – Surtesjön 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1120
+},
+{
+"id": "sdd33eb547e",
+"n": "Partille – Stora Kroksjön 75 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1140
+},
+{
+"id": "sf3d94c0507",
+"n": "Landvetter – Skyrsjön 77 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
+},
+{
+"id": "s7e79746598",
+"n": "Enekullen – Hållsjön 103 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1260
 }
 ]
 },
@@ -2504,7 +10467,14 @@
 },
 "koli": {
 "checked": 10,
-"removed": []
+"removed": [
+{
+"id": "s27dec9519d",
+"n": "Savikylä – Pielinen 42 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 440
+}
+]
 },
 "lahemaa": {
 "checked": 27,
@@ -2561,7 +10531,14 @@
 },
 "lanzarote": {
 "checked": 25,
-"removed": []
+"removed": [
+{
+"id": "s955d86c5ac",
+"n": "Haría – Barranco de la Poceta 31 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 7160
+}
+]
 },
 "mols-bjerge": {
 "checked": 17,
@@ -2593,12 +10570,175 @@
 "n": "Ny Hammersholt – Usserød Å 99 km",
 "why": "militair terrein",
 "m": 2811
+},
+{
+"id": "s2630a314be",
+"n": "Tisvilde – bossen 10 km (2)",
+"why": "pad nauwelijks zichtbaar",
+"m": 540
 }
 ]
 },
 "nuuksio-helsinki": {
 "checked": 59,
-"removed": []
+"removed": [
+{
+"id": "s10f408335f",
+"n": "Laaksolahti – Multaoja 8 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
+},
+{
+"id": "se2e1afda75",
+"n": "Viirilä – Kuusijärvi 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "sc43909e75f",
+"n": "Velskola – Myllyjärvi 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1180
+},
+{
+"id": "s0641e0cfc9",
+"n": "Vantaankoski – Monikonpuro 21 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 220
+},
+{
+"id": "s3298561100",
+"n": "Vantaankoski – Linnanoja 23 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "s2f1c48be4a",
+"n": "Klaukkala – Lepsämänjoki 27 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 820
+},
+{
+"id": "s565b3dd5d1",
+"n": "Nuuksio – Kaislampi 40 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "s8cae25784c",
+"n": "Kerava – Keravanjoki 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1380
+},
+{
+"id": "s3023bda413",
+"n": "Laaksolahti – Myllykylänjoki 51 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1320
+},
+{
+"id": "s6a98fc1a59",
+"n": "Ojakkala – Iso-Parikas 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 740
+},
+{
+"id": "s0d279666f4",
+"n": "Vanha-Nuuksio – Kolmoislammi (läntinen) 53 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 820
+},
+{
+"id": "s9104e5283f",
+"n": "Vantaankoski – Bodominjärvi 57 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1660
+},
+{
+"id": "sb80a3bb1d8",
+"n": "Kurkisto – Kolmoislammi (itäinen) 58 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 320
+},
+{
+"id": "s1af1f0344a",
+"n": "Tuupakka – Espoonjoki 74 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "sdbff17ad96",
+"n": "Tuusula – Keravanjoki 76 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 480
+},
+{
+"id": "saa22687992",
+"n": "Vantaankoski – Espoonjoki 77 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1680
+},
+{
+"id": "sd85f4dedf2",
+"n": "Myyras – Keravanjoki 77 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 800
+},
+{
+"id": "s38311ddc88",
+"n": "Tuomarinkylä – Vantaanjoki 79 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1140
+},
+{
+"id": "s5803b7b0e1",
+"n": "Viirilä – Ristisillanlammet 80 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 280
+},
+{
+"id": "s5706a7696e",
+"n": "Vantaa – Glomsinjoki 95 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 960
+},
+{
+"id": "sc434236855",
+"n": "Seutula – Kaitalampi 96 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2500
+},
+{
+"id": "saf19a72f8d",
+"n": "Järvenpää – Keravanjoki 99 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 660
+},
+{
+"id": "s6666f827e1",
+"n": "Klaukkala – Multaoja 101 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1620
+},
+{
+"id": "s89254f1ee0",
+"n": "Klaukkala – Glomsinjoki 104 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2740
+},
+{
+"id": "sebf910a58f",
+"n": "Mellunkylä – Glomsinjoki 108 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3400
+},
+{
+"id": "sda9f6762b7",
+"n": "Kaarela – Silvolan tekojärvi 108 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1500
+}
+]
 },
 "otepaa-haanja": {
 "checked": 11,
@@ -2614,20 +10754,77 @@
 "n": "Juba küla – Ura oja 12 km",
 "why": "militair terrein",
 "m": 4502
+},
+{
+"id": "sce24cb68f2",
+"n": "Kääriku küla – Pülme järv 11 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1620
 }
 ]
 },
 "oulanka-ruka": {
 "checked": 17,
-"removed": []
+"removed": [
+{
+"id": "s01b9d3dd0b",
+"n": "Virkkula – Yli-Pessari 16 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
+}
+]
 },
 "pallas-yllas": {
 "checked": 20,
-"removed": []
+"removed": [
+{
+"id": "s739c32f64b",
+"n": "Äkäslompolo – Pyhäjärvi 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 480
+}
+]
 },
 "picos-de-urbion": {
 "checked": 35,
-"removed": []
+"removed": [
+{
+"id": "s1b07dc16f9",
+"n": "Neila – Río Tejero 14 km",
+"why": "alpien pad (T4)",
+"m": 440
+},
+{
+"id": "s29d2606a93",
+"n": "Covaleda – Arroyo de la Laguna Negra 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1200
+},
+{
+"id": "s6e4d9b5f33",
+"n": "Duruelo de la Sierra – Río Duero 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3980
+},
+{
+"id": "s4319e59047",
+"n": "Santa Inés – Río Urbión 49 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1860
+},
+{
+"id": "s6462964f4f",
+"n": "Vilviestre del Pinar – Arroyo Henares 67 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 7740
+},
+{
+"id": "s0cc59fe5ca",
+"n": "Santa Inés – Río Portilla 73 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 15580
+}
+]
 },
 "repovesi": {
 "checked": 14,
@@ -2700,7 +10897,20 @@
 },
 "sierra-de-cazorla": {
 "checked": 20,
-"removed": []
+"removed": [
+{
+"id": "s88e3395c6c",
+"n": "Castril – Barranco del Lande 56 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1420
+},
+{
+"id": "s7e20266c98",
+"n": "Loma de María Ángela – Río Guadalquivir 66 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 8280
+}
+]
 },
 "silkeborg": {
 "checked": 33,
@@ -2716,6 +10926,12 @@
 "n": "Sinding – Bølling Sø 103 km",
 "why": "minder dan 70% onverhard",
 "m": 66
+},
+{
+"id": "se2caf58d56",
+"n": "Engesvang – Bølling Sø 11 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 360
 }
 ]
 },
@@ -2832,11 +11048,141 @@
 "n": "Huddinge – bossen 22 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s1f81c91156",
+"n": "Tyresö – Drevviken 52 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
+},
+{
+"id": "sa1c7e8a807",
+"n": "Älta – Albysjön 54 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 300
 }
 ]
 },
 "valle-d-aosta-cervino": {
 "checked": 17,
-"removed": []
+"removed": [
+{
+"id": "s2d884bb57f",
+"n": "Alpe Ciarcerio – bergen 14 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 680
+},
+{
+"id": "sce1c93c0ef",
+"n": "Vaéton – Torrente Petit-Monde 20 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 3480
+},
+{
+"id": "sc425bd3ac6",
+"n": "Lillaz – Torrente Promiod 22 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 460
+},
+{
+"id": "s7867521dae",
+"n": "Alpe Perreres – Torrente Marmore 38 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 6440
+},
+{
+"id": "s97dbe43c08",
+"n": "Champoluc – Torrente Évançon 42 km",
+"why": "alpien pad (T4)",
+"m": 4980
+},
+{
+"id": "s6e0cb5cf01",
+"n": "Alpe Ciarcerio – Torrente di Mascognaz 45 km",
+"why": "alpien pad (T4)",
+"m": 7760
+},
+{
+"id": "s667248041b",
+"n": "Torgnon – Torrente Marmore 45 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1420
+},
+{
+"id": "s672d2d3852",
+"n": "Antagnod – Torrente Évançon 55 km",
+"why": "alpien pad (T4)",
+"m": 5880
+},
+{
+"id": "s65a7c10ff7",
+"n": "Maen – Torrent de Saint-Barthélemy 69 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 9280
+},
+{
+"id": "s7354254017",
+"n": "Lillaz – Torrente Evancon 79 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 10900
+},
+{
+"id": "s5944de9093",
+"n": "Vaéton – Torrente Évançon 83 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 5020
+}
+]
+},
+"hengill-reykjavik": {
+"checked": 29,
+"removed": [
+{
+"id": "s6b8d6c4d6d",
+"n": "Mosfellsdalur – Úlfarsá 76 km",
+"why": "moeilijk alpien pad (T5-T6)",
+"m": 5020
+}
+]
+},
+"landmannalaugar": {
+"checked": 5,
+"removed": [
+{
+"id": "sd4a7f3ecaf",
+"n": "Útigönguhöfði – Hvanná 11 km",
+"why": "alpien pad (T4)",
+"m": 4200
+}
+]
+},
+"saariselka": {
+"checked": 30,
+"removed": [
+{
+"id": "s9edfb8db4f",
+"n": "Urupää – bossen 12 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 880
+},
+{
+"id": "s2f9ee1cc4c",
+"n": "Urupää – Luttojoki 19 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 2360
+},
+{
+"id": "s73feaf1e08",
+"n": "Glass Igloo Cabin 29 – Kakslauttanen 32 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 240
+},
+{
+"id": "s668fe6492a",
+"n": "Vellinsärpimä – Luttojoki 69 km",
+"why": "pad nauwelijks zichtbaar",
+"m": 1400
+}
+]
 }
 }

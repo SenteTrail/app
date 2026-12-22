@@ -915,7 +915,7 @@ let SUGST=store.get("sugst",{});
 // spoor als polyline-tekst (lat, lon ×1e5 en hoogte in m, als verschillen), zodat 250+ routes klein blijven
 function sugDec(p){const o=[],v=[0,0,0];let i=0;while(i<p.length){for(let k=0;k<3;k++){let b,sh=0,r=0;do{b=p.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);v[k]+=(r&1)?~(r>>1):(r>>1)}o.push([v[0]/1e5,v[1]/1e5,v[2]])}return o}
 // Seizoenssluitingen (veld cl, bv. Samariakloof: enkel mei-oktober): buiten het seizoen niet tonen, in het seizoen waarschuwen
-const clShut=m=>(m.cl||[]).some(c=>{const mo=new Date().getMonth()+1;return mo<c.open[0]||mo>c.open[1]});
+const clShut=m=>(m.cl||[]).some(c=>{const mo=new Date().getMonth()+1,[a,b]=c.open;return a<=b?(mo<a||mo>b):(mo<a&&mo>b)});
 const clMon=n=>new Date(2026,n-1,15).toLocaleDateString(window.DLC||"nl-BE",{month:"long"});
 function sugRoutes(){return SUG.filter(m=>SUGST[m.id]!=="verborgen"&&!clShut(m)).map(m=>{try{if(!m.trk&&m.p){m.trk=sugDec(m.p)}const r=mk(m,false);if(m.race){r.sug=0;r.race=m.race;r.l=m.lvl??r.l;r.meta=m;return r}r.sug=SUGST[m.id]==="gecheckt"?0:1;r.sugid=1;if(r.sug&&(CHK[m.id]?.n||0)>=2){r.sug=0;r.lop=1}r.l=m.lvl??r.l;r.meta=m;return r}catch{return null}}).filter(Boolean)}
 async function sugStatus(){if(!SB_ON)return;try{await sbInit();const {data,error}=await sb.from("sug_status").select("id,status");if(error||!data)return;const o={};data.forEach(x=>o[x.id]=x.status);
@@ -1086,7 +1086,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="123";
+const APPV="124";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)

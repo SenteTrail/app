@@ -54,7 +54,7 @@ for f in files:
         if k=="n":r["no"]=r["n"]
         r[k]=lat(r[k]);ch=True
     if "p" not in r:continue
-    t=dec(r["p"]);old=r.pop("cl",None);cl=[]
+    t=dec(r["p"]);old=r.pop("cl",None);cl=[c for c in (old or []) if str(c.get("id","")).startswith("osm")]
     for c in C:
       b=c["bb"]
       T=[p for p in t if b[0]<p[0]<b[2] and b[1]<p[1]<b[3]]

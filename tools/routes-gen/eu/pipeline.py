@@ -47,10 +47,22 @@ locs=[]
 for r in _dv:
   if r["subtype"]=="locality" and r["names"]:
     g=shapely.from_wkb(r["geometry"]);locs.append((g.x,g.y,r["names"]["primary"],r.get("population") or 0,r.get("class"),r.get("country")))
-LX=np.array([((l[0]-LON0)*KX,(l[1]-LAT0)*KY) for l in locs]);LT=cKDTree(LX)
-RN=G["rivnames"];RX=np.array([((r[0]-LON0)*KX,(r[1]-LAT0)*KY) for r in RN]);RT=cKDTree(RX)
+# dunbevolkte gebieden (IJsland, Lapland): ook andere bestuurlijke namen, hutten en toppen als plaatsnaam
+_cc=collections.Counter(r.get("country") for r in _dv if r.get("country")).most_common(1);_C0=_cc[0][0] if _cc else None
+if len(locs)<12:
+  for r in _dv:
+    if r["subtype"] in("localadmin","neighborhood","microhood","county","macrohood") and r["names"]:
+      g=shapely.from_wkb(r["geometry"]);c=g if g.geom_type=="Point" else g.representative_point();locs.append((c.x,c.y,r["names"]["primary"],0,"poi",r.get("country") or _C0))
+if len(locs)<12:
+  for k in("hut","peak","saddle","camp_site"):
+    for p in G["feat"].get(k,[]):
+      if p[2]:locs.append((p[0],p[1],p[2],0,"poi",_C0))
+if not locs:locs=[(LON0,LAT0,os.environ.get("REG","").replace("-"," ").title(),0,"poi",_C0)]
+LX=np.array([((l[0]-LON0)*KX,(l[1]-LAT0)*KY) for l in locs]).reshape(-1,2);LT=cKDTree(LX)
+RN=G["rivnames"] or [(LON0,LAT0,"",None)];RX=np.array([((r[0]-LON0)*KX,(r[1]-LAT0)*KY) for r in RN]).reshape(-1,2);RT=cKDTree(RX)
 def place_name(x,y):
-  d,i=LT.query([x,y],k=12);best=None
+  d,i=LT.query([x,y],k=min(12,len(locs)));best=None
+  d=np.atleast_1d(d);i=np.atleast_1d(i)
   vi=[(dd,ii) for dd,ii in zip(d,i) if locs[ii][4] in("village","town","city") and dd<5000]
   if vi:d,i=zip(*vi)
   for dd,ii in zip(d,i):
@@ -61,7 +73,9 @@ def area_name(xy):
   c=collections.Counter()
   for i in range(0,len(xy),8):
     for j in RT.query_ball_point(xy[i],150):
-      nm=RN[j][2];w={"river":3,"lake":2,"reservoir":2,"canal":1}.get(RN[j][3],1);c[nm]+=w
+      nm=RN[j][2]
+      if not nm:continue
+      w={"river":3,"lake":2,"reservoir":2,"canal":1}.get(RN[j][3],1);c[nm]+=w
   if c:
     nm,_=c.most_common(1)[0]
     return nm
