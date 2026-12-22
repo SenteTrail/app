@@ -160,3 +160,5 @@ function vecBlue(|water zichtbaar blauw op de donkere kaart
 const errNl=|foutmeldingen bij inloggen in gewone taal
 const oauthCheck=|alleen loginknoppen die echt werken
 const recKeep=|opname bewaard bij sluiten of herladen
+function planStartUI(|planner toont altijd waar je start, aantikbaar, in Auto en Tekenen
+function startSheet(|start kiezen: mijn locatie, op de kaart of plaats zoeken
