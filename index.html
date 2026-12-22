@@ -480,6 +480,16 @@ Object.assign(window.I18N,{
 "Je krijgt # maanden Sente Premium gratis. Maak een gratis account, dan staat het meteen aan. Geen kaartgegevens nodig.":["Tu reçois # mois de Sente Premium gratuits. Crée un compte gratuit et c'est activé tout de suite. Aucune carte bancaire nécessaire.","You get # months of Sente Premium for free. Create a free account and it's on right away. No card needed.","Du bekommst # Monate Sente Premium gratis. Erstelle ein kostenloses Konto, dann ist es sofort aktiv. Keine Kreditkarte nötig."],
 "Sente als app":["Sente en appli","Sente as an app","Sente als App"],"Installeer":["Installer","Install","Installieren"],
 "Sente neemt je run op":["Sente enregistre ta sortie","Sente is recording your run","Sente zeichnet deinen Lauf auf"],
+"✦ Suggesties van Sente":["✦ Suggestions de Sente","✦ Suggestions by Sente","✦ Vorschläge von Sente"],
+"Tik nog eens om dichterbij te komen.":["Touche encore une fois pour te rapprocher.","Tap again to get closer.","Tippe noch einmal, um näher heranzukommen."],
+"Tik nu op de plek waar je start.":["Touche maintenant l'endroit où tu pars.","Now tap the spot where you start.","Tippe jetzt auf die Stelle, an der du startest."],
+"Je telefoon geeft Sente geen toegang tot je locatie. Zo zet je dat aan:":["Ton téléphone ne donne pas à Sente l'accès à ta position. Pour l'activer :","Your phone isn't giving Sente access to your location. To turn it on:","Dein Handy gibt Sente keinen Zugriff auf deinen Standort. So schaltest du ihn ein:"],
+"Tik hieronder op Open instellingen":["Touche Ouvrir les réglages ci-dessous","Tap Open settings below","Tippe unten auf Einstellungen öffnen"],
+"Kies Locatie en dan Bij gebruik van de app":["Choisis Position, puis Lorsque l'app est active","Choose Location, then While Using the App","Wähle Standort und dann Beim Verwenden der App"],
+"Kies Machtigingen, Locatie en dan Toestaan tijdens gebruik":["Choisis Autorisations, Position, puis Autoriser pendant l'utilisation","Choose Permissions, Location, then Allow while using the app","Wähle Berechtigungen, Standort und dann Während der Nutzung zulassen"],
+"Kom terug naar Sente":["Reviens dans Sente","Come back to Sente","Kehre zu Sente zurück"],
+"Open instellingen":["Ouvrir les réglages","Open settings","Einstellungen öffnen"],
+"Zet locatie aan voor Sente in je instellingen":["Active la position pour Sente dans tes réglages","Turn on location for Sente in your settings","Schalte den Standort für Sente in den Einstellungen ein"],
 "Sente navigeert":["Sente te guide","Sente is navigating","Sente navigiert"],
 "Tik om terug te gaan naar je route.":["Touche pour revenir à ton parcours.","Tap to return to your route.","Tippe, um zu deiner Route zurückzukehren."],
 "Open Sente om je run te bewaren.":["Ouvre Sente pour enregistrer ta sortie.","Open Sente to save your run.","Öffne Sente, um deinen Lauf zu speichern."],
@@ -2478,7 +2488,7 @@ function sugEnsureText(q){const t=normS(q);if(t.length<3)return;SUGIDX.forEach(x
 let RACEP=null;const raceLoad=()=>RACEP||(RACEP=sugAdd("wedstrijden","wedstrijden.json"));
 async function sugLoad(){await sugAdd("ardennen","sug.json");setTimeout(sugStatus,600);setTimeout(chkLoad,1200);
   const ix=await sugFetch("sug/index.json");if(Array.isArray(ix)){SUGIDX=ix;try{map&&clusterize()}catch{}try{renderCountries();renderList()}catch{}}
-  const ml=store.get("map.last",null);if(ml)sugEnsure(ml[0],ml[1]);
+  const ml=store.get("map.last",null);if(ml&&ml[2]>=8)sugEnsure(ml[0],ml[1]);else if(!gpsPos){/* nog geen locatie: de drie dichtste streken in het land van het toestel */const z=tzPt(),D=x=>{const[w,s,e,n]=x.b;return hav(z,[Math.max(s,Math.min(n,z[0])),Math.max(w,Math.min(e,z[1]))])};if(z)SUGIDX.filter(x=>x.kc&&x.b).sort((a,b)=>D(a)-D(b)).slice(0,3).forEach(x=>sugAdd(x.id,"sug/"+x.id+".json"))}
   setInterval(()=>{try{if(map&&map.getCenter&&SUGIDX.length){const c=map.getCenter(),z=map.getZoom();if(z>=6)sugEnsure(c.lat,c.lng,z>=9?60:150)}}catch{}},2500);
   try{$("q").addEventListener("input",()=>sugEnsureText($("q").value))}catch{}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-c]");if(b&&b.dataset.c)SUGIDX.filter(x=>(x.c||[]).includes(b.dataset.c)).forEach(x=>sugAdd(x.id,"sug/"+x.id+".json"))})}
@@ -2558,7 +2568,7 @@ function matchQ(r,q){const t=normS(q).split(" ").filter(Boolean);if(!t.length)re
 function filtered(){
   const q=$("q").value.trim().toLowerCase(),[d0,d1]=($("fd").value||"0-1e9").split("-").map(Number),[e0,e1]=($("fe").value||"0-1e9").split("-").map(Number),ft=$("ft").value,fc=$("fc").value,so=$("so").value;
   const L=R.filter(r=>(!q||qPlace||matchQ(r,q))&&r.d>=d0&&r.d<d1&&r.e>=e0&&r.e<e1&&(!lvSel.length||lvSel.includes(r.l))&&(!ft||(ft==="lus")===r.loop)&&(!fc||r.c===fc)&&($("fl").value===""||r.l===+$("fl").value)&&(!srcSel||(srcSel==="sug")===!!r.sug)&&!(r.race&&(srcSel==="chk"||!racesOn)));
-  const me=gpsPos||(map?[map.getCenter().lat,map.getCenter().lng]:null);if(so==="near"&&me){L.forEach(r=>r._nd=hav(me,r.trk[0]));L.sort((a,b)=>a._nd-b._nd);return L}
+  const me=refPos();if(so==="near"){L.forEach(r=>r._nd=hav(me,r.trk[0]));L.sort((a,b)=>a._nd-b._nd);return L}
   L.sort(so==="elev"?(a,b)=>b.e-a.e:so==="new"?(a,b)=>b.date.localeCompare(a.date):(a,b)=>a.d-b.d);
   return L;
 }
@@ -2573,10 +2583,16 @@ function listMore(){const b=$("lmore");if(!b)return;const a=lN;lN=Math.min(lAll.
 function listNear(){let g=0,n;while((n=$("lmore"))&&n.offsetParent&&n.getBoundingClientRect().top<innerHeight+600&&g++<10)listMore()}
 function listObs(){const b=$("lmore");if(!b||!("IntersectionObserver" in window))return;if(!lIO)lIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))listNear()},{rootMargin:"0px 0px 600px 0px"});lIO.disconnect();lIO.observe(b)}
 window.__listFill=y=>{let g=0;while($("lmore")&&document.documentElement.scrollHeight<y+innerHeight*1.5&&g++<30)listMore();listObs()};
+// Waar is deze loper ongeveer? Eerst de gps, dan de plek waar je op de kaart op ingezoomd bent, anders het land uit de tijdzone van het toestel
+// (geen toestemming voor nodig, en het verlaat het toestel niet). Zonder dit kreeg iedereen zonder locatie Belgische routes als "dichtbij".
+const TZP={"Europe/Brussels":[50.4,4.8],"Europe/Amsterdam":[52.1,5.6],"Europe/Luxembourg":[49.8,6.1],"Europe/Paris":[45.8,4.8],"Europe/Monaco":[43.8,7.3],"Europe/Berlin":[49.8,9.6],"Europe/Busingen":[47.8,8.3],"Europe/Vienna":[47.4,13.2],"Europe/Vaduz":[47.1,9.5],"Europe/Zurich":[46.8,8.2],"Europe/Rome":[45.0,10.8],"Europe/San_Marino":[43.9,12.4],"Europe/Madrid":[41.0,-3.6],"Africa/Ceuta":[36.6,-5.2],"Atlantic/Canary":[28.2,-15.6],"Europe/Andorra":[42.5,1.5],"Europe/Lisbon":[39.8,-8.2],"Atlantic/Madeira":[32.75,-17],"Atlantic/Azores":[37.8,-25.4],"Europe/London":[53.4,-2.4],"Europe/Belfast":[54.6,-6],"Europe/Jersey":[49.2,-2.1],"Europe/Guernsey":[49.4,-2.5],"Europe/Isle_of_Man":[54.2,-4.5],"Europe/Dublin":[53.1,-6.9],"Atlantic/Reykjavik":[64.1,-21.3],"Atlantic/Faroe":[62,-6.8],"Europe/Oslo":[60.6,8.4],"Europe/Stockholm":[59.4,16.6],"Europe/Copenhagen":[55.8,10.2],"Europe/Helsinki":[61.2,25],"Europe/Mariehamn":[60.2,20],"Europe/Tallinn":[59,25.5],"Europe/Riga":[57,24.6],"Europe/Vilnius":[55,24.3],"Europe/Warsaw":[50.2,19.8],"Europe/Prague":[49.9,15.2],"Europe/Bratislava":[48.8,19.3],"Europe/Budapest":[47.6,19],"Europe/Ljubljana":[46.2,14.5],"Europe/Zagreb":[45.4,15.6],"Europe/Sarajevo":[43.9,18],"Europe/Belgrade":[44,20.6],"Europe/Podgorica":[42.9,19.2],"Europe/Skopje":[41.7,21.3],"Europe/Tirane":[41.4,20],"Europe/Athens":[38.6,22.4],"Europe/Sofia":[42.4,23.6],"Europe/Bucharest":[45.4,25.2],"Europe/Istanbul":[40.5,29.5],"Asia/Nicosia":[34.9,32.9],"Europe/Malta":[35.9,14.4]};
+let tzP;const tzPt=()=>{if(tzP===undefined)try{tzP=TZP[Intl.DateTimeFormat().resolvedOptions().timeZone]||null}catch{tzP=null}return tzP};
+const mapZoomed=()=>!!(map&&map.getZoom&&map.getZoom()>=8);
+function refPos(){if(gpsPos)return gpsPos;if(mapZoomed()){const c=map.getCenter();return[c.lat,c.lng]}return tzPt()||(map?[map.getCenter().lat,map.getCenter().lng]:[48.5,9])}
 function renderList(){const rb=$("racebox"),qv=$("q").value.trim();if(rb){const h=qv?"":racesHtml();if(rb.dataset.h!==h){rb.innerHTML=h;rb.dataset.h=h}}
   const L=filtered().filter(r=>!r.mine);
-  {const sb=$("sugbox"),me=gpsPos||(map?[map.getCenter().lat,map.getCenter().lng]:[50.3,5.6]),S=srcSel==="chk"||qv?[]:L.filter(r=>r.sug&&!r.race).sort((a,b)=>rankR(b,me)-rankR(a,me)).slice(0,10);
-   if(sb)sb.innerHTML=S.length?`<h2 class="hd" style="margin:14px 0 4px">✦ Suggesties dichtbij</h2><p class="sample" style="margin:0 0 8px;font-size:13px">Lussen die Sente berekende over onverharde paden. Nog niet gecheckt door lopers.</p><div class="sugrow">${S.map(r=>ccard(r,false)).join("")}</div>`:""}
+  {const sb=$("sugbox"),me=refPos(),S=srcSel==="chk"||qv?[]:L.filter(r=>r.sug&&!r.race).sort((a,b)=>rankR(b,me)-rankR(a,me)).slice(0,10);
+   if(sb)sb.innerHTML=S.length?`<h2 class="hd" style="margin:14px 0 4px">${gpsPos||mapZoomed()?"✦ Suggesties dichtbij":"✦ Suggesties van Sente"}</h2><p class="sample" style="margin:0 0 8px;font-size:13px">Lussen die Sente berekende over onverharde paden. Nog niet gecheckt door lopers.</p><div class="sugrow">${S.map(r=>ccard(r,false)).join("")}</div>`:""}
   {const tot=R.filter(r=>!r.mine).length+SUGIDX.filter(x=>!SUGL[x.id]).reduce((a,x)=>a+(x.kc||0),0),flt=["fd","fe","ft","fc","fl"].some(i=>$(i).value)||$("q").value.trim()||lvSel.length;
    $("cnt").textContent=flt?`${L.length} ${L.length===1?"route":"routes"}`:`${tot.toLocaleString(window.DLC||"nl-BE")} routes in heel Europa`}
   $("list").innerHTML=L.length?listHead(L):qv?`<div class="empty"><b style="display:block;color:var(--ink);margin-bottom:6px">Geen routes gevonden voor <span translate="no">${esc(qv)}</span></b><span>Probeer een plaats, regio of land.</span><br><button type="button" class="pill" id="qwis" style="margin-top:14px">Wis zoekopdracht</button></div>`:`<div class="empty">Geen routes met deze filters. ${lvSel.includes(0)?"Weinig beginnersroutes met deze filters. ":""}Probeer een filter los te laten.</div>`;
@@ -2605,7 +2621,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="148";
+const APPV="149";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2777,7 +2793,7 @@ let carKey="";
 function renderCarousel(){
   if(!map)return;trkColors(trackIds());const b=map.getBounds();
   let V=filtered().filter(r=>r.trk.some((p,i)=>i%6==0&&b.contains([p[0],p[1]])));
-  const c=map.getCenter(),me0=gpsPos&&b.contains([gpsPos[0],gpsPos[1]])?gpsPos:[c.lat,c.lng];V.sort((a,b2)=>rankR(b2,me0)-rankR(a,me0));
+  const c=map.getCenter(),rp=refPos(),me0=b.contains([rp[0],rp[1]])?rp:[c.lat,c.lng];V.sort((a,b2)=>rankR(b2,me0)-rankR(a,me0));
   if(clFocus){const F=R.filter(r=>clFocus.has(r.id));if(F.length)V=[...F,...V.filter(r=>!clFocus.has(r.id)&&r.id===selId)]}
   // Jonah: kaartjes volgen het kaartbeeld. Een gekozen route die ver buiten beeld ligt, laat los.
   if(selId&&!V.some(r=>r.id===selId)){const s=R.find(r=>r.id===selId),bp=b.pad(1);if(s&&s.trk.some((p,i)=>i%6==0&&bp.contains([p[0],p[1]])))V.unshift(s);else selId=null}
@@ -3062,12 +3078,12 @@ function paceOnb(next){const sh=document.createElement("div");sh.className="shee
   sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0;text-align:center">Hoe snel loop je een trail?</h2><p class="sample" style="margin:0;text-align:center;font-size:14px">Denk aan 10 km met 250 hoogtemeters. Dan toont Sente bij elke route jouw looptijd.</p>
   ${[["Ongeveer 1 uur",60],["Ongeveer 1 uur 15",75],["Ongeveer 1 uur 30",90],["Ongeveer 1 uur 50",110]].map(([t,m])=>`<button class="btn s" data-m="${m}" style="margin:0">${t}</button>`).join("")}<button class="pill" data-m="0" style="width:100%">Weet ik niet</button></div>`;
   document.body.appendChild(sh);sh.onclick=e=>{const b=e.target.closest("[data-m]");if(b&&+b.dataset.m)paceSet({p:pInv(+b.dataset.m,...PREF)});if(b||e.target===sh){paceAsked(3);done()}}}
-function locOnb(){if($("locob")||$("lvob")||$("tpob"))return;if(store.get("me.lvl",null)==null){lvlOnb(locOnb);return}const sh=document.createElement("div");sh.className="sheet on";sh.id="locob";sh.innerHTML=`<div class="rsum" style="text-align:center;display:grid;gap:10px;justify-items:center">
+function locOnb(){if($("locob")||$("lvob")||$("tpob"))return;/* alleen op rustige schermen: niet over de planner, een opname of een route heen */if(!/^#?(kaart|ontdek|bewaard|lopers)?$/.test(location.hash)){if(!locOnb.w){locOnb.w=1;addEventListener("hashchange",()=>{locOnb.w=0;setTimeout(locOnb,600)},{once:true})}return}if(store.get("gps.asked",false))return;if(store.get("me.lvl",null)==null){lvlOnb(locOnb);return}const sh=document.createElement("div");sh.className="sheet on";sh.id="locob";sh.innerHTML=`<div class="rsum" style="text-align:center;display:grid;gap:10px;justify-items:center">
     <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1F3A2E"/><circle cx="24" cy="24" r="8" fill="#E8743B"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="#F4EFE6" stroke-width="2.5"/></svg>
     <h2 style="margin:0">Sente op jouw plek</h2><p class="sample" style="margin:0;font-size:14px">Sente gebruikt je locatie om de kaart meteen bij jou te openen, lussen vanaf je deur te maken en je onderweg te tonen waar je bent. Je locatie wordt niet gedeeld.</p>
-    <button class="btn p" id="locok" style="width:100%">Locatie toestaan</button><button class="pill" id="locno" style="width:100%">Later</button></div>`;
-  document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
-  $("locok").onclick=()=>{close();store.set("gps.asked",true);gpsStart(startHere)};$("locno").onclick=()=>{close();store.set("gps.asked",true)}}
+    <button class="btn p" id="locok" style="width:100%">${IOSAPP?"Verder":"Locatie toestaan"}</button>${IOSAPP?"":`<button class="pill" id="locno" style="width:100%">Later</button>`}</div>`;
+  document.body.appendChild(sh);const close=()=>sh.remove(),ask=()=>{close();store.set("gps.asked",true);gpsStart(startHere)};/* Apple (5.1.1): na deze uitleg volgt op iPhone altijd de echte vraag, dus geen "Later" en wegvegen telt als Verder */sh.onclick=e=>{if(e.target===sh)IOSAPP?ask():close()};
+  $("locok").onclick=ask;if($("locno"))$("locno").onclick=()=>{close();store.set("gps.asked",true)}}
 try{const ask=()=>{if(store.get("gps.ok",false)){gpsStart(startHere);return}if(store.get("gps.asked",false))return;mapReady.then(()=>setTimeout(locOnb,900))};
   if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:"geolocation"}).then(p=>{if(p.state==="granted")gpsStart(startHere);else if(p.state==="prompt")ask()}).catch(ask);else ask()}catch{}
 // Locatie geweigerd: exacte stappen voor dit toestel en deze browser (een browser kan zijn instellingen niet zelf openen)
@@ -3079,6 +3095,12 @@ function locHelp(code){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(
   else if(saf){t="Safari op je Mac";st=["Menu <b>Safari</b> → <b>Instellingen voor deze website</b> (of Safari → Instellingen → Websites → Locatie)","<b>Locatie</b> → <b>Sta toe</b>","Mac: <b>Systeeminstellingen</b> → <b>Privacy en beveiliging</b> → <b>Locatievoorzieningen</b> → <b>Safari</b> (aan)","Herlaad de pagina en tik opnieuw op de locatieknop"]}
   else{const b=edge?"Edge":ff?"Firefox":"Chrome";t=b+(mac?" op je Mac":win?" op Windows":"");st=[`Klik in de adresbalk links van het webadres op het <b>${ff?"slotje":"icoon met de schuifjes"}</b>`,ff?"Bij <b>Toestemmingen</b>: wis de blokkade voor <b>Locatie</b>":"<b>Locatie</b> → <b>Toestaan</b> (<b>Site-instellingen</b>)"];
     if(mac)st.push(`Mac: <b>Systeeminstellingen</b> → <b>Privacy en beveiliging</b> → <b>Locatievoorzieningen</b> → <b>${b}</b> (aan)`);if(win)st.push("Windows: <b>Instellingen</b> → <b>Privacy en beveiliging</b> → <b>Locatie</b> → <b>Locatievoorzieningen</b> + <b>Apps toegang geven</b> (aan)");st.push("Herlaad de pagina en klik opnieuw op de locatieknop")}
+  if(NATIVE){const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Locatie aanzetten</h2>
+    <p class="sample" style="margin:0;font-size:14px">${code===1?"Je telefoon geeft Sente geen toegang tot je locatie. Zo zet je dat aan:":"Je toestel geeft nog geen locatie door."}</p>
+    <ol style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px"><li>Tik hieronder op Open instellingen</li><li>${IOSAPP?"Kies Locatie en dan Bij gebruik van de app":"Kies Machtigingen, Locatie en dan Toestaan tijdens gebruik"}</li><li>Kom terug naar Sente</li></ol>
+    <button class="btn p" id="lhre" style="width:100%">Open instellingen</button><button class="pill" id="lhcl" style="width:100%">Sluiten</button></div>`;
+    document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector("#lhcl").onclick=close;
+    sh.querySelector("#lhre").onclick=()=>{close();const back=()=>{if(document.hidden)return;document.removeEventListener("visibilitychange",back);gpsStart(startHere)};document.addEventListener("visibilitychange",back);CP.BackgroundGeolocation?.openSettings?.().catch(()=>{})};return}
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Locatie aanzetten</h2>
     <p class="sample" style="margin:0;font-size:14px">${code===1?"Je browser blokkeert je locatie voor Sente.":"Je toestel geeft nog geen locatie door."} <span>Een website mag je instellingen niet zelf openen, dus zo zet je het aan</span> <span>(${esc(t)})</span>:</p>
     <ol style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px">${st.map(x=>`<li>${x}</li>`).join("")}</ol>
@@ -3748,7 +3770,7 @@ const recs={_r:null,_a:[],_l:null,_x:null,
   get(id){return this.all().find(y=>y.id===id)}};
 const fmtT=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
 function recOpen(routeId){
-  if(!rmap){rmap=L.map("rmap",{zoomControl:false,attributionControl:false});rmap._nav=1;topo(rmap);rmap.on("dragstart",()=>{if(rec){rec.follow=false;$("rctr").hidden=false}});rmap.setView(gpsPos?[gpsPos[0],gpsPos[1]]:[50.3,5.6],gpsPos?16:9)}
+  if(!rmap){rmap=L.map("rmap",{zoomControl:false,attributionControl:false});rmap._nav=1;topo(rmap);rmap.on("dragstart",()=>{if(rec){rec.follow=false;$("rctr").hidden=false}});rmap.setView(gpsPos?[gpsPos[0],gpsPos[1]]:refPos(),gpsPos?16:mapZoomed()?map.getZoom():7)}
   setTimeout(()=>rmap.invalidateSize(),60);
   if(!rec){const rs=window.__resumeRec;window.__resumeRec=null;
     rec=rs?{id:rs.id,route:rs.route,name:rs.name,t0:rs.t0,pts:rs.pts.slice(),dist:rs.dist/1000,up:rs.up||0,moving:rs.dur||0,state:"pause",line:L.polyline(rs.pts.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:5}).addTo(rmap),me:null,lastT:null}
@@ -4473,8 +4495,8 @@ function pathSnap(ll){try{const g=pmap._pathGL&&pmap._pathGL.getMaplibreMap();if
       if(d<best){best=d;const q=g.unproject([x,y]);bp=[q.lat,q.lng]}}}return bp||ll}catch{return ll}}
 function planOpen(){
   if(!pmap){pmap=L.map("pmap",{zoomControl:false,attributionControl:false,zoomSnap:.25});pmap._noPoi=1;setTimeout(()=>{if(REMOTE&&navigator.onLine){padTpl().catch(()=>{});brProfile()}},300);pmap.on("moveend",()=>{padWarm();nameDodge()});pmap.on("dragstart",()=>{pmap._mine=1});pmap.getContainer().addEventListener("touchstart",e=>{if(e.touches.length>1)pmap._mine=1},{passive:true});topo(pmap);pathLayer(pmap);setTimeout(()=>meTrack(pmap),0);gpsQuiet=Date.now();gpsStart();
-    const c=map?map.getCenter():{lat:48.5,lng:9},z=map?Math.max(map.getZoom(),12):12;pmap.setView(c,z);
-    pmap.on("click",e=>{if(plan.mode==="disc"){discStart([e.latlng.lat,e.latlng.lng]);return}if(plan.pick&&plan.wp.length){planStartTo(pathSnap([e.latlng.lat,e.latlng.lng]));return}planAdd(pathSnap([e.latlng.lat,e.latlng.lng]))})}
+    const far=!gpsPos&&!mapZoomed(),c=refPos();pmap.setView([c[0],c[1]],far?7:Math.max(mapZoomed()?map.getZoom():12,12));
+    pmap.on("click",e=>{/* ver uitgezoomd zou één tik kilometers verkeerd zijn: eerst dichterbij */if(pmap.getZoom()<11){pmap.setView(e.latlng,Math.min(13,pmap.getZoom()+3));toast(pmap.getZoom()<11?"Tik nog eens om dichterbij te komen.":"Tik nu op de plek waar je start.");return}if(plan.mode==="disc"){discStart([e.latlng.lat,e.latlng.lng]);return}if(plan.pick&&plan.wp.length){planStartTo(pathSnap([e.latlng.lat,e.latlng.lng]));return}planAdd(pathSnap([e.latlng.lat,e.latlng.lng]))})}
   setTimeout(()=>pmap.invalidateSize(),60);
   if(!plan){plan={wp:[],legs:[],mk:[],line:L.polyline([],{color:"#E8743B",weight:5}).addTo(pmap),follow:store.get("plan.follow",true)};$("pfollow").setAttribute("aria-pressed",plan.follow);pmode(store.get("plan.mode","disc"));if(plan.mode==="draw")setTimeout(planBack2,300)}
   else planDraw()}
@@ -4936,8 +4958,8 @@ const rdate=d=>new Date(d).toLocaleDateString(window.DLC||"nl-BE",{weekday:"shor
 let raceLayer=null;
 let raceBig=null;function raceLayerOn(m){if(raceLayer)return;const mk=r=>L.marker([r.la,r.lo],{zIndexOffset:-500,icon:L.divIcon({className:"",html:raceHtml(r),iconSize:[0,0],iconAnchor:[0,0]})}).on("click",()=>raceSheet(RACES.indexOf(r)));raceBig=L.layerGroup(upRaces().filter(r=>r.ws).map(mk));raceLayer=L.layerGroup(upRaces().map(r=>L.marker([r.la,r.lo],{zIndexOffset:-500,icon:L.divIcon({className:"",html:raceHtml(r),iconSize:[0,0],iconAnchor:[0,0]})}).on("click",()=>raceSheet(RACES.indexOf(r)))));
   const upd=()=>{const z=m.getZoom();if(racesOn&&z>=9){m.removeLayer(raceBig);if(!m.hasLayer(raceLayer))raceLayer.addTo(m)}else{m.removeLayer(raceLayer);if(racesOn&&z>=7){if(!m.hasLayer(raceBig))raceBig.addTo(m)}else m.removeLayer(raceBig)}};m.on("zoomend",upd);m._raceUpd=upd;upd()}
-function racesHtml(){const me=gpsPos||(map?[map.getCenter().lat,map.getCenter().lng]:[50.5,4.5]),R0=upRaces().map(r=>[r,hav(me,[r.la,r.lo])]).sort((a,b)=>a[1]-b[1]).slice(0,12).map(x=>x[0]).sort((a,b)=>String(a.d).localeCompare(String(b.d)));if(!R0.length)return"";
-  return`<div class="row" style="margin:6px 0 8px"><h2 class="hd" style="margin:0">🏁 Wedstrijden</h2><span class="sample" style="margin:0">dichtbij</span></div>
+function racesHtml(){const me=refPos(),R0=upRaces().map(r=>[r,hav(me,[r.la,r.lo])]).sort((a,b)=>a[1]-b[1]).slice(0,12).map(x=>x[0]).sort((a,b)=>String(a.d).localeCompare(String(b.d)));if(!R0.length)return"";
+  return`<div class="row" style="margin:6px 0 8px"><h2 class="hd" style="margin:0">🏁 Wedstrijden</h2>${gpsPos||mapZoomed()?`<span class="sample" style="margin:0">dichtbij</span>`:""}</div>
   <div class="races">${R0.map(r=>`<a class="race" href="javascript:void 0" onclick="raceSheet(${RACES.indexOf(r)})"><span class="rd"><b>${new Date(r.d).getDate()}</b>${new Date(r.d).toLocaleDateString(window.DLC||"nl-BE",{month:"short"})}</span><span style="min-width:0"><b>${esc(r.n)}</b><small>${esc(r.w)} · <span>${esc(r.k)}</span></small>${r.utmb?`<small class="ut">UTMB Index</small>`:""}</span></a>`).join("")}</div>
   <p class="sample" style="font-size:12px;margin:6px 0 18px">Info en inschrijven bij de organisator. <a href="javascript:void 0" data-go="raceadd" style="color:var(--acc)">Wedstrijd toevoegen</a></p>`}
 
@@ -5095,7 +5117,7 @@ function navVoice(){const b=$("nvoice");if(b)b.setAttribute("aria-pressed",VOX.o
 let navBoot=/^#nav-/.test(location.hash);
 function navGps(n,bg){navGpsOff(n);
   const pos=q=>{if(nav!==n||n.demo)return;n.acc=q.coords.accuracy;onPos([q.coords.latitude,q.coords.longitude],q.coords,q.timestamp||Date.now())},
-    err=e=>{if(nav!==n||n.at&&e.code!==1)return;$("nbt").textContent=e.code===1?"Geen toegang tot je locatie":"Gps niet gevonden";$("nbs").textContent=e.code===1?"Zet locatie aan voor Sente of Safari in je instellingen":"We blijven zoeken. Buiten, met vrij zicht op de lucht, lukt het sneller."};
+    err=e=>{if(nav!==n||n.at&&e.code!==1)return;$("nbt").textContent=e.code===1?"Geen toegang tot je locatie":"Gps niet gevonden";$("nbs").textContent=e.code===1?(NATIVE?"Zet locatie aan voor Sente in je instellingen":"Zet locatie aan voor Sente of Safari in je instellingen"):"We blijven zoeken. Buiten, met vrij zicht op de lucht, lukt het sneller."};
   if(bg&&bgOk()){n.bgs=bgWatch("Sente navigeert","Tik om terug te gaan naar je route.",pos,e=>{if(e.code==="NOT_AUTHORIZED")err({code:1});else if(nav===n&&!n.at)navGps(n,false)});return}
   if(navigator.geolocation&&window.isSecureContext)n.watch=navigator.geolocation.watchPosition(pos,err,{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
   else{$("nbt").textContent="Gps werkt hier niet";$("nbs").textContent="Open Sente via "+APPURL.replace(/^https:\/\/|\/$/g,"")}}
@@ -5235,6 +5257,16 @@ $("nstop").onclick=()=>{const n=nav,id=n?.r.id,rid=n&&!n.demo&&n.rc&&n.rc.id;let
 const SB_URL="https://usewnqqhvswypxiotiih.supabase.co",SB_KEY="sb_publishable_VXFwS2eN7lz0z1UIt9jLUA_U45CE3_t";
 // ---------- Sente als app (Android/iPhone via Capacitor, map native/): echte app-functies ----------
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),CP=NATIVE?(window.Capacitor.Plugins||{}):{},AUTH_CB="com.sentetrail.app://auth",IOSAPP=NATIVE&&window.Capacitor.getPlatform?.()==="ios";
+// Store-app: ook de gewone locatie komt van de telefoon zelf. De webweergave vraagt anders op iPhone een tweede keer toestemming, voor een webadres.
+// Zonder backgroundMessage loopt deze gps enkel zolang de app open in beeld staat. Lukt de plugin niet, dan de locatie van de webweergave.
+if(NATIVE&&CP.BackgroundGeolocation)try{const web=navigator.geolocation,BGG=CP.BackgroundGeolocation,W=new Map();let n=0;const G={
+  watchPosition(ok,no,o={}){const k=++n,w={id:null,web:null,on:1,t:0};W.set(k,w);let got=0;if(o.timeout&&isFinite(o.timeout))w.t=setTimeout(()=>{if(w.on&&!got&&w.web==null)no&&no({code:3,message:"timeout"})},o.timeout);
+    BGG.addWatcher({requestPermissions:true,stale:false},(l,e)=>{if(!w.on)return;if(e){if(e.code==="NOT_AUTHORIZED"){clearTimeout(w.t);no&&no({code:1,message:"denied"})}return}
+      if(l){got=1;clearTimeout(w.t);ok({coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy,altitude:l.altitude,altitudeAccuracy:l.altitudeAccuracy,heading:l.bearing,speed:l.speed},timestamp:l.time||Date.now()})}})
+      .then(id=>{if(w.on)w.id=id;else BGG.removeWatcher({id}).catch(()=>{})}).catch(()=>{if(w.on&&web){clearTimeout(w.t);w.web=web.watchPosition(ok,no,o)}});return k},
+  clearWatch(k){const w=W.get(k);if(!w)return;W.delete(k);w.on=0;clearTimeout(w.t);if(w.id)BGG.removeWatcher({id:w.id}).catch(()=>{});if(w.web!=null)web.clearWatch(w.web)},
+  getCurrentPosition(ok,no,o){let k=0,d=0;const f=g=>x=>{if(d)return;d=1;setTimeout(()=>G.clearWatch(k));g&&g(x)};k=G.watchPosition(f(ok),f(no),o)}};
+  addEventListener("pagehide",()=>[...W.keys()].forEach(G.clearWatch));Object.defineProperty(navigator,"geolocation",{value:G,configurable:true})}catch{}
 if(NATIVE){document.documentElement.classList.add("native");
   // inloggen met Google/Facebook/Apple gebeurt in de systeembrowser (Google weigert ingebouwde webviews) en komt terug via com.sentetrail.app://auth
   CP.App?.addListener("appUrlOpen",async e=>{const u=String(e.url||"");if(!u.startsWith(AUTH_CB))return;try{await CP.Browser?.close()}catch{}

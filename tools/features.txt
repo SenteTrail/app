@@ -168,3 +168,5 @@ if(data)codeAfterLogin()|code pas inwisselen als het profiel bestaat (Google-log
 function vecNav(|duidelijke paden op de donkere kaart (routepagina, navigeren, opnemen), ook offline
 function bgWatch(|één gedeelde achtergrond-gps voor opnemen en navigeren in de store-app
 function recIdleOff(|opnamescherm verlaten zonder te starten zet de gps uit
+function refPos(|zonder locatie: routes en planner in het land van het toestel, niets heet onterecht dichtbij
+BGG.addWatcher(|store-app: gewone locatie via de telefoon zelf, één toestemmingsvraag
