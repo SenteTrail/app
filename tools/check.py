@@ -45,6 +45,13 @@ for fp in _g.glob('sug/*.json'):
     if k=='index':continue
     mis={r['id'] for r in _js.load(open(fp))}-_ids.get(k,set())
     if mis:bad.append(f'sug-ids.json mist {len(mis)} routes van {k}: draai python3 src/build.py')
+# partner-API: sug-api.json heeft precies alle suggesties, en nooit eigen runs of wedstrijdparcoursen
+if os.path.exists('sug-api.json'):
+    _api={r['id'] for r in _js.load(open('sug-api.json'))['routes']};_sug={r['id'] for r in _js.load(open('sug.json'))}
+    for fp in _g.glob('sug/*.json'):
+        if not fp.endswith('index.json'):_sug|={r['id'] for r in _js.load(open(fp))}
+    if _api!=_sug:bad.append(f'sug-api.json klopt niet met de suggesties ({len(_api)} / {len(_sug)}): draai python3 src/build.py')
+else:bad.append('sug-api.json ontbreekt (partner-API)')
 # Jonah (22/12): geen "loopje" in de app, het heet overal "run"
 _lp=re.findall(r'.{0,30}[Ll]oopje.{0,20}',h)
 if _lp:bad.append(f'"loopje" staat nog {len(_lp)} keer in de app, gebruik "run": {_lp[0]}')

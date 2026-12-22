@@ -16,5 +16,7 @@ for f in sorted(glob.glob(os.path.join(ROOT,'sug/*.json'))):
     k=os.path.basename(f)[:-5]
     if k!='index':idx[k]=ids(f)
 json.dump(idx,open(os.path.join(ROOT,'sug-ids.json'),'w'),ensure_ascii=False,separators=(',',':'))
+# zoekbestand voor de partner-API (zonder sporen)
+sys.path.insert(0,os.path.join(ROOT,'tools'));import api_index;api_index.build(ROOT)
 import shutil;shutil.copy(os.path.join(ROOT,'src/sw.js'),os.path.join(ROOT,'sw.js'))
 print('gebouwd')

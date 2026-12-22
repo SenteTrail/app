@@ -16,3 +16,7 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 ## Website
 - `tools/release.sh` bouwt bij elke release ook `site/` opnieuw uit de app-data (routes, wedstrijden, aantallen): `node site/tools/prep.js && node site/tools/build.js`.
 - Voegt een release iets toe dat gebruikers zien? Pas dan ook de tekst of het functie-overzicht op de homepage aan (site/tools/build.js), en de schermafbeeldingen als de app er anders uitziet.
+
+## Partner-API
+- Edge Function `routes-api` (src/supabase/routes-api-function.ts) leest `sug-api.json` (gemaakt door src/build.py) en `sug/*.json` van app.sentetrail.com. Verandert de vorm van een suggestie of komt er een nieuwe soort waarschuwing bij, pas dan ook de functie aan en draai `src/tests/api/run.sh`.
+- Partners gebruiken `site/embed/v1.js` op hun eigen site: hou dat adres en die attributen altijd werkend.
