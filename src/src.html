@@ -429,7 +429,7 @@ body.qopen #fab,body.qopen #plnbig,body.qopen #car{display:none!important}
 .rb.st.hold::after{opacity:1;transform:scale(1);transition:transform .8s linear,opacity .1s}
 .rlbl{display:block;width:132px;text-align:center;font-size:12px;color:var(--mute);margin-top:6px}
 .rroute{background:var(--card);border-radius:14px;padding:10px 12px}.rroute svg{width:100%;height:44px;display:block;margin-top:6px}
-.meh{width:34px;height:34px;position:relative}.meh svg{position:absolute;inset:0;width:34px;height:34px}.meh i{position:absolute;left:9px;top:9px;width:16px;height:16px;border-radius:50%;background:#4ea3ff;border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 0 6px rgba(78,163,255,.25)}
+.meh{width:34px;height:34px;position:relative}.meh svg{position:absolute;inset:0;width:34px;height:34px}.meh i{position:absolute;left:9px;top:9px;width:16px;height:16px;border-radius:50%;background:#E8743B;border:3px solid #F4EFE6;box-sizing:border-box;box-shadow:0 0 0 6px rgba(232,116,59,.25)}
 #v-rec{position:fixed;inset:0;z-index:1100;background:#121513}
 #rmap{position:absolute;inset:0}
 #v-plan #pback{position:fixed;top:calc(10px + var(--st));left:10px;z-index:2100;width:auto;padding:0 14px 0 8px;gap:2px;display:flex;align-items:center;font-weight:700;font-size:14px}#v-plan #pback svg{width:20px;height:20px}#v-plan .rtop{z-index:700;pointer-events:none;padding-left:96px}#v-plan .rtop>*{pointer-events:auto}#v-plan .rtop .st{max-width:calc(100% - 110px);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -455,7 +455,7 @@ body.qopen #fab,body.qopen #plnbig,body.qopen #car{display:none!important}
 .recfab{position:absolute;right:12px;bottom:calc(130px + var(--sb));z-index:500;background:#e5484d;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px #000a}
 .recfab i{width:12px;height:12px;border-radius:50%;background:#fff}
 .nact{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.nact [hidden]{display:none}#nvoice[aria-pressed=false]{opacity:.6}.nban svg{transition:transform .3s}
-.nact .btn{min-height:46px;font-size:14px}
+.nact .btn{min-height:46px;font-size:14px}.nrc small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:5px}
 .nact .btn.on{background:var(--good);color:#04140b;border-color:var(--good)}
 .nrec{position:absolute;right:12px;bottom:calc(250px + var(--sb));z-index:600;height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--cream);color:#121513;font-weight:700;box-shadow:0 6px 20px #000a}
 .demo{position:absolute;top:calc(98px + var(--st));left:50%;transform:translateX(-50%);z-index:600;background:#000a;color:var(--mute);font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap}
@@ -542,10 +542,11 @@ body.qopen #fab,body.qopen #plnbig,body.qopen #car{display:none!important}
 #v-plan:not(.disc).min .nbot>.nstats:not(#x){display:flex!important;gap:14px;text-align:left;align-items:baseline}
 #v-plan:not(.disc).min .nstats>div{display:flex;align-items:baseline;gap:3px}#v-plan:not(.disc).min .nstats b{font-size:20px;display:inline}#v-plan:not(.disc).min .nstats small{font-size:11px}
 #v-plan:not(.disc).min .nbot>.pact:not(#x){display:flex!important}#v-plan:not(.disc).min .pact .btn:not(#psave){display:none}#v-plan:not(.disc).min #psave{padding:0 20px;height:42px}
-#v-plan:not(.disc).min .nstats small.lg{display:none}#v-plan .nstats small.sh{display:none}#v-plan:not(.disc).min .nstats small.sh{display:inline}
+#v-plan:not(.disc).min .nstats small.lg{display:none}#v-plan .nstats small.sh{display:none}#v-plan:not(.has) .pkh{display:none}#v-plan:not(.disc).min .nstats small.sh{display:inline}
 #v-plan:not(.min) #phead .pls,#v-plan.min #phead .plx{display:none}#v-plan.min #phead{white-space:normal;line-height:1.3}#v-plan.min #phead .pnw{display:block}#v-plan.min #phead .psep{display:none}#phead .psep{font-style:normal}
 #v-plan.pemp:not(.disc) .pprof,#v-plan.pemp:not(.disc) .psrow,#v-plan.pemp:not(.disc) #psurf{display:none!important}
 #v-plan:not(.disc) .nbot{gap:10px}#v-plan:not(.disc) .nstats b{font-size:24px}
+@media(max-width:359px){#phead .pdots{display:none}#v-plan:not(.disc).min .nbot>.nstats:not(#x){gap:9px}#v-plan:not(.disc).min .nstats b{font-size:16px}#v-plan:not(.disc).min .nstats>div{flex:none;gap:2px}}
 #v-plan.disc:not(:has(#dopts [data-o])) :is(.pprof,.psrow,#psurf,.pact){display:none!important}
 html,body{touch-action:manipulation}button,a,input,label,.chip,.pill{touch-action:manipulation}
 
@@ -750,7 +751,7 @@ input[type=range]{accent-color:#E8743B}.stk button i{flex:none;width:26px;text-a
 <section class="view" id="v-rec" aria-label="Opnemen">
   <div id="rmap"></div>
   <div class="rtop"><button class="ibtn" id="rback" aria-label="Terug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ibtn rsafe" id="rsafe" aria-label="Veilig onderweg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></button><span class="st" id="rst"><i class="rdot p" id="rdot"></i><span id="rstt">Gps zoeken…</span></span><span class="gpsq" id="rgps" title="Gps-nauwkeurigheid"><i></i><i></i><i></i><small id="racc">–</small></span></div>
-  <button class="ibtn rctr" id="rctr" aria-label="Centreer" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <button class="ibtn rctr" id="rctr" aria-label="Centreer" hidden><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20.5 3.5 3.8 10.6l7 2.6 2.6 7z"/></svg></button>
   <div class="rpanel" id="rbot">
     <div class="rroute" id="rroute" hidden><div class="row"><span><b id="rleft">–</b> km tot finish</span><span class="sample" style="margin:0" id="rnext"></span></div><svg id="rprof" viewBox="0 0 600 50" preserveAspectRatio="none"></svg></div>
     <div class="rmain"><b id="rtime">0:00</b><small>tijd</small></div>
@@ -867,6 +868,7 @@ let PACE=null;
 // looptijd zonder stilstaan, uit punten [lat, lon, hoogte, tijd in ms]
 function movSec(pts){let mv=0,d=0,t=0;const end=()=>{if(t>0&&d*1000/t>=.25)mv+=t;d=t=0};
   for(let i=1;i<pts.length;i++){const dt=(pts[i][3]-pts[i-1][3])/1000;if(!(dt>0))continue;const dd=hav(pts[i-1],pts[i]);if(dt>=20){end();d=dd;t=dt;end();continue}d+=dd;t+=dt;if(t>=20)end()}end();return mv}
+const movSecC=o=>{const n=o.pts.length;if(!o._mv||n-o._mv.n>=15||n<o._mv.n)o._mv={n,v:movSec(o.pts)};return o._mv.v};
 function paceRuns(){let A=[];try{A=myActs().filter(a=>a.dur>0&&!a.sapi&&!a.nr).map(a=>({t:a.t,km:a.km,up:a.up,dur:(a.local&&!a.act&&a.pts&&a.pts.length>5&&movSec(a.pts))||a.dur}))}catch{}
   for(const x of store.get("pace.runs",[]))if(!A.some(a=>Math.abs(a.t-x.t)<3e5))A.push(x);
   return A.map(a=>({...a,p:pInv(a.dur/60,a.km,a.up)})).filter(a=>a.km>=2&&pOk(a.p))}
@@ -963,7 +965,7 @@ const unkOf=r=>r.sugid&&r.meta&&r.meta.unk>.3?r.meta.unk:0;
 function mk(m,isMine){
   const trk=m.trk,cum=[0];for(let i=1;i<trk.length;i++)cum.push(cum[i-1]+hav(trk[i-1],trk[i]));
   const k=m.d/(cum[cum.length-1]||1);
-  return {id:m.id,n:String(m.n).replace(/(\d+(?:[.,]\d+)?) km$/,()=>(m.d<10?String(Math.round(m.d*10)/10).replace(".",","):Math.round(m.d))+" km"),w:m.w,c:m.c||"Eigen routes",d:m.d,e:m.e,date:m.date,trk,surf:m.surf,mine:isMine,loop:hav(trk[0],trk[trk.length-1])<1,l:level(m.d,m.e),km:cum.map(x=>x*k)};
+  return {id:m.id,n:String(m.n).replace(/(\d+(?:[.,]\d+)?) km$/,()=>(m.d<10?String(Math.round(m.d*10)/10).replace(".",","):Math.round(m.d))+" km"),w:m.w,c:m.c||"Eigen routes",d:m.d,e:m.e,date:m.date,trk,surf:m.surf,mine:isMine,np:m.np||0,loop:hav(trk[0],trk[trk.length-1])<1,l:level(m.d,m.e),km:cum.map(x=>x*k)};
 }
 function build(){R=[...ROUTES.map(m=>mk(m,false)),...commRoutes(),...sugRoutes(),...mine.map(m=>mk(m,true))]}
 // ---------- Sente-suggesties: automatisch berekende offroad-lussen uit OpenStreetMap (nog niet gecheckt) ----------
@@ -1047,6 +1049,19 @@ async function sugAdd(key,url){if(SUGL[key])return;SUGL[key]=1;const j=await sug
   build();try{renderCountries();renderList();if(map)drawRoutes();renderOffList()}catch{}}
 // regio's die nog niet geladen zijn: toch een bel met het aantal routes, zodat Europa niet leeg lijkt (tik = laden + inzoomen)
 function sugBubbles(){if(srcSel==="chk"||!map||map.getZoom()>=TRK_Z)return[];return SUGIDX.filter(x=>!SUGL[x.id]&&x.id!=="ardennen"&&x.kc).map(x=>{const[w,s,e,n]=x.b;return{x,ll:x.ll||[(s+n)/2,(w+e)/2],go:()=>{sugAdd(x.id,"sug/"+x.id+".json");map.flyToBounds(L.latLngBounds([s,w],[n,e]),{padding:[30,30],paddingBottomRight:[0,150],paddingTopLeft:[0,130],duration:.8})}}})}
+// In welk gebied zit een suggestie? (sug-ids.json, gemaakt door src/build.py). Nodig voor gedeelde links en bewaarde routes uit andere streken.
+let SUGID=null;const sugIds=()=>SUGID||(SUGID=sugFetch("sug-ids.json").then(j=>{const m=new Map();for(const k in j||{})j[k].split(",").forEach(id=>m.set(id,k));if(!m.size)SUGID=null;return m}));
+async function routesNeed(ids){const no=ids.filter(id=>/^s[0-9a-f]{6,}/.test(id)&&!R.some(r=>r.id===id));if(!no.length)return;const m=await sugIds(),rg=new Set(no.map(id=>m.get(id)).filter(Boolean));for(const k of rg)await sugAdd(k,k==="ardennen"?"sug.json":"sug/"+k+".json")}
+const favNeed=()=>routesNeed([...favs,...store.get("offline",[])]).catch(()=>{});
+setTimeout(favNeed,2500);
+// Route openen die er nog niet is: laden, en pas als ze echt niet bestaat dat ook zeggen (vroeger viel je stilletjes terug op de kaart)
+async function routeWait(id,go,kind){const h=location.hash,here=()=>location.hash===h,box=t=>{show("detail");$("v-detail").innerHTML=`<div class="wrap" style="padding:calc(90px + var(--st)) 18px 40px;text-align:center;display:grid;gap:12px;justify-items:center">${t}</div>`};
+  box(`<span class="dsp" aria-hidden="true"></span><b>Route laden…</b>`);
+  const t0=Date.now(),has=()=>R.some(r=>r.id===id);try{if(/^we/.test(id))await raceLoad();else if(/^u/.test(id))await commLoad();else await routesNeed([id])}catch{}
+  while(!has()&&here()&&Date.now()-t0<6000&&/^(u|c)/.test(id))await new Promise(r=>setTimeout(r,300));
+  if(!here())return;if(has()){if(kind==="nav")show("nav");go();return}
+  box(`<h2 style="margin:0">${navigator.onLine?"Deze route vinden we niet":"Deze route staat niet offline"}</h2><p class="sample" style="margin:0">${navigator.onLine?"Ze werd weggehaald, of ze staat alleen op het toestel van wie ze deelde.":"Open ze één keer met verbinding, of bewaar ze offline voor je vertrekt."}</p><button class="btn p" id="rwo" style="margin:0">Ontdek andere routes</button><button class="btn s" id="rwk" style="margin:0">Naar de kaart</button>`);
+  $("rwo").onclick=()=>{location.hash="ontdek"};$("rwk").onclick=()=>{location.hash="kaart"}}
 function sugNear(la,lo,km){return SUGIDX.filter(x=>{const[w,s,e,n]=x.b,cla=Math.max(s,Math.min(n,la)),clo=Math.max(w,Math.min(e,lo));return hav([la,lo],[cla,clo])<=km})}
 function sugEnsure(la,lo,km=150){sugNear(la,lo,km).forEach(x=>sugAdd(x.id,"sug/"+x.id+".json"))}
 function sugEnsureText(q){const t=normS(q);if(t.length<3)return;SUGIDX.forEach(x=>{if(normS(x.n+" "+(x.k||"")+" "+(x.c||[]).join(" ")).split(" ").some(w=>w.startsWith(t)||t.split(" ").includes(w)))sugAdd(x.id,"sug/"+x.id+".json")})}
@@ -1151,7 +1166,7 @@ function renderList(){const rb=$("racebox"),qv=$("q").value.trim();if(rb){const 
    $("cnt").textContent=flt?`${L.length} ${L.length===1?"route":"routes"}`:`${tot.toLocaleString(window.DLC||"nl-BE")} routes in heel Europa`}
   $("list").innerHTML=L.length?listHead(L):qv?`<div class="empty"><b style="display:block;color:var(--ink);margin-bottom:6px">Geen routes gevonden voor <span translate="no">${esc(qv)}</span></b><span>Probeer een plaats, regio of land.</span><br><button type="button" class="pill" id="qwis" style="margin-top:14px">Wis zoekopdracht</button></div>`:`<div class="empty">Geen routes met deze filters. ${lvSel.includes(0)?"Weinig beginnersroutes met deze filters. ":""}Probeer een filter los te laten.</div>`;
   const F=R.filter(r=>favs.includes(r.id)),M=R.filter(r=>r.mine&&!favs.includes(r.id));
-  $("favlist").innerHTML=(F.length?F.map(card).join(""):`<div class="empty">Nog niets bewaard. Tik op het hartje bij een route.</div>`)+(M.length?`<h2 class="hd" style="margin:18px 0 8px">Jouw routes</h2>`+M.map(card).join(""):"");
+  $("favlist").innerHTML=(F.length?F.map(card).join(""):`<div class="empty">${favs.length?"Je bewaarde routes laden…":"Nog niets bewaard. Tik op het hartje bij een route."}</div>`)+(M.length?`<h2 class="hd" style="margin:18px 0 8px">Jouw routes</h2>`+M.map(card).join(""):"");
   if($("qwis"))$("qwis").onclick=()=>{$("q").value="";if($("lq"))$("lq").value="";qPlace=null;renderList()};
   renderOffList();statusAll().then(m=>document.querySelectorAll("[data-st]").forEach(e=>e.innerHTML=statusBadge(m[e.dataset.st])));
   $("fdot").hidden=!["fd","fe","ft","fc","fl"].some(i=>$(i).value);$("lfn").hidden=$("fdot").hidden;if($("lq")&&document.activeElement!==$("lq"))$("lq").value=$("q").value;
@@ -1175,7 +1190,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="134";
+const APPV="135";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1650,7 +1665,7 @@ function profSvg(r){
 // Jonah 21/12: inhoud mag niet onder de klok schuiven: bij scrollen een balk in de achtergrondkleur onder de statusbalk
 addEventListener("scroll",()=>document.body.classList.toggle("scd",scrollY>6),{passive:true});
 function renderDetail(id){
-  const r=R.find(x=>x.id===id);if(!r){if(/^we/.test(id)&&!renderDetail._w){renderDetail._w=1;raceLoad().then(()=>{renderDetail._w=0;if(location.hash==="#route-"+id)renderDetail(id)});return}location.hash="";return}
+  const r=R.find(x=>x.id===id);if(!r){routeWait(id,()=>renderDetail(id));return}
   const fav=favs.includes(r.id),V=revs(r),[sl,sn]=r.trk[0],p=r.trk.map(x=>x[2]),cls=climbs(r);
   $("v-detail").innerHTML=`<div class="dhero"><div id="dmap"></div><div class="dgrad"></div>
    <div class="dtop"><button id="bk" aria-label="Terug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1658,7 +1673,7 @@ function renderDetail(id){
   <div class="wrap dhead">
    <span data-go="lvl:${r.l}">${lvl(r)}</span> ${srcTag(r)}${alpBadge(r)}<h1>${esc(dispN(r))}</h1><div class="where" style="font-size:15px" data-go="onmap:${r.id}">${esc(r.w)} ›</div>
    <div class="big"><div data-go="scroll:dmap"><b>${nf(r.d)}</b><small>km</small></div><div data-go="scroll:prof"><b>${hmT(r)}</b><small>hm</small></div><div data-go="pace"><b>${tspan(r.d,r.e)}</b><small data-tl>${tlab()}</small></div><div data-go="scroll:prof"><b>${Math.round(Math.max(...p))}</b><small>hoogste punt</small></div></div>
-   ${paceNudge()}
+   ${r.np>=30?`<p class="alpw cl">Let op: <b>${r.np<1000?Math.round(r.np/10)*10+" m":nf(r.np/1000)+" km"}</b> van deze route is een rechte lijn, geen bekend pad. Kijk ter plaatse of je er door kan.</p>`:""}${paceNudge()}
    <div class="dacts"><button class="dact" id="watch">⌚<span>Horloge</span></button><button class="dact" id="offl2">${isOff(r.id)?"✓":"⬇"}<span>${isOff(r.id)?"Offline":"Offline"}</span></button><a class="dact" href="#opnemen-${r.id}">●<span>Opnemen</span></a><button class="dact" id="ran">${ranIt(r.id)?"✓":"＋"}<span>${ranIt(r.id)?"Gelopen":"Gelopen?"}</span></button></div>
    ${r.race?raceInfo(r):""}${r.sugid?sugSafety(r):""}<div class="sec" id="alrt" style="margin-top:8px"></div>
    <div class="sec"><h2>Hoogteprofiel</h2><div class="prof" id="prof"><div class="ptip" id="ptip">Schuif over het profiel</div>${profSvg(r)}</div>
@@ -2249,10 +2264,34 @@ function recList(el){const a=recs.all().filter(x=>!x.draft||x.dist>50);el.insert
   el.querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>recSheet(b.dataset.rec))}
 const STRAVA_CLIENT_ID="309720"; // vullen zodra de Strava API-app bestaat
 let rec=null,rmap=null;
-const recs={all(){return store.get("sente.recs",[])},put(x){const a=this.all().filter(y=>y.id!==x.id);a.unshift(x);if(!store.set("sente.recs",a.slice(0,40))){toast("Toestel is vol: oudste opnames gewist");store.set("sente.recs",a.slice(0,8))}if(!x.draft)paceDirty()},del(id){store.set("sente.recs",this.all().filter(y=>y.id!==id));paceDirty()},get(id){return this.all().find(y=>y.id===id)}};
+// Opnames: punten als compacte tekst (±5x kleiner), zodat 40 lange loopjes in de opslag van een iPhone passen. Een lopende opname staat apart
+// ("rec.live"), anders werd om de 80 m alles herschreven. Is de opslag vol, dan gaan eerst kaartgegevens weg die Sente opnieuw kan ophalen, nooit stilletjes een loopje.
+const PTK=[1e6,1e6,10,.01];
+function ptsEnc(P){let o="";const v=[0,0,0,0],T=P.length?P[0][3]||0:0;for(const p of P)for(let k=0;k<4;k++){let x;if(k===2)x=p[2]==null?-99999:Math.round(p[2]*10);else if(k===3)x=Math.round(((p[3]||T)-T)*.01);else x=Math.round(p[k]*1e6);
+    let d=x-v[k];v[k]=x;d=d<0?-2*d-1:2*d;while(d>=32){o+=String.fromCharCode(95+d%32);d=Math.floor(d/32)}o+=String.fromCharCode(63+d)}return o}
+function ptsDec(z,T){const o=[],v=[0,0,0,0];let i=0;while(i<z.length){for(let k=0;k<4;k++){let c,m=1,r=0;do{c=z.charCodeAt(i++)-63;r+=(c%32)*m;m*=32}while(c>=32);v[k]+=r%2?-(r+1)/2:r/2}o.push([v[0]/1e6,v[1]/1e6,v[2]===-99999?null:v[2]/10,T?T+v[3]*100:0])}return o}
+const recs={_r:null,_a:[],_l:null,_x:null,
+  un(x){if(x&&x.z!=null){x.pts=ptsDec(x.z,x.zt);delete x.z;delete x.zt}return x},
+  pk(x){const P=x.pts;if(!P||!P.length||P.some(p=>p.length>4))return x;const {pts,...o}=x;return{...o,z:ptsEnc(P),zt:P[0][3]||0}},
+  all(){const r=localStorage.getItem("trail.sente.recs"),l=localStorage.getItem("trail.rec.live");
+    if(r!==this._r){try{this._a=(JSON.parse(r)||[]).map(this.un)}catch{this._a=[]}this._r=r}if(l!==this._l){try{this._x=this.un(JSON.parse(l))}catch{this._x=null}this._l=l}
+    const a=this._a.slice();if(this._x&&!a.some(y=>y.id===this._x.id&&!y.draft))return[this._x,...a.filter(y=>y.id!==this._x.id)];return a},
+  save(a){const A=a.map(x=>this.pk(x)),off=store.get("offline",[]),set=()=>{if(!store.set("sente.recs",A))return false;this._a=a;this._r=localStorage.getItem("trail.sente.recs");return true},
+      free=()=>{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i),m=/^(?:trail\.)?(?:osm3|srf2|oh2|WX)\.(.*)$/.exec(k);if(m&&!off.includes(m[1]))localStorage.removeItem(k)}};
+    if(set())return true;free();if(set())return true;
+    // nog vol: enkel loopjes die al in je account staan, de oudste eerst, verliezen hun kopie op dit toestel
+    for(let i=A.length-1;i>0;i--)if(A[i].cloud){A.splice(i,1);a.splice(i,1);if(set()){toast("Toestel is vol. Je oudste loopjes staan nog in je account.");return true}}
+    toast("Toestel is vol: dit loopje kon niet bewaard worden. Wis een offline kaart of een oud loopje.");return false},
+  put(x){this.all();const L=this._x,old=L&&L.id!==x.id&&L.dist>50?{...L,draft:false}:null;
+    if(x.draft){if(old)this.save([old,...this._a.filter(y=>y.id!==old.id)]);if(store.set("rec.live",this.pk(x)))return true;localStorage.removeItem("trail.rec.live");return this.save([x,...this._a.filter(y=>y.id!==x.id)])}
+    const a=[x,...this._a.filter(y=>y.id!==x.id)].sort((p,q)=>(q.t0||0)-(p.t0||0));
+    while(a.length>200){const i=a.map(y=>!!y.cloud).lastIndexOf(true);if(i<0)break;a.splice(i,1)}
+    const ok=this.save(a);if(ok&&L&&L.id===x.id)localStorage.removeItem("trail.rec.live");paceDirty();return ok},
+  del(id){this.all();if(this._x&&this._x.id===id)localStorage.removeItem("trail.rec.live");if(this._a.some(y=>y.id===id))this.save(this._a.filter(y=>y.id!==id));paceDirty()},
+  get(id){return this.all().find(y=>y.id===id)}};
 const fmtT=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
 function recOpen(routeId){
-  if(!rmap){rmap=L.map("rmap",{zoomControl:false,attributionControl:false});topo(rmap);rmap.setView(gpsPos?[gpsPos[0],gpsPos[1]]:[50.3,5.6],gpsPos?16:9)}
+  if(!rmap){rmap=L.map("rmap",{zoomControl:false,attributionControl:false});topo(rmap);rmap.on("dragstart",()=>{if(rec){rec.follow=false;$("rctr").hidden=false}});rmap.setView(gpsPos?[gpsPos[0],gpsPos[1]]:[50.3,5.6],gpsPos?16:9)}
   setTimeout(()=>rmap.invalidateSize(),60);
   if(!rec){const rs=window.__resumeRec;window.__resumeRec=null;
     rec=rs?{id:rs.id,route:rs.route,name:rs.name,t0:rs.t0,pts:rs.pts.slice(),dist:rs.dist/1000,up:rs.up||0,moving:rs.dur||0,state:"pause",line:L.polyline(rs.pts.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:5}).addTo(rmap),me:null,lastT:null}
@@ -2261,6 +2300,7 @@ function recOpen(routeId){
     const r=routeId&&R.find(x=>x.id===routeId);if(r){L.polyline(r.trk.map(p=>[p[0],p[1]]),{color:"#F4EFE6",weight:5,opacity:.85,dashArray:"2 9",lineCap:"round"}).addTo(rmap);rmap.fitBounds(L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),{padding:[40,40]})}
     recWatch()}
   recUI()}
+$("rctr").onclick=()=>{if(!rec)return;rec.follow=true;$("rctr").hidden=true;const p=rec.me&&rec.me.getLatLng();if(p)rmap.setView(p,Math.max(rmap.getZoom(),16))};
 function recWatch(){if(rec.watch!=null)return;if(!navigator.geolocation){toast("Gps is niet beschikbaar op dit toestel");return}
   if(NATIVE&&CP.BackgroundGeolocation){rec.watch=null;CP.LocalNotifications?.requestPermissions?.().catch(()=>{});const tt=x=>window.tr?tr(x):x;
     CP.BackgroundGeolocation.addWatcher({backgroundTitle:tt("Sente neemt je loop op"),backgroundMessage:tt("Tik om terug te gaan naar je opname."),requestPermissions:true,stale:false,distanceFilter:2},(l,err)=>{
@@ -2268,6 +2308,30 @@ function recWatch(){if(rec.watch!=null)return;if(!navigator.geolocation){toast("
       if(l)recPos({coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy,altitude:l.altitude},timestamp:l.time||Date.now()})}).then(id=>{if(rec)rec.bgw=id;else CP.BackgroundGeolocation.removeWatcher({id})}).catch(()=>{})}
   else rec.watch=navigator.geolocation.watchPosition(q=>recPos(q),e=>{if(e.code===1){$("rstt").textContent="Geef Sente toegang tot je locatie";toast("Sta locatie toe: Instellingen > Privacy > Locatievoorzieningen > Safari-websites")}else if(!rec||rec.state==="idle")$("rstt").textContent="Gps zoeken…"},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
 window.__recPos=q=>recPos(q);
+if(location.hostname==="localhost")window.__run={get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
+// Eén gps-punt bij een loop. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
+function trkAdd(o,c,t){const p=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t],last=o.pts[o.pts.length-1];
+  if(last&&!o.gap){const d=hav(last,p);if(d<0.004)return null;if(d/((t-last[3])/3.6e6||1e-9)>30)return null;o.dist+=d;
+    if(p[2]!=null){o.altRef=o.altRef??p[2];if(p[2]-o.altRef>3){o.up+=p[2]-o.altRef;o.altRef=p[2]}else if(o.altRef-p[2]>3)o.altRef=p[2]}}
+  else if(p[2]!=null)o.altRef=p[2];
+  o.gap=false;o.pts.push(p);return p}
+// Vergeten te stoppen: lang op dezelfde plek, of lang aan autosnelheid. Eén vraag, met de keuze om alles erna weg te laten.
+const IDLE_M=15*6e4,FAST_M=45e3;
+function idleTrack(o,c,t){const ll=[c.latitude,c.longitude];if(c.accuracy>50)return;const L=o.lastFix;
+  if(L&&t>L.t&&t-L.t<2e4){const v=hav(L.ll,ll)/((t-L.t)/3.6e6);if(v>25&&v<250){o.fast=o.fast||{t:L.t,ll:L.ll}}else if(v<16)o.fast=null}
+  o.lastFix={ll,t};if(!o.anc||hav(o.anc.ll,ll)>.06){o.anc={ll,t};if(!o.fast)o.asked=0}
+  if(o.asked)return;if(o.fast&&t-o.fast.t>FAST_M)idleAsk(o,o.fast.t,1);else if(t-o.anc.t>IDLE_M)idleAsk(o,o.anc.t,0)}
+// de store-app krijgt geen gps-punten zolang je stilstaat: dan telt de klok
+setInterval(()=>{const o=rec&&rec.state==="run"?rec:nav&&nav.mode==="run"?nav.rc:null;if(NATIVE&&o&&o.anc&&!o.asked&&Date.now()-o.anc.t>IDLE_M)idleAsk(o,o.anc.t,0)},30e3);
+function idleAsk(o,since,fast){if(o.asked||document.getElementById("idle"))return;o.asked=1;const nv=!!(nav&&nav.rc===o),hm=new Date(since).toLocaleTimeString(window.DLC||"nl-BE",{hour:"2-digit",minute:"2-digit"});
+  notify("Loop je nog?",fast?"Je gaat snel vooruit. Vergat je Sente te stoppen?":"Je staat al even stil. Vergat je Sente te stoppen?");beep();try{navigator.vibrate?.([200,100,200])}catch{}
+  const sh=document.createElement("div");sh.className="sheet on";sh.id="idle";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Loop je nog?</h2><p class="sample" style="margin:0">${fast?"Je gaat sneller dan je kan lopen, dus misschien zit je al in de auto.":"Je staat al meer dan 15 minuten op dezelfde plek."} Stop je nu, dan bewaart Sente je loop tot <b translate="no">${hm}</b>.</p>
+    <button class="btn p" data-a="go" style="margin:0">Ik loop nog</button><button class="btn s" data-a="stop" style="margin:0">Stop en bewaar</button></div>`;document.body.appendChild(sh);
+  sh.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a&&e.target!==sh)return;sh.remove();if(a!=="stop"){o.fast=null;if(o.lastFix)o.anc={ll:o.lastFix.ll,t:Date.now()};return}
+    trkCut(o,since);if(nv)$("nstop").click();else{o.fix=null;o.stopNow&&o.stopNow()}}}
+// alles na dit moment weglaten (stilstaan of de rit naar huis)
+function trkCut(o,t){while(o.pts.length>2&&o.pts[o.pts.length-1][3]>t){const b=o.pts.pop(),a=o.pts[o.pts.length-1];o.dist=Math.max(0,o.dist-hav(a,b))}
+  if(o.moving!=null&&o.lastT){o.moving=Math.max(0,recTime()-(Date.now()-t)/1000);o.lastT=null;o.state="pause"}}
 function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
   $("racc").textContent=Math.round(c.accuracy)+" m";$("rgps").className="gpsq "+(c.accuracy<=10?"q3":c.accuracy<=25?"q2":"q1");if(c.altitude!=null)$("ralt").textContent=Math.round(c.altitude);
   const hd=c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5?c.heading:rec.hd;rec.hd=hd;
@@ -2276,10 +2340,7 @@ function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||D
   recRoute(ll);if(safe)safePing(ll);
   if(rec.state!=="run"){if(!rec.pts.length)rmap.setView(ll,Math.max(rmap.getZoom(),16));if(rec.state==="idle")$("rstt").textContent=c.accuracy<=25?"Gps klaar":"Gps zoeken… ±"+Math.round(c.accuracy)+" m";return}
   if(c.accuracy>35)return;
-  const last=rec.pts[rec.pts.length-1];const p=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
-  if(last){const d=hav(last,p);if(d<0.004)return;if(d/((t-last[3])/3.6e6||1e-9)>30)return;rec.dist+=d;
-    if(p[2]!=null){rec.altRef=rec.altRef??p[2];if(p[2]-rec.altRef>3){rec.up+=p[2]-rec.altRef;rec.altRef=p[2]}else if(rec.altRef-p[2]>3)rec.altRef=p[2]}}
-  rec.pts.push(p);rec.line.addLatLng([p[0],p[1]]);if(rec.follow!==false)rmap.panTo(ll,{animate:true});
+  idleTrack(rec,c,t);const p=trkAdd(rec,c,t);if(!p)return;rec.line.addLatLng([p[0],p[1]]);if(rec.follow!==false)rmap.panTo(ll,{animate:true});
   if(rec.pts.length%20===0)recSave(true)}
 function recRoute(ll){const r=rec&&rec.route&&R.find(x=>x.id===rec.route),box=$("rroute");if(!r){box.hidden=true;return}box.hidden=false;
   if(!r._km){let k=0;r._km=r.trk.map((p,i)=>i?(k+=hav(r.trk[i-1],p)):0)}
@@ -2302,9 +2363,9 @@ function recUI(){if(!rec)return;const st=rec.state,tm=recTime();
   const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
   on("rgo",()=>{rec.state="run";rec.t0=Date.now();rec.lastT=Date.now();if(rec.fix){rec.pts.push([...rec.fix.slice(0,3),Date.now()]);rec.line.addLatLng([rec.fix[0],rec.fix[1]])}wakeRec();beep();recUI()});
   on("rpause",()=>{rec.moving=recTime();rec.state="pause";rec.lastT=null;recUI();recSave(true)});
-  on("rres",()=>{rec.state="run";rec.lastT=Date.now();wakeRec();recUI()});
-  const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]))rec.pts.push([...rec.fix.slice(0,3),Date.now()]);if(rec.pts.length<2){toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}recSave(false);if(safe)safeEnd(true);recSheet(rec.id);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
-  const sb2=$("rstop");if(sb2){let tm;const down=e=>{e.preventDefault();sb2.classList.add("hold");tm=setTimeout(()=>{sb2.classList.remove("hold");try{navigator.vibrate?.(60)}catch{}stopFn()},800)},up=()=>{clearTimeout(tm);sb2.classList.remove("hold")};sb2.addEventListener("pointerdown",down);sb2.addEventListener("pointerup",up);sb2.addEventListener("pointerleave",up);sb2.addEventListener("pointercancel",up)}}
+  on("rres",()=>{rec.state="run";rec.gap=rec.pts.length>0;rec.anc=rec.fast=rec.lastFix=null;rec.asked=0;rec.lastT=Date.now();wakeRec();recUI()});
+  const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&!rec.gap&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]&&hav(rec.fix,rec.pts[rec.pts.length-1])<.05))rec.pts.push([...rec.fix.slice(0,3),Math.max(rec.fix[3],rec.pts.length?rec.pts[rec.pts.length-1][3]:0)]);if(rec.pts.length<2){toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}recSave(false);if(safe)safeEnd(true);recSheet(rec.id);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
+  rec.stopNow=stopFn;const sb2=$("rstop");if(sb2){let tm;const down=e=>{e.preventDefault();sb2.classList.add("hold");tm=setTimeout(()=>{sb2.classList.remove("hold");try{navigator.vibrate?.(60)}catch{}stopFn()},800)},up=()=>{clearTimeout(tm);sb2.classList.remove("hold")};sb2.addEventListener("pointerdown",down);sb2.addEventListener("pointerup",up);sb2.addEventListener("pointerleave",up);sb2.addEventListener("pointercancel",up)}}
 function confirmLite(){toast("Te kort om te bewaren. Opname gestopt.");return true}
 async function wakeRec(){try{rec.wl=await navigator.wakeLock?.request("screen")}catch{}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&rec&&rec.state==="run")wakeRec()});
@@ -2313,12 +2374,12 @@ function recUI2(){$("rdist").textContent=nf(rec.dist,2);$("rup").textContent=Mat
 function recSave(draft){if(!rec)return;const r=rec.route&&R.find(x=>x.id===rec.route);
   recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?r.n:"Trailrun")+" · "+new Date(rec.t0||Date.now()).toLocaleDateString(window.DLC||"nl-BE"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null})}
 // iPhone sluit Safari soms tijdens een lange loop: een onderbroken opname kan je na het heropenen gewoon verder zetten
-function recResumeCheck(){if(rec)return;const d=recs.all().filter(x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(!d||store.get("rec.skip",null)===d.id)return;
+function recResumeCheck(){if(rec||nav)return;const d=recs.all().filter(x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(!d||store.get("rec.skip",null)===d.id)return;
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Je opname werd onderbroken</h2>
     <p class="sample" style="margin:0">${nf(d.dist/1000,2)} km in ${fmtT(d.dur)}. Niets is verloren: zet ze verder of bewaar ze zoals ze is.</p>
-    <button class="btn p" data-a="go" style="margin:0">Verder opnemen</button><button class="btn s" data-a="keep" style="margin:0">Bewaar zoals ze is</button><button class="pill" data-a="later" style="width:100%">Later</button></div>`;document.body.appendChild(sh);
+    <button class="btn p" data-a="go" style="margin:0">${d.nav?"Verder navigeren":"Verder opnemen"}</button><button class="btn s" data-a="keep" style="margin:0">Bewaar zoals ze is</button><button class="pill" data-a="later" style="width:100%">Later</button></div>`;document.body.appendChild(sh);
   sh.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(e.target!==sh&&!a)return;sh.remove();
-    if(a==="go"){window.__resumeRec=d;location.hash="opnemen"+(d.route?"-"+d.route:"")}else if(a==="keep"){d.draft=false;recs.put(d);recSheet(d.id)}else store.set("rec.skip",d.id)}}
+    if(a==="go"&&d.nav&&d.route){location.hash="nav-"+d.route}else if(a==="go"){window.__resumeRec=d;location.hash="opnemen"+(d.route?"-"+d.route:"")}else if(a==="keep"){d.draft=false;recs.put(d);recSheet(d.id)}else store.set("rec.skip",d.id)}}
 setTimeout(recResumeCheck,2500);
 function recEnd(keep){if(!rec)return;if(rec.watch!=null)navigator.geolocation.clearWatch(rec.watch);if(rec.bgw)CP.BackgroundGeolocation?.removeWatcher({id:rec.bgw}).catch(()=>{});try{rec.wl?.release()}catch{}if(!keep)recs.del(rec.id);rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}location.hash="lopers"}
 // ---------- foto's bij een opname ----------
@@ -2709,7 +2770,7 @@ let brProf=null,brProfP=null;
 // Profiel één keer uploaden en het id hergebruiken (elke upload kost 1 tot 6 s). Bij een fout: hiking-mountain.
 function brProfile(){if(brProf)return Promise.resolve(brProf);if(!brProfP)brProfP=(async()=>{try{const j=await brFetch(BROUTER.replace(/\/brouter$/,"/brouter/profile"),{method:"POST",body:SENTE_PROFILE},15000).then(r=>r.json());if(j&&j.profileid&&!j.error){brProf=j.profileid;return brProf}}catch{}brProf="hiking-mountain";return brProf})().finally(()=>{brProfP=null});return brProfP}
 function brReset(){if(brProf&&brProf!=="hiking-mountain")brProf=null}
-function brFetch(u,o={},ms=20000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);return fetch(u,{...o,signal:ac.signal}).finally(()=>clearTimeout(t))}
+function brFetch(u,{sig,...o}={},ms=20000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);if(sig){if(sig.aborted)ac.abort();else sig.addEventListener("abort",()=>ac.abort(),{once:true})}return fetch(u,{...o,signal:ac.signal}).finally(()=>clearTimeout(t))}
 // Padenkaart in de planner: elk pad en elke weg krijgt een eigen gekleurde lijn (ook boven satelliet en bos)
 const PATHC={single:"#ff5fd2",bos:"#3ddc84",grind:"#e0b43c",klein:"#c9c2b3",groot:"#ff5a5a"};
 function pathStyle(src){const cls=["match",["get","class"],"path",["case",["==",["get","surface"],"unpaved"],"single",["==",["get","surface"],"paved"],"klein",["match",["get","subclass"],["path","bridleway"],"single","klein"]],"track","bos","minor",["match",["get","surface"],"unpaved","grind","klein"],"service",["match",["get","surface"],"unpaved","grind","x"],["primary","secondary","trunk","motorway"],"groot","tertiary","groot","klein"];
@@ -2750,7 +2811,7 @@ function planOpen(){
     const c=map?map.getCenter():{lat:48.5,lng:9},z=map?Math.max(map.getZoom(),12):12;pmap.setView(c,z);
     pmap.on("click",e=>{if(plan.mode==="disc"){discStart([e.latlng.lat,e.latlng.lng],"start = gekozen punt");return}planAdd(pathSnap([e.latlng.lat,e.latlng.lng]))})}
   setTimeout(()=>pmap.invalidateSize(),60);
-  if(!plan){plan={wp:[],legs:[],mk:[],line:L.polyline([],{color:"#E8743B",weight:5}).addTo(pmap),follow:store.get("plan.follow",true)};$("pfollow").setAttribute("aria-pressed",plan.follow);pmode(store.get("plan.mode","disc"))}
+  if(!plan){plan={wp:[],legs:[],mk:[],line:L.polyline([],{color:"#E8743B",weight:5}).addTo(pmap),follow:store.get("plan.follow",true)};$("pfollow").setAttribute("aria-pressed",plan.follow);pmode(store.get("plan.mode","disc"));if(plan.mode==="draw")setTimeout(planBack2,300)}
   else planDraw()}
 // ---------- hoogtemeters: één berekening voor de hele app ----------
 // Ruwe hoogtedata trilt (vlak land gaf 176 hm waar 60 klopt). Daarom: hoogte om de 20 m, gemiddelde over EL_SM meter, en een
@@ -2807,11 +2868,13 @@ function parseLeg(j){const f=j.features[0];const pts=f.geometry.coordinates.map(
     if(iLo>=0&&m[iLo]){const lo=+m[iLo]/1e6,la=+m[iLa]/1e6;let best=1e9,bi=pi;for(let k=pi;k<Math.min(pts.length,pi+400);k++){const e=Math.abs(pts[k][0]-la)+Math.abs(pts[k][1]-lo);if(e<best){best=e;bi=k}if(e<1e-6)break}for(let k=pi+1;k<=bi;k++)pts[k][3]=c;pi=bi;sc.push([bi,c])}}
   const tot=surf.reduce((a,x)=>a+x[1],0)||1,paved=surf.filter(x=>x[0]==="verhard"||x[0]==="onb").reduce((a,x)=>a+x[1],0);
   return legSurf({pts,surf,surf2,sc,len:+f.properties["track-length"]||tot*1000,paved:paved/tot})}
+function gather(jobs,enough,grace,most=0){return new Promise(ok=>{const out=[];let left=jobs.length,t=null,t2=null,fin=0;const end=()=>{if(fin)return;fin=1;clearTimeout(t);clearTimeout(t2);ok(out)};if(!left)return end();
+  jobs.forEach(j=>j.catch(()=>null).then(x=>{left--;if(fin)return;if(x)out.push(x);if(!left)end();else if(!t&&enough(out))t=setTimeout(end,grace);else if(!t2&&most&&out.length>=jobs.length*.6)t2=setTimeout(end,most)}))})}
 async function legRoute(a,b){
   if(!plan.follow)return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[],off:1};
   // trail eerst: vraag tot 3 varianten en kies die met het minste asfalt (max 30% langer dan de kortste)
   const pr=await brProfile(),u=i=>`${BROUTER}?lonlats=${a[1].toFixed(6)},${a[0].toFixed(6)}|${b[1].toFixed(6)},${b[0].toFixed(6)}&profile=${pr}&alternativeidx=${i}&format=geojson`;
-  const res=(await Promise.all([0,1,2].map(i=>brFetch(u(i)).then(r=>r.ok?r.json():null).then(j=>j&&parseLeg(j)).catch(()=>null)))).filter(Boolean);
+  const res=await gather([0,1,2].map(i=>brFetch(u(i)).then(r=>r.ok?r.json():null).then(j=>j&&parseLeg(j))),o=>o.length>0,1800);
   if(!res.length&&pr!=="hiking-mountain"&&!a._r){brProf="hiking-mountain";const a2=[...a];a2._r=1;return legRoute(a2,b)}
   if(!res.length){toast("Paden volgen lukt nu niet: dit stuk is een rechte lijn, geen pad");return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[],off:1}}
   const min=Math.min(...res.map(x=>x.len));return res.filter(x=>x.len<=min*1.3).sort((x,y)=>x.paved-y.paved||x.len-y.len)[0]}
@@ -2858,7 +2921,13 @@ function planDraw(){const p=plan,t=planTrack();$("pundo").disabled=!(p.hist&&p.h
   const sf={};p.legs.forEach(l=>l.surf.forEach(([c,km])=>sf[c]=(sf[c]||0)+km));const st=Object.values(sf).reduce((a,b)=>a+b,0);
   $("psurf").innerHTML=st?SURF.filter(x=>sf[x[0]]).map(x=>`<i title="${x[1]}" style="width:${sf[x[0]]/st*100}%;background:${x[2]}"></i>`).join(""):"";
   const tr=st-(sf.onb||0)>.05?((sf.single||0)+(sf.bos||0)+(sf.grind||0))/(st-(sf.onb||0)):null;$("ptrail").textContent=tr==null?"–":`${Math.round(tr*100)}% onverhard`;
-  p.sf=sf}
+  p.sf=sf;if(p.mode==="draw"){clearTimeout(p.kt);p.kt=setTimeout(planKeep,400)}["psave","pnav","pwatch"].forEach(k=>$(k).disabled=false)}
+function planKeep(){const p=plan;if(!p||p.mode!=="draw")return;if(p.wp.length<2){store.set("plan.draft",null);return}if(planBusy())return;
+  store.set("plan.draft",{t:Date.now(),wp:p.wp.map(q=>[q[0],q[1]]),legs:p.legs.map(l=>({pts:l.pts,surf:l.surf,surf2:l.surf2,sc:l.sc,el:l.el,off:l.off,paved:l.paved}))})}
+const planFit=()=>{try{pmap.fitBounds(L.latLngBounds(planTrack().map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,220],maxZoom:15})}catch{}};
+function planBack2(){const d=store.get("plan.draft",null);if(!d||!d.wp||d.wp.length<2||Date.now()-d.t>3*864e5)return false;plan.wp=d.wp;plan.legs=d.legs;planMarkers();planDraw();planFit();toast("Je vorige tekening staat er nog. Opnieuw beginnen? Tik op Wissen.");return true}
+// wissen kan je ongedaan maken
+function planClear(){if(!plan||!plan.wp.length)return;planSnap();plan.wp=[];plan.legs=[];plan.gaps=[];store.set("plan.draft",null);planMarkers();planDraw();toast("Alles gewist. Met Ongedaan maken krijg je het terug.")}
 function planReset(){if(!plan)return;plan.gaps=[];$("v-plan").classList.remove("has");plan.mk.forEach(m=>pmap.removeLayer(m));plan.wp=[];plan.legs=[];plan.mk=[];plan.hist=[];plan.redo=[];planDraw()}
 $("pln").onclick=$("plnbig").onclick=()=>{location.hash="plannen"};
 {const sz=()=>{const c=$("car");const h=c&&c.firstElementChild?c.offsetHeight:0;document.documentElement.style.setProperty("--carh",(h||0)+"px")};new ResizeObserver(sz).observe($("car"));new MutationObserver(sz).observe($("car"),{childList:true})}if(location.hostname==="localhost")window.__plan=()=>plan;window.__deSpur=deSpur;window.__pmap=()=>pmap;
@@ -2871,17 +2940,21 @@ $("pundo").onclick=()=>{const p=plan;if(!p.hist||!p.hist.length)return;p.redo.pu
 $("predo").onclick=()=>{const p=plan;if(!p.redo||!p.redo.length)return;p.hist.push({wp:p.wp.slice(),legs:p.legs.slice()});const h=p.redo.pop();p.wp=h.wp;p.legs=h.legs;planMarkers();planDraw()};
 $("prev").onclick=planReverse;
 $("ploop").onclick=()=>{if(plan.wp.length<2){toast("Zet eerst minstens 2 punten");return}planAdd(plan.wp[0])};
-$("pclear").onclick=planReset;
+$("pclear").onclick=planClear;
 $("phere").onclick=()=>{const go=p=>{pmap.setView([p[0],p[1]],Math.max(pmap.getZoom(),15));planAdd([p[0],p[1]])};if(gpsPos){go(gpsPos);return}toast("Locatie zoeken…");let d=false;gpsStart(p=>{if(d||plan.mode==="disc")return;d=true;go(p)})};
 $("pgpx").onclick=()=>{const t=planTrack();if(t.length<2){toast("Plan eerst een route");return}
   const g=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sente" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Sente-route</name><trkseg>\n`+t.map((q,i)=>`<trkpt lat="${q[0].toFixed(6)}" lon="${q[1].toFixed(6)}">${plan.z[i]!=null?`<ele>${plan.z[i].toFixed(1)}</ele>`:""}</trkpt>`).join("\n")+`\n</trkseg></trk></gpx>`;
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([g],{type:"application/gpx+xml"}));a.download="sente-route.gpx";document.body.appendChild(a);a.click();a.remove()};
 // Bewaren zonder vragen: naam = dichtste plaats + afstand (aanpassen kan later)
+async function planReady(b){if(!planBusy())return true;const o=b&&b.innerHTML;if(b){b.disabled=true;b.textContent="Even wachten…"}const t0=Date.now();while(planBusy()&&Date.now()-t0<45e3)await new Promise(r=>setTimeout(r,150));if(b){b.disabled=false;b.innerHTML=o}
+  if(planBusy()){toast("De route is nog niet klaar. Probeer zo opnieuw.");return false}return location.hash==="#plannen"}
+// meters zonder pad (rechte lijnen, aansluiting op je startpunt): eerlijk vermelden op de routepagina
+const planNoPath=()=>{let m=0;plan.legs.forEach(l=>{if(l.off)for(let i=1;i<l.pts.length;i++)m+=hav(l.pts[i-1],l.pts[i])*1000});(plan.mode==="disc"?plan.gaps||[]:[]).forEach(g=>{m+=hav(g[0],g[1])*1000});return Math.round(m)};
 function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){toast("Plan eerst een route van minstens 200 m");return null}
   const st=t[0],tw=TOWNS.map(([n,lo,la])=>[n,hav(st,[la,lo])]).sort((a,b)=>a[1]-b[1])[0],near=tw&&tw[1]<25?tw[0]:"";
   const nm=`${plan.mode==="disc"?"Nieuwe lus":"Mijn route"}${near?" bij "+near:""} ${nf(plan.d,1)} km`;
   const sf={};plan.legs.forEach(l=>(l.surf||[]).forEach(([c,km])=>sf[c]=+((sf[c]||0)+km).toFixed(3)));
-  const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:plan.el?3:undefined,date:today(),surf:Object.keys(sf).length?sf:undefined,trk:t.map((q,i)=>[+q[0].toFixed(6),+q[1].toFixed(6),plan.z[i]!=null?Math.round(plan.z[i]):0])};
+  const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:plan.el?3:undefined,date:today(),np:planNoPath()||undefined,surf:Object.keys(sf).length?sf:undefined,trk:t.map((q,i)=>[+q[0].toFixed(6),+q[1].toFixed(6),plan.z[i]!=null?Math.round(plan.z[i]):0])};
   mine=[...mine,m];if(!store.set("mine",mine)){toast("Kon niet bewaren op dit toestel");return null}
   build();renderCountries();renderList();
   // Jonah: lus heette "bij Boom" terwijl ze in Reet start: echte plaatsnaam van het startpunt opzoeken en de naam bijwerken
@@ -2894,13 +2967,13 @@ async function mineFix(){if(!navigator.onLine)return;let ch=0;
     x.fx2=1;ch=1}catch{}}
   if(ch){store.set("mine",mine);build();renderList()}}
 setTimeout(()=>mineFix().catch(()=>{}),5000);
-$("psave").onclick=()=>{const m=planSave();if(!m)return;planReset();toast("Route bewaard bij Bewaard");location.hash="route-"+m.id};
-$("pnav").onclick=()=>{const m=planSave();if(!m)return;planReset();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}location.hash="nav-"+m.id};
-$("pwatch").onclick=()=>{const m=planSave();if(!m)return;const r=R.find(x=>x.id===m.id);if(r)watchSheet(r);toast("Route bewaard, nu naar je horloge")};
-document.querySelectorAll("[data-hm]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.hm===store.get("plan.hm","mix"));b.onclick=()=>{store.set("plan.hm",b.dataset.hm);document.querySelectorAll("[data-hm]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(disc.start&&!$("pgen").disabled){disc.seed=0;genLoops()}}});
+$("psave").onclick=async()=>{if(!await planReady($("psave")))return;const m=planSave();if(!m)return;store.set("plan.draft",null);planReset();toast("Route bewaard bij Bewaard");location.hash="route-"+m.id};
+$("pnav").onclick=async()=>{if(!await planReady($("pnav")))return;const m=planSave();if(!m)return;planReset();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}location.hash="nav-"+m.id};
+$("pwatch").onclick=async()=>{if(!await planReady($("pwatch")))return;const m=planSave();if(!m)return;const r=R.find(x=>x.id===m.id);if(r)watchSheet(r);toast("Route bewaard, nu naar je horloge")};
+document.querySelectorAll("[data-hm]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.hm===store.get("plan.hm","mix"));b.onclick=()=>{store.set("plan.hm",b.dataset.hm);document.querySelectorAll("[data-hm]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(disc.start){disc.seed=0;genLoops()}}});
 // Startplaats zoeken (Photon, OpenStreetMap-data); resultaat = meteen start
 let pqT;$("pq").oninput=()=>{clearTimeout(pqT);const q=$("pq").value.trim();if(q.length<3){$("pqr").hidden=true;return}
-  pqT=setTimeout(async()=>{try{const c=pmap.getCenter(),j=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=5&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}`).then(r=>r.json());
+  pqT=setTimeout(async()=>{const my=$("pq")._s=($("pq")._s||0)+1;try{const c=pmap.getCenter(),j=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=5&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}`).then(r=>r.json());if(my!==$("pq")._s||$("pq").value.trim()!==q)return;
     const F=(j.features||[]).filter(f=>f.geometry?.coordinates);$("pqr").innerHTML=F.length?F.map((f,i)=>{const p=f.properties||{};return`<button data-i="${i}"><b>${esc(p.name||p.street||q)}</b><small>${esc([p.city||p.town||p.village,p.state,p.country].filter(Boolean).filter((v,k,a)=>v!==p.name&&a.indexOf(v)===k).join(", "))}</small></button>`}).join(""):`<button disabled>Niets gevonden</button>`;$("pqr").hidden=false;
     $("pqr").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const f=F[+b.dataset.i],[lo,la]=f.geometry.coordinates;$("pqr").hidden=true;$("pq").value=f.properties.name||q;$("pq").blur();
       pmap.setView([la,lo],14);if(plan.mode==="disc")discStart([la,lo],"start = "+(f.properties.name||"gekozen plaats"));else if(!plan.wp.length)planAdd([la,lo])})}catch{$("pqr").hidden=true;toast("Zoeken lukt nu niet")}},350)};
@@ -2913,26 +2986,27 @@ const kHit=(K,la,lo)=>{const a=Math.round(la/KC),b=Math.round(lo/KC/1.5);for(let
 function runNew(pts,id,t0){const K=new Set();recs.all().forEach(y=>{if(y.id!==id&&(y.t0||0)<t0&&y.pts&&y.pts.length>1)kAdd(K,y.pts)});ACTS.forEach(y=>{if(y.t0<t0-3e5)kAdd(K,y.trk)});
   let n=0,tot=0;const m=[true];for(let i=1;i<pts.length;i++){const d=hav(pts[i-1],pts[i]);tot+=d;const nw=!kHit(K,pts[i][0],pts[i][1]);m.push(nw);if(nw)n+=d}
   return{p:tot?n/tot:1,km:n,m,first:!K.size}}
-function knownSet(){if(known)return known;known=new Set();
-  const add=t=>kAdd(known,t);
-  R.forEach(r=>add(r.trk));recs.all().forEach(x=>add(x.pts));ACTS.forEach(x=>add(x.trk));return known}
+let own=null;function ownTracks(){const o=[];try{myActs().forEach(a=>{if(a.pts&&a.pts.length>1)o.push(a.pts)})}catch{}recs.all().forEach(x=>{if(x.pts&&x.pts.length>1&&!o.includes(x.pts))o.push(x.pts)});ACTS.forEach(x=>{if(x.trk)o.push(x.trk)});if(sbProf&&sbProf.founder)ROUTES.forEach(r=>o.push(r.trk));return o}
+function knownFor(st,km){own=new Set();known=new Set();const q=Math.max(8,km*.6);ownTracks().forEach(t=>{if(hav(t[0],st)<q+60)kAdd(own,t)});R.forEach(r=>{if(hav(r.trk[0],st)<q+r.d*.6)kAdd(known,r.trk)});own.forEach(k=>known.add(k))}
+function knownSet(){return known||(known=new Set())}
+const ownShare=t=>{let n=0,tot=0;for(let i=1;i<t.length;i++){const d=hav(t[i-1],t[i]);tot+=d;if(!kHit(own,t[i][0],t[i][1]))n+=d}return tot?n/tot:1};
 const isKnown=(la,lo)=>{const K=knownSet(),a=Math.round(la/KC),b=Math.round(lo/KC/1.5);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(K.has((a+i)+"_"+(b+j)))return true;return false};
 function newShare(t){let n=0,tot=0;for(let i=1;i<t.length;i++){const d=hav(t[i-1],t[i]);tot+=d;if(!isKnown(t[i][0],t[i][1]))n+=d}return tot?n/tot:0}
 function showKnown(on){if(knownLayer){pmap.removeLayer(knownLayer);knownLayer=null}if(!on)return;
-  knownLayer=L.layerGroup([...R.map(r=>L.polyline(r.trk.map(q=>[q[0],q[1]]),{color:"#8a9a90",weight:4,opacity:.45,interactive:false})),...recs.all().map(x=>L.polyline(x.pts.map(q=>[q[0],q[1]]),{color:"#8a9a90",weight:4,opacity:.45,interactive:false}))]).addTo(pmap)}
+  knownLayer=L.layerGroup(ownTracks().map(t=>L.polyline(t.map(q=>[q[0],q[1]]),{color:"#8a9a90",weight:4,opacity:.45,interactive:false}))).addTo(pmap)}
 let disc={seed:0,opts:[],start:null,startMk:null,me:false};
 // Start kiezen = meteen lussen maken (Jonah: automatisch, vanaf je locatie of een punt op de kaart)
 function discStart(ll,label,me){disc.start=ll;disc.me=!!me;disc.seed=0;if(disc.startMk)pmap.removeLayer(disc.startMk);
   disc.startMk=L.marker(ll,{icon:L.divIcon({className:"",html:`<div class="wpt s"></div>`,iconSize:[18,18],iconAnchor:[9,9]})}).addTo(pmap);setTimeout(meAll,0);
   $("phint").hidden=true;$("pstart").textContent=label;$("pme").setAttribute("aria-pressed",!!me);$("ptap").setAttribute("aria-pressed",!me);
-  if(!$("pgen").disabled)genLoops();else disc.queued=true}
+  genLoops()}
 function discMe(){if(gpsPos){discStart([gpsPos[0],gpsPos[1]],"start = jouw locatie",1);pmap.setView([gpsPos[0],gpsPos[1]],Math.max(pmap.getZoom(),13));return}
   $("pstart").textContent="locatie zoeken…";let done=false;
   setTimeout(()=>{if(!done&&plan.mode==="disc"&&!disc.start){done=true;$("pstart").textContent="geen locatie gevonden";toast("Geen locatie. Tik op de kaart waar je wil starten, of zoek een plaats.")}},9000);
   if(gpsStart(p=>{if(done||plan.mode!=="disc")return;done=true;pmap.setView([p[0],p[1]],Math.max(pmap.getZoom(),13));discStart([p[0],p[1]],"start = jouw locatie",1)})===false){done=true;$("pstart").textContent="tik op de kaart"}}
-async function brLoop(pts){const ll=pts.map(p=>`${p[1].toFixed(6)},${p[0].toFixed(6)}`).join("|"),U=pr=>`${BROUTER}?lonlats=${ll}&profile=${pr}&alternativeidx=0&format=geojson`;let pr=await brProfile();
-  const ms=pts.length>5?60000:25000;let r=await brFetch(U(pr),{},ms).catch(()=>null);
-  if((!r||!r.ok)&&pr!=="hiking-mountain")r=await brFetch(U("hiking-mountain"),{},ms).catch(()=>null);
+async function brLoop(pts,sig){const ll=pts.map(p=>`${p[1].toFixed(6)},${p[0].toFixed(6)}`).join("|"),U=pr=>`${BROUTER}?lonlats=${ll}&profile=${pr}&alternativeidx=0&format=geojson`;let pr=await brProfile();
+  const ms=pts.length>5?60000:25000;let r=await brFetch(U(pr),{sig},ms).catch(()=>null);if(sig&&sig.aborted)throw 0;
+  if((!r||!r.ok)&&pr!=="hiking-mountain")r=await brFetch(U("hiking-mountain"),{sig},ms).catch(()=>null);
   if(!r||!r.ok)throw 0;return parseLeg(await r.json())}
 // Hoeveel van de lus loop je twee keer (heen en terug)? 0 = echte lus
 // Heen-en-terug-stukjes (doodlopende straat in en weer uit) uit een lus knippen. Alleen echte spurs: het stuk tussen i en j
@@ -2969,7 +3043,7 @@ function radar(st,km){radarOff();if(!pmap||!st)return;disc.radar=L.layerGroup([L
   try{pmap.fitBounds(L.latLng(st).toBounds(km*2300),{paddingTopLeft:[20,110],paddingBottomRight:[20,(document.querySelector("#v-plan .nbot")?.offsetHeight||260)+10],maxZoom:15})}catch{}}
 function radarOff(){if(disc.radar){try{pmap.removeLayer(disc.radar)}catch{}disc.radar=null}}
 async function genLoops(){
-  const D=pkmV(),st=disc.start||[pmap.getCenter().lat,pmap.getCenter().lng];disc.lastD=D;disc.queued=false;
+  const D=pkmV(),st=disc.start||[pmap.getCenter().lat,pmap.getCenter().lng];disc.lastD=D;const my=disc.gen=(disc.gen||0)+1;disc.ac&&disc.ac.abort();const sig=(disc.ac=new AbortController()).signal,old=()=>my!==disc.gen||plan.mode!=="disc";knownFor(st,D);
   // offline kan de routeserver niet rekenen: dat meteen zeggen, en zelf verdergaan zodra er verbinding is
   if(!navigator.onLine){$("v-plan").classList.add("has");$("v-plan").classList.remove("srch");$("phead").textContent=`Lussen van ${D} km`;$("dopts").innerHTML=`<div class="dload"><b style="display:block;color:var(--ink)">Je bent offline</b>Nieuwe lussen maken lukt pas met verbinding. Je bewaarde routes werken wel.</div>`;
     if(!disc.onl){disc.onl=1;addEventListener("online",()=>{disc.onl=0;if(plan.mode==="disc"&&location.hash.startsWith("#plannen"))genLoops()},{once:true})}return}
@@ -2984,42 +3058,54 @@ async function genLoops(){
   // Jonah: "start vanaf locatie pakt er net naast": de routeserver begint op het dichtste pad. Plak het korte aansluitstuk
   // van je echte locatie naar dat pad vooraan en achteraan, zodat de lus precies op je locatie start en eindigt.
   const glue=x=>{if(!x||!x.pts||!x.pts.length)return x;const a=x.pts[0],z=x.pts[x.pts.length-1];if(hav(st,a)>.008)x.pts.unshift([st[0],st[1],a[2]]);if(hav(st,z)>.008)x.pts.push([st[0],st[1],z[2]]);return x};
-  let nDone=0;const tick=(tot,lbl,f0,f1)=>()=>{nDone++;if(plan.mode==="disc")dLoad(lbl(nDone,tot),f0+(f1-f0)*nDone/tot,LS)};
-  dLoad(`Lussen berekenen: 0 van ${cands.length}`,.12,LS);{const tk=tick(cands.length,(n,t)=>`Lussen berekenen: ${n} van ${t}`,.12,.8);
-  var res=(await Promise.all(cands.map(c=>brLoop(c).then(glue).catch(()=>null).finally(tk)))).filter(Boolean)}
+  let nDone=0;const tick=(tot,lbl,f0,f1)=>()=>{nDone++;if(!old())dLoad(lbl(nDone,tot),f0+(f1-f0)*nDone/tot,LS)};
+  if(old())return;dLoad(`Lussen berekenen: 0 van ${cands.length}`,.12,LS);
+  const lenOf=x=>{let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);return d},near10=L=>L.filter(x=>Math.abs(lenOf(x)-D)/D<=.1).length;
+  const tk=tick(cands.length,(n,t)=>`Lussen berekenen: ${n} van ${t}`,.12,.8);
+  // genoeg goede lussen: nog 1,5 s wachten op de rest, dan tonen (één trage aanvraag hield vroeger alles tot 25 s op)
+  let res=await gather(cands.map(c=>brLoop(c,sig).then(glue).finally(tk)),L=>L.length>=4&&near10(L)>=3,1500,D>60?15000:4000);if(old())return;
   // Afstand bijsturen: liggen de lussen te ver van je keuze, dan schalen we de lus en rekenen opnieuw (doel ±10%)
-  const lenOf=x=>{let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);return d};
-  if(res.length&&res.filter(x=>Math.abs(lenOf(x)-D)/D<=.1).length<2){dLoad(`Lussen bijstellen naar ${D} km…`,.85,LS);
+  if(res.length&&near10(res)<2){dLoad(`Lussen bijstellen naar ${D} km…`,.85,LS);
     const ds=res.map(lenOf).sort((a,b)=>a-b),med=ds[ds.length>>1]||D,k=Math.max(.5,Math.min(1.8,D/med));
     const sc=cands.map(c=>{return c.map((p,j)=>j===0||j===c.length-1?p:[st[0]+(p[0]-st[0])*k,st[1]+(p[1]-st[1])*k])});
-    const res2=(await Promise.all(sc.map(c=>brLoop(c).then(glue).catch(()=>null)))).filter(Boolean);res=[...res,...res2]}
-  radarOff();$("pgen").disabled=false;$("pgen").textContent="↻ Andere varianten";if(plan.mode!=="disc")return;disc.seed++;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
-  if(!res.length){if(!disc.retried){disc.retried=1;dLoad("Even opnieuw proberen…",.1);setTimeout(()=>{if(plan.mode==="disc")genLoops()},3000);return}disc.retried=0;$("dopts").innerHTML=`<div class="dload derr">Lussen zoeken lukt nu niet (geen verbinding met de routeserver).<span><button class="pill" id="pretry">↻ Opnieuw</button><button class="pill" id="pdraw2">Zelf tekenen</button></span></div>`;$("pretry").onclick=()=>genLoops();$("pdraw2").onclick=()=>$("pm-draw").click();return}disc.retried=0;
+    res=[...res,...await gather(sc.map(c=>brLoop(c,sig).then(glue)),L=>near10(L)>=3,1500,D>60?15000:4000)];if(old())return}
+  const done=()=>{radarOff();$("pgen").disabled=false;$("pgen").textContent="↻ Andere varianten"};disc.seed++;
+  if(!res.length){done();if(!disc.retried){disc.retried=1;dLoad("Even opnieuw proberen…",.1);setTimeout(()=>{if(!old())genLoops()},3000);return}disc.retried=0;$("dopts").innerHTML=`<div class="dload derr">Lussen zoeken lukt nu niet (geen verbinding met de routeserver).<span><button class="pill" id="pretry">↻ Opnieuw</button><button class="pill" id="pdraw2">Zelf tekenen</button></span></div>`;$("pretry").onclick=()=>genLoops();$("pdraw2").onclick=()=>$("pm-draw").click();return}disc.retried=0;
   const hmT={vlak:8,mix:25,klim:45}[store.get("plan.hm","mix")];// Jonah: "starten van mijn locatie is effectief daar starten": start nooit verleggen, lus begint en eindigt op het gekozen punt
-  res.forEach(x=>{const f=loopFix(x.pts,st);x.pts=f.pts;x.ga=f.ga;x.gb=f.gb;if(f.cut>0)x.spur=f.cut});res.forEach(x=>{legSurf(x);let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);const up=eleCalc(x.pts).up;x.d=d;x.up=up;x.nw=newShare(x.pts);x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*1.1+x.nw*.12-x.rt*.9-Math.abs(d-D)/D*.6-Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*.25});
-  const near=(t)=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort((a,b)=>b.score-a.score);disc.opts=near(.1);if(disc.opts.length<3)disc.opts=[...disc.opts,...near(.2).filter(x=>!disc.opts.includes(x))];disc.opts=disc.opts.slice(0,3);if(!disc.opts.length)disc.opts=res.sort((a,b)=>Math.abs(a.d-D)-Math.abs(b.d-D)).slice(0,3);
+  res.forEach(x=>{const f=loopFix(x.pts,st);x.pts=f.pts;x.ga=f.ga;x.gb=f.gb;if(f.cut>0)x.spur=f.cut});res.forEach(x=>{legSurf(x);let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);const up=eleCalc(x.pts).up;x.d=d;x.up=up;x.nw=newShare(x.pts);x.me=own.size?ownShare(x.pts):null;x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*1.1+x.nw*.12-x.rt*.9-Math.abs(d-D)/D*.6-Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*.25});
+  const by=(a,b)=>b.score-a.score,near=t=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort(by),cells=x=>{if(!x.cs){x.cs=new Set();kAdd(x.cs,x.pts)}return x.cs};
+  // drie echt verschillende lussen: wat voor meer dan 60% over dezelfde paden loopt, is geen keuze
+  const same=(x,y)=>{let n=0;cells(x).forEach(k=>{if(cells(y).has(k))n++});return n/Math.max(1,Math.min(cells(x).size,cells(y).size))>.6},O=[];
+  for(const x of[...near(.1),...near(.2)])if(O.length<3&&!O.includes(x)&&!O.some(y=>same(x,y)))O.push(x);
+  if(!O.length)for(const x of res.slice().sort((a,b)=>Math.abs(a.d-D)-Math.abs(b.d-D)))if(O.length<3&&!O.some(y=>same(x,y)))O.push(x);
+  disc.far=O.length&&O.every(x=>Math.abs(x.d-D)/D>.2)?D:0;
   // Getoonde lussen krijgen dezelfde terreinhoogte als de routepagina, zodat overal hetzelfde getal staat
-  $("pgen").disabled=true;await Promise.all(disc.opts.map(async x=>{if(x.el=await demSet(x.pts))x.up=eleCalc(x.pts,...x.el).up}));$("pgen").disabled=false;if(plan.mode!=="disc")return;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
-  $("dopts").innerHTML=disc.opts.map((x,i)=>`<button class="dopt" data-o="${i}" aria-pressed="${!i}"><b>${nf(x.d)} km · ${x.up} hm</b><small><span class="nw">✦ ${Math.round(x.nw*100)}% nieuw voor jou</span></small><small>${Math.round(x.unp*100)}% onverhard</small></button>`).join("")+`<button class="dopt dmore" id="pgen2" aria-label="Andere varianten"><b>↻</b><small>Andere varianten</small></button>`;$("pgen2").onclick=()=>$("pgen").click();
+  await Promise.all(O.map(async x=>{if(x.el=await demSet(x.pts))x.up=eleCalc(x.pts,...x.el).up}));if(old())return;done();disc.opts=O;
+  $("dopts").innerHTML=disc.opts.map((x,i)=>`<button class="dopt" data-o="${i}" aria-pressed="${!i}"><b>${nf(x.d)} km · ${x.up} hm</b><small>${x.me!=null?`<span class="nw">✦ ${Math.round(x.me*100)}% nieuw voor jou</span>`:`⏱ ${tspan(x.d,x.up)}`}</small><small>${Math.round(x.unp*100)}% onverhard</small></button>`).join("")+`<button class="dopt dmore" id="pgen2" aria-label="Andere varianten"><b>↻</b><small>Andere varianten</small></button>`;$("pgen2").onclick=()=>$("pgen").click();
   $("dopts").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));pickOpt(0)}
-function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span><span class="plx">Lus ${i+1} van ${disc.opts.length}</span><span class="pls"><span>${nf(x.d)} km · ${x.up} hm · ${tspan(x.d,x.up)}</span><b class="pnw"><i class="psep"> · </i>✦ ${Math.round(x.nw*100)}% nieuw</b></span>`}$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
+function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span><span class="plx">Lus ${i+1} van ${disc.opts.length}</span><span class="pls"><span>${nf(x.d)} km · ${x.up} hm · ${tspan(x.d,x.up)}</span>${x.me!=null?`<b class="pnw"><i class="psep"> · </i>✦ ${Math.round(x.me*100)}% nieuw</b>`:""}</span>`}$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
   plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];const n=x.pts.length;plan.gaps=[...(x.ga?[[x.pts[0],x.pts[1]]]:[]),...(x.gb?[[x.pts[n-2],x.pts[n-1]]]:[])];plan.legs=[{pts:x.pts,surf:x.surf,surf2:x.surf2,sc:x.sc,el:x.el}];planDraw();
-  $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`;if(x.mv){if(disc.startMk)disc.startMk.setLatLng([x.pts[0][0],x.pts[0][1]]);}{const nt=[];if(x.mv)nt.push(`Start ${x.mv} m verlegd naar het kruispunt, zo loop je geen stuk heen en terug.`);if(x.ga||x.gb)nt.push(`Tussen je startpunt en het eerste pad ligt ${Math.max(x.ga,x.gb)} m zonder pad (grijze stippellijn). Dat stuk is geen pad.`);if(x.unp<.5)nt.push("Rond deze start liggen weinig onverharde paden. Kies een start dichter bij bos of veld voor meer trail.");const pn=$("pnote");if(pn){pn.textContent=nt.join(" ");pn.hidden=!nt.length}}if(pmap.getContainer().offsetWidth)pmap.fitBounds(L.latLngBounds(x.pts.map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,document.querySelector("#v-plan .nbot").offsetHeight+20]})}
-function pmode(m){const dsc=m==="disc";radarOff();
+  $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`;if(x.mv){if(disc.startMk)disc.startMk.setLatLng([x.pts[0][0],x.pts[0][1]]);}{const nt=[];if(x.mv)nt.push(`Start ${x.mv} m verlegd naar het kruispunt, zo loop je geen stuk heen en terug.`);if(x.ga||x.gb)nt.push(`Tussen je startpunt en het eerste pad ligt ${Math.max(x.ga,x.gb)} m zonder pad (grijze stippellijn). Dat stuk is geen pad.`);if(disc.far)nt.push(`Een lus van ${disc.far} km lukt hier niet. Dit zijn de dichtstbijzijnde afstanden.`);if(x.unp<.5)nt.push("Rond deze start liggen weinig onverharde paden. Kies een start dichter bij bos of veld voor meer trail.");const pn=$("pnote");if(pn){pn.textContent=nt.join(" ");pn.hidden=!nt.length}}if(pmap.getContainer().offsetWidth)pmap.fitBounds(L.latLngBounds(x.pts.map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,document.querySelector("#v-plan .nbot").offsetHeight+20]})}
+function pmode(m,stay){const dsc=m==="disc";radarOff();if(!dsc){disc.gen=(disc.gen||0)+1;disc.ac&&disc.ac.abort();$("pgen").disabled=false}
   if(!dsc&&disc.startMk){pmap.removeLayer(disc.startMk);disc.startMk=null;disc.start=null;$("v-plan").classList.remove("has");$("dopts").innerHTML="";$("pstart").textContent="kies hieronder of tik op de kaart";$("phint").hidden=false}
-  if(!dsc&&pmap&&pmap.getZoom()<14){const c=gpsPos?[gpsPos[0],gpsPos[1]]:pmap.getCenter();pmap.setView(c,14)}$("v-plan").classList.toggle("disc",dsc);pmin(!dsc);$("pm-disc").setAttribute("aria-pressed",dsc);$("pm-draw").setAttribute("aria-pressed",!dsc);$("pdisc").hidden=!dsc;
+  if(!dsc&&!stay&&pmap&&pmap.getZoom()<14){const c=gpsPos?[gpsPos[0],gpsPos[1]]:pmap.getCenter();pmap.setView(c,14)}$("v-plan").classList.toggle("disc",dsc);pmin(!dsc);$("pm-disc").setAttribute("aria-pressed",dsc);$("pm-draw").setAttribute("aria-pressed",!dsc);$("pdisc").hidden=!dsc;
   document.querySelectorAll("#pundo,#ploop,#predo,#prev,#phere").forEach(b=>b.hidden=dsc);plan.mode=m;showKnown(true);if(!dsc)planDraw();else $("pst").textContent="Kies je start";store.set("plan.mode",m)}
 {const LB={phere:"Mijn locatie",pfollow:"Volg paden",pundo:"Ongedaan",predo:"Opnieuw",prev:"Omkeren",ploop:"Terug naar start",pclear:"Wissen"};Object.entries(LB).forEach(([k,v])=>$(k)?.setAttribute("data-l",v))}
 function ptoolsHint(){const n=store.get("ptl.n",0);if(n>=3)return;store.set("ptl.n",n+1);const t=document.querySelector("#v-plan .ptools");t.classList.add("lbl");setTimeout(()=>t.classList.remove("lbl"),5000);document.addEventListener("pointerdown",()=>t.classList.remove("lbl"),{once:true,capture:true})}
-$("pm-disc").onclick=()=>{if(plan.mode!=="disc"){planReset();pmode("disc")}};$("pm-draw").onclick=()=>{if(plan.mode!=="draw"){planReset();pmode("draw");ptoolsHint();toast("Tik je start (of 📍 Mijn locatie voor je locatie) en daarna punten op de paden.")}};
+function loopEdit(x){const P=x.pts,c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+hav(P[i-1],P[i]));const T=c[c.length-1],n=Math.max(3,Math.min(16,Math.round(T/2.5))),ix=[0];let a=x.ga?1:0,b=P.length-1-(x.gb?1:0);if(a)ix.push(a);
+  for(let k=1;k<n;k++){const i=c.findIndex(v=>v>=T*k/n);if(i>ix[ix.length-1]+1&&i<b-1)ix.push(i)}if(b<P.length-1)ix.push(b);ix.push(P.length-1);
+  return{wp:ix.map(i=>[P[i][0],P[i][1]]),legs:ix.slice(1).map((j,k)=>{const i=ix[k],off=x.ga&&!k||x.gb&&j===P.length-1,l={pts:P.slice(i,j+1).map(q=>q.slice()),surf:[],sc:[],el:x.el};return off?{...l,off:1}:legSurf(l)})}}
+$("pm-disc").onclick=()=>{if(plan.mode!=="disc"){planKeep();planReset();pmode("disc")}};$("pm-draw").onclick=()=>{if(plan.mode!=="draw"){const x=$("v-plan").classList.contains("has")&&plan.legs.length&&disc.opts[disc.cur];planReset();const dr=store.get("plan.draft",null);pmode("draw",x||dr&&dr.wp&&dr.wp.length>1);
+  if(x){const e=loopEdit(x);plan.wp=e.wp;plan.legs=e.legs;planMarkers();planDraw();planFit();toast("Je lus staat klaar om aan te passen. Sleep een punt, of tik op de lijn voor een nieuw punt.");return}
+  if(planBack2())return;ptoolsHint();toast("Tik je start (of 📍 Mijn locatie voor je locatie) en daarna punten op de paden.")}};
 // schuif is niet-lineair (wortel): 5-30 km krijgt een derde van de schuif in plaats van 12%
 const kmOf=p=>Math.round(1+249*(p/1000)**2),posOf=v=>Math.round(Math.sqrt((v-1)/249)*1000),pkmV=()=>+$("prange").dataset.km||10;
 const pkmSet=v=>{v=Math.max(1,Math.min(250,Math.round(v)));$("prange").dataset.km=v;$("prange").value=posOf(v);$("prange").style.setProperty("--p",(posOf(v)/10)+"%");$("pkm").textContent=v;$("pkmv").textContent=v;store.set("plan.km",v);return v};
 $("prange").oninput=()=>{pkmSet(kmOf(+$("prange").value));if(disc.start)$("pkmh").hidden=false};
 ["pkm-","pkm+"].forEach(id=>$(id).onclick=()=>{pkmSet(pkmV()+(id==="pkm+"?1:-1));$("prange").onchange()});
-let prT;disc.queued=false;
+let prT;
 $("prange").onchange=()=>{clearTimeout(prT);$("pkmh").hidden=true;if(!disc.start)return;$("phead").textContent=`Lussen van ${pkmV()} km`;$("dopts").innerHTML=`<div class="dload">Nieuwe lussen van ${pkmV()} km…</div>`;
-  prT=setTimeout(()=>{if($("pgen").disabled){disc.queued=true;return}disc.seed=0;genLoops()},250)};
+  prT=setTimeout(()=>{disc.seed=0;genLoops()},250)};
 ["pointerup","touchend","mouseup","keyup"].forEach(ev=>$("prange").addEventListener(ev,()=>setTimeout(()=>{if(pkmV()!==disc.lastD)$("prange").onchange()},30)));
 // paneel naar beneden vegen of op het streepje tikken = meer kaart
 pickOpt._n=0;
@@ -3039,7 +3125,7 @@ function pmin(on){$("v-plan").classList.toggle("min",on);setTimeout(()=>pmap&&pm
  $("pgrab").onclick=e=>{if(Math.abs(dy)>8){dy=0;return}pmin(!vp.classList.contains("min"))}}
 {const ps=$("pst"),nb=document.querySelector("#v-plan .nbot");if(ps&&nb)nb.insertBefore(ps,nb.children[1]||null)}if(!store.get("plegend.set2",0)){store.set("plegend.mini",false);store.set("plegend.set2",1)} /* Jonah 21/12: kleuren zonder uitleg: legende standaard met tekst */$("plegend").onclick=()=>{const on=!$("plegend").classList.contains("mini");$("plegend").classList.toggle("mini",on);store.set("plegend.mini",on)};if(store.get("plegend.mini",false))$("plegend").classList.add("mini");
 $("pme").onclick=discMe;$("pzoek").onclick=()=>{$("v-plan").classList.add("srch");setTimeout(()=>$("pq").focus(),50)};
-document.querySelectorAll("[data-km]").forEach(b=>{b.onclick=()=>{pkmSet(+b.dataset.km);document.querySelectorAll("[data-km]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(disc.start&&!$("pgen").disabled){disc.seed=0;genLoops()}}});
+document.querySelectorAll("[data-km]").forEach(b=>{b.onclick=()=>{pkmSet(+b.dataset.km);document.querySelectorAll("[data-km]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(disc.start){disc.seed=0;genLoops()}}});
 pkmSet(store.get("plan.km",10));$("pedit2").onclick=()=>{$("v-plan").classList.remove("has")};$("ptap").onclick=()=>{$("ptap").setAttribute("aria-pressed",true);$("pme").setAttribute("aria-pressed",false);toast("Tik op de kaart waar je wil starten")};
 $("pgen").onclick=genLoops;
 
@@ -3242,12 +3328,13 @@ function segDist(ll,pt,i){ // afstand tot lijnstuk rond punt i, in km
   for(let k=Math.max(0,i-2);k<Math.min(ll.length-1,i+2);k++){const a=P(ll[k]),b=P(ll[k+1]),dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1e-9,t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)),x=a[0]+t*dx-p[0],y=a[1]+t*dy-p[1];best=Math.min(best,Math.hypot(x,y))}
   return best;
 }
+document.addEventListener("visibilitychange",()=>{if(nav&&!document.hidden)wake();else if(nav){navRec(false);navKeep()}});
 async function wake(){try{nav.wl=await navigator.wakeLock?.request("screen")}catch{}}
 // Duidelijke route: richtingspijltjes om de 400 m (ook offline, geen kaartdata nodig)
 function routeArrows(trk,m){let acc=0;const g=L.layerGroup();for(let i=1;i<trk.length;i++){acc+=hav(trk[i-1],trk[i]);if(acc<.4)continue;acc=0;
   const a=trk[Math.max(0,i-2)],b=trk[Math.min(trk.length-1,i+2)],cl=Math.cos(a[0]*Math.PI/180),deg=Math.atan2((b[1]-a[1])*cl,b[0]-a[0])*180/Math.PI;
   L.marker([trk[i][0],trk[i][1]],{interactive:false,keyboard:false,icon:L.divIcon({className:"",html:`<div class="rarr" style="transform:rotate(${deg.toFixed(0)}deg)"></div>`,iconSize:[14,14],iconAnchor:[7,7]})}).addTo(g)}
-  const upd=()=>{const on=m.getZoom()>=14;if(on&&!m.hasLayer(g))g.addTo(m);if(!on&&m.hasLayer(g))m.removeLayer(g)};m.on("zoomend",upd);upd();return g}
+  const upd=()=>{const on=m.getZoom()>=14;if(on&&!m.hasLayer(g))g.addTo(m);if(!on&&m.hasLayer(g))m.removeLayer(g)};m.on("zoomend",upd);upd();g.kill=()=>{m.off("zoomend",upd);m.removeLayer(g)};return g}
 // ---------- afslagen + gesproken aanwijzingen (Jonah: navigatie zoals Komoot) ----------
 // Afslagen uit de vorm van het spoor: richting 30 m voor en na elk punt, bevestigd op 50 m (gps-ruis in opgenomen sporen telt niet)
 function navTurns(r){const t=r.trk,km=r.km,out=[];if(!km||t.length<3)return out;
@@ -3264,68 +3351,99 @@ function say(t){if(!VOX.on||!window.speechSynthesis)return;try{const u=new Speec
 document.addEventListener("click",()=>{if(VOX.pr||!window.speechSynthesis)return;VOX.pr=1;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch{}},{capture:true});
 function navVoice(){const b=$("nvoice");if(b)b.setAttribute("aria-pressed",VOX.on)}
 function startNav(id){
-  const r=R.find(x=>x.id===id);if(!r){location.hash="";return}
-  stopNav();if(!window.L)return;
+  const r=R.find(x=>x.id===id);if(!r){routeWait(id,()=>startNav(id),"nav");return}
+  stopNav();if(!window.L)return;$("nstop").textContent="Stop";
   nmap=L.map("nmap",{zoomControl:false,attributionControl:false});topo(nmap);
   const ll=r.trk.map(q=>[q[0],q[1]]),p=r.trk.map(x=>x[2]);
   L.polyline(ll,{color:"#000",weight:12,opacity:.5}).addTo(nmap);L.polyline(ll,{color:"#E8743B",weight:7}).addTo(nmap);
-  routeArrows(r.trk,nmap);
+  const arr=routeArrows(r.trk,nmap);
   const done=L.polyline([ll[0],ll[0]],{color:"#9aa8a0",weight:7}).addTo(nmap);
   L.circleMarker(ll[0],{radius:7,color:"#fff",weight:3,fillColor:"#E8743B",fillOpacity:1}).addTo(nmap);
   const me=L.marker(ll[0],{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000});
   const toStart=L.polyline([ll[0],ll[0]],{color:"#4ea3ff",weight:4,dashArray:"6 8"});
   nmap.fitBounds(L.latLngBounds(ll),{padding:[30,30],paddingTopLeft:[0,110],paddingBottomRight:[0,270]});setTimeout(()=>nmap&&nmap.invalidateSize(),60);
-  nav={r,ll,p,cls:climbs(r),turns:navTurns(r),said:{},kmSaid:0,done,me,toStart,idx:null,off:0,alarmAt:0,mode:"wait",t0:null,follow:true,demo:null,acc:null,finished:false};navVoice();
+  nav={r,r0:r,ll,p,km:r.km,D:r.km[r.km.length-1]||r.d,loopy:hav(ll[0],ll[ll.length-1])<.15,k:0,k0:0,trav:0,i:0,arr,cls:climbs(r),turns:navTurns(r),said:{},kmSaid:0,done,me,toStart,off:0,alarmAt:0,mode:"wait",t0:null,follow:true,demo:null,acc:null,finished:false};navVoice();
+  // app of scherm onderweg gesloten? Verder waar je was, met dezelfde tijd en dezelfde opname
+  {const sv=store.get(NAVK,null);if(sv&&sv.id===id&&Date.now()-sv.at<6*36e5){if(sv.flip)navFlip(nav);nav.resume=sv;const d=sv.rid&&recs.get(sv.rid);if(d&&d.draft&&!rec)nav.rc={id:d.id,name:d.name,t0:d.t0,pts:d.pts.slice(),dist:d.dist/1000,up:d.up||0,gap:true}}}
   try{const c=JSON.parse(localStorage.getItem("osm3."+r.id)||"null");(c?.poi||[]).forEach(q=>L.marker([q.lat,q.lon],{interactive:false,icon:L.divIcon({className:"",html:`<div class="poipin" style="background:${POIK[q.k][1]}">${POIK[q.k][2]}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(nmap))}catch{}
   nmap.on("dragstart",()=>{if(nav){nav.follow=false;$("nrec").hidden=false}});
-  wake();document.addEventListener("visibilitychange",()=>{if(nav&&document.visibilityState==="visible")wake()});
+  wake();
   if(navigator.geolocation&&window.isSecureContext){
-    nav.watch=navigator.geolocation.watchPosition(q=>{if(!nav||nav.demo)return;nav.acc=q.coords.accuracy;onPos([q.coords.latitude,q.coords.longitude])},
-      e=>{if(!nav)return;$("ndemo").hidden=false;$("nbt").textContent=e.code===1?"Geen toegang tot je locatie":"Gps niet gevonden";$("nbs").textContent=e.code===1?"Zet locatie aan voor Sente of Safari in je instellingen, of tik op Demo":"Ga naar buiten, of tik op Demo"},
+    nav.watch=navigator.geolocation.watchPosition(q=>{if(!nav||nav.demo)return;nav.acc=q.coords.accuracy;onPos([q.coords.latitude,q.coords.longitude],q.coords,q.timestamp||Date.now())},
+      e=>{if(!nav||nav.at&&e.code!==1)return;$("nbt").textContent=e.code===1?"Geen toegang tot je locatie":"Gps niet gevonden";$("nbs").textContent=e.code===1?"Zet locatie aan voor Sente of Safari in je instellingen":"We blijven zoeken. Buiten, met vrij zicht op de lucht, lukt het sneller."},
       {enableHighAccuracy:true,maximumAge:2000,timeout:30000});
-  }else{$("nbt").textContent="Gps werkt hier niet";$("nbs").textContent="Open Sente via "+APPURL.replace(/^https:\/\/|\/$/g,"")+", of tik op Demo"}
+  }else{$("nbt").textContent="Gps werkt hier niet";$("nbs").textContent="Open Sente via "+APPURL.replace(/^https:\/\/|\/$/g,"")}
   $("ndemo").textContent="Demo";$("ndemo").hidden=!(location.hostname==="localhost"||!navigator.geolocation||!window.isSecureContext);$("ndone").textContent=nf(0);$("nleft").textContent=nf(r.d);$("nup").textContent=Math.round(r.e||0);$("ntime").textContent="0:00";nav.tick=setInterval(()=>nav&&nav.t0&&upd(),1000);$("nalert").hidden=true;navAlerts();nav.alt=setInterval(navAlerts,15*60e3);
 }
-function onPos(pt){
+// Waar op de route ben je? Projectie op de lijnstukken (km k), eerst rond waar je al was. Zo springt de navigatie niet naar het einde als
+// start en finish samenvallen, en niet naar een ander stuk van de lus dat toevallig dichtbij ligt.
+function navProj(ll,km,pt,a,b){const c=Math.cos(pt[0]*Math.PI/180)*111.32,px=pt[1]*c,py=pt[0]*110.57;let best={d:1e9,k:0,i:0};
+  for(let i=1;i<ll.length;i++){if(km[i]<a)continue;if(km[i-1]>b)break;const ax=ll[i-1][1]*c,ay=ll[i-1][0]*110.57,dx=ll[i][1]*c-ax,dy=ll[i][0]*110.57-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/L)):0,d=Math.hypot(ax+t*dx-px,ay+t*dy-py);
+    if(d<best.d-1e-6)best={d,k:km[i-1]+(km[i]-km[i-1])*t,i:t>=.5?i:i-1}}return best}
+// één gps-punt verwerken: n.k = km op de route, n.offD = afstand tot de route. "flip" = je loopt de lus andersom
+function navStep(n,pt,t){const D=n.D,tol=Math.max(.04,(n.acc||0)/1000*1.2),dt=Math.max(0,Math.min(1800,(t-(n.kt||t))/1000)),fw=.25+dt*.005+(n.demo?D*.05:0);
+  const w=navProj(n.ll,n.km,pt,n.k-.08,n.k+fw),g=navProj(n.ll,n.km,pt,0,D);n.offD=Math.min(w.d,g.d);
+  if(w.d<=tol){if(w.k>n.k){n.trav+=w.k-n.k;n.k=w.k}n.i=w.i;n.kt=t;n.alt=null}
+  else if(g.d<=Math.min(tol,.05)){const A=n.alt;
+    // elders op de route: pas verspringen als je daar echt blijft lopen
+    if(A&&Math.abs(g.k-A.k)<.15+dt*.005){A.c++;A.s+=g.k-A.k;A.k=g.k;if(A.c>=6&&Math.abs(A.s)>.03){
+        if(A.s<0&&n.loopy&&n.trav<1&&A.k>D*.5)return"flip";n.k=n.k0=A.k;n.i=g.i;n.trav=0;n.kt=t;n.alt=null;return"jump"}}
+    else n.alt={k:g.k,c:1,s:0}}
+  return""}
+const navFin=n=>n.k>=n.D-.04&&n.trav>=.5*(n.D-n.k0)&&hav(n.pt,n.ll[n.ll.length-1])<.06;
+// lus andersom lopen: route omkeren, met afslagen, klimmen en waterpunten mee
+function navFlip(n){const D=n.D,r=n.r,q={...r,trk:r.trk.slice().reverse(),km:r.km.slice().reverse().map(k=>D-k),_osm:null};n.r=q;n.ll=q.trk.map(p=>[p[0],p[1]]);n.p=q.trk.map(p=>p[2]);n.km=q.km;n.cls=climbs(q);n.turns=navTurns(q);n.said={};n.kmSaid=0;n.flip=!n.flip;n.poi=null;
+  n.k=n.k0=n.trav=0;n.i=0;n.alt=null;n.kt=null;try{n.arr&&n.arr.kill()}catch{}n.arr=routeArrows(q.trk,nmap)}
+const NAVK="nav.cur";
+function navKeep(){const n=nav;if(!n||n.demo||n.mode!=="run")return;if(n.finished){store.set(NAVK,null);return}store.set(NAVK,{id:n.r.id,k:+n.k.toFixed(3),k0:n.k0,trav:+n.trav.toFixed(3),t0:n.t0,flip:!!n.flip,at:Date.now(),rid:n.rc&&n.rc.id})}
+// je loop wordt vanzelf mee opgenomen terwijl je navigeert (Jonah: "fix allemaal", review v91: navigatie en opname samen)
+function navRec(final){const o=nav&&nav.rc;if(!o||o.pts.length<2)return null;const x={id:o.id,route:nav.r.id,name:o.name,t0:o.t0,dist:Math.round(o.dist*1000),dur:Math.round((o.pts[o.pts.length-1][3]-o.t0)/1000),up:Math.round(o.up),pts:o.pts,draft:!final,nav:1,upd:Date.now(),strava:null};
+  if(final&&o.dist<.2){recs.del(o.id);return null}return recs.put(x)!==false?x:null}
+function onPos(pt,c,t=Date.now()){
   const n=nav;if(!n)return;
-  n.me.setLatLng(pt);if(!n.me._map)n.me.addTo(n.nmap||nmap);
-  const dStart=hav(pt,n.ll[0]);let near=nearestIdx(n.ll,pt,n.idx);
+  n.me.setLatLng(pt);if(!n.me._map)n.me.addTo(nmap);n.pt=pt;n.at=Date.now();
   if(n.mode!=="run"){
-    if(near.d<0.06&&(dStart<0.15||n.r.loop||near.i<5)){n.mode="run";n.t0=Date.now();n.idx=near.i;n.toStart.remove();beep();if(!n.demo)say("Navigatie gestart. Volg het oranje spoor.")}
-    else{n.mode="approach";
-      // weg naar de start over echte paden (routeserver); rechte lijn alleen zolang dat niet lukt
-      if(!n.tsBusy&&(!n.tsFrom||hav(n.tsFrom,pt)>.15)){n.tsBusy=1;n.tsFrom=pt;brLoop([pt,n.ll[0]]).then(x=>{n.tsBusy=0;if(nav===n&&n.mode!=="run"&&x&&x.pts&&x.pts.length>1){n.tsPath=x.pts.map(q=>[q[0],q[1]]);onPos(n.pt||pt)}}).catch(()=>{n.tsBusy=0})}
+    const g=navProj(n.ll,n.km,pt,0,n.D),tol=Math.max(.06,Math.min(.1,(n.acc||0)/1000*1.2)),s=navProj(n.ll,n.km,pt,0,Math.min(1,n.D*.3)),sv=n.resume;
+    let at=null;if(sv){const v=navProj(n.ll,n.km,pt,sv.k-.3,sv.k+5);if(v.d<tol)at=v}
+    if(!at&&s.d<tol)at=s;else if(!at&&g.d<tol&&n.r.loop)at=g;
+    if(at){n.mode="run";n.k=at.k;n.k0=sv?sv.k0:at.k;n.trav=sv?sv.trav:0;n.i=at.i;n.kt=t;n.t0=sv?sv.t0:t;n.kmSaid=Math.floor(n.k);n.toStart.remove();beep();
+      if(!n.demo){say(sv?"We gaan verder waar je was.":"Navigatie gestart. Volg het oranje spoor.");if(!rec&&!n.rc)n.rc={id:"r"+t,name:dispN(n.r)+" · "+new Date(t).toLocaleDateString(window.DLC||"nl-BE"),t0:t,pts:[],dist:0,up:0};if(n.rc)toast("Je loop wordt vanzelf mee opgenomen.")}$("ntime").parentElement.classList.toggle("nrc",!!n.rc);n.resume=null}
+    else{n.mode="approach";const dStart=hav(pt,n.ll[0]);
+      // weg naar de start over echte paden (routeserver); rechte lijn alleen zolang dat niet lukt. Ver weg heeft een looproute geen zin
+      if(dStart<30&&!n.tsBusy&&(!n.tsFrom||hav(n.tsFrom,pt)>.15)){n.tsBusy=1;n.tsFrom=pt;brLoop([pt,n.ll[0]]).then(x=>{n.tsBusy=0;if(nav===n&&n.mode!=="run"&&x&&x.pts&&x.pts.length>1){n.tsPath=x.pts.map(q=>[q[0],q[1]]);onPos(n.pt||pt)}}).catch(()=>{n.tsBusy=0})}
       let dTo=dStart;if(n.tsPath){const k=nearestIdx(n.tsPath,pt,null).i;let d=hav(pt,n.tsPath[k]);for(let j=k+1;j<n.tsPath.length;j++)d+=hav(n.tsPath[j-1],n.tsPath[j]);dTo=d;n.toStart.setLatLngs([pt,...n.tsPath.slice(k)])}else n.toStart.setLatLngs([pt,n.ll[0]]);
-      n.pt=pt;if(!n.toStart._map)n.toStart.addTo(nmap);
-      $("nban").classList.remove("alarm");$("nbt").innerHTML=`Naar de start: <span style="white-space:nowrap">${dTo<1?Math.round(dTo*1000)+" m":nf(dTo)+" km"}</span>`;$("nbs").textContent=n.tsPath?"Volg de blauwe stippellijn. De navigatie start vanzelf op de route.":"De navigatie start vanzelf zodra je op de route bent";
+      if(!n.toStart._map)n.toStart.addTo(nmap);
+      $("nban").classList.remove("alarm");$("nbt").innerHTML=`Naar de start: <span style="white-space:nowrap">${dTo<1?Math.round(dTo*1000)+" m":nf(dTo,dTo<100?1:0)+" km"}</span>`;$("nbs").textContent=dStart>=30?"Je bent nog ver van de start. De navigatie begint vanzelf op de route.":n.tsPath?"Volg de blauwe stippellijn. De navigatie start vanzelf op de route.":"De navigatie start vanzelf zodra je op de route bent";
       if(n.follow)nmap.fitBounds(L.latLngBounds([pt,n.ll[0]]),{padding:[60,60],paddingTopLeft:[0,110],paddingBottomRight:[0,270],maxZoom:16});
       $("nacc").textContent=n.acc?Math.round(n.acc)+" m":"–";$("naccl").textContent="gps-precisie";return}
   }
-  // vooruit-gericht: niet terugspringen op overlappende lussen
-  if(n.idx!=null&&near.i<n.idx-6&&hav(pt,n.ll[n.idx])<0.08)near={d:hav(pt,n.ll[n.idx]),i:n.idx};
-  n.idx=Math.max(near.i,n.idx??0);
-  const off=segDist(n.ll,pt,near.i)>Math.max(0.05,(n.acc||0)/1000*1.2);
-  n.off=off?n.off+1:0;
-  n.done.setLatLngs(n.ll.slice(0,n.idx+1).concat([pt]));
+  const ev=navStep(n,pt,t);
+  if(ev==="flip"){navFlip(n);navStep(n,pt,t);say("Je loopt de lus andersom. De aanwijzingen zijn omgedraaid.");toast("Je loopt de lus andersom. De aanwijzingen zijn omgedraaid.")}
+  else if(ev==="jump"){n.kmSaid=Math.floor(n.k)}
+  if(n.rc&&c&&c.accuracy<=35){idleTrack(n.rc,c,t);if(nav!==n)return;if(trkAdd(n.rc,c,t)&&n.rc.pts.length%20===0)navRec(false)}
+  if(!n.demo&&Date.now()-(n.kept||0)>8000){n.kept=Date.now();navKeep()}
+  n.off=n.offD>Math.max(0.05,(n.acc||0)/1000*1.2)?n.off+1:0;
+  n.done.setLatLngs(n.ll.slice(0,n.i+1).concat(n.off?[]:[pt]));
   if(n.follow)nmap.setView(pt,REMOTE?Math.max(nmap.getZoom(),16):14,{animate:true});
-  if(n.idx>=n.ll.length-3&&hav(pt,n.ll[n.ll.length-1])<0.06&&!n.finished){n.finished=true;beep();setTimeout(beep,600);say("Je bent er. Proficiat!");if(!n.demo&&!n.asked){n.asked=1;setTimeout(()=>checkAsk({r:n.r,f:1},"nav"),2500)}}
-  n.pt=pt;
+  if(!n.finished&&navFin(n)){n.finished=true;store.set(NAVK,null);beep();setTimeout(beep,600);say("Je bent er. Proficiat!");$("nstop").textContent="Klaar";if(!n.demo&&!n.asked){n.asked=1;setTimeout(()=>{if(nav===n)checkAsk({r:n.r0,f:1},"nav")},2500)}}
   upd();
 }
 function upd(){
-  const n=nav;if(!n)return;const r=n.r,i=n.idx??0,km=r.km[i]||0,el=n.t0?(Date.now()-n.t0)/1000:0;
-  let up=0;for(let k=i;k<n.p.length-1;k++)up+=Math.max(0,n.p[k+1]-n.p[k]);
+  const n=nav;if(!n)return;const r=n.r,i=n.i||0,km=n.finished?r.d:Math.min(n.k||0,r.d),el=n.t0?(Date.now()-n.t0)/1000:0;
+  let up=0;for(let k=i;k<n.p.length-1&&!n.finished;k++)up+=Math.max(0,n.p[k+1]-n.p[k]);
   $("ndone").textContent=nf(km);$("nleft").textContent=nf(Math.max(0,r.d-km));$("nup").textContent=Math.round(up*(r.e/(climbTot(n.p)||1)));
   $("nprog").style.width=(km/r.d*100)+"%";$("ntime").textContent=`${Math.floor(el/3600)?Math.floor(el/3600)+":":""}${String(Math.floor(el/60)%60).padStart(Math.floor(el/3600)?2:1,"0")}:${String(Math.floor(el%60)).padStart(2,"0")}`;
-  $("npace").textContent=km>0.2?`${Math.floor(el/60/km)}:${String(Math.round(el/km%60)).padStart(2,"0")}`:"–";
-  if(!n.poi){try{n.poi=(JSON.parse(localStorage.getItem("osm3."+r.id)||"null")||{}).poi||null}catch{}}
+  {const kt=n.rc?n.rc.dist:n.demo?km:n.trav,mt=n.rc?movSecC(n.rc):el;$("npace").textContent=kt>0.2&&mt>30?fmtT(mt/kt):"–"}
+  if(!n.poi){try{n.poi=(JSON.parse(localStorage.getItem("osm3."+r.id)||"null")||{}).poi||null}catch{}if(n.poi&&n.flip)n.poi=n.poi.map(q=>({...q,km:n.D-q.km})).sort((a,b)=>a.km-b.km)}
   const nw=(n.poi||[]).find(q=>q.km>km+.05);
   if(nw){$("nacc").textContent=nf(nw.km-km);$("naccl").textContent=(nw.k==="water"||nw.k==="spring")?"km tot water":"km tot bevoorrading"}
   else{$("nacc").textContent=n.demo?"demo":n.acc?Math.round(n.acc)+" m":"–";$("naccl").textContent="gps-precisie"}
   const nb=$("nban");
   if(n.mode!=="run")return;
+  // geen gps meer (diep dal, bos, tunnel): eerlijk zeggen, en de laatste plek laten staan
+  {const st=!n.demo&&!n.finished&&n.at?(Date.now()-n.at)/1000:0;if(st>25){nb.classList.remove("alarm");$("nacc").textContent="–";$("naccl").textContent="gps-precisie";$("nbt").textContent="Zwak gps-signaal";$("nbs").textContent=st<90?"We tonen je laatste plek. Even geduld.":`Laatste plek van ${Math.round(st/60)} min geleden. Volg intussen de bewegwijzering.`;return}}
   const ic=$("nbi");if(ic)ic.style.transform="";
-  if(n.off>=2){nb.classList.add("alarm");$("nbt").textContent="Je wijkt af van de route";const dm=n.pt?Math.round(segDist(n.ll,n.pt,i)*1000):0;$("nbs").textContent=dm>20?`Het oranje spoor ligt ${dm} m van je`:"Keer terug naar het oranje spoor";
+  if(n.off>=2){nb.classList.add("alarm");$("nbt").textContent="Je wijkt af van de route";const dm=Math.round((n.offD||0)*1000);$("nbs").textContent=dm>20?`Het oranje spoor ligt ${dm} m van je`:"Keer terug naar het oranje spoor";
     if(!n.wasOff){n.wasOff=true;say("Je wijkt af van de route")}
     if(Date.now()-n.alarmAt>15000){n.alarmAt=Date.now();beep();try{navigator.vibrate?.([300,150,300])}catch{}}return}
   if(n.wasOff){n.wasOff=false;say("Je bent terug op de route")}
@@ -3345,7 +3463,7 @@ function upd(){
   else{$("nbt").textContent="Geen grote klim meer";$("nbs").textContent="Rustig doorlopen naar de finish"}
 }
 const climbTot=p=>p.slice(1).reduce((a,v,i)=>a+Math.max(0,v-p[i]),0);
-function stopNav(){try{speechSynthesis?.cancel()}catch{}try{if(nav){if(nav.watch!=null)navigator.geolocation.clearWatch(nav.watch);clearInterval(nav.tick);clearInterval(nav.demo);clearInterval(nav.alt);try{nav.wl?.release()}catch{}}}catch{}nav=null;if(nmap){const m=nmap;nmap=null;safeRemove(m)}$("nrec").hidden=true}
+function stopNav(){try{speechSynthesis?.cancel()}catch{}$("idle")?.remove();{const x=nav&&!nav.demo&&nav.rc?navRec(true):null;if(x){store.set(NAVK,null);if(!stopNav.q)toast("Je loop is bewaard bij Profiel")}else if(nav&&nav.mode==="run"&&!nav.demo)store.set(NAVK,null)}try{if(nav){if(nav.watch!=null)navigator.geolocation.clearWatch(nav.watch);clearInterval(nav.tick);clearInterval(nav.demo);clearInterval(nav.alt);try{nav.wl?.release()}catch{}}}catch{}nav=null;if(nmap){const m=nmap;nmap=null;safeRemove(m)}$("nrec").hidden=true}
 // Een kaart opruimen mag nooit de navigatie blokkeren (een fout hier maakte knoppen "dood")
 function safeRemove(m){try{meMaps.delete(m);m.addLayer=()=>m;/* wat nog laadt mag niet meer op een gesloten kaart */m.off();m.remove()}catch(e){try{m.getContainer().innerHTML="";m.getContainer()._leaflet_id=null}catch{}}}
 let nmap=null;
@@ -3353,11 +3471,12 @@ $("nrec").onclick=()=>{if(!nav)return;nav.follow=true;$("nrec").hidden=true;cons
 $("nvoice").onclick=()=>{VOX.on=!VOX.on;store.set("nav.voice",VOX.on);navVoice();if(VOX.on)say("Gesproken aanwijzingen staan aan");else try{speechSynthesis.cancel()}catch{}};
 $("ndemo").onclick=()=>{const n=nav;if(!n)return;beep();
   if(n.demo){clearInterval(n.demo);n.demo=null;$("ndemo").textContent="Demo";return}
-  $("ndemo").textContent="Stop demo";let f=n.r.km[n.idx??0]/n.r.d||0,offT=0;n.follow=true;
+  $("ndemo").textContent="Stop demo";let f=n.k/n.D||0,offT=0;n.follow=true;if(n.mode!=="run"){n.mode="run";n.k=n.k0=n.trav=0}
   n.demo=setInterval(()=>{f=Math.min(1,f+0.003);const tk=f*n.r.km[n.r.km.length-1];let i=n.r.km.findIndex(k=>k>=tk);if(i<1)i=1;const a=n.r.km[i-1],b=n.r.km[i],t=(tk-a)/((b-a)||1);
     let pt=[n.ll[i-1][0]+(n.ll[i][0]-n.ll[i-1][0])*t,n.ll[i-1][1]+(n.ll[i][1]-n.ll[i-1][1])*t];offT++;if(offT%60>45)pt=[pt[0]+0.0009,pt[1]+0.0012];
     n.mode="run";n.t0=Date.now()-tk*390e3;n.acc=null;onPos(pt);if(f>=1){clearInterval(n.demo);n.demo=null;$("ndemo").textContent="Demo"}},300)};
-$("nstop").onclick=()=>{const id=nav?.r.id;if(nav&&!nav.demo&&!nav.asked&&nav.mode==="run"){const f=(nav.r.km[nav.idx??0]||0)/(nav.r.d||1);if(f>=.6){const r=nav.r;setTimeout(()=>checkAsk({r,f},"nav"),800)}}stopNav();location.hash=id?"route-"+id:""};
+$("nstop").onclick=()=>{const n=nav,id=n?.r.id,rid=n&&!n.demo&&n.rc&&n.rc.id;let ask=null;if(n&&!n.demo&&!n.asked&&n.mode==="run"){const f=n.trav/(n.D||1);if(f>=.6)ask={r:n.r0,f}}
+  stopNav.q=1;stopNav();stopNav.q=0;location.hash=id?"route-"+id:"";const x=rid&&recs.get(rid);if(x)setTimeout(()=>recSheet(rid),350);if(ask)setTimeout(()=>checkAsk(ask,"nav"),1200)};
 
 
 // ---------- echte accounts (Supabase, EU) ----------
@@ -3393,7 +3512,7 @@ async function sbAfterLogin(){
   // bewaarde routes samenvoegen tussen toestel en account
   const sv=await sb.from("saved_routes").select("route_id");const remote=(sv.data||[]).map(x=>x.route_id),local=favs.filter(x=>!remote.includes(x));
   if(local.length)await sb.from("saved_routes").upsert(local.map(route_id=>({user_id:sbUser.id,route_id})));
-  favs=[...new Set([...remote,...local])];store.set("favs",favs);carKey="";renderList();
+  favs=[...new Set([...remote,...local])];store.set("favs",favs);carKey="";renderList();favNeed();
   $("favsub").textContent="Routes die je wil lopen. Bewaard in je account, dus ook op je andere toestellen.";
   await sbRefresh();
   // gelopen routes van dit toestel meenemen
@@ -3744,9 +3863,9 @@ const WMP="M147.8 -38.2Q147.8 -24.4 139.3 -15.1Q130.8 -5.8 115.3 -1.2Q99.8 3.4 7
 function WMT(g){const t=new Path2D(WMTP);g.save();g.beginPath();g.rect(-10,-121,745,140);g.clip();g.fill(t);g.restore();g.save();g.beginPath();g.rect(-10,-200,745,72);g.clip();g.fillStyle="#E8743B";g.fill(t);g.restore()}
 // Delen zoals Strava: verhaal (9:16), vierkant, of transparant om over je eigen foto te leggen
 let SH={d:null,f:"story",blob:null};
-function shareData(r){return{n:dispN(r),w:r.w,d:r.d,e:r.e,lv:LV[r.l],trk:r.trk,url:APPURL+"#route-"+r.id,run:false}}
+function shareData(r){return{n:dispN(r),w:r.w,d:r.d,e:r.e,lv:LV[r.l],trk:r.trk,url:r.mine?APPURL:APPURL+"#route-"+r.id,run:false}}
 function shareRec(x){let t=x.pts.map(p=>[p[0],p[1],p[2]]);const cut=a=>{let s=0,i=1;for(;i<a.length&&s<.5;i++)s+=hav(a[i-1],a[i]);return a.slice(i)};if(t.length>20){const c=cut(cut(t).reverse()).reverse();if(c.length>5)t=c}
-  const r=x.route&&R.find(y=>y.id===x.route);const N=runNew(t,x.id,x.t0);return{n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:runUp(x),time:fmtT(runMov(x)),trk:t,url:r?APPURL+"#route-"+r.id:APPURL,run:true,nw:N.p,nwKm:N.km,mask:N.m,first:N.first}}
+  const r=x.route&&R.find(y=>y.id===x.route);const N=runNew(t,x.id,x.t0);return{n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:runUp(x),time:fmtT(runMov(x)),trk:t,url:r&&!r.mine?APPURL+"#route-"+r.id:APPURL,run:true,nw:N.p,nwKm:N.km,mask:N.m,first:N.first}}
 function shProj(D,f){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov";const T=D.trk.filter(p=>p&&p.length>1);const c=Math.cos(T[0][0]*Math.PI/180),xs=T.map(p=>p[1]*c),ys=T.map(p=>p[0]),mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
   const box=f==="sq"?[120,170,W-240,560]:ov?[120,260,W-240,900]:[110,300,W-220,880],[bx,by,bw,bh]=box,s=Math.min(bw/(Mx-mx||1e-6),bh/(My-my||1e-6)),ox=bx+(bw-(Mx-mx)*s)/2,oy=by+(bh-(My-my)*s)/2;
   return{W,H,T,c,xs,ys,mx,My,s,ox,oy}}
@@ -3807,7 +3926,7 @@ async function shRender(){try{await document.fonts.ready}catch{}const D=SH.d,f=S
   document.querySelectorAll("#sharesheet [data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===SH.f))}
 const tr2=x=>window.tr?tr(x):x;
 async function openShareD(D){SH.d=D;SH.f=store.get("share.f","story");
-  $("shtxt").value=D.run?`${D.n}: ${nf(D.d)} km · ${tr2(D.e+" hm")}${D.time?" · "+D.time:""}.`+(D.nw!=null&&!D.first&&D.nw>=.05?" "+tr2(`${Math.round(D.nw*100)}% nieuw pad voor mij.`):"")+" "+tr2("Gelopen met Sente")+" 🌲 #trailrunning #sente":`${tr2(D.n)}: ${tr2(`${nf(D.d)} km en ${D.e} hoogtemeters bij`)} ${tr2(D.w)}. ${tr2("Gevonden op Sente")} 🌲 #trailrunning #sente ${D.url}`;
+  $("shtxt").value=D.run?`${D.n}: ${nf(D.d)} km · ${tr2(D.e+" hm")}${D.time?" · "+D.time:""}.`+(D.nw!=null&&!D.first&&D.nw>=.05?" "+tr2(`${Math.round(D.nw*100)}% nieuw pad voor mij.`):"")+" "+tr2("Gelopen met Sente")+" 🌲 #trailrunning #sente "+D.url:`${tr2(D.n)}: ${tr2(`${nf(D.d)} km en ${D.e} hoogtemeters bij`)} ${tr2(D.w)}. ${tr2("Gevonden op Sente")} 🌲 #trailrunning #sente ${D.url}`;
   $("sharesheet").classList.add("on");await shRender()}
 function openShare(r){return openShareD(shareData(r))}
 document.querySelectorAll("#sharesheet [data-f]").forEach(b=>b.onclick=()=>{SH.f=b.dataset.f;store.set("share.f",SH.f);shRender()});
@@ -4136,9 +4255,9 @@ setTimeout(splashGone,4000);
 if("serviceWorker" in navigator&&location.protocol==="https:"&&(PROD||/github\.io$/.test(location.hostname))){
   let had=!!navigator.serviceWorker.controller,done=false,pend=false;
   const reload=()=>{if(done)return;done=true;location.reload()};
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had){had=true;return}if(!splashOff)reload();else pend=true});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had){had=true;return}if(!splashOff&&!nav&&!rec)reload();else pend=true});
   // nieuwe versie terwijl je de app gebruikt: pas herladen als de app op de achtergrond staat
-  document.addEventListener("visibilitychange",()=>{if(document.hidden&&pend)reload()});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&pend&&!nav&&!(rec&&rec.state!=="idle"))reload()});
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{
     const up=()=>r.update().catch(()=>{});
     if(!had){splashGone()}else r.update().then(()=>{if(r.installing||r.waiting){setTimeout(splashGone,3000)}else splashGone()}).catch(splashGone);

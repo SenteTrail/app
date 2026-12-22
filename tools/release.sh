@@ -31,12 +31,13 @@ if [ -d /tmp/pp/node_modules ];then
   NODE_PATH=/tmp/pp/node_modules node src/tests/maptest.js http://localhost:8777/test.html | tail -3 || { kill $(cat /tmp/rel_http.pid);echo "✗ kaarttest faalt (te veel sporen of bellen over elkaar)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/pacetest.js http://localhost:8777/test.html | tail -4 || { kill $(cat /tmp/rel_http.pid);echo "✗ tempotest faalt (looptijd op eigen niveau)";exit 1; }
   { (WW=390 NODE_PATH=/tmp/pp/node_modules node src/tests/runtest.js http://localhost:8777/test.html | tail -4) && (WW=320 LG=de NODE_PATH=/tmp/pp/node_modules node src/tests/runtest.js http://localhost:8777/test.html | tail -4); } || { kill $(cat /tmp/rel_http.pid);echo "✗ looptest faalt (statistieken per loop)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/gebruikstest.js http://localhost:8777/test.html | tail -6 || { kill $(cat /tmp/rel_http.pid);echo "✗ gebruikstest faalt (navigeren, opnemen, delen of plannen)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/starttest.js http://localhost:8777/test.html | tail -2 || { kill $(cat /tmp/rel_http.pid);echo "✗ starttest faalt (lus start niet op je locatie)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/androidtest.js http://localhost:8777/test.html | tail -12 || { kill $(cat /tmp/rel_http.pid);echo "✗ Android-test faalt";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/i18ntest.js http://localhost:8777/test.html | tail -6 || { kill $(cat /tmp/rel_http.pid);echo "✗ vertaaltest faalt (ontbrekende vertalingen)";exit 1; }
   kill $(cat /tmp/rel_http.pid) 2>/dev/null || true
 else echo "(knoppentest overgeslagen: geen puppeteer op deze machine)";fi
-git add -A src tools .github RELEASE.md .gitignore index.html sw.js site installeer native
+git add -A src tools .github RELEASE.md .gitignore index.html sw.js sug-ids.json site installeer native
 git commit -qm "$MSG"
 REMOTE_HEAD=$(git ls-remote origin refs/heads/main | cut -f1)
 git fetch -q origin main 2>/dev/null || true

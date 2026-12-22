@@ -8,5 +8,13 @@ if '--test' in sys.argv:
 site=out.replace('<title>Sente</title>','<title>Sente</title>\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" href="icon-192.png">\n<meta name="theme-color" content="#0b1210">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Sente">')
 site=site.replace('Proefversie: werkt voor mensen met wie je de app deelt in Claude. Je naam komt uit je Claude-account.','Proefversie.').replace('Lopers volgen werkt als je aangemeld bent in Claude en de app online open hebt.','Lopers volgen komt in een volgende versie, met eigen accounts.')
 open(os.path.join(ROOT,'index.html'),'w').write(site)
+# in welk gebied zit elke suggestie: voor gedeelde links en bewaarde routes uit andere streken (sug-ids.json)
+import json,glob
+def ids(f):return ','.join(m['id'] for m in json.load(open(f)))
+idx={'ardennen':ids(os.path.join(ROOT,'sug.json'))}
+for f in sorted(glob.glob(os.path.join(ROOT,'sug/*.json'))):
+    k=os.path.basename(f)[:-5]
+    if k!='index':idx[k]=ids(f)
+json.dump(idx,open(os.path.join(ROOT,'sug-ids.json'),'w'),ensure_ascii=False,separators=(',',':'))
 import shutil;shutil.copy(os.path.join(ROOT,'src/sw.js'),os.path.join(ROOT,'sw.js'))
 print('gebouwd')

@@ -10,7 +10,7 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 4. **Bron = `src/`.** Pas `src/src.html`, `src/routes.js` en `src/sw.js` aan, nooit `index.html` rechtstreeks. `index.html` wordt gebouwd met `python3 src/build.py`.
 5. **Versie omhoog.** `APPV` in `src/src.html` en `V` in `src/sw.js` samen ophogen, hoger dan wat live staat.
 6. **Regressiecheck.** `tools/check.py` controleert dat elke functie uit `tools/features.txt` nog in de app zit, dat het aantal routes niet daalt (`tools/min_routes.txt`) en dat de JavaScript geldig is. Nieuwe functie gebouwd? Voeg er een regel aan toe. Een regel weghalen mag alleen als Jonah die functie bewust schrapt.
-7. **Knoppentest.** `src/tests/taptest.js` tikt elke zichtbare knop aan en controleert het woordmerk op het opstartscherm.
+7. **Knoppentest.** `src/tests/taptest.js` tikt elke zichtbare knop aan en controleert het woordmerk op het opstartscherm. `src/tests/gebruikstest.js` speelt hele tochten na: navigeren van start tot einde, opnemen, een gedeelde link openen en een lus plannen.
 8. **Main bewoog?** Dan weigert het script te pushen. Draai het gewoon opnieuw.
 
 ## Website

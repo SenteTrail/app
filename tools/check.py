@@ -38,5 +38,12 @@ if os.path.exists('site/index.html'):
             except Exception:pass
     m=re.search(r'<b>(\d+)</b><span>Sente-suggesties',open('site/index.html').read())
     if tot and m and int(m.group(1))!=tot:bad.append(f'website toont {m.group(1)} Sente-suggesties, de app heeft er {tot}')
+# sug-ids.json (gedeelde links naar routes uit andere streken) moet alle suggesties per streek kennen
+_ids={k:set(v.split(',')) for k,v in json.load(open('sug-ids.json')).items()} if os.path.exists('sug-ids.json') else {}
+for fp in _g.glob('sug/*.json'):
+    k=os.path.basename(fp)[:-5]
+    if k=='index':continue
+    mis={r['id'] for r in _js.load(open(fp))}-_ids.get(k,set())
+    if mis:bad.append(f'sug-ids.json mist {len(mis)} routes van {k}: draai python3 src/build.py')
 if bad:print('\n'.join('✗ '+b for b in bad));sys.exit(1)
 print(f'✓ regressiecheck ok: versie {av.group(1)}, {n} routes, alle functies aanwezig')
