@@ -596,7 +596,7 @@ body.lyopen #car,body.lyopen #plnbig,body.lyopen #fab,body.lyopen .ibar{display:
 @media(max-width:350px){.pstr{font-size:13px;gap:7px;padding:0 2px 0 9px}.pstw{font-size:12px}.pstl b{margin-right:5px}}.pst0>b{font:700 17px 'Space Grotesk',sans-serif}.pst0 .pstb button{height:46px;font-size:14px;min-width:0}.pst0 p{margin:0 0 2px;font-size:13.5px;color:var(--mute);text-align:center}#v-plan .nbot>.pstr:not(#x),#v-plan .nbot>.pst0{grid-column:1/-1}
 #v-plan .nbot>.psrch{display:none}#v-plan.srch .nbot>.psrch:not(#x){display:block!important;grid-column:1/-1;margin:0}.psrch .pqr{position:static;margin-top:6px}
 #v-plan.nost:not(.disc) .nbot>:is(.nstats,.pact,.pprof,.psrow,#psurf,#pst):not(#x):not(#y){display:none!important}
-.stk{width:44px;height:44px;display:grid;place-items:center}.stl{display:grid;gap:8px}.stl button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;text-align:left;font-size:15px;font-weight:700}.stl button[aria-pressed=true]{border-color:var(--acc)}.stl i{font-style:normal;font-size:20px}.stl span{flex:1;min-width:0}.stl small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}.stl em{font-style:normal;color:var(--acc)}
+.stmk{width:44px;height:44px;display:grid;place-items:center}.stkz{display:grid;gap:8px}.stkz button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;text-align:left;font-size:15px;font-weight:700}.stkz button[aria-pressed=true]{border-color:var(--acc)}.stkz i{font-style:normal;font-size:20px}.stkz span{flex:1;min-width:0}.stkz small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}.stkz em{font-style:normal;color:var(--acc)}
 #v-plan .pprof{height:34px}#v-plan #psurf{height:5px!important}#v-plan .psrow{font-size:12px!important}
 #v-plan .dopt{flex:0 0 auto;min-width:132px;padding:7px 10px;border-radius:12px}#v-plan .dopt b{font-size:15px}#v-plan .dopt small{font-size:11px}
 #v-plan .dmore{min-width:84px;display:grid;place-items:center;text-align:center}#v-plan .dmore b{font-size:18px}
@@ -1210,7 +1210,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="142";
+const APPV="143";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2988,7 +2988,7 @@ async function legRoute(a,b,sig){
 // ---- zelf tekenen, zoals Komoot: tik = punt, tik op de lijn = tussenpunt, sleep punten, tik op een punt = wissen ----
 function planSnap(){const p=plan;p.hist=p.hist||[];p.hist.push({wp:p.wp.slice(),legs:p.legs.slice()});if(p.hist.length>60)p.hist.shift();p.redo=[]}
 function planMarkers(){const p=plan;p.mk.forEach(m=>pmap.removeLayer(m));p.mk=p.wp.map((ll,i)=>{const last=i===p.wp.length-1&&i>0,loop=last&&hav(ll,p.wp[0])<.03;
-    const m=L.marker(ll,{draggable:true,autoPan:true,icon:L.divIcon({className:"",html:i===0?`<div class="stk" title="Start"><div class="wpt s"></div></div>`:`<div class="wpt${last?" e":""}">${last&&!loop?"🏁":""}</div>`,iconSize:i===0?[44,44]:[22,22],iconAnchor:i===0?[22,22]:[11,11]}),zIndexOffset:i===0?1000:0}).addTo(pmap);if(loop)m.setOpacity(0);
+    const m=L.marker(ll,{draggable:true,autoPan:true,icon:L.divIcon({className:"",html:i===0?`<div class="stmk" title="Start"><div class="wpt s"></div></div>`:`<div class="wpt${last?" e":""}">${last&&!loop?"🏁":""}</div>`,iconSize:i===0?[44,44]:[22,22],iconAnchor:i===0?[22,22]:[11,11]}),zIndexOffset:i===0?1000:0}).addTo(pmap);if(loop)m.setOpacity(0);
     m.on("dragend",()=>planMove(i,[m.getLatLng().lat,m.getLatLng().lng]));m.on("click",e=>{L.DomEvent.stop(e);wpMenu(i)});return m});setTimeout(meAll,0);planStartUI()}
 function wpMenu(i){const p=plan,ll=p.wp[i],wt=x=>window.tr?tr(x):x;L.popup({closeButton:false,className:"wpop",offset:[0,-8],autoPanPaddingTopLeft:[12,120],autoPanPaddingBottomRight:[66,20]}).setLatLng(ll).setContent(/* meteen vertaald: de kaart meet de breedte van dit vakje maar één keer */`<div class="wpm">${i===0?`<button data-a="st">${wt("Start wijzigen")}</button>`:""}<button data-a="del">${wt("🗑 Wis punt")}</button>${i>0?`<button data-a="start">${wt("Begin hier")}</button>`:""}</div>`).openOn(pmap);
   setTimeout(()=>document.querySelectorAll(".wpm [data-a]").forEach(b=>b.onclick=async()=>{pmap.closePopup();if(b.dataset.a==="st")startSheet();else if(b.dataset.a==="del")await planRemove(i);else await planStartAt(i)}),0)}
@@ -3028,7 +3028,7 @@ const STX="Of tik op de kaart waar je wil starten";
 function startNoGps(){$("pstx").textContent="Je locatie staat uit of is niet gevonden. Tik op de kaart waar je wil starten"}
 function startSearch(){if(plan.pick)planPick(false);pmin(false);$("v-plan").classList.add("srch");$("pq").value="";$("pqr").hidden=true;setTimeout(()=>$("pq").focus(),50)}
 function startSheet(){if(document.getElementById("stsh"))return;const ll=startLL(),me=startIsMe(ll),sh=document.createElement("div");sh.className="sheet on";sh.id="stsh";
-  sh.innerHTML=`<div class="rsum"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Waar start je?</h2><button class="pill" data-x>Sluiten</button></div><div class="stl">
+  sh.innerHTML=`<div class="rsum"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Waar start je?</h2><button class="pill" data-x>Sluiten</button></div><div class="stkz">
     <button data-s="me" aria-pressed="${me}"><i>📍</i><span>Mijn locatie<small>Je vertrekt waar je nu bent</small></span>${me?"<em>✓</em>":""}</button>
     <button data-s="map" aria-pressed="${!me&&!!(stNm&&stNm.near)}"><i>👆</i><span>Kies op de kaart<small>Tik een punt aan, of versleep de groene stip</small></span></button>
     <button data-s="zoek" aria-pressed="false"><i>🔎</i><span>Zoek een plaats<small>Dorp, parking, top…</small></span></button></div></div>`;document.body.appendChild(sh);
@@ -3138,7 +3138,7 @@ function showKnown(on){if(knownLayer){pmap.removeLayer(knownLayer);knownLayer=nu
 let disc={seed:0,opts:[],start:null,startMk:null,me:false};
 // Start kiezen = meteen lussen maken (Jonah: automatisch, vanaf je locatie of een punt op de kaart)
 function discStart(ll,name,me){if(plan.pick)planPick(false);disc.tk=(disc.tk||0)+1;if(name&&!me)stNm={ll:[ll[0],ll[1]],n:name};disc.start=ll;disc.me=!!me;disc.seed=0;if(disc.startMk)pmap.removeLayer(disc.startMk);
-  disc.startMk=L.marker(ll,{draggable:true,autoPan:true,zIndexOffset:1000,icon:L.divIcon({className:"",html:`<div class="stk" title="Start"><div class="wpt s"></div></div>`,iconSize:[44,44],iconAnchor:[22,22]})}).addTo(pmap);setTimeout(meAll,0);
+  disc.startMk=L.marker(ll,{draggable:true,autoPan:true,zIndexOffset:1000,icon:L.divIcon({className:"",html:`<div class="stmk" title="Start"><div class="wpt s"></div></div>`,iconSize:[44,44],iconAnchor:[22,22]})}).addTo(pmap);setTimeout(meAll,0);
   {const mk=disc.startMk;mk.on("click",e=>{L.DomEvent.stop(e);startSheet()});mk.on("dragend",()=>discStart([mk.getLatLng().lat,mk.getLatLng().lng]))}
   $("phint").hidden=true;planStartUI();
   genLoops()}
