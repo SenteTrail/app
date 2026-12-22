@@ -1,4 +1,4 @@
-// Sente tempotest: looptijd op eigen niveau (loopprofiel, loopjes, stilstaan, Strava-API telt niet mee, herinnering).
+// Sente tempotest: looptijd op eigen niveau (loopprofiel, runs, stilstaan, Strava-API telt niet mee, herinnering).
 // Gebruik: node src/tests/pacetest.js http://localhost:8777/test.html   (SHOT=map maakt schermafbeeldingen)
 const p=require(process.env.PP||'puppeteer-core');
 const BASE=process.argv[2]||'http://localhost:8777/test.html';
@@ -38,12 +38,12 @@ const ok=(c,t,x='')=>{if(!c)bad++;console.log(c?'✓':'✗',t,c?'':x)},near=(a,b
  // zelf instellen en terug
  await ev(()=>document.querySelector('[data-m="1"]').click());await ev(()=>document.querySelector('[data-s="5"]').click());await w(200);await shot('zelf');
  ok(await ev(()=>__pace.pace().src==='man'),'zelf instellen');await ev(()=>document.querySelector('[data-m="0"]').click());ok(await ev(()=>__pace.pace().src==='prof'),'terug naar automatisch');
- // echte loopjes: 5 opnames van 6 min per km-effort, met een lange pauze die niet meetelt; Strava-API telt nooit mee
+ // echte runs: 5 opnames van 6 min per km-effort, met een lange pauze die niet meetelt; Strava-API telt nooit mee
  await reset();
  const r=await ev(()=>{const mk=(i,pMin,rest)=>{const pts=[];let t=Date.now()-i*864e5*3;const t0=t,n=1000;for(let k=0;k<=n;k++){pts.push([50+k*10/n/111.195,5,100+(k%200<100?k%100:100-k%100)*.4,t]);t+=pMin*60000*12/n;if(k===500)t+=rest*60000}
     return{id:'t'+i,name:'t',t0,dist:10000,dur:(t-t0)/1000,up:200,pts}};
    const one=mk(1,6,30),mv=__pace.movSec(one.pts)/60;for(let i=1;i<6;i++)__pace.recs.put(mk(i,6,30));return{mv,P:__pace.pace(),m:__pace.tmin(10,200)}});
- ok(near(r.mv,72,1.5),'30 minuten stilstaan telt niet mee',r.mv);ok(r.P.src==='runs'&&r.P.n===5&&near(r.m,72,3),'5 loopjes bepalen de tijd',JSON.stringify(r));
+ ok(near(r.mv,72,1.5),'30 minuten stilstaan telt niet mee',r.mv);ok(r.P.src==='runs'&&r.P.n===5&&near(r.m,72,3),'5 runs bepalen de tijd',JSON.stringify(r));
  const s=await ev(()=>{const u={id:'u1',identities:[]},pr={id:'u1',name:'T',created_at:'2026-01-01'};__stravaTest({user:u,prof:pr,data:{profiles:[pr],follows:[],runs:[],myRuns:[{id:9,distance_m:10000,duration_s:2400,elev_gain_m:0,started_at:'2026-12-01T10:00:00Z',strava_api:true,strava_id:5}]}});__pace.dirty();return __pace.pace().n});
  ok(s===5,'runs uit de Strava-API tellen niet mee',s);
  // GPX-bestand

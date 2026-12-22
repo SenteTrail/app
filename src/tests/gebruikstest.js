@@ -1,6 +1,6 @@
 // Sente gebruikstest: loopt hele tochten na met nagebootste gps, zoals een echte loper (navigeren, opnemen, delen, plannen).
 // Elke controle komt van een fout die in het echt misging: "Je bent er!" aan de start, gedeelde links die op de kaart uitkwamen,
-// bewaarde routes uit andere streken die weg waren, loopjes die gewist werden als de opslag vol was.
+// bewaarde routes uit andere streken die weg waren, runs die gewist werden als de opslag vol was.
 // Gebruik: python3 src/build.py --test && (python3 -m http.server 8777 &) && node src/tests/gebruikstest.js [url]
 // Werkt met puppeteer-core (zoals de andere tests) of met playwright (PP=playwright). ONLY=nav,plan om een deel te draaien.
 const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'../..'),BASE=process.argv[2]||'http://localhost:8777/test.html';
@@ -20,7 +20,7 @@ const INIT=st=>{const cb=[];window.__geo=(la,lo,acc,t,alt)=>cb.forEach(x=>x[0]({
   else{await p.setRequestInterception(true);p.on('request',r=>f(r.url(),()=>r.continue(),()=>r.abort(),(b2,ms=0)=>w(ms).then(()=>r.respond({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:b2}).catch(()=>{}))))}
   await (PW?p.addInitScript(INIT,st):p.evaluateOnNewDocument(INIT,st));await p.goto(BASE+hash,{waitUntil:'domcontentloaded'});await until(p,()=>window.__run&&window.__run.R().length>60);return{p,close:()=>c.close()}};
  const until=async(p,f,a,ms=15000)=>{const t=Date.now();while(Date.now()-t<ms){if(await p.evaluate(f,a).catch(()=>0))return true;await w(100)}return false};
- // een loop nabootsen: om de ±8 m een punt, met gps-ruis; geeft terug wat de navigatie onderweg deed
+ // een run nabootsen: om de ±8 m een punt, met gps-ruis; geeft terug wat de navigatie onderweg deed
  const walk=(p,T,o={})=>{const P=[];for(let i=1;i<T.length;i++){const d=hav(T[i-1],T[i])*1000,n=Math.max(1,Math.round(d/(o.step||9)));for(let k=0;k<n;k++){const f=k/n;P.push([T[i-1][0]+(T[i][0]-T[i-1][0])*f,T[i-1][1]+(T[i][1]-T[i-1][1])*f,(T[i-1][2]||0)+((T[i][2]||0)-(T[i-1][2]||0))*f])}}P.push(T[T.length-1]);
    let nx=0,ny=0;const cl=Math.cos(T[0][0]*Math.PI/180),ns=(o.noise??6)/111200,Q=P.map(q=>{nx=nx*.9+(rnd()-.5)*ns*.9;ny=ny*.9+(rnd()-.5)*ns*.9;return[q[0]+nx,q[1]+ny/cl,q[2]]});
    return p.evaluate(([Q,t0])=>{const r={fin:[],alarm:0,jump:0,n:Q.length};let k0=null,al=0,t=t0;for(let i=0;i<Q.length;i++){t+=3400;__geo(Q[i][0],Q[i][1],6,t,Q[i][2]);const n=__run.nav;if(!n)continue;if(n.finished&&!r.fin.length)r.fin.push(i/Q.length);if(k0!=null&&Math.abs(n.k-k0)>.4)r.jump++;k0=n.k;const a=document.getElementById('nban').classList.contains('alarm');if(a&&!al)r.alarm++;al=a}
@@ -51,7 +51,7 @@ const INIT=st=>{const cb=[];window.__geo=(la,lo,acc,t,alt)=>cb.forEach(x=>x[0]({
    const{p,close}=await page('#kaart',{'sente.recs':[{id:'rold',name:'Oude opname',t0:1.7e12,dist:20000,dur:16500,up:500,pts:P,strava:null}]});
    const r=await p.evaluate(P=>{const o=__run.recs.get('rold'),same=o&&o.pts.length===P.length,z=__run.ptsDec(__run.ptsEnc(P),P[0][3]),err=Math.max(...z.map((q,i)=>Math.max(Math.abs(q[0]-P[i][0])*1e5,Math.abs(q[1]-P[i][1])*1e5,Math.abs(q[2]-P[i][2]),Math.abs(q[3]-P[i][3])/1000)));
      let n=0;for(let i=0;i<60;i++)if(__run.recs.put({id:'r'+i,name:'Loop '+i,t0:1.7e12+(i+1)*864e5,dist:20000,dur:16500,up:500,pts:P,strava:null}))n++;const a=__run.recs.all();return{same,err,n,len:a.length,mb:localStorage.getItem('trail.sente.recs').length/1e6,old:!!__run.recs.get('rold'),t:(()=>{const t=performance.now();__run.recs.put({...a[0],id:'live',draft:true});return performance.now()-t})()}},P);
-   ok(r.same&&r.err<.11,'oude opnames blijven leesbaar, compact bewaren verliest niets',r);ok(r.n===60&&r.len>=61&&r.old,'60 loopjes van 20 km passen op het toestel',r);await close()});
+   ok(r.same&&r.err<.11,'oude opnames blijven leesbaar, compact bewaren verliest niets',r);ok(r.n===60&&r.len>=61&&r.old,'60 runs van 20 km passen op het toestel',r);await close()});
  if(run('rec'))jobs.push(async()=>{const{p,close}=await page('#opnemen');await until(p,()=>__run.rec);
    const r=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),t0=Date.now()-36e5,G=(k,s,alt)=>__geo(50.2+k/111.2,5.6,6,t0+s*1000,alt??200);G(0,0);document.getElementById('rgo').click();const o={};
      for(let i=1;i<=100;i++)G(i*.01,i*4);o.d1=__run.rec.dist;document.getElementById('rpause').click();G(6,900);document.getElementById('rres').click();for(let i=1;i<=100;i++)G(6+i*.01,900+i*4);o.d2=__run.rec.dist;
@@ -81,6 +81,15 @@ const INIT=st=>{const cb=[];window.__geo=(la,lo,acc,t,alt)=>cb.forEach(x=>x[0]({
  if(run('route'))jobs.push(async()=>{const{p,close}=await page('#kaart',{});await until(p,()=>window.__kmList);
    const r=await p.evaluate(()=>{const W=n=>Array.from({length:n},(_,i)=>[i*2,'Drinkwater']);return{af:/stopt bij km 22/.test(__kmList(W(12),104)),vol:/stopt/.test(__kmList(W(12),104,1)),meer:/stopt/.test(__kmList(W(30),104)),kort:/stopt/.test(__kmList(W(12),24))}});
    ok(r.af&&!r.vol&&!r.meer&&!r.kort,'afgekapte waterlijst zegt waar ze stopt, een volledige niet',r);await close()});
+ // Jonah 22/12: profiel van een andere loper flitste. Elk beeld tijdens het sluiten moet de pagina erachter tonen, op dezelfde scrollplek
+ if(run('flits'))jobs.push(async()=>{const{p,close}=await page('#lopers',{});await until(p,()=>window.__profTest);
+   await p.evaluate(()=>{const P=['u1','u2','u3','u4','u5','u6','u7','u8'].map((id,i)=>({id,name:'Loper '+i,created_at:'2026-01-01'}));__profTest({id:'u1',identities:[]},P[0],{profiles:P,follows:[{follower:'u1',followee:'u2'}],runs:[],myRuns:[]})});await w(500);
+   await p.evaluate(()=>document.querySelector('[data-pt="feed"]')?.click());await w(400);
+   for(const hoe of['vegen','terugknop']){const r=await p.evaluate(async hoe=>{const W=t=>new Promise(r=>setTimeout(r,t));scrollTo(0,120);await W(80);const y=scrollY;__run.runnerSheet('u2');const sh=document.getElementById('rnsheet'),open=getComputedStyle(sh).animationName;await W(350);
+       const pn=sh.firstElementChild,seen=[];let live=1;const kijk=()=>{const r=pn.getBoundingClientRect(),v=document.getElementById('v-run');if(sh.isConnected&&(r.top>40||r.left>40))seen.push({leeg:!/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(sh).backgroundColor)||!v.classList.contains('on')||!v.offsetHeight,y:scrollY});if(live)requestAnimationFrame(kijk)};kijk();
+       if(hoe==='vegen'){const T=(t,y)=>{const o=new Touch({identifier:1,target:pn,clientX:200,clientY:y});pn.dispatchEvent(new TouchEvent(t,{bubbles:true,cancelable:true,touches:t==='touchend'?[]:[o],changedTouches:[o]}))};T('touchstart',150);for(let i=1;i<9;i++){T('touchmove',150+i*30);await W(16)}T('touchend',390)}else sh.querySelector('[data-x]').click();
+       await W(450);live=0;return{open,n:seen.length,leeg:seen.filter(s=>s.leeg||s.y!==y).length,weg:!document.getElementById('rnsheet'),y:scrollY===y}},hoe);
+     ok(r.n>2&&!r.leeg&&r.weg&&r.y&&r.open==='rpin','lopersprofiel sluiten met '+hoe+': pagina erachter staat er de hele tijd',r)}await close()});
  if(run('privacy'))jobs.push(async()=>{const{p,close}=await page('#kaart',{});await until(p,()=>window.__run&&__run.homeCut);
    const r=await p.evaluate(async()=>{const T=Array.from({length:200},(_,i)=>[50+Math.sin(i/199*6.283)*.03,5+Math.cos(i/199*6.283)*.045,100,i]),H=T[0],km=q=>Math.hypot((q[0]-H[0])*111.2,(q[1]-H[1])*71.5);
      const c=__run.homeCut([...T,...T]),kort=__run.homeCut(T.slice(0,8)),enc=new TextEncoder(),v=await __run.vidNoGps(new Blob([enc.encode('moov\u00a9xyz+50.1234+005.5678+120/ 12+3 -4.5 einde')]));

@@ -45,5 +45,8 @@ for fp in _g.glob('sug/*.json'):
     if k=='index':continue
     mis={r['id'] for r in _js.load(open(fp))}-_ids.get(k,set())
     if mis:bad.append(f'sug-ids.json mist {len(mis)} routes van {k}: draai python3 src/build.py')
+# Jonah (22/12): geen "loopje" in de app, het heet overal "run"
+_lp=re.findall(r'.{0,30}[Ll]oopje.{0,20}',h)
+if _lp:bad.append(f'"loopje" staat nog {len(_lp)} keer in de app, gebruik "run": {_lp[0]}')
 if bad:print('\n'.join('✗ '+b for b in bad));sys.exit(1)
 print(f'✓ regressiecheck ok: versie {av.group(1)}, {n} routes, alle functies aanwezig')

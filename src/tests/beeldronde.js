@@ -1,4 +1,4 @@
-// Sente beeldronde: maakt van elk scherm en elke toestand een beeld met realistische gegevens (53 loopjes, eigen lussen,
+// Sente beeldronde: maakt van elk scherm en elke toestand een beeld met realistische gegevens (53 runs, eigen lussen,
 // offline routes, volgers, lange namen, korte opnames), zodat iemand het echt kan bekijken. Zoekt ook zelf naar NaN/undefined,
 // te kleine of afgekapte tekst en elementen buiten beeld.
 // Gebruik: python3 src/build.py --test && (python3 -m http.server 8777 &) && node src/tests/beeldronde.js

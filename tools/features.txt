@@ -149,3 +149,4 @@ async function planReady(|planner bewaart nooit een half berekende route
 function homeCut(|thuiszone: 500 m rond start en einde blijft privé (account, deelkaart, publieke route)
 async function vidNoGps(|plaats wordt uit video's gewist voor ze online gaan
 const hsAt=|reliëf onder het water, geen grijze blokken in zee
+function pageOut(|profiel van een loper opent en sluit vloeiend, pagina erachter blijft zichtbaar

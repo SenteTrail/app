@@ -1,4 +1,5 @@
 # Sente-suggesties: offroad-lussen uit OSM-data (via Overture), gescoord op trailgevoel.
+from poi_lists import water_list,food_list
 import sys,json,math,random,time,hashlib,collections,pickle
 exec(open("/tmp/eu/loops.py").read())
 exec(open("/tmp/eu/dem.py").read())
@@ -148,11 +149,8 @@ def analyse(edges,s,st):
   lv=level(D,up,st["single"],tech)
   h=up/max(D,.1)
   score=(32*st["single"]+18*st["forest"]+14*st["water"]+10*st["remote"]+22*min(h/45,1.0)+4*min(len(views),4)+3*min(len(rocks),3)+3*min(len(wf)+len(peaks),2)+8*(st["off"]-0.7)/0.3-0.02*st["tert"]/10)
-  wpts=[[round(float(km[i]),1),(p[2] or "Drinkwater")] for i,p in water]+[[round(float(km[i]),1),"Bron (niet gegarandeerd drinkbaar)"] for i,p in spring]
-  fpts=collections.OrderedDict()
-  for i,p in sorted(food,key=lambda q:q[0]):
-    k=round(float(km[i]))
-    if k not in fpts and p[2]:fpts[k]=p[2]
+  wpts=water_list([(float(km[i]),p[2]) for i,p in water],[(float(km[i]),p[2]) for i,p in spring],D)
+  fpts=food_list([(float(km[i]),p[2]) for i,p in food],D)
   warn=[]
   if cliffs:warn.append([cliffs[0],"Rotsranden of steile wanden langs het pad"+(f" ({len(cliffs)} plekken)" if len(cliffs)>1 else "")])
   if float(zs.max())>2000:warn.append([float(km[int(np.argmax(zs))]),f"Hooggebergte tot {int(zs.max())} m: weer slaat snel om, sneeuw tot laat in het seizoen"])
@@ -165,5 +163,5 @@ def analyse(edges,s,st):
   if rocks:bez.append("rotsen")
   if st["water"]>0.25:bez.append("langs het water")
   return dict(xy=sx,lat=lat,lon=lon,z=zs,km=km,D=D,up=up,lv=lv,score=score,
-    safe=dict(maxroad=int(rd.max()),exits=exits,water=wpts[:12],food=[[k,v] for k,v in list(fpts.items())[:12]],reach=("mogelijk zwak bereik" if tw and tw>6000 else "bereik waarschijnlijk ok") if tw else "onbekend",warn=warn),
+    safe=dict(vol=1,maxroad=int(rd.max()),exits=exits,water=wpts,food=fpts,reach=("mogelijk zwak bereik" if tw and tw>6000 else "bereik waarschijnlijk ok") if tw else "onbekend",warn=warn),
     hi=bez,nviews=len(views),zmax=float(zs.max()))

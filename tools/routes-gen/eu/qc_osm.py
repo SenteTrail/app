@@ -12,6 +12,8 @@ import json,os,sys,re,math,numpy as np,shapely
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
 from recalc_surf import fetch,SEG
 from recalc_ele import dec
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from nl_text import voorwaarde
 ROOT=sys.argv[1];ONLY=[a for a in sys.argv[2:] if a[:2]!="--"];HERE=os.path.dirname(os.path.abspath(__file__))
 FF=os.environ.get("OSMFLAGS","/tmp/tt/osmflags.npz");Z=np.load(FF);FI=Z["id"];FS=Z["sac"];FV=Z["vis"];FC=Z["cond"];FVF=Z["vf"] if "vf" in Z.files else np.zeros(len(FI),np.int8)
 CT=json.load(open(FF.replace(".npz","_cond.json")))
@@ -84,15 +86,15 @@ for f in F:
     if g or onb:
       r["alp"]=dict(g=g,km={str(k):round(acc[f"T{k}"]/1000,1) for k in (3,4,5,6) if acc[f"T{k}"]>=(50 if k>=5 else 100)})
       if acc["T6"]>=50:wl.append([0,f"Afgeraden: klimwerk (T6) over {round(max(acc['T6'],100)/1000,1)} km. Lopen is daar wellicht niet mogelijk; klimervaring en vaak materiaal nodig. Op eigen risico."])
-      if acc["T5"]>=50:wl.append([0,f"Moeilijk alpien pad (T5) over {round(max(acc['T5'],100)/1000,1)} km: klauterwerk met handen, blootgestelde passages, alpiene ervaring en trittvastheid nodig"])
-      if acc["T4"]>=100:wl.append([0,f"Alpien pad (T4) over {round(acc['T4']/1000,1)} km: soms handen nodig, steil en blootgesteld, trittvast en zonder hoogtevrees"])
+      if acc["T5"]>=50:wl.append([0,f"Moeilijk alpien pad (T5) over {round(max(acc['T5'],100)/1000,1)} km: klauterwerk met handen, blootgestelde passages, alpiene ervaring en vast ter beenheid nodig"])
+      if acc["T4"]>=100:wl.append([0,f"Alpien pad (T4) over {round(acc['T4']/1000,1)} km: soms handen nodig, steil en blootgesteld, vast ter been en zonder hoogtevrees"])
       if onb:r["alp"]["onb"]=round(acc["onb"]/1000,1);wl.append([0,f"Graad onbekend over {round(acc['onb']/1000,1)} km bergpad: niet ingeschaald, reken op ruw en mogelijk alpien terrein"])
       nalp+=1
     if acc["vf"]>=20:
       r.setdefault("alp",dict(g=0,km={}))["vf"]=round(max(acc["vf"],100)/1000,1)
-      wl.append([0,f"Afgeraden: via ferrata over {round(max(acc['vf'],100)/1000,1)} km. Enkel met klettersteigset, helm en ervaring; lopen is daar niet mogelijk. Op eigen risico."])
+      wl.append([0,f"Afgeraden: via ferrata over {round(max(acc['vf'],100)/1000,1)} km. Enkel met via-ferrataset, helm en ervaring; lopen is daar niet mogelijk. Op eigen risico."])
     if acc["vis4"]>=200:wl.append([0,"Pad op het terrein nauwelijks zichtbaar over %s km: goede navigatie en ervaring nodig"%round(acc["vis4"]/1000,1)])
-    if acc["T3"]>=1000:wl.append([0,f"Veeleisend bergpad (T3) over {round(acc['T3']/1000,1)} km: trittvast, soms handen nodig"])
+    if acc["T3"]>=1000:wl.append([0,f"Veeleisend bergpad (T3) over {round(acc['T3']/1000,1)} km: vast ter been, soms handen nodig"])
     if acc["vis3"]>=500:wl.append([0,"Pad slecht zichtbaar over %s km: navigatie nodig"%round(acc["vis3"]/1000,1)])
     cl=[c for c in r.get("cl",[]) if not c["id"].startswith("osm")]
     for w,m in cond.items():
@@ -100,8 +102,8 @@ for f in F:
       t=relevant(CT.get(str(w),""))
       if not t:continue
       mo=months(t)
-      if mo:cl.append(dict(id=f"osm{w}",naam="Pad",open=mo,why=t,km=round(m/1000,1)))
-      else:wl.append([round(first[w],1),f"Afsluiting volgens OpenStreetMap: {t}"])
+      if mo:cl.append(dict(id=f"osm{w}",naam="Pad",open=mo,why=voorwaarde(t),tag=t,km=round(m/1000,1)))
+      else:wl.append([round(first[w],1),f"Afsluiting volgens OpenStreetMap: {voorwaarde(t)}"])
     if cl:r["cl"]=cl;ncl+=1
     elif "cl" in r:r.pop("cl")
     if wl or sf.get("warn"):sf["warn"]=wl;r["safe"]=sf;nw+=bool(wl)

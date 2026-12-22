@@ -35,7 +35,7 @@ function modSheet(uid,ref){if(!sbUser){toast("Log eerst in om iets te melden");l
    <p class="sample" style="margin:0">Wat is er mis? We bekijken je melding binnen 24 uur. De loper ziet niet wie het meldde.</p>
    ${MODR.map((t,i)=>`<button class="btn s" data-mr="${i}" style="margin:0">${t}</button>`).join("")}
    <button class="btn" data-bl style="margin:6px 0 0;background:#e5484d;color:#fff">Blokkeer deze loper</button>
-   <p class="sample" style="margin:0;font-size:12px">Je ziet het profiel en de loopjes van deze loper niet meer, en jullie volgen elkaar niet meer.</p></div>`;
+   <p class="sample" style="margin:0;font-size:12px">Je ziet het profiel en de runs van deze loper niet meer, en jullie volgen elkaar niet meer.</p></div>`;
   sh.onclick=async e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}
     const m=e.target.closest("[data-mr]"),b=e.target.closest("[data-bl]");if(!m&&!b)return;(m||b).disabled=true;await sbInit();
     if(m){const {error}=await sb.from("reports").insert({user_id:sbUser.id,route_id:ref||null,body:`[INHOUD] ${MODR[+m.dataset.mr]} · loper ${uid}`});
