@@ -1,6 +1,7 @@
 # Sente-suggesties: offroad-lussen uit OSM-data (via Overture), gescoord op trailgevoel.
-from poi_lists import water_list,food_list
 import sys,json,math,random,time,hashlib,collections,pickle
+sys.path.insert(0,"/tmp/eu")
+from poi_lists import water_list,food_list
 exec(open("/tmp/eu/loops.py").read())
 exec(open("/tmp/eu/dem.py").read())
 import pyarrow.parquet as pq, shapely

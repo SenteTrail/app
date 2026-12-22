@@ -1115,7 +1115,7 @@ function sugSafety(r){const m=r.meta||{},s=m.safe||{},hi=m.hi||[];const kmf=k=>`
    <div class="lg"><dt>Drinkwater</dt><dd>${(()=>{const rx=/\s*[(,·–-]?\s*niet gegarandeerd drinkbaar\)?/i,warn=(s.water||[]).some(w=>rx.test(w[1]||""));return(s.water||[]).length?kmList(s.water.map(w=>[w[0],String(w[1]||"").replace(rx,"")]),r.d,s.vol)+(warn?`<br><span class="sample" style="margin:0">Niet overal gegarandeerd drinkbaar: filter of kook bij twijfel.</span>`:""):"geen bekend punt: neem genoeg mee"})()}</dd></div>
    ${(s.food||[]).length?`<div class="lg"><dt>Bevoorrading</dt><dd>${kmList(s.food,r.d,s.vol)}</dd></div>`:""}
    ${(m.cl||[]).length?`<div><dt>Seizoensgebonden toegang</dt><dd>${m.cl.map(c=>`<span translate="no">${esc(c.naam)}</span> (${nf(c.km)} km): <span translate="no">${clMon(c.open[0])} – ${clMon(c.open[1])}</span>. <span>Buiten het seizoen en bij slecht weer gesloten.</span>`).join("<br>")}</dd></div>`:""}
-   ${(s.warn||[]).length?`<div class="lg"><dt>Let op</dt><dd class="wl">${s.warn.map(w=>[w[0],warnTxt(w[1])]).sort((a,b)=>(+a[0]||1e9)-(+b[0]||1e9)).map(w=>`<p>${+w[0]>0?`<span translate="no">${kmf(w[0])}:</span> `:""}<span>${(/^Afsluiting volgens OpenStreetMap:/.test(w[1]||"")?`<span>Afsluiting volgens OpenStreetMap</span>: <span translate="no">${esc(String(w[1]).replace(/^Afsluiting volgens OpenStreetMap:\s*/,"").replace(/^(access|foot):conditional=no\s*@\s*/,"").replace(/^\((.*)\)$/,"$1"))}</span>`:"")||esc(String(w[1]||"").replace(/^Steile afdalingen \(>\s*(\d+)%\):\s*(\d+)x/i,(_,p,n)=>`${n} steile ${n==="1"?"afdaling":"afdalingen"} (meer dan ${p}%)`))}</span></p>`).join("")}</dd></div>`:""}
+   ${(s.warn||[]).length?`<div class="lg"><dt>Let op</dt><dd class="wl">${s.warn.map(w=>[w[0],warnTxt(w[1])]).sort((a,b)=>(+a[0]||1e9)-(+b[0]||1e9)).map(w=>`<p>${+w[0]>0?`<span translate="no">${kmf(w[0])}:</span> `:""}<span>${(/^Afsluiting volgens OpenStreetMap:/.test(w[1]||"")?`<span>Afsluiting volgens OpenStreetMap</span>: <span${/conditional|@/.test(w[1])?' translate="no"':""}>${esc(String(w[1]).replace(/^Afsluiting volgens OpenStreetMap:\s*/,"").replace(/^(access|foot):conditional=no\s*@\s*/,"").replace(/^\((.*)\)$/,"$1"))}</span>`:"")||esc(String(w[1]||"").replace(/^Steile afdalingen \(>\s*(\d+)%\):\s*(\d+)x/i,(_,p,n)=>`${n} steile ${n==="1"?"afdaling":"afdalingen"} (meer dan ${p}%)`))}</span></p>`).join("")}</dd></div>`:""}
   </dl></div>`}
 setTimeout(sugLoad,900);window.__sugSet=sugSet;
 build();
@@ -1210,7 +1210,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="143";
+const APPV="144";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)

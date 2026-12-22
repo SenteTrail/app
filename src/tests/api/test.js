@@ -26,7 +26,7 @@ const L = Object.values(all), find = (f) => L.find(f).id;
     const q = await get(`/v1/routes?include_extreme=true&limit=50&offset=${o}&lang=${lang}`); if (!q.j.routes.length) break;
     for (const x of q.j.routes) {
       seen.add(x.id); const src = all[x.id];
-      if (x.warnings.filter((w) => !/^(closed|season|hunting|reported|surface)/.test(w.code)).length !== src.safe.warn.length) miss.push(x.id);
+      if (x.warnings.filter((w) => !/^(closed_now|seasonal_closure|hunting|reported|surface)/.test(w.code)).length !== src.safe.warn.length) miss.push(x.id);
       if (x.warnings.some((w) => /\$\d|undefined|NaN/.test(w.text) || !w.text)) miss.push(x.id + " tekst");
       if (src.cl && !x.warnings.some((w) => /^(closed_now|seasonal)/.test(w.code))) miss.push(x.id + " seizoen");
       if (src.alp && (src.alp.g === 6 || src.alp.vf) && x.warnings[0].severity !== "stop") miss.push(x.id + " T6");
@@ -46,7 +46,7 @@ const L = Object.values(all), find = (f) => L.find(f).id;
   // één route: details, GeoJSON, GPX
   const id = find((x) => !x.alp && !x.cl && !x.jacht && x.safe.water.length > 1 && x.d > 8), src = all[id];
   r = await get("/v1/routes/" + id + "?lang=nl"); ok(r.j.name === src.n && r.j.water.length === src.safe.water.length && r.j.attribution.required.includes("OpenStreetMap") && r.j.status.code === "suggestion", "details + bronvermelding + status");
-  const ex = Object.keys(r.j).sort().join(); ok(ex === "alpine_grade,attribution,climb_m,climb_uncertain,closed_now,country,country_name,distance_km,farthest_from_road_m,files,food,forest_percent,hunting_days,id,level,loop,name,narrow_paths_percent,place,region,road_exits,seasonal_open_months,start,status,unpaved_percent,url,warnings,water", "enkel de afgesproken velden");
+  const ex = Object.keys(r.j).sort().join(); ok(ex === "access_fee,alpine_grade,attribution,climb_m,climb_uncertain,closed_now,country,country_name,distance_km,farthest_from_road_m,files,food,forest_percent,hunting_days,id,level,loop,name,narrow_paths_percent,place,region,road_exits,seasonal_open_months,start,status,unpaved_percent,url,warnings,water", "enkel de afgesproken velden");
   const g = await get("/v1/routes/" + id + ".geojson"), c = g.j.geometry.coordinates; ok(g.j.type === "Feature" && c.every((p) => p.length === 3 && Math.abs(p[0]) <= 180) && g.j.properties.warnings, "GeoJSON met waarschuwingen");
   const hv = (a, b) => { const t = Math.PI / 180; return 12742 * Math.asin(Math.sqrt(Math.sin((b[1] - a[1]) * t / 2) ** 2 + Math.cos(a[1] * t) * Math.cos(b[1] * t) * Math.sin((b[0] - a[0]) * t / 2) ** 2)); };
   const len = c.slice(1).reduce((s, p, i) => s + hv(c[i], p), 0); ok(Math.abs(len - src.d) / src.d < .06, `lijn past bij de afstand, bochten zijn licht vereenvoudigd (${len.toFixed(1)} / ${src.d} km)`);
@@ -60,6 +60,8 @@ const L = Object.values(all), find = (f) => L.find(f).id;
   const mo = +new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Brussels" }).slice(5, 7), shut = L.find((x) => x.cl?.some(({ open: [a, b] }) => a <= b ? mo < a || mo > b : mo < a && mo > b));
   if (shut) { r = await get("/v1/routes/" + shut.id); ok(r.j.closed_now && r.j.warnings[0].code === "closed_now", "nu gesloten route zegt dat bovenaan: " + r.j.warnings[0].text); } else console.log("- vandaag is geen enkele route in haar seizoen gesloten");
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Brussels" }), h = L.find((x) => x.jacht?.d.some((d) => d > today)); if (h) { r = await get("/v1/routes/" + h.id + "?lang=nl"); ok(r.j.hunting_days[0] >= today && r.j.attribution.also.some((a) => /Wallonie/.test(a.text)), "jachtdagen: " + r.j.warnings.find((w) => w.code.startsWith("hunting")).text.slice(0, 80)); }
+
+  const fee = L.find((x) => x.fee); if (fee) { r = await get("/v1/routes/" + fee.id); ok(r.j.access_fee === fee.fee && r.j.warnings.some((w) => w.code === "access_fee"), "betalende toegang: " + r.j.warnings.find((w) => w.code === "access_fee")?.text); }
 
   // fouten in de vraag
   await err("/v1/routes?maxkm=10", 400, "unknown_parameter"); await err("/v1/routes?max_km=abc", 400, "invalid_parameter"); await err("/v1/routes?country=XX", 400, "invalid_parameter"); await err("/v1/routes?lat=50", 400, "invalid_parameter"); await err("/v1/routes?lang=es", 400, "invalid_parameter");

@@ -21,9 +21,9 @@ MON={m:i+1 for i,m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec
 def flags(w):
   k=np.searchsorted(FI,w)
   return (int(FS[k]),int(FV[k]),int(FC[k]),int(FVF[k])) if k<len(FI) and FI[k]==w else (0,0,0,0)
-KEY=re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|wet|snow|flood|flooding|winter|hunting|breeding|nesting)",re.I)
+KEY=re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|wet|snow|flood|flooding|winter|hunting|breeding|nesting|sunset|sunrise)|\d{1,2}:\d\d",re.I)
 def relevant(t):
-  # enkel echte toegangsbeperkingen per seizoen of weer; nachtsluiting (sunset-sunrise, uren) en seasonal=yes/no zeggen te weinig
+  # toegangsbeperkingen per seizoen, weer of uur (ook zonsondergang-zonsopgang, Jonah 22/12: vermelden); seasonal=yes/no zegt te weinig
   parts=[x.strip() for x in t.split(";") if x.strip()]
   keep=[x for x in parts if x.split("=")[0] in("access:conditional","foot:conditional") and KEY.search(x)]
   return "; ".join(keep)

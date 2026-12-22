@@ -17,6 +17,9 @@ def voorwaarde(t):
     m=re.search(r"(?:(\d{1,2})\s*)?([A-Za-z]{3})[a-z]*\s*(\d{1,2})?\s*-\s*(?:(\d{1,2})\s*)?([A-Za-z]{3})[a-z]*\s*(\d{1,2})?",c)
     if m and m.group(2).lower() in MON and m.group(5).lower() in MON:
       uit.append(f"afgesloten van {_d(m.group(1) or m.group(3),m.group(2))} tot {_d(m.group(4) or m.group(6),m.group(5))}");continue
+    if "sunset" in c.lower() or "sunrise" in c.lower():uit.append("enkel open van zonsopgang tot zonsondergang");continue
+    u=re.search(r"(\d{1,2}:\d\d)\s*-\s*(\d{1,2}:\d\d)",c)
+    if u:uit.append(f"afgesloten van {u.group(1)} tot {u.group(2)}");continue
     w=next((nl for k,nl in WEER if k in c.lower()),None)
     if w:uit.append("afgesloten "+w)
   uit=list(dict.fromkeys(uit))

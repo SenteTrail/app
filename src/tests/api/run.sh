@@ -19,5 +19,5 @@ psql -qX -v ON_ERROR_STOP=1 -f src/supabase/supabase-partner-api.sql 2>/dev/null
 psql -qX -v ON_ERROR_STOP=1 -c "insert into sug_status(id,status) select 's'||x,st from (values ($(node -e 'const r=JSON.parse(require("fs").readFileSync("sug.json"));const q=i=>"\x27"+r[i].id.slice(1)+"\x27";process.stdout.write(q(0)+",\x27verborgen\x27),("+q(1)+",\x27gecheckt\x27")'))) v(x,st); insert into route_status(route_id,kind,note) values ('$(node -p 'JSON.parse(require("fs").readFileSync("sug.json"))[2].id')','afgesloten','geheime notitie')"
 node src/tests/api/rpc.js & P1=$!
 SUPABASE_URL=http://localhost:8991 SUPABASE_SERVICE_ROLE_KEY=test-service API_DATA_URL=http://localhost:8991/ DENO_SERVE_ADDRESS=tcp:127.0.0.1:8992 $DENO run --no-config -A src/supabase/routes-api-function.ts >$R/.api-test.log 2>&1 & P2=$!
-sleep 2
+for i in $(seq 50); do curl -s -o /dev/null http://127.0.0.1:8992/ && break; sleep .2; done
 node src/tests/api/test.js; s=$?; rm -f $R/.api-test.log; exit $s

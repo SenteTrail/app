@@ -1,7 +1,7 @@
 # Maakt sug-api.json: alle Sente-suggesties zonder spoor, zodat de partner-API (src/supabase/routes-api-function.ts) in één keer kan zoeken.
 # Enkel sug.json en sug/<streek>.json, nooit routes.js (Jonahs eigen runs) of wedstrijden.json (GPX van organisatoren).
 import os,json,glob
-KEEP=('n','w','c','d','e','lvl','off','single','forest','unk','alp','glac','cl','jacht','eu','hi','score')
+KEEP=('n','w','c','d','e','lvl','off','single','forest','unk','alp','glac','cl','jacht','fee','eu','hi','score')
 def first(p):
     o=[];i=0
     for _ in range(2):

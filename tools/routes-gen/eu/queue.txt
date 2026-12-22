@@ -1,4 +1,19 @@
 # Volgende gebieden voor Sente-suggesties: naam "w,s,e,n" startpunten routes "Weergavenaam" zoekwoorden
+veluwe 5.55,51.98,6.10,52.42 50 100 "Veluwe" veluwe nederland
+zuid-limburg-voeren 5.65,50.70,6.05,50.95 40 80 "Zuid-Limburg en Voerstreek" heuvelland voeren nederland belgie
+utrechtse-heuvelrug-gooi 5.10,51.95,5.65,52.32 40 80 "Utrechtse Heuvelrug en het Gooi" heuvelrug gooi nederland
+drenthe 6.10,52.75,6.85,53.12 40 80 "Drenthe" drents-friese wold drentsche aa hondsrug nederland
+groesbeek-mookerheide 5.75,51.65,6.05,51.85 25 50 "Groesbeek en Mookerheide" nijmegen groesbeek nederland
+sallandse-heuvelrug 6.30,52.22,6.60,52.42 20 40 "Sallandse Heuvelrug en Holterberg" salland holten nederland
+duinen-noord-holland 4.52,52.30,4.75,52.75 30 60 "Duinen van Noord-Holland" kennemerland duinen nederland
+brabantse-bossen-kempen 5.05,51.40,5.65,51.65 30 60 "Brabantse bossen en Kempen" brabant kempen oisterwijk nederland
+kempen-meinweg 5.85,51.05,6.25,51.55 25 50 "Meinweg en Maasduinen" meinweg maasduinen nederland
+vlaamse-ardennen 3.50,50.70,3.95,50.90 30 60 "Vlaamse Ardennen" oudenaarde ronse belgie
+hageland 4.65,50.82,5.10,51.05 30 60 "Hageland" hageland leuven belgie
+hoge-kempen 5.40,50.88,5.80,51.12 30 60 "Hoge Kempen" genk kempen belgie
+noorderkempen 4.35,51.25,5.30,51.48 30 60 "Noorderkempen en Kalmthoutse Heide" kalmthout kempen belgie
+zonienwoud 4.33,50.70,4.60,50.86 20 40 "Zoniënwoud" brussel belgie
+hoge-venen-eifel 5.95,50.45,6.35,50.65 25 50 "Hoge Venen – Monschau" hoge venen monschau belgie
 rondane 9.3,61.7,10.3,62.1 40 80 "Rondane" rondane noorwegen norway
 hardangervidda 7.0,59.9,8.4,60.5 40 80 "Hardangervidda" hardanger noorwegen norway
 trollheimen 8.4,62.5,9.6,62.9 40 80 "Trollheimen – Sunndal" trollheimen sunndal noorwegen
@@ -72,9 +87,6 @@ rhon 9.8,50.35,10.2,50.6 20 40 "Rhön" rhon wasserkuppe
 moezel-hunsruck 6.9,49.75,7.4,50.1 25 50 "Moezel – Hunsrück" mosel moezel saar
 teutoburgerwald 8.6,51.75,9.0,52.05 20 40 "Teutoburgerwoud" hermannsweg
 ahrtal-westerwald 6.8,50.45,7.3,50.6 20 40 "Ahr" ahrsteig
-hoge-venen-eifel 5.95,50.45,6.35,50.65 25 50 "Hoge Venen – Monschau" hoge venen monschau
-kempen-meinweg 5.85,51.05,6.25,51.35 20 40 "Meinweg – Maasduinen" meinweg maasduinen nederland
-brabantse-wouden 5.1,51.45,5.6,51.65 20 40 "Brabantse Wal en Kempen" brabant kempen
 schwabische-alb 9.0,48.3,9.6,48.6 25 50 "Schwäbische Alb" albsteig
 elbsandstein-boheems 14.1,50.8,14.6,50.95 20 40 "Boheems Zwitserland" ceske svycarsko
 sumava 13.4,48.8,13.95,49.1 25 50 "Šumava" sumava bohemerwald
