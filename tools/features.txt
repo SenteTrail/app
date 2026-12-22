@@ -162,3 +162,6 @@ const oauthCheck=|alleen loginknoppen die echt werken
 const recKeep=|opname bewaard bij sluiten of herladen
 function planStartUI(|planner toont altijd waar je start, aantikbaar, in Auto en Tekenen
 function startSheet(|start kiezen: mijn locatie, op de kaart of plaats zoeken
+async function labSheet(|tik op een routelabel opent de pagina van club, maker of partner
+const pvOn=()=>PV&&sbProf&&sbProf.founder|voorbeeld voor een partner: alleen de oprichter ziet het
+if(data)codeAfterLogin()|code pas inwisselen als het profiel bestaat (Google-login)
