@@ -16,7 +16,7 @@ const ok=(c,t,x='')=>{if(!c)bad++;console.log(c?'✓':'✗',t,c?'':x)},near=(a,b
  // zonder gegevens: zinnige tijd, gemarkeerd als schatting, met één vraag die je kan wegvegen
  const id=await ev(()=>document.querySelector('[data-cid]').dataset.cid);
  await ev(i=>location.hash='route-'+i,id);await w(900);await shot('route-zonder');
- ok(await ev(()=>__pace.pace().src===''&&/schatting/.test(document.querySelector('.big [data-tl]').textContent)&&__pace.tmin(10,250)>60&&__pace.tmin(10,250)<120),'zonder gegevens: voorlopige tijd, gemarkeerd als schatting');
+ ok(await ev(()=>__pace.pace().src===''&&/schatting|geschat/.test(document.querySelector('.big [data-tl]').textContent)&&__pace.tmin(10,250)>60&&__pace.tmin(10,250)<120),'zonder gegevens: voorlopige tijd, gemarkeerd als schatting');
  ok(await ev(()=>!!document.querySelector('#tpn')),'route toont één vraag');
  await ev(()=>document.querySelector('.tpnx').click());await w(100);
  ok(await ev(()=>!document.querySelector('#tpn')&&__pace.paceNudge()===''),'vraag wegvegen werkt en blijft weg');
