@@ -83,6 +83,7 @@ nav.tabs button[aria-current=page]{color:var(--acc)}
 @media (min-width:1000px){.plnbig{bottom:24px;left:calc(var(--rail) + 16px)}}
 .carousel{position:absolute;left:0;right:0;bottom:22px;z-index:500;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12px;scrollbar-width:none}
 .carousel::-webkit-scrollbar{display:none}
+
 .cc{flex:none;width:min(82vw,340px);scroll-snap-align:center;display:grid;grid-template-columns:86px minmax(0,1fr);background:rgba(26,45,34,.97);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:start;padding:0;box-shadow:0 10px 30px #000a}
 .cc.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 10px 30px #000a}
 .cc .th{background:#181c19;display:block}
@@ -125,7 +126,7 @@ nav.tabs button[aria-current=page]{color:var(--acc)}
 .btn.s{background:transparent;box-shadow:inset 0 0 0 2px var(--line);border:0;color:var(--ink)}
 .pill{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:14px;color:var(--ink)}
 /* detail */
-#v-detail{padding-bottom:calc(96px + var(--sb))}
+#v-detail{padding-bottom:calc(190px + var(--sb))}
 .dhero{position:relative;height:min(58vh,520px);background:#121513;overflow:hidden}
 #dmap{position:absolute;inset:0}
 .dtop{position:absolute;top:calc(10px + var(--st));left:12px;right:12px;display:flex;justify-content:space-between;z-index:500}
@@ -276,7 +277,7 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .tpoi{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#121513e6;border:1.5px solid #F4EFE6aa;box-shadow:0 1px 4px #000a}
 .poipin{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px #000a}
 
-.clu.big{width:48px;height:48px;font-size:14px}.clu{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#1b0f08;display:grid;place-items:center;font:700 16px "Space Grotesk",sans-serif;border:3px solid var(--cream);box-shadow:0 0 0 6px rgba(232,116,59,.25),0 4px 12px #000a}
+.clu.big{width:52px;height:52px;font-size:13px;letter-spacing:-.4px}.clu{white-space:nowrap;text-align:center;overflow:visible;display:flex!important;align-items:center;justify-content:center}.clu{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#1b0f08;display:grid;place-items:center;font:700 16px "Space Grotesk",sans-serif;border:3px solid var(--cream);box-shadow:0 0 0 6px rgba(232,116,59,.25),0 4px 12px #000a}
 .pin1{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--cream);box-shadow:0 3px 8px #000a}
 
 .pf{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1d2420 0%,#171b18 60%,#121513 100%);border:1px solid var(--line);padding:18px}
@@ -581,6 +582,24 @@ body.lyopen #car,body.lyopen #plnbig,body.lyopen #fab,body.lyopen .ibar{display:
 #v-plan .dmore{min-width:84px;display:grid;place-items:center;text-align:center}#v-plan .dmore b{font-size:18px}
 #v-plan #pgen{display:none}#v-plan .nact .btn{min-height:44px;padding-top:0;padding-bottom:0}
 .leaflet-control-attribution,.maplibregl-ctrl-attrib{font-size:9px!important;line-height:1.3!important;opacity:.55;background:transparent!important}.leaflet-control-attribution a,.maplibregl-ctrl-attrib a{color:inherit!important}
+/* Jonah: grijze band met harde rand achter de kaartjes = schaduw die door de scrollrij werd afgesneden: ruimte voor de schaduw en een lichtere schaduw */
+.carousel{bottom:8px;padding-top:14px;padding-bottom:14px}
+.cc{box-shadow:0 4px 14px rgba(0,0,0,.28)}.cc[style*="--tc"]{box-shadow:inset 5px 0 0 var(--tc),0 4px 14px rgba(0,0,0,.28)}.cc.sel{box-shadow:0 0 0 2px var(--acc),0 4px 14px rgba(0,0,0,.28)}
+/* niveautekst leesbaar op de crème kaartjes */
+.cc .lvl.l1{color:#1b7f47}.cc .lvl.l2{color:#1f64b5}.cc .lvl.l3{color:#b9501c}.cc .lvl.l4{color:#b8284d}
+/* profiel van een andere loper: volledige pagina zoals je eigen profiel */
+.sheet.rpage{display:block;background:var(--bg);overflow:auto;padding:calc(var(--st) + 6px) 0 calc(var(--sb) + 24px);z-index:1300}
+.sheet.rpage>*{max-height:none!important}
+.rpin{max-width:560px;margin:0 auto;padding:0 16px}
+.rptop{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin-bottom:10px;font-weight:700;text-align:center}
+.rptop .ibtn{width:40px;height:40px;font-size:26px;line-height:1}
+.abdgs{display:flex;flex-wrap:wrap;gap:4px}.abdg{font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;white-space:nowrap;background:#ffffff14;color:var(--ink)}
+.abdg.t4{background:#e8743b26;color:#e8743b}.abdg.t5,.abdg.t6{background:#ff4d4d26;color:#ff6b6b}.abdg.t6{background:#c62828;color:#fff}.abdg.cl{background:#8a8f8a33;color:var(--mute)}.abdg.tu{background:#8a8f8a33;color:var(--mute)}
+.cc .abdg.t4{color:#a9481a}.cc .abdg.t5{color:#b3261e}.cc .abdg.cl,.cc .abdg.tu{color:#4c564f}
+.alpw{background:#c628281f;border:1px solid #ff4d4d66;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px}.alpw.t5{background:#e8743b1a;border-color:#e8743b66}.alpw.cl{background:#ffffff0d;border-color:var(--line)}
+.offo{display:flex;align-items:center;gap:12px;flex:1;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer}.offo>span{display:grid;min-width:0}.offth{width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none;display:block;background:var(--card)}.offth svg{width:100%;height:100%;display:block}
+.badges{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));overflow:visible!important;row-gap:12px}.bdg{flex:none!important}
+.rc .xst{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body><div class="stcover" aria-hidden="true"></div>
@@ -915,9 +934,26 @@ let SUGST=store.get("sugst",{});
 // spoor als polyline-tekst (lat, lon ×1e5 en hoogte in m, als verschillen), zodat 250+ routes klein blijven
 function sugDec(p){const o=[],v=[0,0,0];let i=0;while(i<p.length){for(let k=0;k<3;k++){let b,sh=0,r=0;do{b=p.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);v[k]+=(r&1)?~(r>>1):(r>>1)}o.push([v[0]/1e5,v[1]/1e5,v[2]])}return o}
 // Seizoenssluitingen (veld cl, bv. Samariakloof: enkel mei-oktober): buiten het seizoen niet tonen, in het seizoen waarschuwen
+// Jonah: "volledig en juist informeren, niet verbergen": gesloten routes en alpiene paden blijven zichtbaar, met duidelijke uitleg
+const SACX={4:"T4 alpien: wegspoor soms onduidelijk, af en toe handen nodig, blootgestelde stukken. Alleen voor ervaren bergwandelaars, trittvast en zonder hoogtevrees.",5:"T5 moeilijk alpien: klauterwerk met handen, steile blootgestelde stukken, soms sneeuwvelden. Lopen is hier meestal niet mogelijk.",6:"T6 zeer moeilijk alpien: klimwerk, vaak zonder pad, gletsjers of kabels. Afgeraden: lopen is hier wellicht niet mogelijk, volledig op eigen risico."};
+const alpG=r=>{const a=r&&(r.alp||(r.meta&&r.meta.alp));return a?+a.g||0:-1};
+const clNext=m=>{const c=(m.cl||[]).find(c=>{const mo=new Date().getMonth()+1,[a,b]=c.open;return a<=b?(mo<a||mo>b):(mo<a&&mo>b)});return c||null};
+function alpBadge(r){const g=alpG(r),a=r.alp||(r.meta&&r.meta.alp)||{};let h="";
+  if(r.shut){const c=clNext(r.meta||r);h+=`<span class="abdg cl">⛔ Nu gesloten${c?` · open ${clMon(c.open[0])}–${clMon(c.open[1])}`:""}</span>`}
+  if(g>=6)h+=`<span class="abdg t6">⚠ T6 · afgeraden</span>`;else if(g===5)h+=`<span class="abdg t5">T5 alpien</span>`;else if(g===4)h+=`<span class="abdg t4">T4 alpien</span>`;else if(g===0&&a.onb>0)h+=`<span class="abdg tu">⚠ Graad onbekend</span>`;
+  return h?`<span class="abdgs">${h}</span>`:""}
+function alpInfo(r){const g=alpG(r),a=r.alp||(r.meta&&r.meta.alp);if(!a&&!r.shut)return"";const km=a&&a.km||{};
+  const rows=[6,5,4].filter(k=>+km[k]>0).map(k=>`<div><dt>T${k}</dt><dd>${nf(+km[k])} km · ${SACX[k]}</dd></div>`).join("");
+  return `${g>=6?`<div class="alpw">⚠ <b>Afgeraden.</b> Deze route bevat stukken T6 (zeer moeilijk alpien). Lopen is daar wellicht niet mogelijk. Alleen op eigen risico, met bergervaring en de juiste uitrusting.</div>`:g===5?`<div class="alpw t5">⚠ Deze route bevat moeilijke alpiene stukken (T5). Lopen is daar meestal niet mogelijk.</div>`:""}
+   ${r.shut?(()=>{const c=clNext(r.meta||r);return`<div class="alpw cl">⛔ <b>Nu gesloten.</b> ${c?`<span translate="no">${esc(c.naam||"")}</span> is open van <span translate="no">${clMon(c.open[0])} tot ${clMon(c.open[1])}</span>.`:""} Buiten die periode niet lopen.</div>`})():""}
+   ${a?`<div class="sec"><h2>Moeilijkheid bergpaden</h2><dl class="info">${rows}${a.onb>0?`<div><dt>Graad onbekend</dt><dd>${nf(+a.onb)} km bergpad zonder officiële graad. Reken op moeilijk terrein.</dd></div>`:""}${!rows&&!(a.onb>0)?`<div><dt>Graad</dt><dd>Geen alpiene stukken bekend (T3 of lager).</dd></div>`:""}</dl><p class="sample" style="margin:6px 0 0">Graad volgens de SAC-schaal van OpenStreetMap.</p></div>`:""}`}
+// T6 of gesloten: eerst bevestigen voor navigatie of export
+function riskGate(r,go){const g=alpG(r);if(g<6&&!r.shut){go();return}
+  const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">${r.shut?"Deze route is nu gesloten":"Afgeraden route"}</h2><p style="margin:0">${r.shut?"Een deel van deze route is in deze periode gesloten. Loop ze alleen als de toegang ter plaatse open is.":"Deze route bevat T6-stukken: klimwerk, vaak zonder pad. Lopen is daar wellicht niet mogelijk."} Je gaat verder op eigen risico.</p><button class="btn p" data-ok style="margin:0">Ik begrijp het, ga verder</button><button class="btn s" data-x style="margin:0">Annuleer</button></div>`;
+  document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}if(e.target.closest("[data-ok]")){sh.remove();go()}}}
 const clShut=m=>(m.cl||[]).some(c=>{const mo=new Date().getMonth()+1,[a,b]=c.open;return a<=b?(mo<a||mo>b):(mo<a&&mo>b)});
 const clMon=n=>new Date(2026,n-1,15).toLocaleDateString(window.DLC||"nl-BE",{month:"long"});
-function sugRoutes(){return SUG.filter(m=>SUGST[m.id]!=="verborgen"&&!clShut(m)).map(m=>{try{if(!m.trk&&m.p){m.trk=sugDec(m.p)}const r=mk(m,false);if(m.race){r.sug=0;r.race=m.race;r.l=m.lvl??r.l;r.meta=m;return r}r.sug=SUGST[m.id]==="gecheckt"?0:1;r.sugid=1;if(r.sug&&(CHK[m.id]?.n||0)>=2){r.sug=0;r.lop=1}r.l=m.lvl??r.l;r.meta=m;return r}catch{return null}}).filter(Boolean)}
+function sugRoutes(){const hv=new Set(SUG.map(m=>m.id)),OX=store.get("offline",[]).filter(id=>!hv.has(id)).map(id=>store.get("offline.m."+id,null)).filter(m=>m&&m.id&&!m.gone);return SUG.concat(OX).filter(m=>SUGST[m.id]!=="verborgen").map(m=>{try{if(!m.trk&&m.p){m.trk=sugDec(m.p)}const r=mk(m,false);r.shut=clShut(m)?1:0;r.alp=m.alp||null;if(m.race){r.sug=0;r.race=m.race;r.l=m.lvl??r.l;r.meta=m;return r}r.sug=SUGST[m.id]==="gecheckt"?0:1;r.sugid=1;if(r.sug&&(CHK[m.id]?.n||0)>=2){r.sug=0;r.lop=1}r.l=m.lvl??r.l;{const g=+(m.alp&&m.alp.g)||0;if(g>=5)r.l=3;else if(g===4&&r.l<2)r.l=2}r.meta=m;return r}catch{return null}}).filter(Boolean)}
 async function sugStatus(){if(!SB_ON)return;try{await sbInit();const {data,error}=await sb.from("sug_status").select("id,status");if(error||!data)return;const o={};data.forEach(x=>o[x.id]=x.status);
   if(JSON.stringify(o)===JSON.stringify(SUGST))return;SUGST=o;store.set("sugst",o);build();renderList();if(map)drawRoutes()}catch{}}
 async function sugSet(id,st){try{await sbInit();const {error}=await sb.from("sug_status").upsert({id,status:st,checked_by:sbUser&&sbUser.id,updated_at:new Date().toISOString()});if(error)throw error;SUGST[id]=st;store.set("sugst",SUGST);build();renderList();if(map)drawRoutes();toast(st==="gecheckt"?"Gecheckt door Sente":st==="verborgen"?"Route verborgen":"Terug naar suggestie");if(st==="verborgen")location.hash="";else renderDetail(id)}catch{toast("Lukte niet, probeer opnieuw")}}
@@ -956,7 +992,10 @@ let SUGIDX=[];const SUGL={};
 async function sugFetch(url){let j=null;try{const res=await fetch(url,{cache:"no-cache"});if(res.ok){const c=res.clone();j=await res.json();try{(await caches.open("sente-tiles")).put(url,c)}catch{}}}catch{}
   if(!j){try{const h=await (await caches.open("sente-tiles")).match(url);if(h)j=await h.json()}catch{}}return j}
 async function sugAdd(key,url){if(SUGL[key])return;SUGL[key]=1;const j=await sugFetch(url);if(!Array.isArray(j)||!j.length){SUGL[key]=0;return}
-  const have=new Set(SUG.map(m=>m.id));SUG=SUG.concat(j.filter(m=>!have.has(m.id)));build();try{renderCountries();renderList();if(map)drawRoutes()}catch{}}
+  const have=new Set(SUG.map(m=>m.id));SUG=SUG.concat(j.filter(m=>!have.has(m.id)));
+  // offline bewaarde route die na controle uit dit gebied verdween: niet meer tonen (beter niet tonen dan fout)
+  try{const X=SUGIDX.find(x=>x.id===key),ids=new Set(j.map(m=>m.id));if(X&&X.b){const[w,s2,e,n]=X.b;store.get("offline",[]).forEach(id=>{const c=store.get("offline.m."+id,null);if(!c||c.gone||ids.has(id))return;const t=c.p?sugDec(c.p):c.trk;const st=t&&t[0];if(st&&st[0]>=s2&&st[0]<=n&&st[1]>=w&&st[1]<=e)store.set("offline.m."+id,{gone:1,n:c.n})})}}catch{}
+  build();try{renderCountries();renderList();if(map)drawRoutes();renderOffList()}catch{}}
 // regio's die nog niet geladen zijn: toch een bel met het aantal routes, zodat Europa niet leeg lijkt (tik = laden + inzoomen)
 function sugBubbles(){if(srcSel==="chk"||!map||map.getZoom()>=TRK_Z)return[];return SUGIDX.filter(x=>!SUGL[x.id]&&x.id!=="ardennen"&&x.kc).map(x=>{const[w,s,e,n]=x.b;return{x,ll:x.ll||[(s+n)/2,(w+e)/2],go:()=>{sugAdd(x.id,"sug/"+x.id+".json");map.flyToBounds(L.latLngBounds([s,w],[n,e]),{padding:[30,30],paddingBottomRight:[0,150],paddingTopLeft:[0,130],duration:.8})}}})}
 function sugNear(la,lo,km){return SUGIDX.filter(x=>{const[w,s,e,n]=x.b,cla=Math.max(s,Math.min(n,la)),clo=Math.max(w,Math.min(e,lo));return hav([la,lo],[cla,clo])<=km})}
@@ -984,7 +1023,7 @@ function raceInfo(r){const x=r.race||{},dt=x.date?new Date(x.date).toLocaleDateS
   <p class="sample" style="margin:8px 0 0">Buiten de wedstrijd zijn er geen posten, geen bewegwijzering en geen hulpdiensten. Stukken kunnen over privéterrein lopen dat enkel op de wedstrijddag open is: volg ter plaatse de borden en de regels. Het parcours kan elk jaar wijzigen.</p>
   ${x.u?`<a class="btn s" style="margin:10px 0 0" href="${esc(x.u)}" target="_blank" rel="noopener">Info en inschrijven bij de organisator</a>`:""}</div>`}
 function sugSafety(r){const m=r.meta||{},s=m.safe||{},hi=m.hi||[];const kmf=k=>`km ${nf(+k||0)}`;
-  return `<div class="sec"><h2>${r.sug?"Sente-suggestie":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} ${unkOf(r)?`Sente berekende deze lus. Ondergrond voor ${Math.round(unkOf(r)*100)}% van de route niet bekend. `:`Sente berekende deze lus: ${Math.round((m.off||0)*100)}% onverhard, ${Math.round((m.single||0)*100)}% smalle paden, ${Math.round((m.forest||0)*100)}% bos${hi.length?", "+esc(hi.join(", ")):""}. `}Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.</p><p class="sample" style="margin:0">Start: ${esc((m.start&&m.start.kind)||"Startpunt")}${m.start&&m.start.name?" "+esc(m.start.name):""}.</p></div></div>
+  return alpInfo(r)+`<div class="sec"><h2>${r.sug?"Sente-suggestie":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} ${unkOf(r)?`Sente berekende deze lus. Ondergrond voor ${Math.round(unkOf(r)*100)}% van de route niet bekend. `:`Sente berekende deze lus: ${Math.round((m.off||0)*100)}% onverhard, ${Math.round((m.single||0)*100)}% smalle paden, ${Math.round((m.forest||0)*100)}% bos${hi.length?", "+esc(hi.join(", ")):""}. `}Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.</p><p class="sample" style="margin:0">Start: ${esc((m.start&&m.start.kind)||"Startpunt")}${m.start&&m.start.name?" "+esc(m.start.name):""}.</p></div></div>
   <div class="sec"><h2>Veiligheid</h2><dl class="info">
    <div><dt>Verste punt van een verharde weg</dt><dd>${s.maxroad!=null?(s.maxroad>=1000?nf(s.maxroad/1000)+" km":Math.round(s.maxroad/10)*10+" m"):"onbekend"}</dd></div>
    <div><dt>Uitstapmogelijkheden</dt><dd>${s.exits?`${s.exits} ${s.exits===1?"weg":"wegen"} gekruist onderweg`:"geen: de lus blijft op paden, keer terug langs dezelfde weg"}</dd></div>
@@ -1015,10 +1054,10 @@ function card(r){
   return `<button class="rc" data-id="${esc(r.id)}"><span class="th">${shapeSvg(r,104,124)}</span>
   <span class="bd"><span class="row"><h3>${esc(dispN(r))}</h3>${fav?'<svg width="18" height="18" viewBox="0 0 24 24" fill="#E8743B" aria-label="Bewaard" style="flex:none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>':""}</span>
   <span class="where">${esc(r.w)}</span>${srcTag(r)}<span class="stslot" data-st="${esc(r.id)}"></span>
-  <span class="stats"><span>${nf(r.d)}<small>km</small></span><span>${hmT(r)}<small>hm</small></span></span>${lvl(r)}</span></button>`;
+  <span class="stats"><span>${nf(r.d)}<small>km</small></span><span>${hmT(r)}<small>hm</small></span></span><span class="xst">⏱ ${tspan(r.d,r.e)}${(()=>{let u=null;try{u=unkOf(r)?null:unpOf(r)}catch{}return u!=null?` · ${Math.round(u*100)}% onverhard`:""})()}</span>${lvl(r)}${alpBadge(r)}</span></button>`;
 }
 function ccard(r,sel){
-  return `<button class="cc ${sel?"sel":""}" data-cid="${esc(r.id)}"${TRC[r.id]?` style="--tc:${TRC[r.id]}"`:""}><span class="th">${shapeSvg(r,86,104,{pad:10})}${(()=>{const a=ALR[r.id]?.a?.find(x=>x.lvl>=2);return a?`<i class="ccw" style="background:${ALC[a.lvl]}" title="${esc(a.t)}">${a.ic}</i>`:""})()}</span><span class="bd"><h3>${esc(dispN(r))}</h3><span class="where">${esc(r.w)}</span>${r.sug?'<span class="srct sug" style="margin:1px 0">Sente-suggestie</span>':""}<span class="stats"><span>${nf(r.d)}<small>km</small></span><span>${hmT(r)}<small>hm</small></span></span>${lvl(r)}</span></button>`;
+  return `<button class="cc ${sel?"sel":""}" data-cid="${esc(r.id)}"${TRC[r.id]?` style="--tc:${TRC[r.id]}"`:""}><span class="th">${shapeSvg(r,86,104,{pad:10})}${(()=>{const a=ALR[r.id]?.a?.find(x=>x.lvl>=2);return a?`<i class="ccw" style="background:${ALC[a.lvl]}" title="${esc(a.t)}">${a.ic}</i>`:""})()}</span><span class="bd"><h3>${esc(dispN(r))}</h3><span class="where">${esc(r.w)}</span>${r.sug?'<span class="srct sug" style="margin:1px 0">Sente-suggestie</span>':""}<span class="stats"><span>${nf(r.d)}<small>km</small></span><span>${hmT(r)}<small>hm</small></span></span>${lvl(r)}${alpBadge(r)}</span></button>`;
 }
 
 // ---------- filters ----------
@@ -1086,7 +1125,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="126";
+const APPV="127";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1207,19 +1246,21 @@ function raceDodge(){clearTimeout(raceDodge.t);raceDodge.t=setTimeout(()=>{const
   const busy=[...document.querySelectorAll("#map .clu,#map .pin1,#map .me,#fab button,#plnbig,#car .cc,.topbar .sbar,#chips button")].map(e=>e.getBoundingClientRect()).filter(r=>r.width),shown=[];
   document.querySelectorAll("#map .rpin").forEach(e=>{e.style.visibility="";const r=e.getBoundingClientRect();if(!r.width)return;if(busy.some(b=>ov(r,b))||shown.some(b=>ov(r,b)))e.style.visibility="hidden";else shown.push(r)})},60)}
 const cluLL=g=>{const m=[g.reduce((a,r)=>a+r.trk[0][0],0)/g.length,g.reduce((a,r)=>a+r.trk[0][1],0)/g.length];let b=g[0],d=1e9;for(const r of g){const x=hav(m,r.trk[0]);if(x<d){d=x;b=r}}return[b.trk[0][0],b.trk[0][1]]};
-const cluHtml=(n,c)=>`<div class="clu${c?" "+c:""}${n>=1000?" big":""}">${n>=10000?Math.round(n/1000)+"k":n}</div>`,cluSz=n=>n>=1000?48:40;
+const cluHtml=(n,c)=>`<div class="clu${c?" "+c:""}${n>=1000?" big":""}">${n>=10000?Math.round(n/1000)+"k":n}</div>`,cluSz=n=>n>=1000?52:40;
 function clItems(cl){return cl.map(c=>c.g).map(g=>({ll:cluLL(g),html:g.length>1?cluHtml(g.length):`<div class="pin1"></div>`,size:g.length>1?cluSz(g.length):18,n:g.length,b:L.latLngBounds(g.map(r=>[r.trk[0][0],r.trk[0][1]])),g,fn:()=>{if(g.length>1)clusterGo(g);else select(g[0].id,true)}}))}
 function placeAll(items){const mw=$("map").clientWidth,mh=$("map").clientHeight;
   // alleen bellen in of vlak bij beeld (vroeger: honderden onzichtbare bellen over heel Europa = traag en veel geheugen op Android)
   let P=items.map(it=>({it,p:toScr(it.ll),r:it.size/2})).filter(a=>a.p.x>-80&&a.p.y>-80&&a.p.x<mw+80&&a.p.y<mh+80);
   // eerst samensmelten: bellen die elkaar raken worden één bel met de som (tik = inzoomen op alles samen)
-  const merge=()=>{for(let k=0;k<3;k++){const out=[];for(const a of P){const m=out.find(o=>o.it.n&&a.it.n&&Math.hypot(o.p.x-a.p.x,o.p.y-a.p.y)<o.r+a.r+10);
+  const merge=()=>{for(let k=0;k<3;k++){const out=[];for(const a of P){const m=out.find(o=>o.it.n&&a.it.n&&Math.hypot(o.p.x-a.p.x,o.p.y-a.p.y)<o.r+a.r+16);
     if(!m){out.push(a);continue}const n=m.it.n+a.it.n,b=L.latLngBounds(m.it.b.getSouthWest(),m.it.b.getNorthEast()).extend(a.it.b),loads=[m.it.load,a.it.load,...(m.it.loads||[])].filter(Boolean),g=[...(m.it.g||[]),...(a.it.g||[])];
       if(a.it.n>m.it.n)m.p=a.p;m.r=cluSz(n)/2;m.it={ll:null,n,b,g,loads,size:cluSz(n),html:cluHtml(n),fn:()=>{loads.forEach(f=>f());if(!loads.length&&g.length>1){clusterGo(g);return}map.flyToBounds(b,{paddingTopLeft:[20,140],paddingBottomRight:[60,190],maxZoom:13,duration:.8})}}}P=out}};merge();
-  for(let k=0;k<6;k++)for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=b.p.x-a.p.x,dy=b.p.y-a.p.y,d=Math.hypot(dx,dy)||.01,m=a.r+b.r+10;if(d<m){const push=(m-d)/2,ux=dx/d,uy=dy/d;a.p={x:a.p.x-ux*push,y:a.p.y-uy*push};b.p={x:b.p.x+ux*push,y:b.p.y+uy*push}}}
-  merge();// wat na het wegduwen nog overlapt, wordt alsnog één bel
+  // Jonah: geen bellen in zee door wegduwen: wat elkaar raakt smelt samen en blijft op een echte startplek; enkel de locatiestip duwt nog
   if(gpsPos){const g=toScr([gpsPos[0],gpsPos[1]]);P.forEach(a=>{const dx=a.p.x-g.x,dy=a.p.y-g.y,d=Math.hypot(dx,dy)||.01,m=a.r+22;if(d<m)a.p={x:g.x+dx/d*m,y:g.y+dy/d*m}})}
-  const U=uiRects();return P.filter(a=>!U.some(u=>a.p.x+a.r>u.l&&a.p.x-a.r<u.r&&a.p.y+a.r>u.t&&a.p.y-a.r<u.b)).map(a=>({...a.it,ll:fromScr(a.p)}))}
+  merge();// wat na het wegduwen nog overlapt, wordt alsnog één bel
+  // niets onder de statusbalk/zoekbalk of half buiten beeld
+  const U=uiRects(),sb=document.querySelector(".topbar .sbar"),mr=$("map").getBoundingClientRect(),top=sb?sb.getBoundingClientRect().bottom-mr.top+6:60,H=6;
+  return P.filter(a=>a.p.y-a.r-H>=top&&a.p.x-a.r-H>=2&&a.p.x+a.r+H<=mw-2&&a.p.y+a.r+H<=mh&&!U.some(u=>a.p.x+a.r>u.l&&a.p.x-a.r<u.r&&a.p.y+a.r>u.t&&a.p.y-a.r<u.b)).map(a=>({...a.it,ll:fromScr(a.p)}))}
 function clusterize(){
   if(!map)return;if(map._ml)return mlClusters();const z=map.getZoom(),low=z<TRK_Z,T=trackIds();
   const need=new Set(T);if(!low){const bb=map.getBounds().pad(.2);for(const r of filtered())if(bb.contains([r.trk[0][0],r.trk[0][1]]))need.add(r.id)}
@@ -1371,7 +1412,7 @@ function mlTrailInit(m){const E={type:"FeatureCollection",features:[]};if(m.getS
 // Kaart zonder chaos (Jonah: "chaos"): uitgezoomd enkel clusters, ingezoomd startpunten + sporen van de beste routes in beeld.
 // Gecheckte routes oranje, Sente-suggesties turkoois (eigen stijl, Jonah: suggesties zijn heel belangrijk). Rangorde = kwaliteit + dichtbij jou.
 const TRK_Z=12,TRK_N=6;
-function rankR(r,me){const lv=store.get("me.lvl",-1);return (r.sug?.4+Math.max(0,Math.min(1,((r.meta?.score||50)-30)/70))*.8:1)+(lv>=0?(r.l===lv?.4:-Math.abs(r.l-lv)*.3):(r.l>=3?-.5:r.l>=2?-.2:0))-hav(me,r.trk[0])/15}
+function rankR(r,me){const lv=store.get("me.lvl",-1);return (alpG(r)>=5||r.shut?-6:alpG(r)===4?-.6:0)+(r.sug?.4+Math.max(0,Math.min(1,((r.meta?.score||50)-30)/70))*.8:1)+(lv>=0?(r.l===lv?.4:-Math.abs(r.l-lv)*.3):(r.l>=3?-.5:r.l>=2?-.2:0))-hav(me,r.trk[0])/15}
 function trackIds(){const s=new Set();if(selId)s.add(selId);
   // nooit meer dan TRK_N sporen tegelijk (Jonah: "chaos"), ook niet na een tik op een grote bel: dan de beste TRK_N
   if(clFocus){const c=map?map.getCenter():{lat:0,lng:0},F=R.filter(r=>clFocus.has(r.id)).sort((x,y)=>rankR(y,[c.lat,c.lng])-rankR(x,[c.lat,c.lng]));F.slice(0,TRK_N).forEach(r=>s.add(r.id))}
@@ -1565,7 +1606,7 @@ function renderDetail(id){
    <div class="dtop"><button id="bk" aria-label="Terug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
    <span style="display:flex;gap:8px"><button id="shr" aria-label="Deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg></button><button class="fav" id="fv" aria-pressed="${fav}" aria-label="Bewaar route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button></span></div></div>
   <div class="wrap dhead">
-   <span data-go="lvl:${r.l}">${lvl(r)}</span> ${srcTag(r)}<h1>${esc(dispN(r))}</h1><div class="where" style="font-size:15px" data-go="onmap:${r.id}">${esc(r.w)} ›</div>
+   <span data-go="lvl:${r.l}">${lvl(r)}</span> ${srcTag(r)}${alpBadge(r)}<h1>${esc(dispN(r))}</h1><div class="where" style="font-size:15px" data-go="onmap:${r.id}">${esc(r.w)} ›</div>
    <div class="big"><div data-go="scroll:dmap"><b>${nf(r.d)}</b><small>km</small></div><div data-go="scroll:prof"><b>${hmT(r)}</b><small>hm</small></div><div data-go="pace"><b>${tspan(r.d,r.e)}</b><small data-tl>${tlab()}</small></div><div data-go="scroll:prof"><b>${Math.max(...p)}</b><small>m hoogste</small></div></div>
    ${paceNudge()}
    <div class="dacts"><button class="dact" id="watch">⌚<span>Horloge</span></button><button class="dact" id="offl2">${isOff(r.id)?"✓":"⬇"}<span>${isOff(r.id)?"Offline":"Offline"}</span></button><a class="dact" href="#opnemen-${r.id}">●<span>Opnemen</span></a><button class="dact" id="ran">${ranIt(r.id)?"✓":"＋"}<span>${ranIt(r.id)?"Gelopen":"Gelopen?"}</span></button></div>
@@ -1613,8 +1654,8 @@ function renderDetail(id){
   $("ran").onclick=()=>markRan(r.id);
   $("offl2").onclick=()=>saveOffline(r,$("offl2"));
   enrich(r).then(d=>{r._osm=d;gear(r)});weather(r);gear(r);alertsShow(r);setTimeout(()=>{if(location.hash!=="#route-"+r.id)return;if(/Laden…/.test($("warn")?.textContent||""))try{warn(r,{})}catch{}["surf","water","park"].forEach(k=>{const e=$(k);if(e&&/…$/.test(e.textContent.trim()))e.innerHTML=`<span class="sample" style="margin:0">Niet beschikbaar zonder verbinding.</span>`});const c=$("crowd");if(c&&!c.textContent.trim())$("crowdsec").hidden=true},12000);
-  $("nav").onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{};location.hash="nav-"+r.id};
-  $("shr").onclick=()=>openShare(r);$("watch").onclick=()=>watchSheet(r);statusShow(r);seasonShow(r,null);
+  $("nav").onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{};riskGate(r,()=>location.hash="nav-"+r.id)};
+  $("shr").onclick=()=>openShare(r);$("watch").onclick=()=>riskGate(r,()=>watchSheet(r));statusShow(r);seasonShow(r,null);
   $("rp").onclick=()=>{$("repr").textContent=r.n;$("sheet").classList.add("on");$("sheet").dataset.id=r.id};
   $("sp").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;star=+b.dataset.s;[...$("sp").children].forEach(c=>c.classList.toggle("on",+c.dataset.s<=star))};
   $("rf").onsubmit=e=>{e.preventDefault();if(!star){toast("Kies eerst een aantal sterren");return}
@@ -1857,7 +1898,7 @@ async function saveOffline(r,btn){
     let bytes=0;
     if(REMOTE){const b2=L.latLngBounds(r.trk.map(t=>[t[0],t[1]])).pad(.08),us=[...tileUrls(b2,[10,11,12,13]),...corridorUrls(r,[14,15,16])],c=await caches.open("sente-base");let k=0;
       for(let i=0;i<us.length;i+=8){await Promise.all(us.slice(i,i+8).map(u=>c.match(u).then(h=>h?null:fetch(u,{mode:"cors"}).then(res=>{if(res.ok){bytes+=+(res.headers.get("content-length")||15000);return c.put(u,res)}})).catch(()=>{})));k=Math.min(us.length,i+8);dset(b,"⏳",`${Math.round(k/us.length*100)}%`)}}
-    const o=store.get("offline",[]);if(!o.includes(r.id))store.set("offline",[...o,r.id]);store.set("offline.t."+r.id,Date.now());
+    const o=store.get("offline",[]);if(!o.includes(r.id))store.set("offline",[...o,r.id]);store.set("offline.t."+r.id,Date.now());if(r.sugid&&r.meta)store.set("offline.m."+r.id,{...r.meta,trk:undefined});
     try{const osm=localStorage.getItem("osm3."+r.id);if(!osm)await enrich(r)}catch{}
     dset(b,"✓","Offline");b.disabled=false;notify("Offline kaart klaar","Kaart, paden en route staan op je telefoon.");toast(`Kaart, paden en route staan offline${bytes?` (±${Math.max(1,Math.round(bytes/1048576))} MB)`:""}. Ook navigatie werkt zonder bereik.`);renderOffList()}catch{dset(b,"⬇","Opnieuw");b.disabled=false;toast("Bewaren lukte niet, probeer met wifi")}
 }
@@ -1872,9 +1913,9 @@ async function saveArea(){if(!map)return;if(!("caches" in window)||!navigator.se
   btn.disabled=false;btn.textContent="⬇️ Offline";$("lsheet").hidden=true;notify("Offline kaart klaar","Het gebied staat op je telefoon.");toast(`Gebied staat offline (±${A[A.length-1].mb} MB): kaart tot op paadjesniveau, water, paden en punten.`);renderOffList()}
 async function dropArea(id){const A=store.get("offA",[]),a=A.find(x=>x.id===id);store.set("offA",A.filter(x=>x.id!==id));renderOffList();
   if(a)try{const c=await caches.open("sente-base");for(const u of tileUrls(L.latLngBounds([a.b[0],a.b[1]],[a.b[2],a.b[3]]),a.zs))await c.delete(u)}catch{}toast("Offline gebied gewist")}
-function renderOffList(){const el=$("offlist");if(!el)return;const o=store.get("offline",[]).map(id=>R.find(r=>r.id===id)).filter(Boolean);
-  el.innerHTML=(o.length||store.get("offA",[]).length)?`<h2 class="hd" style="margin:22px 0 8px">Offline op dit toestel</h2>${o.map(r=>`<div class="sti"><i style="background:var(--card)">⬇️</i><span><b>${esc(r.n)}</b><small>${nf(r.d)} km · bewaard ${new Date(store.get("offline.t."+r.id,Date.now())).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short"})}</small></span><button class="pill" data-offrm="${r.id}">Wis</button></div>`).join("")}${store.get("offA",[]).map(a=>`<div class="sti"><i style="background:var(--card)">🗺️</i><span><b>${esc(a.n)}</b><small>±${a.mb} MB · bewaard ${new Date(a.t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short"})}</small></span><button class="pill" data-offa="${a.id}">Wis</button></div>`).join("")}<p class="sample" style="font-size:12px">Kaarten blijven bewaard tot je ze wist. Werkt zonder bereik, ook voor navigatie.</p>`:"";
-  el.querySelectorAll("[data-offrm]").forEach(b=>b.onclick=()=>{store.set("offline",store.get("offline",[]).filter(x=>x!==b.dataset.offrm));renderOffList();toast("Uit je offline lijst gehaald")});el.querySelectorAll("[data-offa]").forEach(b=>b.onclick=()=>dropArea(b.dataset.offa))}
+function renderOffList(){const el=$("offlist");if(!el)return;const o=store.get("offline",[]).map(id=>R.find(r=>r.id===id)||{id,gone:store.get("offline.m."+id,{}).gone?1:2});
+  el.innerHTML=(o.length||store.get("offA",[]).length)?`<h2 class="hd" style="margin:22px 0 8px">Offline op dit toestel</h2>${o.map(r=>r.gone?`<div class="sti">${r.gone===1?`<i style="background:var(--card)">⬇️</i><span><b>Route niet meer in Sente</b><small>Deze route werd weggehaald na controle. Wis de offline kaart.</small></span>`:`<button class="offo" data-offo="${esc(r.id)}"><i class="offth">⬇️</i><span><b>Offline route</b><small>Tik om te openen. Eerst online openen om ze ook zonder bereik te tonen.</small></span></button>`}<button class="pill" data-offrm="${esc(r.id)}">Wis</button>`:`<div class="sti"><button class="offo" data-offo="${esc(r.id)}"><i class="offth">${shapeSvg(r,44,44,{pad:4})}</i><span><b>${esc(dispN(r))}</b><small>${nf(r.d)} km · bewaard ${new Date(store.get("offline.t."+r.id,Date.now())).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short"})}</small></span></button><button class="pill" data-offrm="${r.id}">Wis</button></div>`).join("")}${store.get("offA",[]).map(a=>`<div class="sti"><i style="background:var(--card)">🗺️</i><span><b>${esc(a.n)}</b><small>±${a.mb} MB · bewaard ${new Date(a.t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short"})}</small></span><button class="pill" data-offa="${a.id}">Wis</button></div>`).join("")}<p class="sample" style="font-size:12px">Kaarten blijven bewaard tot je ze wist. Werkt zonder bereik, ook voor navigatie.</p>`:"";
+  el.querySelectorAll("[data-offo]").forEach(b=>b.onclick=()=>{location.hash="route-"+b.dataset.offo});el.querySelectorAll("[data-offrm]").forEach(b=>b.onclick=()=>{store.set("offline",store.get("offline",[]).filter(x=>x!==b.dataset.offrm));renderOffList();toast("Uit je offline lijst gehaald")});el.querySelectorAll("[data-offa]").forEach(b=>b.onclick=()=>dropArea(b.dataset.offa))}
 
 // ---------- ondergrond en parking uit OpenStreetMap ----------
 const SURF=[["single","Paadje / single track","#ff5fd2"],["bos","Bos- of veldweg","#3ddc84"],["grind","Grind","#e0b43c"],["verhard","Verhard","#c9c2b3"],["onb","Onbekend","#33433b"]];
@@ -1916,9 +1957,9 @@ async function srfLoad(r){
 // oude 5 klassen (vooraf berekend) als soort weg tonen tot de details er zijn
 const OLD2W={single:"pad",bos:"bosweg",grind:"grindweg",verhard:"rustig",onb:"onb"};
 function srfFromOld(d){const s={};for(const k in d.s||{})s[OLD2W[k]]=(s[OLD2W[k]]||0)+d.s[k];return{w:{s,seg:(d.seg||[]).map(([a,b,c])=>[a,b,OLD2W[c]])}}}
-function srfBar(title,K,agg,key){const tot=Object.values(agg.s).reduce((a,b)=>a+b,0)||1,L=K.filter(x=>agg.s[x[0]]>.005).sort((a,b)=>agg.s[b[0]]-agg.s[a[0]]);
+function srfBar(title,K,agg,key){const tot=Object.values(agg.s).reduce((a,b)=>a+b,0)||1,L=K.filter(x=>agg.s[x[0]]>=.05).sort((a,b)=>agg.s[b[0]]-agg.s[a[0]]);
   return`<div class="srf"><b class="srt">${title}</b><div class="srb">${K.filter(x=>agg.s[x[0]]>.005).map(x=>`<i style="width:${agg.s[x[0]]/tot*100}%;background:${x[2]}"></i>`).join("")}</div>
-  <div class="srl">${L.map(x=>`<button data-hl="${key}:${x[0]}"><i style="background:${x[2]}"></i><span>${x[1]}</span><b>${nf(agg.s[x[0]],1)} km</b><small>${Math.round(agg.s[x[0]]/tot*100)}%</small></button>`).join("")}</div></div>`}
+  <div class="srl">${L.map(x=>`<button data-hl="${key}:${x[0]}"><i style="background:${x[2]}"></i><span>${x[1]}</span><b>${nf(agg.s[x[0]],1)} km</b><small>${agg.s[x[0]]/tot<.005?"&lt;1":Math.round(agg.s[x[0]]/tot*100)}%</small></button>`).join("")}</div></div>`}
 let srfHl=[];
 function srfHighlight(r,D,key){srfHl.forEach(x=>x.remove?.());srfHl=[];document.querySelectorAll("#psvg .phl").forEach(e=>e.remove());const btns=document.querySelectorAll("#surf [data-hl]");
   const was=btns.length&&[...btns].find(b=>b.getAttribute("aria-pressed")==="true")?.dataset.hl;btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.hl===key&&was!==key));if(was===key)return;
@@ -2471,12 +2512,12 @@ function parseLeg(j){const f=j.features[0];const pts=f.geometry.coordinates.map(
   const tot=surf.reduce((a,x)=>a+x[1],0)||1,paved=surf.filter(x=>x[0]==="verhard"||x[0]==="onb").reduce((a,x)=>a+x[1],0);
   return legSurf({pts,surf,surf2,sc,len:+f.properties["track-length"]||tot*1000,paved:paved/tot})}
 async function legRoute(a,b){
-  if(!plan.follow)return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[]};
+  if(!plan.follow)return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[],off:1};
   // trail eerst: vraag tot 3 varianten en kies die met het minste asfalt (max 30% langer dan de kortste)
   const pr=await brProfile(),u=i=>`${BROUTER}?lonlats=${a[1].toFixed(6)},${a[0].toFixed(6)}|${b[1].toFixed(6)},${b[0].toFixed(6)}&profile=${pr}&alternativeidx=${i}&format=geojson`;
   const res=(await Promise.all([0,1,2].map(i=>brFetch(u(i)).then(r=>r.ok?r.json():null).then(j=>j&&parseLeg(j)).catch(()=>null)))).filter(Boolean);
   if(!res.length&&pr!=="hiking-mountain"&&!a._r){brProf="hiking-mountain";const a2=[...a];a2._r=1;return legRoute(a2,b)}
-  if(!res.length){toast("Paden volgen lukt nu niet, ik teken een rechte lijn");return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[]}}
+  if(!res.length){toast("Paden volgen lukt nu niet: dit stuk is een rechte lijn, geen pad");return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[],off:1}}
   const min=Math.min(...res.map(x=>x.len));return res.filter(x=>x.len<=min*1.3).sort((x,y)=>x.paved-y.paved||x.len-y.len)[0]}
 // ---- zelf tekenen, zoals Komoot: tik = punt, tik op de lijn = tussenpunt, sleep punten, tik op een punt = wissen ----
 function planSnap(){const p=plan;p.hist=p.hist||[];p.hist.push({wp:p.wp.slice(),legs:p.legs.slice()});if(p.hist.length>60)p.hist.shift();p.redo=[]}
@@ -2510,8 +2551,9 @@ function planSurfSheet(){const L2=(plan?.legs||[]).flatMap(l=>l.surf2||[]);if(!L
 function planDraw(){const p=plan,t=planTrack();$("pundo").disabled=!(p.hist&&p.hist.length);$("predo").disabled=!(p.redo&&p.redo.length);$("prev").disabled=$("ploop").disabled=p.wp.length<2;$("pclear").disabled=!p.wp.length;$("v-plan").classList.toggle("pemp",p.wp.length<2);p.line.setLatLngs(t.map(q=>[q[0],q[1]]));
   if(!p.col){p.col=L.layerGroup().addTo(pmap);p.line.setStyle({color:"#F4EFE6",weight:12,opacity:1});p.line2=L.polyline([],{color:"#121513",weight:8,opacity:1,interactive:false}).addTo(pmap);p.col.bringToFront&&0;p.line.on("click",e=>{L.DomEvent.stop(e);planLineTap([e.latlng.lat,e.latlng.lng])})}
   if(p.line2){p.line2.setLatLngs(t.map(q=>[q[0],q[1]]));p.line2.bringToFront()}p.col.clearLayers();p.col.eachLayer&&0;const SC=Object.fromEntries(SURF.map(x=>[x[0],x[2]]));
-  p.legs.forEach(l=>{const pts=l.pts.map(q=>[q[0],q[1]]);if(l.pend){p.col.addLayer(L.polyline(pts,{color:"#E8743B",weight:4,dashArray:"6 9",opacity:.9,interactive:false}));return}if(!l.sc||!l.sc.length){p.col.addLayer(L.polyline(pts,{color:"#E8743B",weight:5,interactive:false}));return}
-    let a=0;l.sc.forEach(([k,c])=>{if(k>a)p.col.addLayer(L.polyline(pts.slice(a,k+1),{color:c==="onb"?"#E8743B":SC[c]||"#E8743B",weight:5,interactive:false}));a=k});if(a<pts.length-1)p.col.addLayer(L.polyline(pts.slice(a),{color:"#E8743B",weight:5,interactive:false}))});p.col.eachLayer(l=>l.bringToFront());
+  const GAP={color:"#d9d4c8",weight:5,dashArray:"1 9",lineCap:"round",opacity:1,interactive:false};
+  p.legs.forEach(l=>{const pts=l.pts.map(q=>[q[0],q[1]]);if(l.off){p.col.addLayer(L.polyline(pts,GAP));return}if(l.pend){p.col.addLayer(L.polyline(pts,{color:"#E8743B",weight:4,dashArray:"6 9",opacity:.9,interactive:false}));return}if(!l.sc||!l.sc.length){p.col.addLayer(L.polyline(pts,{color:"#E8743B",weight:5,interactive:false}));return}
+    let a=0;l.sc.forEach(([k,c])=>{if(k>a)p.col.addLayer(L.polyline(pts.slice(a,k+1),{color:c==="onb"?"#E8743B":SC[c]||"#E8743B",weight:5,interactive:false}));a=k});if(a<pts.length-1)p.col.addLayer(L.polyline(pts.slice(a),{color:"#E8743B",weight:5,interactive:false}))});(p.mode==="disc"?p.gaps||[]:[]).forEach(g=>p.col.addLayer(L.polyline(g.map(q=>[q[0],q[1]]),{...GAP,color:"#121513",weight:7,dashArray:null})).addLayer(L.polyline(g.map(q=>[q[0],q[1]]),GAP)));p.col.eachLayer(l=>l.bringToFront());
   let d=0;for(let i=1;i<t.length;i++)d+=hav(t[i-1],t[i]);const E=eleCalc(t),up=E.up;
   p.d=d;p.up=up;p.z=E.z;$("pdist").textContent=nf(d);$("pup").textContent=p.up;$("ptime").innerHTML=d?tspan(d,p.up):"–";$("ptl").textContent=tlab();
   if(p.mode!=="disc")$("pst").textContent=planBusy()?"Route zoeken…":!p.wp.length?"Tik je start":p.wp.length===1?"Tik je volgende punt":"Tik om verder te tekenen";
@@ -2521,7 +2563,7 @@ function planDraw(){const p=plan,t=planTrack();$("pundo").disabled=!(p.hist&&p.h
   $("psurf").innerHTML=st?SURF.filter(x=>sf[x[0]]).map(x=>`<i title="${x[1]}" style="width:${sf[x[0]]/st*100}%;background:${x[2]}"></i>`).join(""):"";
   const tr=st-(sf.onb||0)>.05?((sf.single||0)+(sf.bos||0)+(sf.grind||0))/(st-(sf.onb||0)):null;$("ptrail").textContent=tr==null?"–":`${Math.round(tr*100)}% onverhard`;
   p.sf=sf}
-function planReset(){if(!plan)return;$("v-plan").classList.remove("has");plan.mk.forEach(m=>pmap.removeLayer(m));plan.wp=[];plan.legs=[];plan.mk=[];plan.hist=[];plan.redo=[];planDraw()}
+function planReset(){if(!plan)return;plan.gaps=[];$("v-plan").classList.remove("has");plan.mk.forEach(m=>pmap.removeLayer(m));plan.wp=[];plan.legs=[];plan.mk=[];plan.hist=[];plan.redo=[];planDraw()}
 $("pln").onclick=$("plnbig").onclick=()=>{location.hash="plannen"};
 {const sz=()=>{const c=$("car");const h=c&&c.firstElementChild?c.offsetHeight:0;document.documentElement.style.setProperty("--carh",(h||0)+"px")};new ResizeObserver(sz).observe($("car"));new MutationObserver(sz).observe($("car"),{childList:true})}if(location.hostname==="localhost")window.__plan=()=>plan;window.__deSpur=deSpur;window.__pmap=()=>pmap;
 // Terug: altijd naar de kaart, ook als de hash al klopt of iOS de klik inslikt
@@ -2549,6 +2591,14 @@ function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){toast("Plan ee
   // Jonah: lus heette "bij Boom" terwijl ze in Reet start: echte plaatsnaam van het startpunt opzoeken en de naam bijwerken
   placeOf(st[0],st[1]).then(pl=>{if(!pl||!pl.place)return;const x=mine.find(q=>q.id===m.id);if(!x||x.n!==nm)return;x.n=`${nm.startsWith("Nieuwe lus")?"Lus":"Mijn route"} bij ${pl.place}`;x.w=pl.place+(pl.country?", "+(CTRY_NL[pl.country]||pl.country):"");store.set("mine",mine);build();renderList();if(location.hash==="#route-"+m.id)renderDetail(m.id)}).catch(()=>{});
   return m}
+// Jonah: eerder bewaarde lussen heetten nog "Nieuwe lus bij Boom" (met Boom er nog eens onder) en hadden oude hoogtemeters: één keer bijwerken met de echte plaatsnaam en de hoogtemeters van nu
+async function mineFix(){if(!navigator.onLine)return;let ch=0;
+  for(const x of mine.filter(m=>/^p\d/.test(m.id)&&!m.fx2&&m.trk&&m.trk.length>1)){try{
+    if(/^(Nieuwe lus|Mijn route)/.test(x.n)){const pl=await placeOf(x.trk[0][0],x.trk[0][1]);if(pl&&pl.place){x.n=`${x.n.startsWith("Nieuwe lus")?"Lus":"Mijn route"} bij ${pl.place}`;x.w=pl.place+(pl.country?", "+(CTRY_NL[pl.country]||pl.country):"");ch=1}}
+    const Q=x.trk.map(q=>[q[0],q[1],null]);if(await demSet(Q)){const up=Math.round(eleCalc(Q).up);if(up>0){x.e=up;x.trk=x.trk.map((q,i)=>[q[0],q[1],Q[i][2]!=null?Math.round(Q[i][2]):q[2]]);ch=1}}
+    x.fx2=1;ch=1}catch{}}
+  if(ch){store.set("mine",mine);build();renderList()}}
+setTimeout(()=>mineFix().catch(()=>{}),5000);
 $("psave").onclick=()=>{const m=planSave();if(!m)return;planReset();toast("Route bewaard bij Bewaard");location.hash="route-"+m.id};
 $("pnav").onclick=()=>{const m=planSave();if(!m)return;planReset();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}location.hash="nav-"+m.id};
 $("pwatch").onclick=()=>{const m=planSave();if(!m)return;const r=R.find(x=>x.id===m.id);if(r)watchSheet(r);toast("Route bewaard, nu naar je horloge")};
@@ -2592,7 +2642,8 @@ async function brLoop(pts){const ll=pts.map(p=>`${p[1].toFixed(6)},${p[0].toFixe
 // Hoeveel van de lus loop je twee keer (heen en terug)? 0 = echte lus
 // Heen-en-terug-stukjes (doodlopende straat in en weer uit) uit een lus knippen. Alleen echte spurs: het stuk tussen i en j
 // moet zichzelf in omgekeerde richting volgen; een lus aan een steel (lasso) blijft staan.
-function loopFix(P,st){const ds=deSpur(P,1),Q=ds.pts.slice();if(hav(Q[0],st)>.008)Q.unshift([st[0],st[1],Q[0][2]]);if(hav(Q[Q.length-1],st)>.008)Q.push([st[0],st[1],Q[Q.length-1][2]]);return{pts:Q,cut:ds.cut}}
+// Jonah: "we gaan geen paden verzinnen": het stukje van je exacte startpunt naar het eerste pad is geen pad en wordt apart getoond (grijze stippellijn + uitleg)
+function loopFix(P,st){const ds=deSpur(P,1),Q=ds.pts.slice();let ga=0,gb=0;if(hav(Q[0],st)>.008){ga=Math.round(hav(Q[0],st)*1000);Q.unshift([st[0],st[1],Q[0][2]])}if(hav(Q[Q.length-1],st)>.008){gb=Math.round(hav(Q[Q.length-1],st)*1000);Q.push([st[0],st[1],Q[Q.length-1][2]])}return{pts:Q,cut:ds.cut,ga,gb}}
 function deSpur(P,keepStart){let pts=P.slice(),cut=0;const cuts=[];
   for(let it=0;it<25;it++){const n=pts.length,cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));const tot=cum[n-1];if(n<6)break;
     const at=c=>{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;cum[m]<=c?lo=m:hi=m}const f=(c-cum[lo])/((cum[hi]-cum[lo])||1);return[pts[lo][0]+(pts[hi][0]-pts[lo][0])*f,pts[lo][1]+(pts[hi][1]-pts[lo][1])*f]};
@@ -2647,15 +2698,15 @@ async function genLoops(){
   radarOff();$("pgen").disabled=false;$("pgen").textContent="↻ Andere varianten";if(plan.mode!=="disc")return;disc.seed++;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
   if(!res.length){if(!disc.retried){disc.retried=1;dLoad("Even opnieuw proberen…",.1);setTimeout(()=>{if(plan.mode==="disc")genLoops()},3000);return}disc.retried=0;$("dopts").innerHTML=`<div class="dload derr">Lussen zoeken lukt nu niet (geen verbinding met de routeserver).<span><button class="pill" id="pretry">↻ Opnieuw</button><button class="pill" id="pdraw2">Zelf tekenen</button></span></div>`;$("pretry").onclick=()=>genLoops();$("pdraw2").onclick=()=>$("pm-draw").click();return}disc.retried=0;
   const hmT={vlak:8,mix:25,klim:45}[store.get("plan.hm","mix")];// Jonah: "starten van mijn locatie is effectief daar starten": start nooit verleggen, lus begint en eindigt op het gekozen punt
-  res.forEach(x=>{const f=loopFix(x.pts,st);x.pts=f.pts;if(f.cut>0)x.spur=f.cut});res.forEach(x=>{legSurf(x);let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);const up=eleCalc(x.pts).up;x.d=d;x.up=up;x.nw=newShare(x.pts);x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*1.1+x.nw*.12-x.rt*.9-Math.abs(d-D)/D*.6-Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*.25});
+  res.forEach(x=>{const f=loopFix(x.pts,st);x.pts=f.pts;x.ga=f.ga;x.gb=f.gb;if(f.cut>0)x.spur=f.cut});res.forEach(x=>{legSurf(x);let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);const up=eleCalc(x.pts).up;x.d=d;x.up=up;x.nw=newShare(x.pts);x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*1.1+x.nw*.12-x.rt*.9-Math.abs(d-D)/D*.6-Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*.25});
   const near=(t)=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort((a,b)=>b.score-a.score);disc.opts=near(.1);if(disc.opts.length<3)disc.opts=[...disc.opts,...near(.2).filter(x=>!disc.opts.includes(x))];disc.opts=disc.opts.slice(0,3);if(!disc.opts.length)disc.opts=res.sort((a,b)=>Math.abs(a.d-D)-Math.abs(b.d-D)).slice(0,3);
   // Getoonde lussen krijgen dezelfde terreinhoogte als de routepagina, zodat overal hetzelfde getal staat
   $("pgen").disabled=true;await Promise.all(disc.opts.map(async x=>{if(await demSet(x.pts))x.up=eleCalc(x.pts).up}));$("pgen").disabled=false;if(plan.mode!=="disc")return;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
   $("dopts").innerHTML=disc.opts.map((x,i)=>`<button class="dopt" data-o="${i}" aria-pressed="${!i}"><b>${nf(x.d)} km · ${x.up} hm</b><small><span class="nw">✦ ${Math.round(x.nw*100)}% nieuw voor jou</span></small><small>${Math.round(x.unp*100)}% onverhard</small></button>`).join("")+`<button class="dopt dmore" id="pgen2" aria-label="Andere varianten"><b>↻</b><small>Andere varianten</small></button>`;$("pgen2").onclick=()=>$("pgen").click();
   $("dopts").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));pickOpt(0)}
 function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span><span class="plx">Lus ${i+1} van ${disc.opts.length}</span><span class="pls"><span>${nf(x.d)} km · ${x.up} hm · ${tspan(x.d,x.up)}</span><b class="pnw"><i class="psep"> · </i>✦ ${Math.round(x.nw*100)}% nieuw</b></span>`}$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
-  plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];plan.legs=[{pts:x.pts,surf:x.surf,surf2:x.surf2,sc:x.sc}];planDraw();
-  $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`;if(x.mv){if(disc.startMk)disc.startMk.setLatLng([x.pts[0][0],x.pts[0][1]]);}{const nt=[];if(x.mv)nt.push(`Start ${x.mv} m verlegd naar het kruispunt, zo loop je geen stuk heen en terug.`);if(x.unp<.5)nt.push("Rond deze start liggen weinig onverharde paden. Kies een start dichter bij bos of veld voor meer trail.");const pn=$("pnote");if(pn){pn.textContent=nt.join(" ");pn.hidden=!nt.length}}if(pmap.getContainer().offsetWidth)pmap.fitBounds(L.latLngBounds(x.pts.map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,document.querySelector("#v-plan .nbot").offsetHeight+20]})}
+  plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];const n=x.pts.length;plan.gaps=[...(x.ga?[[x.pts[0],x.pts[1]]]:[]),...(x.gb?[[x.pts[n-2],x.pts[n-1]]]:[])];plan.legs=[{pts:x.pts,surf:x.surf,surf2:x.surf2,sc:x.sc}];planDraw();
+  $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`;if(x.mv){if(disc.startMk)disc.startMk.setLatLng([x.pts[0][0],x.pts[0][1]]);}{const nt=[];if(x.mv)nt.push(`Start ${x.mv} m verlegd naar het kruispunt, zo loop je geen stuk heen en terug.`);if(x.ga||x.gb)nt.push(`Tussen je startpunt en het eerste pad ligt ${Math.max(x.ga,x.gb)} m zonder pad (grijze stippellijn). Dat stuk is geen pad.`);if(x.unp<.5)nt.push("Rond deze start liggen weinig onverharde paden. Kies een start dichter bij bos of veld voor meer trail.");const pn=$("pnote");if(pn){pn.textContent=nt.join(" ");pn.hidden=!nt.length}}if(pmap.getContainer().offsetWidth)pmap.fitBounds(L.latLngBounds(x.pts.map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,document.querySelector("#v-plan .nbot").offsetHeight+20]})}
 function pmode(m){const dsc=m==="disc";radarOff();
   if(!dsc&&disc.startMk){pmap.removeLayer(disc.startMk);disc.startMk=null;disc.start=null;$("v-plan").classList.remove("has");$("dopts").innerHTML="";$("pstart").textContent="kies hieronder of tik op de kaart";$("phint").hidden=false}
   if(!dsc&&pmap&&pmap.getZoom()<14){const c=gpsPos?[gpsPos[0],gpsPos[1]]:pmap.getCenter();pmap.setView(c,14)}$("v-plan").classList.toggle("disc",dsc);pmin(!dsc);$("pm-disc").setAttribute("aria-pressed",dsc);$("pm-draw").setAttribute("aria-pressed",!dsc);$("pdisc").hidden=!dsc;
@@ -3099,13 +3150,26 @@ async function sbRender(el){
 function trkSvg(pts){pts=Array.isArray(pts)?pts.filter(p=>p&&isFinite(p[0])&&isFinite(p[1])):null;if(!pts||pts.length<2)return`<svg viewBox="0 0 64 64"></svg>`;const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),a=Math.min(...la),b=Math.max(...la),c=Math.min(...lo),d=Math.max(...lo),cl=Math.cos(a*Math.PI/180),sx=(d-c)*cl,sy=b-a,sc=52/Math.max(sx,sy,1e-6),ox=(64-sx*sc)/2,oy=(64-sy*sc)/2,st=Math.max(1,Math.floor(pts.length/150));
   return`<svg viewBox="0 0 64 64"><polyline points="${pts.filter((_,i)=>i%st===0).map(p=>`${(ox+(p[1]-c)*cl*sc).toFixed(1)},${(64-oy-(p[0]-a)*sc).toFixed(1)}`).join(" ")}" fill="none" stroke="#E8743B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 let profTab="act",heatMap=null;
-const actName=a=>{let n=String(a.n||"Run").replace(/\s*·\s*\d{1,2}\/\d{1,2}\/\d{2,4}$/,"");if(a.km<1&&(a.local||!a.route))n=`Korte opname · ${nf(a.km*1000,0)} m`;return n};
-const actCard=a=>`<button class="rcard" ${a.local?`data-rec="${a.id}"`:a.route?`data-rt="${a.route}"`:""}>${trkSvg(a.pts)}<span style="flex:1;min-width:0"><b>${esc(actName(a))}</b>${a.ph&&a.ph.length?`<span class="phs" style="margin:4px 0">${a.ph.slice(0,4).map(p=>`<i class="ph1" style="width:44px;height:44px;border-radius:8px;background-image:url('${p.th||(p.v?"":p.u)}')">${p.v?"▶":""}</i>`).join("")}</span>`:""}<small>${new Date(a.t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"})} · ${nf(a.km,1)} km · ${nf(Math.round(a.up),0)} hm${a.dur?" · "+fmtT(a.dur):""}</small></span>${a.strava?`<small style="color:#FC4C02">Strava ✓</small>`:"›"}</button>`;
+const actName=a=>{let n=String(a.n||"Run").replace(/\s*·\s*\d{1,2}\/\d{1,2}\/\d{2,4}$/,"").replace(/\s+\d+(?:[.,]\d+)?\s*km$/i,"");if(a.km<1&&(a.local||!a.route))n=`Korte opname · ${nf(a.km*1000,0)} m`;return n};
+const actCard=a=>`<button class="rcard" ${a.local?`data-rec="${a.id}"`:a.route?`data-rt="${a.route}"`:`data-cr="${a.id}"`}>${trkSvg(a.pts)}<span style="flex:1;min-width:0"><b>${esc(actName(a))}</b>${a.ph&&a.ph.length?`<span class="phs" style="margin:4px 0">${a.ph.slice(0,4).map(p=>`<i class="ph1" style="width:44px;height:44px;border-radius:8px;background-image:url('${p.th||(p.v?"":p.u)}')">${p.v?"▶":""}</i>`).join("")}</span>`:""}<small>${new Date(a.t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"})}${a.km<1?"":" · "+nf(a.km,1)+" km"} · ${nf(Math.round(a.up),0)} hm${a.dur?" · "+fmtT(a.dur):""}</small></span>${a.strava?`<small style="color:#FC4C02">Strava ✓</small>`:"›"}</button>`;
 const actW=a=>`<div class="actw">${actCard(a)}${a.strava&&a.strava!==true?`<a class="vos" href="https://www.strava.com/activities/${encodeURIComponent(a.strava)}" target="_blank" rel="noopener">View on Strava</a>`:""}</div>`;
 // Webhook aanhouden voor ontkoppel-meldingen van Strava. Import staat uit (Jonah: alleen uploaden), zie STRAVA_IMPORT in de functie.
 // Vroeger: nieuwe trailruns op Strava kwamen vanzelf in Sente (webhook). Eén keer per dag controleren we of dat aanstaat; de eerste keer halen we ook de trailruns van de laatste 7 dagen op (Strava-cache max. 7 dagen).
 async function stravaHook(){if(store.get("strava.hook",0)>Date.now()-864e5)return;store.set("strava.hook",Date.now());
   try{const bf=false;const {data}=await sb.functions.invoke("strava",{body:{action:"hook",backfill:bf}});if(data&&data.ok){if(bf)store.set("strava.bf",1);if(data.added){toast(data.added+(data.added>1?" trailruns":" trailrun")+" van Strava toegevoegd");sbRefresh&&setTimeout(sbRefresh,500)}}else store.set("strava.hook",0)}catch{store.set("strava.hook",0)}}
+// Jonah: korte opnames en loopjes zonder route waren niet aan te tikken. Eén vangnet voor alle lijsten: elk kaartje met data-rec/data-rt/data-cr opent iets, ook als de lijst opnieuw getekend werd
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cr],.rcard[data-rec],.rcard[data-rt]");if(!b||b.onclick)return;
+  if(b.dataset.cr){$("asheet")?.classList.remove("on");crSheet(b.dataset.cr)}else if(b.dataset.rec){$("asheet")?.classList.remove("on");recSheet(b.dataset.rec)}else if(b.dataset.rt){$("asheet")?.classList.remove("on");location.hash="route-"+b.dataset.rt}});
+function crSheet(cid){const a=myActs().find(x=>x.id===cid);if(!a){toast("Loopje niet gevonden");return}const id=String(cid).slice(1);
+  const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0;min-width:0;overflow-wrap:anywhere">${esc(actName(a))}</h2><button class="pill" data-x>Sluiten</button></div>
+   <div style="height:180px;border-radius:14px;overflow:hidden;background:var(--bg2)">${trkSvg(a.pts)}</div>
+   <div class="stg"><div><b>${a.km<1?nf(a.km*1000,0)+" m":nf(a.km,1)}</b><small>${a.km<1?"afstand":"km"}</small></div><div><b>${nf(Math.round(a.up||0),0)}</b><small>hm</small></div><div><b>${a.dur?fmtT(a.dur):"–"}</b><small>tijd</small></div></div>
+   <small class="sample">${new Date(a.t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"long",year:"numeric"})}</small>
+   <button class="btn s" data-del style="margin:0">🗑 Wis dit loopje</button></div>`;
+  document.body.appendChild(sh);const svg=sh.querySelector("svg");if(svg){svg.style.width="100%";svg.style.height="100%"}
+  sh.onclick=async e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}const d=e.target.closest("[data-del]");if(!d)return;
+    if(!d.dataset.ok){d.dataset.ok=1;d.textContent="Tik nog eens om te wissen";return}d.disabled=true;
+    try{const {error}=await sb.from("runs").delete().eq("id",id).eq("user_id",sbUser.id);if(error)throw error;sbData.myRuns=(sbData.myRuns||[]).filter(x=>String(x.id)!==id);sh.remove();toast("Loopje gewist");try{const pe=document.querySelector(".pf")?.parentElement;if(pe)profRender(pe)}catch{}}catch{d.disabled=false;toast("Wissen lukte niet, probeer opnieuw")}}}
 function myActs(){const loc=recs.all().filter(x=>x.dist>0||!x.draft).map(x=>({id:x.id,n:x.name,t:x.t0,km:x.dist/1000,up:x.up,dur:x.dur,pts:x.pts,strava:x.strava,local:1,ph:x.photos}));
   const ids=new Set(loc.map(x=>x.t));const cl=(sbData.myRuns||[]).filter(x=>x.distance_m&&!ids.has(Date.parse(x.started_at||0))).map(x=>({id:"c"+x.id,n:x.title||"Run",t:Date.parse(x.started_at||x.ran_on),km:x.distance_m/1000,up:x.elev_gain_m||0,dur:x.duration_s||0,ph:x.photos,pts:x.track||(R.find(y=>y.id===x.route_id)||{}).trk,route:x.track?null:x.route_id,strava:x.strava_id||false,sapi:!!x.strava_api}));
   const rt=(sbData.myRuns||[]).filter(x=>!x.distance_m&&x.route_id).map(x=>{const r=R.find(y=>y.id===x.route_id);return r&&{id:"r"+x.id,n:r.n,t:Date.parse(x.ran_on),km:r.d,up:r.e,dur:0,pts:r.trk,route:r.id}}).filter(Boolean);
@@ -3135,7 +3199,7 @@ function profRender(el){
     tab.innerHTML=`<div class="stg" data-go="acts"><div><b>${nf(W.km,1)}</b><small>km deze week</small></div><div><b>${nf(M.km,0)}</b><small>km in 30 dagen</small></div><div><b>${nf(Y.km,0)}</b><small>km dit jaar</small></div><div><b>${nf(Math.round(W.up),0)}</b><small>hm deze week</small></div><div><b>${nf(Math.round(M.up),0)}</b><small>hm in 30 dagen</small></div><div><b>${nf(Math.round(Y.up),0)}</b><small>hm dit jaar</small></div></div>
       <h2 class="hd">Jouw paden</h2><div id="heat"></div><p class="sample" style="margin:6px 0 0;font-size:12px">Alles wat je liep. Plan een <a href="#plannen" style="color:var(--acc)">nieuwe lus</a> om de witte vlekken te vullen.</p>
       <h2 class="hd">Badges</h2><div class="badges">${BAD.map(([i,t,on])=>`<div class="bdg${on?"":" off"}" data-go="toast:${on?"Behaald: ":"Nog te behalen: "}${t}"><i>${i}</i>${t}</div>`).join("")}</div>
-      <div class="row" style="margin:22px 0 10px"><h2 class="hd" style="margin:0">Activiteiten</h2>${A.length>3?`<button class="pill" id="pall">Alle ${A.length} ›</button>`:""}</div>
+      <div class="row" style="margin:22px 0 10px"><h2 class="hd" style="margin:0">Activiteiten</h2></div>
       ${A.length?A.slice(0,3).map(actW).join("")+(A.length>3?`<button class="btn s" id="pall2" style="width:100%;margin-top:4px">Alle activiteiten (${A.length})</button>`:""):`<div class="emp"><i>🏃</i><b>Nog geen activiteiten</b><p class="sample">Tik op de oranje knop onderaan om je eerste trail op te nemen.</p><a class="btn p" href="#opnemen" style="text-decoration:none;display:inline-block;margin-top:6px">Start je eerste opname</a></div>`}
       <div class="sheet" id="asheet"><div class="rsum" style="max-height:88vh;overflow:auto"><div class="row"><h2 style="margin:0">Activiteiten</h2><button class="pill" data-cl="asheet">Sluiten</button></div><input class="inp" id="aq" type="search" placeholder="Zoek op naam of plaats"><div id="alist">${A.map(actW).join("")}</div>${A.some(a=>a.strava&&a.strava!==true)?`<img class="pwrd" style="margin:10px auto 0" src="strava/api_logo_pwrdBy_strava_horiz_white.svg" alt="Powered by Strava">`:""}</div></div>
       <div class="sheet" id="ssheet"><div class="rsum" style="max-height:88vh;overflow:auto"><div class="row"><h2 style="margin:0">Instellingen</h2><button class="pill" data-cl="ssheet">Sluiten</button></div><div class="set">
@@ -3205,13 +3269,13 @@ setInterval(()=>{if(sbUser)evLoad()},120e3);document.addEventListener("visibilit
 function evSheet(){if(!sbUser){toast("Log in om meldingen te zien");return}const sh=document.createElement("div");sh.className="sheet on";sh.id="evsheet";document.body.appendChild(sh);const founder=!!(sbProf&&sbProf.founder);
   const P=Object.fromEntries((sbData.profiles||[]).map(x=>[x.id,x]));
   const draw=()=>{const off=evOff(),L=EVS.filter(e=>!off.includes(e.kind));sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px;max-height:88vh;overflow:auto"><div class="row"><h2 style="margin:0">Meldingen</h2><button class="pill" data-x>Sluiten</button></div>
-   ${founder?`<div id="evst" class="sample" style="margin:0"></div><div class="chips" style="padding:0;flex-wrap:wrap">${Object.entries(EVK).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${!off.includes(k)}">${v[0]} ${v[1]}</button>`).join("")}</div><p class="sample" style="margin:0;font-size:12px">Tik een soort aan of uit. Aan = je krijgt er een melding van op je telefoon.</p>`:""}
+   ${founder?`<div id="evst" class="sample" style="margin:0"></div><div class="chips" style="padding:0;flex-wrap:wrap">${Object.entries(EVK).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${!off.includes(k)}">${v[0]} ${v[1]}</button>`).join("")}</div><p class="sample" style="margin:0;font-size:12px">Dit overzicht zie alleen jij. Tik een soort aan of uit. Aan = je krijgt er een melding van zolang Sente open is of op de achtergrond draait.</p>`:""}
    ${L.length?L.map(e=>{const k=EVK[e.kind]||["🔔","Melding"],who=e.actor&&P[e.actor]?P[e.actor].name:"",r=e.ref&&R.find(x=>x.id===e.ref);return`<button class="rn" data-e="${e.id}" style="width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 0;border-bottom:1px solid var(--line)"><span style="font-size:20px;width:32px;text-align:center">${k[0]}</span><span class="tx"><b>${esc(k[1])}${who?" · "+esc(who):""}</b><small>${esc((r?dispN(r)+" · ":"")+(e.summary||""))} · ${fdate(e.created_at)}</small></span></button>`}).join(""):`<p class="sample" style="margin:0">${founder?"Nog geen meldingen. Nieuwe accounts, volgers, checks, meldingen, routes, supportvragen en ideeën komen hier.":"Nog geen meldingen. Als iemand je volgt, zie je het hier."}</p>`}</div>`;
    sh.querySelector("[data-x]").onclick=()=>sh.remove();
    sh.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,o=evOff();store.set("ev.off",o.includes(k)?o.filter(x=>x!==k):[...o,k]);draw()});
    sh.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const e=EVS.find(x=>String(x.id)===b.dataset.e);if(!e)return;const r=e.ref&&R.find(x=>x.id===e.ref);
      if(r){sh.remove();location.hash="route-"+r.id}else if(e.actor&&P[e.actor]&&e.kind!=="idea"){sh.remove();runnerSheet(e.actor)}else if(e.summary)toast(e.summary.slice(0,180))});
-   if(founder&&sb.rpc)Promise.resolve(sb.rpc("owner_stats")).then(({data})=>{const x=$("evst");if(x&&data)x.textContent=`${data.accounts} accounts · ${data.new7} nieuw deze week · ${data.active7} actieve lopers deze week · ${data.ideas7} ideeën`}).catch(()=>{})};
+   if(founder&&sb.rpc)Promise.resolve(sb.rpc("owner_stats")).then(({data})=>{const x=$("evst");if(x&&data)x.textContent=`${data.accounts} ${data.accounts===1?"account":"accounts"} · ${data.new7} nieuw deze week · ${data.active7} ${data.active7===1?"actieve loper":"actieve lopers"} deze week · ${data.ideas7} ${data.ideas7===1?"idee":"ideeën"}`}).catch(()=>{})};
   sh.onclick=e=>{if(e.target===sh)sh.remove()};store.set("ev.seen",Date.now());const d=$("evdot");if(d)d.hidden=true;draw();evLoad().then(()=>{if(sh.isConnected)draw()})}
 function ideaSheet(){const sh=document.createElement("div");sh.className="sheet on";sh.id="idsheet";document.body.appendChild(sh);
   sh.innerHTML=`<form class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">💡 Idee of suggestie</h2><button type="button" class="pill" data-x>Sluiten</button></div>
@@ -3223,22 +3287,33 @@ function ideaSheet(){const sh=document.createElement("div");sh.className="sheet 
     try{await sbInit();const {error}=await sb.from("ideas").insert({text:t,lang:window.LANG||"nl",user_id:sbUser?sbUser.id:null});if(error)throw error;sh.remove();toast("Bedankt! Je idee is verstuurd.")}
     catch(err){b.disabled=false;toast(/te veel/.test(String(err&&err.message))?"Je stuurde vandaag al veel ideeën. Morgen kan het weer.":"Versturen lukte niet. Probeer straks opnieuw.")}}}
 // Jonah 21/12: "als ik ergens op druk ga ik ernaar": lopersprofiel en volgerslijsten
+// Jonah: "ik wil het zien zoals ik mijn profiel zie": volledige pagina met dezelfde opbouw als je eigen profiel; enkel wat de loper laat zien
 function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]).find(p=>p.id===id);if(!x){toast("Profiel niet gevonden");return}
-  const me2=sbUser.id,fol=()=>sbData.follows.some(f=>f.follower===me2&&f.followee===id),nF=sbData.follows.filter(f=>f.followee===id).length,nI=sbData.follows.filter(f=>f.follower===id).length;
-  const runs=(sbData.runs||[]).filter(r=>r.user_id===id).slice(0,20);
-  const sh=document.createElement("div");sh.className="sheet on";sh.id="rnsheet";document.body.appendChild(sh);
-  const draw=()=>{sh.innerHTML=`<div class="rsum" style="display:grid;gap:12px;max-height:88vh;overflow:auto"><div class="row"><span></span><button class="pill" data-x>Sluiten</button></div>
-   <div style="display:flex;gap:12px;align-items:center">${avHtml(x,x.name||"L","av")}<div style="min-width:0"><h2 style="margin:0">${esc(x.name||"Loper")}</h2><small class="sample">${esc(x.region||"")}${x.region&&x.created_at?" · ":""}${x.created_at?"Bij Sente sinds "+new Date(x.created_at).getFullYear():""}</small></div></div>
-   ${x.bio?`<p style="margin:0">${esc(x.bio)}</p>`:""}
-   <div class="fol"><span data-fl="in"><b>${nF}</b> ${nF===1?"volger":"volgers"}</span><span data-fl="out"><b>${nI}</b> volgend</span><span><b>${runs.length}</b> ${runs.length===1?"run":"runs"}</span></div>
-   ${id===me2?"":`<button class="btn ${fol()?"s":"p"}" id="rnf" style="margin:0">${fol()?"Volgend":"Volg"}</button>`}
-   <h3 style="margin:4px 0 0">Loopjes</h3>
-   ${runs.length?runs.map(r=>{const rt=R.find(q=>q.id===r.route_id);return`<button class="rcard" ${rt?`data-rt="${rt.id}"`:""}>${trkSvg(r.track||rt?.trk)}<span style="flex:1"><b>${esc(r.title||rt?.n||"Trailrun")}</b><small>${fdate(r.ran_on)}${r.distance_m?" · "+nf(r.distance_m/1000,1)+" km":""}</small></span></button>`}).join(""):`<p class="sample" style="margin:0">Nog geen loopjes die je mag zien. Lopers kiezen zelf wie hun loopjes ziet.</p>`}</div>`;
+  if(id===sbUser.id){location.hash="profiel";return}
+  document.getElementById("rnsheet")?.remove();
+  const me2=sbUser.id,fol=()=>sbData.follows.some(f=>f.follower===me2&&f.followee===id),nF=()=>sbData.follows.filter(f=>f.followee===id).length,nI=sbData.follows.filter(f=>f.follower===id).length;
+  const runs=(sbData.runs||[]).filter(r=>r.user_id===id).map(r=>{const rt=R.find(q=>q.id===r.route_id);return{r,rt,t:Date.parse(r.started_at||r.ran_on)||0,km:r.distance_m?r.distance_m/1000:(rt?rt.d:0),up:r.elev_gain_m!=null?r.elev_gain_m:(rt?rt.e:0)}}).sort((a,b)=>b.t-a.t);
+  const now=new Date(),sum=f=>{const q=runs.filter(f);return{km:q.reduce((a,y)=>a+y.km,0),up:q.reduce((a,y)=>a+y.up,0),n:q.length}};
+  const M=sum(a=>a.t>=Date.now()-30*864e5),Y=sum(a=>new Date(a.t).getFullYear()===now.getFullYear()),T=sum(()=>true),nm=x.name||"Loper";
+  const BAD=[["👟","Eerste run",T.n>=1],["🔟","10 km in één run",runs.some(a=>a.km>=10)],["⛰️","1000 hm in één run",runs.some(a=>a.up>=1000)],["🏔️","Ultra (42+ km)",runs.some(a=>a.km>=42.2)],["💯","100 km totaal",T.km>=100]];
+  const sh=document.createElement("div");sh.className="sheet on rpage";sh.id="rnsheet";document.body.appendChild(sh);
+  const draw=()=>{const n1=nF();sh.innerHTML=`<div class="rpin"><div class="rptop"><button class="ibtn" data-x aria-label="Terug">‹</button><span>Profiel</span><i></i></div>
+   <div class="pf"><div class="hdr">${avHtml(x,nm,"avl")}<div><h2>${esc(nm)}</h2><div class="meta">${x.region?esc(x.region)+" · ":""}${x.created_at?"Bij Sente sinds "+new Date(x.created_at).getFullYear():"Loper bij Sente"}</div></div></div>
+    ${x.bio?`<p class="bio">${esc(x.bio)}</p>`:""}
+    <div class="fol"><span data-fl="in"><b>${n1}</b> ${n1===1?"volger":"volgers"}</span><span data-fl="out"><b>${nI}</b> volgend</span><span data-ra><b>${T.n}</b> ${T.n===1?"run":"runs"}</span></div>
+    <button class="btn ${fol()?"s":"p"}" id="rnf" style="margin:12px 0 0;width:100%">${fol()?"✓ Volgend":"Volg"}</button></div>
+   <div class="stg" style="margin-top:14px"><div><b>${nf(M.km,0)}</b><small>km in 30 dagen</small></div><div><b>${nf(Y.km,0)}</b><small>km dit jaar</small></div><div><b>${nf(T.km,0)}</b><small>km totaal</small></div><div><b>${nf(Math.round(M.up),0)}</b><small>hm in 30 dagen</small></div><div><b>${nf(Math.round(Y.up),0)}</b><small>hm dit jaar</small></div><div><b>${T.n}</b><small>runs</small></div></div>
+   <h2 class="hd">Badges</h2><div class="badges">${BAD.map(([i,t,on])=>`<div class="bdg${on?"":" off"}" data-go="toast:${on?"Behaald: ":"Nog te behalen: "}${t}"><i>${i}</i>${t}</div>`).join("")}</div>
+   <h2 class="hd" id="rnacts">Activiteiten</h2>
+   ${runs.length?runs.slice(0,30).map(({r,rt,t,km,up})=>`<button class="rcard" ${rt?`data-rt="${rt.id}"`:""}>${trkSvg(r.track||rt?.trk)}<span style="flex:1;min-width:0"><b>${esc(r.title||rt?.n||"Trailrun")}</b><small>${t?new Date(t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"}):""}${km?" · "+nf(km,1)+" km":""}${up?" · "+nf(Math.round(up),0)+" hm":""}</small></span>${rt?"›":""}</button>`).join(""):`<div class="emp"><i>🏃</i><b>Nog geen loopjes die je mag zien</b><p class="sample">Lopers kiezen zelf wie hun loopjes ziet.</p></div>`}</div>`;
    sh.querySelector("[data-x]").onclick=()=>sh.remove();
    sh.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{sh.remove();location.hash="route-"+b.dataset.rt});
    sh.querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>{sh.remove();folSheet(b.dataset.fl,id)});
-   const fb=sh.querySelector("#rnf");if(fb)fb.onclick=async()=>{fb.disabled=true;const on=fol();const r=on?await sb.from("follows").delete().eq("follower",me2).eq("followee",id):await sb.from("follows").insert({follower:me2,followee:id});if(r.error)toast("Volgen lukte niet");await sbRefresh();draw();try{renderRunners()}catch{}}};
-  sh.onclick=e=>{if(e.target===sh)sh.remove()};draw()}
+   sh.querySelector("[data-ra]").onclick=()=>sh.querySelector("#rnacts").scrollIntoView({behavior:"smooth"});
+   const fb=sh.querySelector("#rnf");fb.onclick=async()=>{fb.disabled=true;const on=fol();const r=on?await sb.from("follows").delete().eq("follower",me2).eq("followee",id):await sb.from("follows").insert({follower:me2,followee:id});if(r.error)toast("Volgen lukte niet");await sbRefresh();draw();try{renderRunners()}catch{}}};
+  // naar rechts vegen = terug
+  let sx=null,sy=0;sh.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});sh.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=Math.abs(e.changedTouches[0].clientY-sy);if(dx>80&&dy<60)sh.remove();sx=null},{passive:true});
+  draw()}
 function folSheet(kind,id){if(!sbUser||!sbData)return;id=id||sbUser.id;const P=Object.fromEntries((sbData.profiles||[]).map(x=>[x.id,x]));
   const ids=kind==="in"?sbData.follows.filter(f=>f.followee===id).map(f=>f.follower):sbData.follows.filter(f=>f.follower===id).map(f=>f.followee);
   const sh=document.createElement("div");sh.className="sheet on";sh.id="flsheet";document.body.appendChild(sh);
@@ -3692,7 +3767,7 @@ function route0(){
   if(h.startsWith("volg-")){show("map");followView(h.slice(5));return}
   if(h.startsWith("route-")){show("detail");renderDetail(h.slice(6));if(innerWidth>=1000&&map){const r=R.find(x=>x.id===h.slice(6));if(r)setTimeout(()=>{map.invalidateSize({pan:false});map.fitBounds(L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),{padding:[60,60],maxZoom:14})},80)}}
   else if(h.startsWith("nav-")){show("nav");startNav(h.slice(4))}
-  else{const v=VIEWS[h]||"map";show(v);if(dmap){const m=dmap;dmap=null;safeRemove(m)}
+  else{const v=VIEWS[h]||"map";show(v);if(v==="fav")try{renderOffList()}catch{}if(dmap){const m=dmap;dmap=null;safeRemove(m)}
     if(v==="map"){initMap();setTimeout(()=>map&&map.invalidateSize(),30)}
     if(v==="run")renderRunners();}
 }

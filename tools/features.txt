@@ -125,3 +125,8 @@ window.__t80={loopFix|lus vanaf je locatie start en eindigt op je locatie (start
 clShut=m=>|seizoenssluitingen (cl): route buiten het seizoen verborgen, in het seizoen waarschuwing
 function evSheet(|meldingen: activiteitenlijst voor de oprichter, volgers voor iedereen
 function ideaSheet(|knop Idee of suggestie (tabel ideas)
+function crSheet(
+function riskGate(
+function alpBadge(
+function mineFix(
+data-offo
