@@ -150,3 +150,8 @@ function homeCut(|thuiszone: 500 m rond start en einde blijft privé (account, d
 async function vidNoGps(|plaats wordt uit video's gewist voor ze online gaan
 const hsAt=|reliëf onder het water, geen grijze blokken in zee
 function pageOut(|profiel van een loper opent en sluit vloeiend, pagina erachter blijft zichtbaar
+function padCore(){|planner rekent op het toestel zelf op de paden uit de kaart (snel, zonder routeserver)
+async function padLoops(|lussen: trail eerst, dan afstand, dan nieuw
+function legSweep(|oude routeaanvragen worden meteen afgebroken
+function loopFit(|lus vult het vrije stuk kaart, ook bij in- en uitklappen
+function nameDodge(|plaatsnamen staan naast de lijn, niet eronder
