@@ -1948,7 +1948,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="129";
+const APPV="130";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3294,8 +3294,10 @@ function planOpen(){
   else planDraw()}
 // ---------- hoogtemeters: één berekening voor de hele app ----------
 // Ruwe hoogtedata trilt (vlak land gaf 176 hm waar 60 klopt). Daarom: hoogte om de 20 m, gemiddelde over EL_SM meter, en een
-// klim telt pas mee vanaf EL_TH meter. Geijkt op eigen gemeten lopen en een steekproef in Komoot; bewaakt door src/tests/eletest.js.
-const EL_ST=20,EL_SM=140,EL_TH=2,EL_REC=60;
+// klim telt pas mee vanaf EL_TH meter. Dat geldt voor ruwe hoogtes (routeserver, opnames). Voor de precieze hoogtekaart (demSet) is
+// EL_DEM genoeg: 60 m en 1 m. Geijkt op 127 eigen gemeten lopen en nagekeken op 170
+// wedstrijdparcoursen en de lasermeting van Vlaanderen; bewaakt door src/tests/eletest.js.
+const EL_ST=20,EL_SM=140,EL_TH=2,EL_REC=60,EL_DEM=[60,1];
 function eleCalc(pts,sm=EL_SM,th=EL_TH){const Q=(pts||[]).filter(q=>q&&q[2]!=null&&isFinite(q[2]));if(Q.length<2)return{up:0,dn:0,z:(pts||[]).map(q=>q&&q[2]!=null?q[2]:null)};
   const c=[0];for(let i=1;i<Q.length;i++)c.push(c[i-1]+hav(Q[i-1],Q[i])*1000);const T=c[c.length-1],n=Math.max(2,Math.floor(T/EL_ST)+1),g=[];let j=0;
   for(let i=0;i<n;i++){const d=T*i/(n-1);while(j<c.length-2&&c[j+1]<d)j++;g.push(Q[j][2]+(Q[j+1][2]-Q[j][2])*Math.max(0,Math.min(1,(d-c[j])/((c[j+1]-c[j])||1))))}
@@ -3303,18 +3305,28 @@ function eleCalc(pts,sm=EL_SM,th=EL_TH){const Q=(pts||[]).filter(q=>q&&q[2]!=nul
   let up=0,dn=0,ref=s[0];for(const v of s){if(v-ref>th){up+=v-ref;ref=v}else if(ref-v>th){dn+=ref-v;ref=v}}
   let q=0;const z=pts.map(p=>{if(!p||p[2]==null||!isFinite(p[2]))return null;const f=T?c[q++]/T*(n-1):(q++,0),a=Math.min(n-2,Math.floor(f));return s[a]+(s[a+1]-s[a])*(f-a)});
   return{up:Math.round(up),dn:Math.round(dn),z}}
-// Hoogte uit het open terreinmodel (zelfde bron als de 3D-kaart en de Sente-suggesties) in plaats van de grove hoogte van de routeserver
-const DEMT=new Map(),DEMZ=12;
-function demTile(x,y){const k=x+"_"+y;if(!DEMT.has(k)){if(DEMT.size>90)DEMT.delete(DEMT.keys().next().value);
-  DEMT.set(k,brFetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${DEMZ}/${x}/${y}.png`,{},8000).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(bm,0,0);const d=g.getImageData(0,0,256,256).data,o=new Float32Array(65536);for(let i=0;i<65536;i++)o[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;return o}).catch(e=>{DEMT.delete(k);throw e}))}return DEMT.get(k)}
-// Zet de terreinhoogte op elk punt. Lukt het niet (offline), dan blijft de hoogte van de routeserver staan.
-async function demSet(pts){if(!pts||pts.length<2||pts.length>40000||!navigator.onLine)return false;const N=2**DEMZ*256;
-  try{const X=pts.map(p=>{const r=p[0]*Math.PI/180;return[(p[1]+180)/360*N-.5,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N-.5]}),T=new Map();
-    for(const [x,y] of X)for(const a of[0,1])for(const b of[0,1]){const i=(Math.floor(x)+a)>>8,j=(Math.floor(y)+b)>>8;T.set(i+"_"+j,[i,j])}
-    if(T.size>85)return false;const D={};await Promise.all([...T].map(async([k,[i,j]])=>{D[k]=await demTile(i,j)}));
-    const at=(x,y)=>D[(x>>8)+"_"+(y>>8)][(y&255)*256+(x&255)];
-    const Z=X.map(([x,y])=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;return at(i,j)*(1-a)*(1-b)+at(i+1,j)*a*(1-b)+at(i,j+1)*(1-a)*b+at(i+1,j+1)*a*b});
-    if(!Z.every(z=>isFinite(z)&&z>-500&&z<9000))return false;Z.forEach((z,i)=>{pts[i][2]=z});return true}catch{return false}}
+// Hoogte uit het open terreinmodel van de 3D-kaart (Mapterhorn: precieze metingen van de landen zelf) in plaats van de grove hoogte van
+// de routeserver. Heeft een land die niet, dan AWS Terrain Tiles. Zelfde bronnen en methode als tools/routes-gen/recalc_ele.py.
+const DEMZ=12,DEMS={m:{n:512,u:"https://tiles.mapterhorn.com/{z}/{x}/{y}.webp",max:36},t:{n:256,u:DEMURL,max:90}},DEMT=new Map(),DEMF=new Map();
+function demTile(s,x,y){const S=DEMS[s],k=s+x+"_"+y;if(!DEMT.has(k)){if(DEMT.size>=S.max)DEMT.delete(DEMT.keys().next().value);
+  DEMT.set(k,brFetch(S.u.replace("{z}",DEMZ).replace("{x}",x).replace("{y}",y),{},8000).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"})).then(bm=>{const n=S.n;if(bm.width!==n)throw 0;const c=document.createElement("canvas");c.width=c.height=n;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(bm,0,0);if(bm.close)bm.close();const d=g.getImageData(0,0,n,n).data,o=new Uint16Array(n*n);// per 12,5 cm vanaf -500 m: half zoveel geheugen
+    for(let i=0;i<o.length;i++)o[i]=Math.max(0,Math.min(65535,Math.round((d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768+500)*8)));c.width=c.height=0;return o}).catch(e=>{DEMT.delete(k);throw e}))}return DEMT.get(k)}
+// Bestaat er een zoomniveau dieper, dan is het een precieze nationale meting; anders alleen Copernicus, en dat telt boomtoppen als klim.
+// DEMGAP [zuid, west, noord, oost]: hier klopt Mapterhorn niet. In dit deel van Nederland zit toch Copernicus (nagemeten met de lasermeting AHN),
+// in de Apuaanse Alpen wijkt de bron ver af van beide andere modellen. Zelfde lijst als GAP in tools/routes-gen/recalc_ele.py.
+const DEMGAP=[[51.9,5.3,53.6,7.05],[43.9,9.6,44.5,10.6]];
+function demFine(x,y){const N=2**(DEMZ+1),la=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/N)))*180/Math.PI,lo=(x+.5)/N*360-180;if(DEMGAP.some(g=>la>g[0]&&la<g[2]&&lo>g[1]&&lo<g[3]))return false;const k=x+"_"+y;if(!DEMF.has(k)){if(DEMF.size>600)DEMF.clear();DEMF.set(k,brFetch(`https://tiles.mapterhorn.com/${DEMZ+1}/${x}/${y}.webp`,{method:"HEAD"},6000).then(r=>{if(!r.ok&&r.status!==404)throw 0;return r.ok}).catch(()=>{DEMF.delete(k);return false}))}return DEMF.get(k)}
+async function demRead(s,pts){const n=DEMS[s].n,sh=Math.log2(n),N=2**DEMZ*n,X=pts.map(p=>{const r=p[0]*Math.PI/180;return[(p[1]+180)/360*N-.5,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N-.5]}),T=new Map(),F=new Map();
+  for(const [x,y] of X){for(const a of[0,1])for(const b of[0,1]){const i=(Math.floor(x)+a)>>sh,j=(Math.floor(y)+b)>>sh;T.set(i+"_"+j,[i,j])}const i=Math.floor(x)>>(sh-1),j=Math.floor(y)>>(sh-1);F.set(i+"_"+j,[i,j])}
+  if(T.size>85)throw 0;if(s==="m"&&!(await Promise.all([...F.values()].map(([i,j])=>demFine(i,j)))).every(Boolean))throw 0;
+  const D={};await Promise.all([...T].map(async([k,[i,j]])=>{D[k]=await demTile(s,i,j)}));
+  const at=(x,y)=>D[(x>>sh)+"_"+(y>>sh)][(y&(n-1))*n+(x&(n-1))]/8-500;
+  const Z=X.map(([x,y])=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;return at(i,j)*(1-a)*(1-b)+at(i+1,j)*a*(1-b)+at(i,j+1)*(1-a)*b+at(i+1,j+1)*a*b});
+  if(!Z.every(z=>z>-499&&z<7600))throw 0;return Z}
+// Zet de terreinhoogte op elk punt en geeft de instelling [m, m] voor eleCalc terug. Lukt het niet (offline), dan false en blijft de hoogte van de routeserver staan.
+async function demSet(pts){if(!pts||pts.length<2||pts.length>40000||!navigator.onLine)return false;
+  for(const s of["m","t"])try{(await demRead(s,pts)).forEach((z,i)=>{pts[i][2]=z});return EL_DEM}catch{}
+  return false}
 // Ondergrond per stukje spoor: p[3] = soort van het stukje dat op punt p eindigt. Blijft juist als er een heen-en-terug-stuk uit de lus geknipt wordt.
 function wayCls(t){const g=typeof t==="string"?wayTagStr(t):t||{},h=g.highway||"",s=(g.surface||"").toLowerCase(),tt=g.tracktype||"";
   if(/^(asphalt|paved|concrete.*|paving_stones.*|sett|cobblestone.*|unhewn_cobblestone|metal.*|wood|chipseal|bricks?|tartan|rubber)$/.test(s))return"verhard";
@@ -3353,7 +3365,7 @@ function wpMenu(i){const p=plan,ll=p.wp[i];L.popup({closeButton:false,className:
 function pendLeg(a,b){return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[],pend:1}}
 function planBusy(){return!!(plan&&plan.legs.some(l=>l.pend))}
 function legDeSpur(r){if(!r||!r.pts||r.pts.length<6)return r;const d=deSpur(r.pts);return d.cut?legSurf({...r,pts:d.pts}):r}
-function fillLeg(ph,a,b){legRoute(a,b).then(async r=>{r=legDeSpur(r);await demSet(r.pts);const p=plan;const sw=L=>{const j=L.indexOf(ph);if(j>=0)L[j]=r};sw(p.legs);[p.hist,p.redo].forEach(H=>(H||[]).forEach(h=>sw(h.legs)));planDraw()}).catch(()=>{const p=plan,j=p.legs.indexOf(ph);if(j>=0){delete ph.pend;planDraw()}})}
+function fillLeg(ph,a,b){legRoute(a,b).then(async r=>{r=legDeSpur(r);r.el=await demSet(r.pts);const p=plan;const sw=L=>{const j=L.indexOf(ph);if(j>=0)L[j]=r};sw(p.legs);[p.hist,p.redo].forEach(H=>(H||[]).forEach(h=>sw(h.legs)));planDraw()}).catch(()=>{const p=plan,j=p.legs.indexOf(ph);if(j>=0){delete ph.pend;planDraw()}})}
 function planAdd(ll){const p=plan;planSnap();p.wp.push(ll);if(p.wp.length>1){const a=p.wp[p.wp.length-2],ph=pendLeg(a,ll);p.legs.push(ph);fillLeg(ph,a,ll)}planMarkers();planDraw()}
 function planMove(i,ll){const p=plan;planSnap();p.wp[i]=ll;
   if(i>0){const ph=pendLeg(p.wp[i-1],ll);p.legs[i-1]=ph;fillLeg(ph,p.wp[i-1],ll)}if(i<p.wp.length-1){const ph=pendLeg(ll,p.wp[i+1]);p.legs[i]=ph;fillLeg(ph,ll,p.wp[i+1])}planMarkers();planDraw()}
@@ -3378,8 +3390,8 @@ function planDraw(){const p=plan,t=planTrack();$("pundo").disabled=!(p.hist&&p.h
   const GAP={color:"#d9d4c8",weight:5,dashArray:"1 9",lineCap:"round",opacity:1,interactive:false};
   p.legs.forEach(l=>{const pts=l.pts.map(q=>[q[0],q[1]]);if(l.off){p.col.addLayer(L.polyline(pts,GAP));return}if(l.pend){p.col.addLayer(L.polyline(pts,{color:"#E8743B",weight:4,dashArray:"6 9",opacity:.9,interactive:false}));return}if(!l.sc||!l.sc.length){p.col.addLayer(L.polyline(pts,{color:"#E8743B",weight:5,interactive:false}));return}
     let a=0;l.sc.forEach(([k,c])=>{if(k>a)p.col.addLayer(L.polyline(pts.slice(a,k+1),{color:c==="onb"?"#E8743B":SC[c]||"#E8743B",weight:5,interactive:false}));a=k});if(a<pts.length-1)p.col.addLayer(L.polyline(pts.slice(a),{color:"#E8743B",weight:5,interactive:false}))});(p.mode==="disc"?p.gaps||[]:[]).forEach(g=>p.col.addLayer(L.polyline(g.map(q=>[q[0],q[1]]),{...GAP,color:"#121513",weight:7,dashArray:null})).addLayer(L.polyline(g.map(q=>[q[0],q[1]]),GAP)));p.col.eachLayer(l=>l.bringToFront());
-  let d=0;for(let i=1;i<t.length;i++)d+=hav(t[i-1],t[i]);const E=eleCalc(t),up=E.up;
-  p.d=d;p.up=up;p.z=E.z;$("pdist").textContent=nf(d);$("pup").textContent=p.up;$("ptime").innerHTML=d?tspan(d,p.up):"–";$("ptl").textContent=tlab();
+  let d=0;for(let i=1;i<t.length;i++)d+=hav(t[i-1],t[i]);const eL=p.legs.filter(l=>!l.pend&&!l.off),eS=eL.length&&eL.every(l=>l.el)?EL_DEM:[],E=eleCalc(t,...eS),up=E.up;
+  p.d=d;p.up=up;p.z=E.z;p.el=!!eS.length;$("pdist").textContent=nf(d);$("pup").textContent=p.up;$("ptime").innerHTML=d?tspan(d,p.up):"–";$("ptl").textContent=tlab();
   if(p.mode!=="disc")$("pst").textContent=planBusy()?"Route zoeken…":!p.wp.length?"Tik je start":p.wp.length===1?"Tik je volgende punt":"Tik om verder te tekenen";
   const el=t.map((q,i)=>[q[0],q[1],E.z[i]]).filter(q=>q[2]!=null);if(el.length>1){const lo=Math.min(...el.map(q=>q[2])),hi=Math.max(...el.map(q=>q[2]))||1;let k=0;const cum=[0];for(let i=1;i<el.length;i++)cum.push(cum[i-1]+hav(el[i-1],el[i]));const tot=cum[cum.length-1]||1;
     const line=el.map((q,i)=>`${(cum[i]/tot*600).toFixed(1)},${(66-(q[2]-lo)/((hi-lo)||1)*58).toFixed(1)}`).join(" ");$("pprof").innerHTML=`<polygon points="0,70 ${line} 600,70" fill="rgba(232,116,59,.25)"/><polyline points="${line}" fill="none" stroke="#E8743B" stroke-width="2" vector-effect="non-scaling-stroke"/>`}else $("pprof").innerHTML="";
@@ -3409,17 +3421,16 @@ function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){toast("Plan ee
   const st=t[0],tw=TOWNS.map(([n,lo,la])=>[n,hav(st,[la,lo])]).sort((a,b)=>a[1]-b[1])[0],near=tw&&tw[1]<25?tw[0]:"";
   const nm=`${plan.mode==="disc"?"Nieuwe lus":"Mijn route"}${near?" bij "+near:""} ${nf(plan.d,1)} km`;
   const sf={};plan.legs.forEach(l=>(l.surf||[]).forEach(([c,km])=>sf[c]=+((sf[c]||0)+km).toFixed(3)));
-  const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:2,date:today(),surf:Object.keys(sf).length?sf:undefined,trk:t.map((q,i)=>[+q[0].toFixed(6),+q[1].toFixed(6),plan.z[i]!=null?Math.round(plan.z[i]):0])};
+  const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:plan.el?3:undefined,date:today(),surf:Object.keys(sf).length?sf:undefined,trk:t.map((q,i)=>[+q[0].toFixed(6),+q[1].toFixed(6),plan.z[i]!=null?Math.round(plan.z[i]):0])};
   mine=[...mine,m];if(!store.set("mine",mine)){toast("Kon niet bewaren op dit toestel");return null}
   build();renderCountries();renderList();
   // Jonah: lus heette "bij Boom" terwijl ze in Reet start: echte plaatsnaam van het startpunt opzoeken en de naam bijwerken
   placeOf(st[0],st[1]).then(pl=>{if(!pl||!pl.place)return;const x=mine.find(q=>q.id===m.id);if(!x||x.n!==nm)return;x.n=`${nm.startsWith("Nieuwe lus")?"Lus":"Mijn route"} bij ${pl.place}`;x.w=pl.place+(pl.country?", "+(CTRY_NL[pl.country]||pl.country):"");store.set("mine",mine);build();renderList();if(location.hash==="#route-"+m.id)renderDetail(m.id)}).catch(()=>{});
   return m}
-// Jonah: eerder bewaarde lussen heetten nog "Nieuwe lus bij Boom" (met Boom er nog eens onder) en hadden oude hoogtemeters: één keer bijwerken met de echte plaatsnaam en de hoogtemeters van nu
+// Jonah: eerder bewaarde lussen heetten nog "Nieuwe lus bij Boom" (met Boom er nog eens onder): één keer bijwerken met de echte plaatsnaam (de hoogtemeters doet mineEle)
 async function mineFix(){if(!navigator.onLine)return;let ch=0;
   for(const x of mine.filter(m=>/^p\d/.test(m.id)&&!m.fx2&&m.trk&&m.trk.length>1)){try{
     if(/^(Nieuwe lus|Mijn route)/.test(x.n)){const pl=await placeOf(x.trk[0][0],x.trk[0][1]);if(pl&&pl.place){x.n=`${x.n.startsWith("Nieuwe lus")?"Lus":"Mijn route"} bij ${pl.place}`;x.w=pl.place+(pl.country?", "+(CTRY_NL[pl.country]||pl.country):"");ch=1}}
-    const Q=x.trk.map(q=>[q[0],q[1],null]);if(await demSet(Q)){const up=Math.round(eleCalc(Q).up);if(up>0){x.e=up;x.trk=x.trk.map((q,i)=>[q[0],q[1],Q[i][2]!=null?Math.round(Q[i][2]):q[2]]);ch=1}}
     x.fx2=1;ch=1}catch{}}
   if(ch){store.set("mine",mine);build();renderList()}}
 setTimeout(()=>mineFix().catch(()=>{}),5000);
@@ -3525,11 +3536,11 @@ async function genLoops(){
   res.forEach(x=>{const f=loopFix(x.pts,st);x.pts=f.pts;x.ga=f.ga;x.gb=f.gb;if(f.cut>0)x.spur=f.cut});res.forEach(x=>{legSurf(x);let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);const up=eleCalc(x.pts).up;x.d=d;x.up=up;x.nw=newShare(x.pts);x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*1.1+x.nw*.12-x.rt*.9-Math.abs(d-D)/D*.6-Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*.25});
   const near=(t)=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort((a,b)=>b.score-a.score);disc.opts=near(.1);if(disc.opts.length<3)disc.opts=[...disc.opts,...near(.2).filter(x=>!disc.opts.includes(x))];disc.opts=disc.opts.slice(0,3);if(!disc.opts.length)disc.opts=res.sort((a,b)=>Math.abs(a.d-D)-Math.abs(b.d-D)).slice(0,3);
   // Getoonde lussen krijgen dezelfde terreinhoogte als de routepagina, zodat overal hetzelfde getal staat
-  $("pgen").disabled=true;await Promise.all(disc.opts.map(async x=>{if(await demSet(x.pts))x.up=eleCalc(x.pts).up}));$("pgen").disabled=false;if(plan.mode!=="disc")return;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
+  $("pgen").disabled=true;await Promise.all(disc.opts.map(async x=>{if(x.el=await demSet(x.pts))x.up=eleCalc(x.pts,...x.el).up}));$("pgen").disabled=false;if(plan.mode!=="disc")return;if(disc.queued||pkmV()!==D){disc.queued=false;disc.seed=0;setTimeout(genLoops,0);return}
   $("dopts").innerHTML=disc.opts.map((x,i)=>`<button class="dopt" data-o="${i}" aria-pressed="${!i}"><b>${nf(x.d)} km · ${x.up} hm</b><small><span class="nw">✦ ${Math.round(x.nw*100)}% nieuw voor jou</span></small><small>${Math.round(x.unp*100)}% onverhard</small></button>`).join("")+`<button class="dopt dmore" id="pgen2" aria-label="Andere varianten"><b>↻</b><small>Andere varianten</small></button>`;$("pgen2").onclick=()=>$("pgen").click();
   $("dopts").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));pickOpt(0)}
 function pickOpt(i){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span><span class="plx">Lus ${i+1} van ${disc.opts.length}</span><span class="pls"><span>${nf(x.d)} km · ${x.up} hm · ${tspan(x.d,x.up)}</span><b class="pnw"><i class="psep"> · </i>✦ ${Math.round(x.nw*100)}% nieuw</b></span>`}$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
-  plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];const n=x.pts.length;plan.gaps=[...(x.ga?[[x.pts[0],x.pts[1]]]:[]),...(x.gb?[[x.pts[n-2],x.pts[n-1]]]:[])];plan.legs=[{pts:x.pts,surf:x.surf,surf2:x.surf2,sc:x.sc}];planDraw();
+  plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];const n=x.pts.length;plan.gaps=[...(x.ga?[[x.pts[0],x.pts[1]]]:[]),...(x.gb?[[x.pts[n-2],x.pts[n-1]]]:[])];plan.legs=[{pts:x.pts,surf:x.surf,surf2:x.surf2,sc:x.sc,el:x.el}];planDraw();
   $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`;if(x.mv){if(disc.startMk)disc.startMk.setLatLng([x.pts[0][0],x.pts[0][1]]);}{const nt=[];if(x.mv)nt.push(`Start ${x.mv} m verlegd naar het kruispunt, zo loop je geen stuk heen en terug.`);if(x.ga||x.gb)nt.push(`Tussen je startpunt en het eerste pad ligt ${Math.max(x.ga,x.gb)} m zonder pad (grijze stippellijn). Dat stuk is geen pad.`);if(x.unp<.5)nt.push("Rond deze start liggen weinig onverharde paden. Kies een start dichter bij bos of veld voor meer trail.");const pn=$("pnote");if(pn){pn.textContent=nt.join(" ");pn.hidden=!nt.length}}if(pmap.getContainer().offsetWidth)pmap.fitBounds(L.latLngBounds(x.pts.map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,document.querySelector("#v-plan .nbot").offsetHeight+20]})}
 function pmode(m){const dsc=m==="disc";radarOff();
   if(!dsc&&disc.startMk){pmap.removeLayer(disc.startMk);disc.startMk=null;disc.start=null;$("v-plan").classList.remove("has");$("dopts").innerHTML="";$("pstart").textContent="kies hieronder of tik op de kaart";$("phint").hidden=false}
@@ -3576,7 +3587,7 @@ async function commLoad(){if(!SB_ON)return;try{await sbInit();const {data,error}
   build();renderCountries();renderList();if(map)drawRoutes()}catch{}}
 setTimeout(commLoad,1500);
 // Eerder bewaarde plannerroutes kregen te veel hoogtemeters: één keer opnieuw berekenen
-async function mineEle(){if(!navigator.onLine)return;let n=0;for(const m of mine.filter(m=>/^p\d/.test(m.id)&&!m.ev&&m.trk&&m.trk.length>1).slice(0,25)){const t=m.trk.map(q=>q.slice());if(!await demSet(t))continue;const E=eleCalc(t);m.trk=t.map((q,i)=>[q[0],q[1],Math.round(E.z[i])]);m.e=E.up;m.ev=2;n++}
+async function mineEle(){if(!navigator.onLine)return;let n=0;for(const m of mine.filter(m=>/^p\d/.test(m.id)&&!(m.ev>=3)&&m.trk&&m.trk.length>1).slice(0,25)){const t=m.trk.map(q=>q.slice());const el=await demSet(t);if(!el)continue;const E=eleCalc(t,...el);m.trk=t.map((q,i)=>[q[0],q[1],Math.round(E.z[i])]);m.e=E.up;m.ev=3;n++}
   if(n){store.set("mine",mine);build();renderCountries();renderList();const id=location.hash.replace(/^#route-/,"");if(/^#route-p\d/.test(location.hash)&&mine.some(m=>m.id===id))renderDetail(id)}}
 setTimeout(()=>mineEle().catch(()=>{}),5000);
 // Hoeveel van het spoor is echt offroad? OpenStreetMap-wegen vlak langs het spoor (Overpass), per punt de dichtste weg.

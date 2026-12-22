@@ -125,6 +125,7 @@ window.__t80={loopFix|lus vanaf je locatie start en eindigt op je locatie (start
 clShut=m=>|seizoenssluitingen (cl): route buiten het seizoen verborgen, in het seizoen waarschuwing
 function evSheet(|meldingen: activiteitenlijst voor de oprichter, volgers voor iedereen
 function ideaSheet(|knop Idee of suggestie (tabel ideas)
+const DEMGAP=[[51.9,5.3,53.6,7.05]|hoogtemeters uit precieze landelijke metingen (demSet), met terugval op AWS Terrain Tiles; zelfde methode als recalc_ele.py
 function modSheet(|lopers en publieke routes melden of blokkeren (eis App Store 1.2)
 function appleGo(|inloggen met Apple in de iPhone-app (eis App Store 4.8)
 [data-go=premium],[data-go=code]{display:none|geen prijzen of codes in de store-app (eis App Store 3.1.1)

@@ -1,11 +1,12 @@
-# Tweede mening over de hoogtemeters: rekent elke suggestie ook na op Copernicus GLO-30 (radar, los van het terreinmodel van de app)
-# en zet eu=1 (onzeker) als beide meer dan 20% en meer dan 40 m verschillen. De app toont dat getal dan als "ongeveer".
+# Zijn de hoogtemeters betrouwbaar? Rekent elke suggestie na op twee andere modellen: AWS Terrain Tiles en Copernicus GLO-30.
+# eu=1 (onzeker, de app toont dan "±"): waar Sente een precieze nationale meting gebruikt als beide andere meer dan 25% en 40 m in
+# dezelfde richting afwijken; waar die niet bestaat (en AWS de bron is) als Copernicus meer dan 25% en 40 m afwijkt.
 # Gebruik: python3 tools/routes-gen/check_ele.py [regio ...] [--dry]
 import json,os,sys,glob,math,urllib.request,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from recalc_ele import dec,grid,gain,ROOT
+from recalc_ele import dec,grid,gain,xy,fkeys,fine,terr,ROOT
 C=os.environ.get("COPCACHE","/tmp/cop");os.makedirs(C,exist_ok=True)
 def name(la,lo):return "Copernicus_DSM_COG_10_%s%02d_00_%s%03d_00_DEM"%("N" if la>=0 else "S",abs(la),"E" if lo>=0 else "W",abs(lo))
 def get(k):
@@ -30,7 +31,9 @@ def sample(la,lo):
 def one(f):
   R=json.load(open(f));o=[]
   for r in R:
-    z=sample(*grid(dec(r["p"]) if "p" in r else r["trk"]));g=gain(z) if np.isfinite(z).all() else None;bad=g is None or (abs(g-r["e"])>40 and abs(g-r["e"])>.2*max(g,r["e"]))
+    G=grid(dec(r["p"]) if "p" in r else r["trk"]);z=sample(*G);e=r["e"];g=gain(z,5,2) if np.isfinite(z).all() else None;ok=all(fine(k) for k in fkeys(*xy(*G)));t=gain(terr(*G)) if ok else None
+    off=lambda v,p:0 if v is None or abs(v-e)<=40 or abs(v-e)<=p*max(v,e) else (1 if v>e else -1)
+    bad=off(g,.25)*off(t,.25)>0 if ok else g is None or off(gain(z,7,2),.25)!=0
     r.pop("eu",None)
     if bad:r["eu"]=1
     o.append((r["id"],r["n"],r["d"],r["e"],g,int(bad)))

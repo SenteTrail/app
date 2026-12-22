@@ -23,7 +23,7 @@ grep -v '^#' tools/routes-gen/eu/queue.txt | while read -r n b s r rest; do
   done=$((done+1))
 done
 # betrouwbaarheid per route: unk (deel zonder gekende ondergrond) en eu (hoogtemeters onzeker), de app toont die dan niet als feit
-if [ -s /tmp/reg/nieuw.txt ];then python3 tools/routes-gen/recalc_surf.py $(cat /tmp/reg/nieuw.txt) | tail -1; python3 tools/routes-gen/check_ele.py $(cat /tmp/reg/nieuw.txt) | tail -1; fi
+if [ -s /tmp/reg/nieuw.txt ];then python3 tools/routes-gen/recalc_ele.py $(cat /tmp/reg/nieuw.txt) | tail -1; python3 tools/routes-gen/recalc_surf.py $(cat /tmp/reg/nieuw.txt) | tail -1; python3 tools/routes-gen/check_ele.py $(cat /tmp/reg/nieuw.txt) | tail -1; fi
 python3 tools/routes-gen/eu/closures.py "$ROOT"
 python3 tools/routes-gen/eu/mkindex_repo.py "$ROOT"
 python3 tools/routes-gen/eu/qc.py "$ROOT" $(ls -t sug/*.json | head -n $((N+1)) | xargs -n1 basename | sed "s/.json//" | grep -v index)

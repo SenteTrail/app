@@ -41,7 +41,7 @@ create trigger follows_guard before insert on public.follows for each row execut
 
 -- 4. Scheldwoorden en haat in namen, publieke routes en meldingen over paden worden geweigerd. Hele woorden, NL/FR/EN/DE.
 create or replace function public.tekst_ok(t text) returns boolean language sql immutable set search_path = public as $$
-  select coalesce(t, '') !~* '\m(kankerlijer|kankerhoer|hoerenjong|klootzak|nikker|flikker|connard|connasse|salope|encul[ée]|nique ta m[èe]re|pédé|fuck|fucker|motherfucker|cunt|nigger|nigga|faggot|whore|retard|hurensohn|fotze|schlampe|arschloch|wichser|heil hitler|sieg heil|porno?)\M';
+  select coalesce(t, '') !~* '\m(kankerlijer|kankerhoer|hoerenjong|klootzak|nikker|flikker|connard|connasse|salope|encul[ée]|nique ta m[èe]re|pédé|fuck|fucker|motherfucker|cunt|nigger|nigga|faggot|whore|hurensohn|fotze|schlampe|arschloch|wichser|heil hitler|sieg heil|porno?)\M';
 $$;
 create or replace function public.tekst_guard() returns trigger language plpgsql set search_path = public as $$
 declare j jsonb := to_jsonb(new);

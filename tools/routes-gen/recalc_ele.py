@@ -1,9 +1,11 @@
-# Herrekent de hoogtemeters (e) van alle Sente-suggesties met dezelfde methode als de app (eleCalc in src/src.html):
-# open terreinmodel zoom 12, punt om de 20 m, gemiddelde over 140 m, klim telt vanaf 2 m. Gebruik: python3 tools/routes-gen/recalc_ele.py [regio ...]
+# Herrekent de hoogtemeters (e) van alle Sente-suggesties met dezelfde methode als de app (demSet + eleCalc in src/src.html):
+# hoogtekaart Mapterhorn zoom 12 (precieze metingen van de landen zelf), punt om de 20 m, gemiddelde over 60 m, klim telt vanaf 1 m.
+# Heeft Mapterhorn ergens geen zoom 13, dan is er alleen Copernicus (telt boomtoppen mee) en nemen we AWS Terrain Tiles. Gebruik: python3 tools/routes-gen/recalc_ele.py [regio ...]
+# "wedstrijden" als regio: ook de parcoursen zonder hoogtemeters van de organisator zelf (alles behalve UTMB) in wedstrijden.json.
 import json,math,os,sys,glob,io,urllib.request,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));CACHE=os.environ.get("DEMCACHE","/tmp/dem12");Z=12;N=2**Z*256
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));CACHE=os.environ.get("DEMCACHE","/tmp/dem_mt");Z=12;PX=512;N=2**Z*PX;UA={"User-Agent":"Mozilla/5.0"};URL="https://tiles.mapterhorn.com/{}/{}/{}.webp"
 os.makedirs(CACHE,exist_ok=True)
 def dec(p):
   o=[];v=[0,0,0];i=0
@@ -22,38 +24,76 @@ def grid(t,step=20):
 def xy(la,lo):
   r=np.radians(la);return (lo+180)/360*N-.5,(1-np.log(np.tan(r)+1/np.cos(r))/math.pi)/2*N-.5
 def get(k):
-  f=f"{CACHE}/{k[0]}_{k[1]}.png"
+  f=f"{CACHE}/{k[0]}_{k[1]}.webp"
   if os.path.exists(f):return
   for a in range(4):
     try:
-      d=urllib.request.urlopen(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{Z}/{k[0]}/{k[1]}.png",timeout=30).read();open(f+".t","wb").write(d);os.replace(f+".t",f);return
+      d=urllib.request.urlopen(urllib.request.Request(URL.format(Z,*k),headers=UA),timeout=40).read();open(f+".t","wb").write(d);os.replace(f+".t",f);return
     except Exception as e:err=e
   raise err
+# Vakken waar Mapterhorn niet klopt (gemeten 22/12/2026), daar AWS. 1: Nederland boven de Rijn en oost van Utrecht heeft wel zoom 13, maar met Copernicus erin
+# (Leersum 196 m klim tegen 47 m in de lasermeting AHN). 2: Apuaanse Alpen en noorden van Toscane
+# (bron wijkt mediaan 13 m af van beide andere modellen en geeft 18% te veel klim). Zelfde als DEMGAP in src/src.html: [zuid, west, noord, oost].
+GAP=((51.9,5.3,53.6,7.05),(43.9,9.6,44.5,10.6))
+def fine(k):
+  n=2**(Z+1);la=math.degrees(math.atan(math.sinh(math.pi*(1-2*(k[1]+.5)/n))));lo=(k[0]+.5)/n*360-180
+  if any(g[0]<la<g[2] and g[1]<lo<g[3] for g in GAP):return False
+  # bestaat er een tegel op zoom 13? dan is de bron daar een precieze nationale meting
+  f=f"{CACHE}/f_{k[0]}_{k[1]}"
+  if os.path.exists(f):return open(f).read()=="1"
+  for a in range(5):
+    try:
+      try:urllib.request.urlopen(urllib.request.Request(URL.format(Z+1,*k),headers=UA,method="HEAD"),timeout=30);v="1"
+      except urllib.error.HTTPError as e:
+        if e.code!=404:raise
+        v="0"
+      open(f,"w").write(v);return v=="1"
+    except Exception as e:err=e
+  raise err
+def load(k):
+  a=np.asarray(Image.open(f"{CACHE}/{k[0]}_{k[1]}.webp").convert("RGB")).astype(np.float32);return a[:,:,0]*256+a[:,:,1]+a[:,:,2]/256-32768
 def tiles(X,Y):
-  x=np.floor(X).astype(int);y=np.floor(Y).astype(int);return set((int(a),int(b)) for i in(0,1) for j in(0,1) for a,b in zip((x+i)>>8,(y+j)>>8))
+  x=np.floor(X).astype(int);y=np.floor(Y).astype(int);return set((int(a),int(b)) for i in(0,1) for j in(0,1) for a,b in zip((x+i)//PX,(y+j)//PX))
 def sample(X,Y,C):
   x=np.floor(X).astype(int);y=np.floor(Y).astype(int);a=X-x;b=Y-y;o=np.zeros(len(X))
-  for i,j,w in((0,0,(1-a)*(1-b)),(1,0,a*(1-b)),(0,1,(1-a)*b),(1,1,a*b)):o+=w*np.array([C[p>>8,q>>8][q&255,p&255] for p,q in zip(x+i,y+j)])
+  for i,j,w in((0,0,(1-a)*(1-b)),(1,0,a*(1-b)),(0,1,(1-a)*b),(1,1,a*b)):o+=w*np.array([C[p//PX,q//PX][q%PX,p%PX] for p,q in zip(x+i,y+j)])
   return o
-def gain(z,k=7,th=2):
+TD=os.environ.get("TERRCACHE","/tmp/dem12");os.makedirs(TD,exist_ok=True)
+def tget(k):
+  f=f"{TD}/{k[0]}_{k[1]}.png"
+  if os.path.exists(f):return
+  for a in range(4):
+    try:urllib.request.urlretrieve(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/{k[0]}/{k[1]}.png",f+".t%d"%os.getpid());os.replace(f+".t%d"%os.getpid(),f);return
+    except Exception as e:err=e
+  raise err
+def terr(la,lo):
+  X,Y=(v/2-.25 for v in xy(la,lo));x=np.floor(X).astype(int);y=np.floor(Y).astype(int);a=X-x;b=Y-y;o=np.zeros(len(X));C={}
+  for i,j,w in((0,0,(1-a)*(1-b)),(1,0,a*(1-b)),(0,1,(1-a)*b),(1,1,a*b)):
+    p=x+i;q=y+j
+    for k in set(zip((p>>8).tolist(),(q>>8).tolist()))-set(C):tget(k);t=np.asarray(Image.open(f"{TD}/{k[0]}_{k[1]}.png").convert("RGB")).astype(float);C[k]=t[:,:,0]*256+t[:,:,1]+t[:,:,2]/256-32768
+    o+=w*np.array([C[u>>8,v>>8][v&255,u&255] for u,v in zip(p,q)])
+  return o
+def fkeys(X,Y):return set(zip((np.floor(X)//(PX//2)).astype(int).tolist(),(np.floor(Y)//(PX//2)).astype(int).tolist()))
+def gain(z,k=3,th=1):
   s=np.convolve(np.pad(z,k//2,mode="edge"),np.ones(k)/k,mode="valid");u=0;r=s[0]
   for v in s:
     if v-r>th:u+=v-r;r=v
     elif r-v>th:r=v
   return int(round(u))
 def one(f):
-  R=json.load(open(f));G=[xy(*grid(dec(r["p"]) if "p" in r else r["trk"])) for r in R];T=set().union(*[tiles(*g) for g in G]) if G else set()
-  with ThreadPoolExecutor(16) as ex:list(ex.map(get,T))
-  C={}
-  for k in T:
-    a=np.asarray(Image.open(f"{CACHE}/{k[0]}_{k[1]}.png").convert("RGB")).astype(np.float64);C[k]=a[:,:,0]*256+a[:,:,1]+a[:,:,2]/256-32768
-  q=[]
-  for r,g in zip(R,G):
-    n=gain(sample(*g,C));q.append(n/max(1,r["e"]));r["e"]=n
-  json.dump(R,open(f,"w"),ensure_ascii=False,separators=(",",":"));return os.path.basename(f),len(R),q
+  R=json.load(open(f));L=[grid(dec(r["p"]) if "p" in r else r["trk"]) for r in R];G=[xy(*l) for l in L];T=set().union(*[tiles(*g) for g in G]) if G else set();K=[fkeys(*g) for g in G]
+  with ThreadPoolExecutor(16) as ex:list(ex.map(get,T));U=sorted(set().union(*K)) if K else [];FN=dict(zip(U,ex.map(fine,U)))
+  q=[];C={};co=0;own=lambda r:"race" not in r or "utmb.world" not in r["race"]["u"]
+  for r,g,ks,ll in sorted(zip(R,G,K,L),key=lambda x:(x[1][0][0]//PX,x[1][1][0]//PX)):
+    t=tiles(*g)
+    if len(C)>60:C={k:v for k,v in C.items() if k in t}
+    for k in t-set(C):C[k]=load(k)
+    ok=all(FN[k] for k in ks);co+=not ok;n=gain(sample(*g,C) if ok else terr(*ll))
+    if own(r):q.append(n/max(1,r["e"]));r["e"]=n
+  json.dump(R,open(f,"w"),ensure_ascii=False,separators=(",",":"));return os.path.basename(f),len(R),q,co
 if __name__=="__main__":
-  a=sys.argv[1:];F=[f"{ROOT}/sug.json"]+sorted(glob.glob(f"{ROOT}/sug/*.json"));F=[f for f in F if not f.endswith("index.json") and (not a or os.path.basename(f)[:-5] in a or (f.endswith("/sug.json") and "ardennen" in a))]
+  a=sys.argv[1:];F=[f"{ROOT}/sug.json"]+sorted(glob.glob(f"{ROOT}/sug/*.json"))+[f"{ROOT}/wedstrijden.json"];F=[f for f in F if not f.endswith("index.json") and (not a or os.path.basename(f)[:-5] in a or (f.endswith("/sug.json") and "ardennen" in a))]
   allq=[]
   for f in F:
-    n,k,q=one(f);allq+=q;print(n,k,"mediaan nieuw/oud %.2f"%np.median(q),flush=True)
+    n,k,q,co=one(f);allq+=q;print(n,k,"grof",co,"mediaan nieuw/oud %.2f"%np.median(q),flush=True)
   print("totaal",len(allq),"routes, mediaan %.3f, 5%%-95%% %.2f-%.2f"%(np.median(allq),*np.percentile(allq,[5,95])))

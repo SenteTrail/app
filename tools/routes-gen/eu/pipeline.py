@@ -102,7 +102,7 @@ def resample(xy,d,step):
   return np.c_[np.interp(s,d,xy[:,0]),np.interp(s,d,xy[:,1])],s
 def elev(xy):
   lon=xy[:,0]/KX+LON0;lat=xy[:,1]/KY+LAT0;z=dem(lat,lon)
-  # zelfde methode als eleCalc in src/src.html: gemiddelde over 140 m, klim telt vanaf 2 m
+  # voorlopige hoogtemeters voor de keuze van lussen; recalc_ele.py zet daarna het definitieve getal (methode van de app)
   k=7;zs=np.convolve(np.r_[[z[0]]*(k//2),z,[z[-1]]*(k//2)],np.ones(k)/k,mode="valid")
   up=0;ref=zs[0]
   for v in zs[1:]:

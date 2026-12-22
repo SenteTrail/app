@@ -22,7 +22,15 @@ De app laadt dat bestand en toont de routes als **Sente-suggestie (nog niet gech
 - Veiligheid: verste punt van verharde weg, gekruiste wegen (uitstappen), drinkwater, bevoorrading, geschat gsm-bereik (afstand tot zendmasten), waarschuwingen (rotsranden, afdalingen >20%, oversteek drukke weg, afgelegen).
 
 ## Hoogtemeters
-`python3 tools/routes-gen/recalc_ele.py [regio ...]` herrekent `e` van bestaande suggesties met dezelfde methode als de app (`eleCalc` in `src/src.html`). Wijzig je de methode in de app, pas dan ook `elev()` in `pipeline.py` aan en draai dit script opnieuw. `node src/tests/eletest.js` bewaakt de uitkomst bij elke release.
+Eén methode voor app en suggesties: `demSet` + `eleCalc` in `src/src.html` en `recalc_ele.py` (samen aanpassen, daarna alles herrekenen). Bron is Mapterhorn
+zoom 12 (gebundelde precieze metingen van de landen zelf), punt om de 20 m, gemiddelde over 60 m, klim telt vanaf 1 m. Bestaat er geen tegel op zoom 13, dan heeft
+Mapterhorn daar alleen Copernicus, dat boomtoppen als klim telt: dan AWS Terrain Tiles. `elev()` in `pipeline.py` is voorlopig, `recalc_ele.py` zet het definitieve getal.
+
+Gekozen op 127 eigen gemeten lopen (22/12/2026): nieuw/gemeten 0,99 in heuvels en 0,92 op vlak land (was 0,93 en 0,63). Nagekeken op bronnen die niet meededen:
+170 wedstrijden met hoogtemeters van de organisator (meer dan 15% ernaast: van 22% naar 11%) en de 1 m-lasermeting van Vlaanderen op 14 parcoursen (verschil tot 4%).
+Uitzonderingen: het noorden van Toscane (bron wijkt sterk af) en Nederland boven de Rijn en oost van Utrecht (`GAP` in `recalc_ele.py`, `DEMGAP` in `src/src.html`) heeft in Mapterhorn toch Copernicus; daar ook AWS. Nagekeken met AHN.
+Zet Mapterhorn dat recht, dan mag het vak weg. Zo'n gat herken je aan een mediaan verschil met Copernicus onder 0,6 m in bosgebied.
+`node src/tests/eletest.js` bewaakt de uitkomst bij elke release.
 
 ## Ondergrond (onverhard en smalle paden)
 Eén indeling voor app en suggesties: `wayCls` in `src/src.html` en `cls` in `recalc_surf.py` (samen aanpassen). `surface` beslist; zonder `surface` is
@@ -32,4 +40,4 @@ weg (`between`): `tracktype_scan.py` haalt tracktype uit de open OSM-planeet op 
 
 ## Onzekere cijfers (Jonah: "beter niet tonen dan fout")
 `unk` = deel van de route waarvan de ondergrond nergens staat (`recalc_surf.py`); boven 0,3 toont de app geen percentage onverhard maar "Ondergrond deels onbekend".
-`eu` = 1 als Copernicus GLO-30, een onafhankelijk radarmodel, meer dan 20% en 40 m afwijkt (`check_ele.py`); de app toont dan "±". `daily.sh` doet beide voor nieuwe gebieden.
+`eu` = 1 als onafhankelijke hoogtemodellen meer dan 25% en 40 m afwijken (`check_ele.py`, regels bovenaan dat bestand); de app toont dan "±". `daily.sh` doet beide voor nieuwe gebieden.
