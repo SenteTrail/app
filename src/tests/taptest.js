@@ -49,7 +49,10 @@ const SCREENS=['kaart','ontdek','bewaard','lopers','plannen','opnemen'];
  await deadCheck('lopers',['#ptab .rn .av','#ptab .rn .tx b','#ptab .rn .tx small']);
  await pg.evaluate(()=>document.querySelector('.pf [data-go="fols:out"]')?.click());await w(400);
  if(!await pg.evaluate(()=>!!document.querySelector('#flsheet [data-u]'))){bad++;console.log('✗ volgend-lijst opent niet')}else{await pg.evaluate(()=>document.querySelector('#flsheet [data-u]').click());await w(300);
-   if(!await pg.evaluate(()=>!!document.querySelector('#rnsheet'))){bad++;console.log('✗ lopersprofiel opent niet')}else console.log('✓ volgend-lijst en lopersprofiel openen')}
+   if(!await pg.evaluate(()=>!!document.querySelector('#rnsheet'))){bad++;console.log('✗ lopersprofiel opent niet')}else console.log('✓ volgend-lijst en lopersprofiel openen');
+   // v127: klasse .rpin botste met de wedstrijdmarker en de pagina viel uit elkaar; hier ook: Melden of blokkeren ligt boven de pagina
+   const rp=await pg.evaluate(()=>{const s=document.querySelector('#rnsheet');if(!s)return null;const r=s.querySelector('.rptop').getBoundingClientRect(),m=s.querySelector('[data-go^="mod:"]');if(m)m.click();const h=document.querySelector('#modsheet h2'),b=h&&h.getBoundingClientRect(),ok=!m||(!!h&&!!document.elementFromPoint(b.x+5,b.y+5)?.closest('#modsheet'));document.querySelector('#modsheet')?.remove();return{breed:r.width>innerWidth*.8&&r.top<90,ok}});
+   if(rp&&!(rp.breed&&rp.ok)){bad++;console.log('✗ lopersprofiel: opmaak kapot of melden onbereikbaar',JSON.stringify(rp))}else console.log('✓ lopersprofiel: opmaak en melden/blokkeren')}
  await pg.evaluate(()=>document.querySelectorAll('#rnsheet,#flsheet').forEach(x=>x.remove()));
  // Uitlijning (Jonah): tekst in knoppen mag niet afgeknipt zijn en onderdelen mogen niet over elkaar liggen
  const clip=async lbl=>{const r=await pg.evaluate(()=>{const out=[];const vis=e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&!e.closest('[hidden]')};

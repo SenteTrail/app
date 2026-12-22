@@ -590,7 +590,7 @@ body.lyopen #car,body.lyopen #plnbig,body.lyopen #fab,body.lyopen .ibar{display:
 /* profiel van een andere loper: volledige pagina zoals je eigen profiel */
 .sheet.rpage{display:block;background:var(--bg);overflow:auto;padding:calc(var(--st) + 6px) 0 calc(var(--sb) + 24px);z-index:1300}
 .sheet.rpage>*{max-height:none!important}
-.rpin{max-width:560px;margin:0 auto;padding:0 16px}
+.rpgin{max-width:560px;margin:0 auto;padding:0 16px}
 .rptop{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin-bottom:10px;font-weight:700;text-align:center}
 .rptop .ibtn{width:40px;height:40px;font-size:26px;line-height:1}
 .abdgs{display:flex;flex-wrap:wrap;gap:4px}.abdg{font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;white-space:nowrap;background:#ffffff14;color:var(--ink)}
@@ -1033,15 +1033,15 @@ function raceInfo(r){const x=r.race||{},dt=x.date?new Date(x.date).toLocaleDateS
   <p class="sample" style="margin:8px 0 0">Buiten de wedstrijd zijn er geen posten, geen bewegwijzering en geen hulpdiensten. Stukken kunnen over privéterrein lopen dat enkel op de wedstrijddag open is: volg ter plaatse de borden en de regels. Het parcours kan elk jaar wijzigen.</p>
   ${x.u?`<a class="btn s" style="margin:10px 0 0" href="${esc(x.u)}" target="_blank" rel="noopener">Info en inschrijven bij de organisator</a>`:""}</div>`}
 function sugSafety(r){const m=r.meta||{},s=m.safe||{},hi=m.hi||[];const kmf=k=>`km ${nf(+k||0)}`;
-  return alpInfo(r)+`<div class="sec"><h2>${r.sug?"Sente-suggestie":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} ${unkOf(r)?`Sente berekende deze lus. Ondergrond voor ${Math.round(unkOf(r)*100)}% van de route niet bekend. `:`Sente berekende deze lus: ${Math.round((m.off||0)*100)}% onverhard, ${Math.round((m.single||0)*100)}% smalle paden, ${Math.round((m.forest||0)*100)}% bos${hi.length?", "+esc(hi.join(", ")):""}. `}Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.</p><p class="sample" style="margin:0">Start: ${esc((m.start&&m.start.kind)||"Startpunt")}${m.start&&m.start.name?" "+esc(m.start.name):""}.</p></div></div>
+  return alpInfo(r)+`<div class="sec"><h2>${r.sug?"Sente-suggestie":r.lop?"Gecheckt door lopers":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} ${unkOf(r)?`Sente berekende deze lus. Ondergrond voor ${Math.round(unkOf(r)*100)}% van de route niet bekend. `:`Sente berekende deze lus: ${Math.round((m.off||0)*100)}% onverhard, ${Math.round((m.single||0)*100)}% smalle paden, ${Math.round((m.forest||0)*100)}% bos${hi.length?", "+esc(hi.join(", ")):""}. `}${r.sug?"Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.":""}</p><p class="sample" style="margin:0">Start: ${esc((m.start&&m.start.kind)||"Startpunt")}${m.start&&m.start.name?" "+esc(m.start.name):""}.</p></div></div>
   <div class="sec"><h2>Veiligheid</h2><dl class="info">
    <div><dt>Verste punt van een verharde weg</dt><dd>${s.maxroad!=null?(s.maxroad>=1000?nf(s.maxroad/1000)+" km":Math.round(s.maxroad/10)*10+" m"):"onbekend"}</dd></div>
    <div><dt>Uitstapmogelijkheden</dt><dd>${s.exits?`${s.exits} ${s.exits===1?"weg":"wegen"} gekruist onderweg`:"geen: de lus blijft op paden, keer terug langs dezelfde weg"}</dd></div>
-   <div><dt>Gsm-bereik</dt><dd>${esc(s.reach||"onbekend")} <span class="sample" style="margin:0">(schatting)</span></dd></div>
+   <div><dt>Gsm-bereik</dt><dd>${esc(String(s.reach||"onbekend").replace(/waarschijnlijk ok/i,"waarschijnlijk goed"))} <span class="sample" style="margin:0">(schatting)</span></dd></div>
    <div><dt>Drinkwater</dt><dd>${(()=>{const W=(s.water||[]).slice().sort((a,b)=>(+a[0]||0)-(+b[0]||0)),rx=/\s*[(,·–-]?\s*niet gegarandeerd drinkbaar\)?/i,warn=W.some(w=>rx.test(w[1]||""));return W.length?W.map(w=>`${kmf(w[0])} ${esc(String(w[1]||"").replace(rx,""))}`).join("<br>")+(warn?`<br><span class="sample" style="margin:0">Niet overal gegarandeerd drinkbaar: filter of kook bij twijfel.</span>`:""):"geen bekend punt: neem genoeg mee"})()}</dd></div>
    ${(s.food||[]).length?`<div><dt>Bevoorrading</dt><dd>${s.food.slice(0,6).map(w=>`${kmf(w[0])} ${esc(w[1])}`).join("<br>")}</dd></div>`:""}
    ${(m.cl||[]).length?`<div><dt>Seizoensgebonden toegang</dt><dd>${m.cl.map(c=>`<span translate="no">${esc(c.naam)}</span> (${nf(c.km)} km): <span translate="no">${clMon(c.open[0])} – ${clMon(c.open[1])}</span>. <span>Buiten het seizoen en bij slecht weer gesloten.</span>`).join("<br>")}</dd></div>`:""}
-   ${(s.warn||[]).length?`<div><dt>Let op</dt><dd>${s.warn.map(w=>`${+w[0]>0?kmf(w[0])+": ":""}${esc(w[1])}`).join("<br>")}</dd></div>`:""}
+   ${(s.warn||[]).length?`<div><dt>Let op</dt><dd>${s.warn.map(w=>`${+w[0]>0?kmf(w[0])+": ":""}${esc(String(w[1]||"").replace(/^Steile afdalingen \(>\s*(\d+)%\):\s*(\d+)x/i,(_,p,n)=>`${n} steile ${n==="1"?"afdaling":"afdalingen"} (meer dan ${p}%)`))}`).join("<br>")}</dd></div>`:""}
   </dl></div>`}
 setTimeout(sugLoad,900);window.__sugSet=sugSet;
 build();
@@ -1135,7 +1135,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="128";
+const APPV="129";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1637,6 +1637,7 @@ function renderDetail(id){
      <div><dt>Gemaakt door</dt><dd>${r.race?`<span translate="no">${esc(r.race.ev||"")}</span> · <span>officieel parcours</span>`:r.sug?"Sente-suggestie, nog niet gecheckt":r.comm?`${r.by&&sbUser&&r.by===sbUser.id?"Jij":esc(((sbData.profiles||[]).find(p=>p.id===r.by)||{}).name||"Een Sente-loper")} · ${Math.round((r.off||0)*100)}% offroad, gecontroleerd`:r.mine?"Jij (GPX of planner)":"Jonah, oprichter van Sente · zelf gelopen en verkend"}</dd></div></dl><h3>Noodnummers</h3><div id="sosn" class="sosn"></div><p class="sample" style="margin-top:8px">Bel bij nood en geef je locatie. Bereik zwak? Een sms naar 112 werkt in veel landen ook.</p></details>
    ${sbProf&&sbProf.founder?`<details class="dsec" data-k="beheer"><summary><h2>Beheer (alleen jij)</h2></summary>${r.sugid&&sbProf&&sbProf.founder?`<div class="sec" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','${r.sug?"gecheckt":"suggestie"}')">${r.sug?"✓ Markeer als gecheckt":"↩ Terug naar suggestie"}</button><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','verborgen')">Verberg route</button></div>`:""}${sbProf&&sbProf.founder?`<div class="sec"><button class="btn s" style="margin:0;width:100%" data-go="rlabel:${esc(r.id)}">🏷️ Club- of makerlabel</button></div>`:""}</details>`:""}
    ${r.mine&&String(r.id).startsWith("g")?`<div class="sec"><button class="btn p" id="pubr" style="width:100%">🌍 Deel als publieke trailroute</button></div>`:""}${r.comm&&sbUser&&r.by===sbUser.id?`<div class="sec"><button class="btn s" id="unpub" style="width:100%">Haal uit de publieke routes</button></div>`:""}
+   ${r.comm&&r.by&&r.by!==sbUser?.id?`<div class="sec"><button class="btn s" data-go="mod:${esc(r.by)}:${esc(r.id)}" style="width:100%">Meld deze route of loper</button></div>`:""}
    ${r.mine?`<div class="sec"><button class="btn s" id="del" style="width:100%">Verwijder deze route</button></div>`:""}
   </div>
   <div class="sticky"><div class="wrap"><button class="btn p" id="nav"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 5 20l7-4 7 4Z"/></svg>Start navigatie</button></div></div>`;
@@ -1728,9 +1729,9 @@ let stAll=null;
 async function statusLoad(id){try{await sbInit();let q=sb.from("route_status").select("*").order("created_at",{ascending:false}).limit(id?30:300);if(id)q=q.eq("route_id",id);const {data,error}=await q;if(error)return null;return data}catch{return null}}
 async function statusAll(){if(!stAll)stAll=statusLoad(null).then(a=>{const m={};(a||[]).forEach(x=>{if(Date.now()-Date.parse(x.created_at)<21*864e5)(m[x.route_id]=m[x.route_id]||[]).push(x)});return m});return stAll}
 function statusBadge(list){if(!list||!list.length)return"";const top=list.find(x=>["afgesloten","overstroomd","gevaarlijk","jacht"].includes(x.kind))||list[0];const K=STK[top.kind];return`<span class="stb" style="background:${K[2]}">${K[0]} ${K[1]} · ${ago(top.created_at)}</span>`}
-async function statusShow(r){const el=$("rstat");if(!el)return;const a=await statusLoad(r.id);if(location.hash!=="#route-"+r.id)return;
+async function statusShow(r){const el=$("rstat");if(!el)return;const a=(await statusLoad(r.id))?.filter(x=>!BLK?.has(x.user_id))??null;if(location.hash!=="#route-"+r.id)return;
   const fresh=(a||[]).filter(x=>Date.now()-Date.parse(x.created_at)<30*864e5);
-  el.innerHTML=(fresh.length?`<div class="stl">${fresh.slice(0,6).map(x=>{const K=STK[x.kind];return`<div class="sti"><i style="background:${K[2]}">${K[0]}</i><span><b>${K[1]}${x.km!=null?` · km ${nf(+x.km)}`:""}</b><small>${ago(x.created_at)}${x.note?" · "+esc(x.note):""}</small></span>${sbUser&&x.user_id===sbUser.id?`<button class="pill" data-sdel="${x.id}">✕</button>`:""}</div>`}).join("")}</div>`:`<p class="sample" style="margin:0 0 8px">${a===null?"Status nu niet bereikbaar.":"Nog geen meldingen de laatste 30 dagen. Liep je hier onlangs? Laat het weten."}</p>`)+
+  el.innerHTML=(fresh.length?`<div class="stl">${fresh.slice(0,6).map(x=>{const K=STK[x.kind];return`<div class="sti"><i style="background:${K[2]}">${K[0]}</i><span><b>${K[1]}${x.km!=null?` · km ${nf(+x.km)}`:""}</b><small>${ago(x.created_at)}${x.note?" · "+esc(x.note):""}</small></span>${sbUser&&x.user_id===sbUser.id?`<button class="pill" data-sdel="${x.id}">✕</button>`:x.user_id?`<button class="pill" data-go="mod:${x.user_id}:${r.id}" aria-label="Melden of blokkeren">⋯</button>`:""}</div>`}).join("")}</div>`:`<p class="sample" style="margin:0 0 8px">${a===null?"Status nu niet bereikbaar.":"Nog geen meldingen de laatste 30 dagen. Liep je hier onlangs? Laat het weten."}</p>`)+
    `<button class="btn s" id="stnew" style="width:100%">Meld de staat van het pad</button>`;
   {const nb=el.querySelector("#stnew");if(nb)nb.onclick=()=>statusSheet(r)}el.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=async()=>{await sb.from("route_status").delete().eq("id",+b.dataset.sdel);stAll=null;statusShow(r)})}
 function statusSheet(r){if(!sbUser){toast("Log in (Profiel) om de staat van het pad te melden");return}
@@ -2756,7 +2757,7 @@ pkmSet(store.get("plan.km",10));$("pedit2").onclick=()=>{$("v-plan").classList.r
 $("pgen").onclick=genLoops;
 
 // ---------- publieke routes van lopers (Jonah: uit Sente-opnames en eigen GPX, na offroad-check; nooit Strava-imports) ----------
-function commRoutes(){return(store.get("comm",[])||[]).map(x=>{try{const r=mk({id:"u"+x.id,n:x.name,w:x.place||"",c:x.country||"Van lopers",d:+x.distance_km,e:x.elev_m||0,date:String(x.created_at||"").slice(0,10),trk:x.track},false);r.comm=1;r.by=x.user_id;r.off=+x.offroad;r.cid=x.id;return r}catch{return null}}).filter(Boolean)}
+function commRoutes(){const bl=store.get("blk",[])||[];return(store.get("comm",[])||[]).filter(x=>!bl.includes(x.user_id)).map(x=>{try{const r=mk({id:"u"+x.id,n:x.name,w:x.place||"",c:x.country||"Van lopers",d:+x.distance_km,e:x.elev_m||0,date:String(x.created_at||"").slice(0,10),trk:x.track},false);r.comm=1;r.by=x.user_id;r.off=+x.offroad;r.cid=x.id;return r}catch{return null}}).filter(Boolean)}
 async function commLoad(){if(!SB_ON)return;try{await sbInit();const {data,error}=await sb.from("community_routes").select("id,user_id,name,place,country,track,distance_km,elev_m,offroad,created_at").eq("status","live").order("created_at",{ascending:false}).limit(500);
   if(error||!data)return;const old=JSON.stringify((store.get("comm",[])||[]).map(x=>x.id));store.set("comm",data);if(old===JSON.stringify(data.map(x=>x.id)))return;
   build();renderCountries();renderList();if(map)drawRoutes()}catch{}}
@@ -3074,7 +3075,7 @@ $("nstop").onclick=()=>{const id=nav?.r.id;if(nav&&!nav.demo&&!nav.asked&&nav.mo
 // ---------- echte accounts (Supabase, EU) ----------
 const SB_URL="https://usewnqqhvswypxiotiih.supabase.co",SB_KEY="sb_publishable_VXFwS2eN7lz0z1UIt9jLUA_U45CE3_t";
 // ---------- Sente als app (Android/iPhone via Capacitor, map native/): echte app-functies ----------
-const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),CP=NATIVE?(window.Capacitor.Plugins||{}):{},AUTH_CB="com.sentetrail.app://auth";
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),CP=NATIVE?(window.Capacitor.Plugins||{}):{},AUTH_CB="com.sentetrail.app://auth",IOSAPP=NATIVE&&window.Capacitor.getPlatform?.()==="ios";
 if(NATIVE){document.documentElement.classList.add("native");
   // inloggen met Google/Facebook/Apple gebeurt in de systeembrowser (Google weigert ingebouwde webviews) en komt terug via com.sentetrail.app://auth
   CP.App?.addListener("appUrlOpen",async e=>{const u=String(e.url||"");if(!u.startsWith(AUTH_CB))return;try{await CP.Browser?.close()}catch{}
@@ -3113,7 +3114,7 @@ async function sbAfterLogin(){
 async function sbRefresh(){if(!sb||!sbUser)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
   const [p,f,r]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500)]);
   sb.from("strava_tokens").select("athlete_id").maybeSingle().then(x=>{if(!x.error)store.set("strava.linked",x.data?1:null);if(x.data)stravaHook()},()=>{});
-  sbData={profiles:p.data||[],follows:f.data||[],runs:r.data||[],myRuns:(r.data||[]).filter(x=>x.user_id===sbUser.id)};paceDirty();
+  sbData={profiles:p.data||[],follows:f.data||[],runs:r.data||[],myRuns:(r.data||[]).filter(x=>x.user_id===sbUser.id)};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();
   myRunner=sbProf?{ran:sbData.myRuns.map(x=>({r:x.route_id,d:x.ran_on}))}:null;
 }
 async function sbRender(el){
@@ -3123,8 +3124,8 @@ async function sbRender(el){
   if(!sbUser||!sbProf){
     const mode=sbUser?"finish":(store.get("sb.mode","new"));
     const tabs=sbUser?"":`<div class="seg" role="tablist"><button type="button" role="tab" data-m="new" aria-selected="${mode==="new"}">Nieuw account</button><button type="button" role="tab" data-m="in" aria-selected="${mode==="in"}">Inloggen</button></div>`;
-    const social=sbUser?"":`<div class="social"><button type="button" data-o="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z"/></svg>Doorgaan met Google</button>
-      <button type="button" data-o="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Doorgaan met Facebook</button>
+    const social=sbUser?"":`<div class="social">${IOSAPP?appleBtn():""}<button type="button" data-o="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z"/></svg>Doorgaan met Google</button>
+      ${NATIVE&&!OAUTH_ON.includes("facebook")?"":`<button type="button" data-o="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Doorgaan met Facebook</button>`}
       <div class="or"><span>of met e-mail</span></div></div>`;
     el.innerHTML=`<form class="acc" id="sbf">${social}${tabs}
       <h2 class="hd" style="margin:4px 0 0">${mode==="in"?"Welkom terug":mode==="finish"?"Bijna klaar":"Maak je Sente-account"}</h2>
@@ -3227,6 +3228,7 @@ function profRender(el){
         <button id="shelp"><span>💬 Hulp en contact</span><span class="sample" style="margin:0">Chat ›</span></button>
         <button data-go="privacy"><span>Privacy</span><span class="sample" style="margin:0">Runs zichtbaar voor volgers · 500 m thuiszone ›</span></button>
         <a href="javascript:void 0" onclick="inApp('site/privacy.html','Privacybeleid')" style="text-decoration:none"><span>Privacybeleid</span><span>›</span></a>
+        <button data-go="blocks"><span>Geblokkeerde lopers</span><span>›</span></button>
         <button id="sexp"><span>Download mijn gegevens</span><span>›</span></button>
         <button data-go="credits"><span>Bronnen en licenties</span><span>›</span></button>
         <button id="sbout"><span style="color:#e5484d">Afmelden</span><span></span></button>
@@ -3307,7 +3309,7 @@ function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]
   const M=sum(a=>a.t>=Date.now()-30*864e5),Y=sum(a=>new Date(a.t).getFullYear()===now.getFullYear()),T=sum(()=>true),nm=x.name||"Loper";
   const BAD=[["👟","Eerste run",T.n>=1],["🔟","10 km in één run",runs.some(a=>a.km>=10)],["⛰️","1000 hm in één run",runs.some(a=>a.up>=1000)],["🏔️","Ultra (42+ km)",runs.some(a=>a.km>=42.2)],["💯","100 km totaal",T.km>=100]];
   const sh=document.createElement("div");sh.className="sheet on rpage";sh.id="rnsheet";document.body.appendChild(sh);
-  const draw=()=>{const n1=nF();sh.innerHTML=`<div class="rpin"><div class="rptop"><button class="ibtn" data-x aria-label="Terug">‹</button><span>Profiel</span><i></i></div>
+  const draw=()=>{const n1=nF();sh.innerHTML=`<div class="rpgin"><div class="rptop"><button class="ibtn" data-x aria-label="Terug">‹</button><span>Profiel</span><button class="ibtn" data-go="mod:${id}" aria-label="Melden of blokkeren">⋯</button></div>
    <div class="pf"><div class="hdr">${avHtml(x,nm,"avl")}<div><h2>${esc(nm)}</h2><div class="meta">${x.region?esc(x.region)+" · ":""}${x.created_at?"Bij Sente sinds "+new Date(x.created_at).getFullYear():"Loper bij Sente"}</div></div></div>
     ${x.bio?`<p class="bio">${esc(x.bio)}</p>`:""}
     <div class="fol"><span data-fl="in"><b>${n1}</b> ${n1===1?"volger":"volgers"}</span><span data-fl="out"><b>${nI}</b> volgend</span><span data-ra><b>${T.n}</b> ${T.n===1?"run":"runs"}</span></div>
@@ -3651,7 +3653,7 @@ async function codeWelcome(c){const i=await codeInfo(c);if(i===null){store.set("
     <p class="sample" style="margin:0">Je krijgt ${i.months} maanden Sente Premium gratis. Maak een gratis account, dan staat het meteen aan. Geen kaartgegevens nodig.</p>
     <button class="btn p" data-a style="margin:0">Account maken</button><button class="pill" data-x style="width:100%">Later</button></div>`;
   sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]"))sh.remove();else if(e.target.closest("[data-a]")){sh.remove();location.hash="lopers"}};document.body.appendChild(sh)}
-(function codeFromUrl(){try{const u=new URL(location.href),m=location.hash.match(/^#code-([A-Za-z0-9-]{3,24})$/);const c=(m?m[1]:u.searchParams.get("code")||"").toUpperCase();if(!/^[A-Z0-9-]{3,24}$/.test(c))return;
+(function codeFromUrl(){if(NATIVE)return;try{const u=new URL(location.href),m=location.hash.match(/^#code-([A-Za-z0-9-]{3,24})$/);const c=(m?m[1]:u.searchParams.get("code")||"").toUpperCase();if(!/^[A-Z0-9-]{3,24}$/.test(c))return;
   store.set("promo.pending",c);u.searchParams.delete("code");history.replaceState(null,"",u.pathname+u.search+(m?"":u.hash));if(SB_ON)setTimeout(()=>codeWelcome(c),1500)}catch{}})();
 // ---------- routelabels: "[Club]-ronde" of "Gemaakt door @naam" (beheer: oprichter) ----------
 let LABS=store.get("labs",{})||{};
@@ -3858,6 +3860,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"&&(PROD||/github\.i
     if(!had){splashGone()}else r.update().then(()=>{if(r.installing||r.waiting){setTimeout(splashGone,3000)}else splashGone()}).catch(splashGone);
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)up()});setInterval(up,30*60e3)}).catch(splashGone)}
 else splashGone();
+/*STORE*/
 }
 </script>
 </body>
