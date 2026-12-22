@@ -86,7 +86,7 @@ for f in F:
     if g or onb:
       r["alp"]=dict(g=g,km={str(k):round(acc[f"T{k}"]/1000,1) for k in (3,4,5,6) if acc[f"T{k}"]>=(50 if k>=5 else 100)})
       if acc["T6"]>=50:wl.append([0,f"Afgeraden: klimwerk (T6) over {round(max(acc['T6'],100)/1000,1)} km. Lopen is daar wellicht niet mogelijk; klimervaring en vaak materiaal nodig. Op eigen risico."])
-      if acc["T5"]>=50:wl.append([0,f"Moeilijk alpien pad (T5) over {round(max(acc['T5'],100)/1000,1)} km: klauterwerk met handen, blootgestelde passages, alpiene ervaring en vast ter beenheid nodig"])
+      if acc["T5"]>=50:wl.append([0,f"Moeilijk alpien pad (T5) over {round(max(acc['T5'],100)/1000,1)} km: klauterwerk met handen, blootgestelde passages, alpiene ervaring nodig en vast ter been zijn"])
       if acc["T4"]>=100:wl.append([0,f"Alpien pad (T4) over {round(acc['T4']/1000,1)} km: soms handen nodig, steil en blootgesteld, vast ter been en zonder hoogtevrees"])
       if onb:r["alp"]["onb"]=round(acc["onb"]/1000,1);wl.append([0,f"Graad onbekend over {round(acc['onb']/1000,1)} km bergpad: niet ingeschaald, reken op ruw en mogelijk alpien terrein"])
       nalp+=1

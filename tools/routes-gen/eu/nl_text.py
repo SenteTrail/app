@@ -2,7 +2,7 @@
 import re
 MON="jan feb mar apr may jun jul aug sep oct nov dec".split()
 NLM="januari februari maart april mei juni juli augustus september oktober november december".split()
-WOORD=[("trittvast","vast ter been"),("Trittvast","Vast ter been"),("klettersteigset","via-ferrataset")]
+WOORD=[("alpiene ervaring en trittvastheid nodig","alpiene ervaring nodig en vast ter been zijn"),("alpiene ervaring en vast ter beenheid nodig","alpiene ervaring nodig en vast ter been zijn"),("trittvast","vast ter been"),("Trittvast","Vast ter been"),("klettersteigset","via-ferrataset")]
 def woorden(s):
   for a,b in WOORD:s=s.replace(a,b)
   return s
