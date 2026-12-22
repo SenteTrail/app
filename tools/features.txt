@@ -155,3 +155,8 @@ async function padLoops(|lussen: trail eerst, dan afstand, dan nieuw
 function legSweep(|oude routeaanvragen worden meteen afgebroken
 function loopFit(|lus vult het vrije stuk kaart, ook bij in- en uitklappen
 function nameDodge(|plaatsnamen staan naast de lijn, niet eronder
+async function vecPack(|offline kaart = echte vectorkaart (OpenFreeMap), geen rastertegels van OpenStreetMap
+function vecBlue(|water zichtbaar blauw op de donkere kaart
+const errNl=|foutmeldingen bij inloggen in gewone taal
+const oauthCheck=|alleen loginknoppen die echt werken
+const recKeep=|opname bewaard bij sluiten of herladen
