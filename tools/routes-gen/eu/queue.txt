@@ -1,4 +1,5 @@
 # Volgende gebieden voor Sente-suggesties: naam "w,s,e,n" startpunten routes "Weergavenaam" zoekwoorden
+rupel-rivierenland 4.22,50.98,4.72,51.22 40 80 "Rupelstreek en Rivierenland" rupel boom rumst mechelen lier belgie
 veluwe 5.55,51.98,6.10,52.42 50 100 "Veluwe" veluwe nederland
 zuid-limburg-voeren 5.65,50.70,6.05,50.95 40 80 "Zuid-Limburg en Voerstreek" heuvelland voeren nederland belgie
 utrechtse-heuvelrug-gooi 5.10,51.95,5.65,52.32 40 80 "Utrechtse Heuvelrug en het Gooi" heuvelrug gooi nederland

@@ -6621,5 +6621,26 @@
 "m": 69
 }
 ]
+},
+"graubunden-davos": {
+"checked": 20,
+"removed": [
+{
+"id": "sad7032925a",
+"n": "Davos Wiesen – Alteinbach 32 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11240
+},
+{
+"id": "s63793ea522",
+"n": "Sertig Dörfli – Landwasser 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23100
+}
+]
+},
+"rupel-rivierenland": {
+"checked": 1,
+"removed": []
 }
 }
