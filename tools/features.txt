@@ -146,3 +146,6 @@ function ptsEnc(|loopjes compact bewaard, nooit stilletjes gewist
 async function routeWait(|gedeelde links en bewaarde routes uit andere streken openen
 function loopEdit(|gekozen lus aanpassen in Tekenen
 async function planReady(|planner bewaart nooit een half berekende route
+function homeCut(|thuiszone: 500 m rond start en einde blijft privé (account, deelkaart, publieke route)
+async function vidNoGps(|plaats wordt uit video's gewist voor ze online gaan
+const hsAt=|reliëf onder het water, geen grijze blokken in zee

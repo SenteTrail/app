@@ -41,6 +41,7 @@ button{cursor:pointer}
 nav.tabs{position:fixed;inset:auto 0 0 0;background:rgba(18,21,19,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--sb);z-index:1000}
 nav.tabs button.trec{color:#F4EFE6}
 nav.tabs button.trec span{width:46px;height:46px;border-radius:50%;background:#E8743B;display:grid;place-items:center;margin-top:-4px;box-shadow:0 4px 14px rgba(232,116,59,.45)}
+nav.tabs button.trec.on span{background:#e5484d;animation:trp 1.8s ease-in-out infinite}nav.tabs button.trec.on span i{border-radius:4px}@keyframes trp{50%{box-shadow:0 0 0 7px rgba(229,72,77,.28)}}@media(prefers-reduced-motion:reduce){nav.tabs button.trec.on span{animation:none}}
 nav.tabs button.trec span i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
 nav.tabs button{background:none;border:0;height:62px;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mute);padding:8px 0 4px}
 nav.tabs svg{width:24px;height:24px}
@@ -405,7 +406,7 @@ body.qopen #fab,body.qopen #plnbig,body.qopen #car{display:none!important}
 .rskr{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 8px;color:inherit;font-family:inherit;text-align:start}.rskr b{font-variant-numeric:tabular-nums}.rskr small{color:var(--mute);font-size:12.5px}.rskr u{display:block;height:8px;border-radius:4px;background:#121513;overflow:hidden}.rskr u i{display:block;height:100%;background:#E8743B;border-radius:4px}.rskm{gap:4px}.rskm>div{gap:4px}
 .rsz{display:grid;gap:6px;margin-top:10px}.rsz>div{display:grid;grid-template-columns:24px 78px minmax(0,1fr) 38px 74px;gap:6px;align-items:center;font-size:13.5px;cursor:pointer}.rsz small{color:var(--mute);font-size:12px}.rsz u{display:block;height:10px;border-radius:5px;background:#121513;overflow:hidden}.rsz u i{display:block;height:100%}.rsz b,.rsz .r{text-align:end}
 .rsno{display:grid;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px}.rsno p{margin:0;font-size:14px;color:var(--mute)}.rsun{display:block;font:700 22px "Space Grotesk",sans-serif;margin-bottom:8px}
-.info dt{flex:0 1 auto;max-width:55%}.info dd{flex:1 1 0;min-width:0;overflow-wrap:break-word}
+.info.long div,.info div.lg{display:block}.info.long dt,.info .lg dt{max-width:none;font-size:13px;margin-bottom:3px}.info .wl p{margin:0 0 6px}.info .wl p:last-child{margin:0}.info.long dd,.info .lg dd{text-align:start;font-weight:500;line-height:1.45}.info dt{flex:0 1 auto;max-width:55%}.info dd{flex:1 1 0;min-width:0;overflow-wrap:break-word}
 .tpst{display:flex;align-items:center;justify-content:center;gap:18px}.tpst b{font-size:44px;line-height:1;min-width:112px;text-align:center;font-variant-numeric:tabular-nums}.tpbar{height:8px;border-radius:4px;background:#121513;overflow:hidden;margin-top:6px}.tpbar i{display:block;height:100%;background:#E8743B;border-radius:4px;transition:width .3s}.tpr{display:flex;gap:8px;margin-top:6px}.tpf{flex:1;min-width:0;display:grid;gap:3px;text-align:center}.tpf .inp{width:100%;min-width:0;margin:0;text-align:center;padding:10px 4px}.tpf small{color:var(--mute);font-size:12px}.tpv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.tpv .pill{padding:10px 2px;font-size:13px;white-space:nowrap}.tpv .pill[aria-pressed=true]{background:#E8743B;color:#1b0f08}#tpc{width:24px;height:24px;flex:none;margin:0;accent-color:#E8743B}@media(max-width:350px){.tpv{grid-template-columns:repeat(2,minmax(0,1fr))}}.tpn{display:flex;align-items:stretch;background:var(--card);border-radius:14px;margin-top:12px}.tpn button{border:0;background:none;color:inherit;font:inherit;text-align:start;padding:12px 14px}.tpn button:first-child{flex:1;min-width:0}.tpn b,.tpn small{display:block}.tpn small{color:var(--mute);margin-top:2px}.tpn .tpnx{width:48px;text-align:center;color:var(--mute)}
 .tpst .btn{margin:0;width:56px;height:56px;padding:0;font-size:26px;border-radius:50%}
 #lvob .lvo{justify-content:stretch;justify-items:start;text-align:left;width:100%}
@@ -976,7 +977,7 @@ let SUGST=store.get("sugst",{});
 function sugDec(p){const o=[],v=[0,0,0];let i=0;while(i<p.length){for(let k=0;k<3;k++){let b,sh=0,r=0;do{b=p.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);v[k]+=(r&1)?~(r>>1):(r>>1)}o.push([v[0]/1e5,v[1]/1e5,v[2]])}return o}
 // Seizoenssluitingen (veld cl, bv. Samariakloof: enkel mei-oktober): buiten het seizoen niet tonen, in het seizoen waarschuwen
 // Jonah: "volledig en juist informeren, niet verbergen": gesloten routes en alpiene paden blijven zichtbaar, met duidelijke uitleg
-const SACX={4:"T4 alpien: wegspoor soms onduidelijk, af en toe handen nodig, blootgestelde stukken. Alleen voor ervaren bergwandelaars, trittvast en zonder hoogtevrees.",5:"T5 moeilijk alpien: klauterwerk met handen, steile blootgestelde stukken, soms sneeuwvelden. Lopen is hier meestal niet mogelijk.",6:"T6 zeer moeilijk alpien: klimwerk, vaak zonder pad, gletsjers of kabels. Afgeraden: lopen is hier wellicht niet mogelijk, volledig op eigen risico."};
+const SACX={4:"T4 alpien: wegspoor soms onduidelijk, af en toe handen nodig, blootgestelde stukken. Alleen voor ervaren bergwandelaars, vast ter been en zonder hoogtevrees.",5:"T5 moeilijk alpien: klauterwerk met handen, steile blootgestelde stukken, soms sneeuwvelden. Lopen is hier meestal niet mogelijk.",6:"T6 zeer moeilijk alpien: klimwerk, vaak zonder pad, gletsjers of kabels. Afgeraden: lopen is hier wellicht niet mogelijk, volledig op eigen risico."};
 const alpG=r=>{const a=r&&(r.alp||(r.meta&&r.meta.alp));return a?+a.g||0:-1};
 const alpX=r=>{const m=(r&&r.meta)||r||{},a=m.alp||{};return{vf:+a.vf||0,glac:+m.glac||0}};
 // jachtsluitingen (Wallonië, SPW/DNF): enkel komende dagen
@@ -997,7 +998,7 @@ function alpInfo(r){const g=alpG(r),a=r.alp||(r.meta&&r.meta.alp),X=alpX(r),J=ja
    ${X.vf>0&&g<6?`<div class="alpw">⚠ <b>Afgeraden.</b> Deze route bevat ${nf(X.vf)} km via ferrata (klettersteig): klimwerk aan kabels, enkel met klettersteigset en ervaring. Lopen is daar niet mogelijk. Op eigen risico.</div>`:""}
    ${X.glac>0?`<div class="alpw t5">⚠ Deze route loopt ${X.glac>=1000?nf(X.glac/1000)+" km":Math.round(X.glac/10)*10+" m"} over een gletsjer: spleten mogelijk, enkel met gletsjeruitrusting en ervaring.</div>`:""}
    ${J.length?`<div class="alpw ${jachtToday(r)?"":"cl"}">🦌 <b>${jachtToday(r)?"Vandaag gesloten wegens jacht.":"Gesloten wegens jacht op:"}</b> ${J.slice(0,8).map(fdd).join(", ").replace(/\.$/,"")}${J.length>8?" …":"."} <span class="sample" style="margin:0">Bron: Service public de Wallonie (DNF). Ook op andere dagen kan er gejaagd worden: volg ter plaatse de borden.</span></div>`:""}
-   ${a?`<div class="sec"><h2>Moeilijkheid bergpaden</h2><dl class="info">${rows}${X.vf>0?`<div><dt>Via ferrata</dt><dd>${nf(X.vf)} km klimwerk aan kabels</dd></div>`:""}${a.onb>0?`<div><dt>Graad onbekend</dt><dd>${nf(+a.onb)} km bergpad zonder officiële graad. Reken op moeilijk terrein.</dd></div>`:""}${!rows&&!(a.onb>0)?`<div><dt>Graad</dt><dd>Geen alpiene stukken bekend (T3 of lager).</dd></div>`:""}</dl><p class="sample" style="margin:6px 0 0">Graad volgens de SAC-schaal van OpenStreetMap.</p></div>`:""}`}
+   ${a?`<div class="sec"><h2>Moeilijkheid bergpaden</h2><dl class="info long">${rows}${X.vf>0?`<div><dt>Via ferrata</dt><dd>${nf(X.vf)} km klimwerk aan kabels</dd></div>`:""}${a.onb>0?`<div><dt>Graad onbekend</dt><dd>${nf(+a.onb)} km bergpad zonder officiële graad. Reken op moeilijk terrein.</dd></div>`:""}${!rows&&!(a.onb>0)?`<div><dt>Graad</dt><dd>Geen alpiene stukken bekend (T3 of lager).</dd></div>`:""}</dl><p class="sample" style="margin:6px 0 0">Graad volgens de SAC-schaal van OpenStreetMap.</p></div>`:""}`}
 // T6 of gesloten: eerst bevestigen voor navigatie of export
 function riskGate(r,go){const g=alpG(r),X=alpX(r),jt=jachtToday(r);if(g<6&&!r.shut&&!X.vf&&!jt){go();return}
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">${r.shut||jt?"Deze route is nu gesloten":"Afgeraden route"}</h2><p style="margin:0">${jt?"Vandaag is er een jachtsluiting op deze route. Lopen is verboden in het afgesloten gebied.":r.shut?"Een deel van deze route is in deze periode gesloten. Loop ze alleen als de toegang ter plaatse open is.":g>=6?"Deze route bevat T6-stukken: klimwerk, vaak zonder pad. Lopen is daar wellicht niet mogelijk.":"Deze route bevat via ferrata: klimwerk aan kabels. Lopen is daar niet mogelijk."} Je gaat verder op eigen risico.</p><button class="btn p" data-ok style="margin:0">Ik begrijp het, ga verder</button><button class="btn s" data-x style="margin:0">Annuleer</button></div>`;
@@ -1086,16 +1087,22 @@ function raceInfo(r){const x=r.race||{},dt=x.date?new Date(x.date).toLocaleDateS
    <div><dt>Herkomst</dt><dd>Officiële GPX van de organisator</dd></div></dl>
   <p class="sample" style="margin:8px 0 0">Buiten de wedstrijd zijn er geen posten, geen bewegwijzering en geen hulpdiensten. Stukken kunnen over privéterrein lopen dat enkel op de wedstrijddag open is: volg ter plaatse de borden en de regels. Het parcours kan elk jaar wijzigen.</p>
   ${x.u?`<a class="btn s" style="margin:10px 0 0" href="${esc(x.u)}" target="_blank" rel="noopener">Info en inschrijven bij de organisator</a>`:""}</div>`}
+// Punten langs de route: zelfde soort op één regel. Oude routegegevens stoppen na precies 12 punten: ligt dat ver voor het einde, dan zeggen we dat (safe.vol=1 = lijst is volledig).
+function kmList(A,d,vol){const G=new Map();A.slice().sort((a,b)=>(+a[0]||0)-(+b[0]||0)).forEach(w=>{const n=String(w[1]||"");if(!G.has(n))G.set(n,[]);G.get(n).push(nf(+w[0]||0))});
+  const last=Math.max(...A.map(w=>+w[0]||0));
+  return[...G].map(([n,k])=>`${n==="Drinkwater"&&G.size===1?"":/^(Drinkwater|Bron)$/.test(n)?`<span>${esc(n)}</span>`:`<span translate="no">${esc(n)}</span>`} km ${k.join(" · ")}`).join("<br>")+(!vol&&A.length===12&&d-last>5?`<br><span class="sample" style="margin:0">Deze lijst stopt bij km ${nf(last)}. Kijk voor het vervolg op de kaart.</span>`:"")}
+const warnTxt=t=>String(t||"").replace(/trittvastheid/g,"vaste tred").replace(/trittvast/g,"vast ter been").replace(/(\d)\.(\d+) km/g,(_,a,b)=>nf(+(a+"."+b))+" km");
+if(location.hostname==="localhost")window.__kmList=kmList;
 function sugSafety(r){const m=r.meta||{},s=m.safe||{},hi=m.hi||[];const kmf=k=>`km ${nf(+k||0)}`;
   return alpInfo(r)+`<div class="sec"><h2>${r.sug?"Sente-suggestie":r.lop?"Gecheckt door lopers":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} ${unkOf(r)?`Sente berekende deze lus. Ondergrond voor ${Math.round(unkOf(r)*100)}% van de route niet bekend. `:`<span>Sente berekende deze lus:</span> <span>${Math.round((m.off||0)*100)}% onverhard</span>, <span>${Math.round((m.single||0)*100)}% smalle paden</span>, <span>${Math.round((m.forest||0)*100)}% bos</span>${hi.map(h=>`, <span>${esc(h)}</span>`).join("")}. `}${r.sug?"Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.":""}</p><p class="sample" style="margin:0"><span>Start:</span> <span>${esc((m.start&&m.start.kind)||"Startpunt")}</span>${m.start&&m.start.name?` <span translate="no">${esc(m.start.name)}</span>`:""}.</p></div></div>
   <div class="sec"><h2>Veiligheid</h2><dl class="info">
    <div><dt>Verste punt van een verharde weg</dt><dd>${s.maxroad!=null?(s.maxroad>=1000?nf(s.maxroad/1000)+" km":Math.round(s.maxroad/10)*10+" m"):"onbekend"}</dd></div>
    <div><dt>Uitstapmogelijkheden</dt><dd>${s.exits?`${s.exits} ${s.exits===1?"weg":"wegen"} gekruist onderweg`:"geen: de lus blijft op paden, keer terug langs dezelfde weg"}</dd></div>
    <div><dt>Gsm-bereik</dt><dd>${esc(String(s.reach||"onbekend").replace(/waarschijnlijk ok/i,"waarschijnlijk goed"))} <span class="sample" style="margin:0">(schatting)</span></dd></div>
-   <div><dt>Drinkwater</dt><dd>${(()=>{const W=(s.water||[]).slice().sort((a,b)=>(+a[0]||0)-(+b[0]||0)),rx=/\s*[(,·–-]?\s*niet gegarandeerd drinkbaar\)?/i,warn=W.some(w=>rx.test(w[1]||""));return W.length?W.map(w=>`${kmf(w[0])} ${(n=>/^(Drinkwater|Bron)$/.test(n)?`<span>${esc(n)}</span>`:`<span translate="no">${esc(n)}</span>`)(String(w[1]||"").replace(rx,""))}`).join("<br>")+(warn?`<br><span class="sample" style="margin:0">Niet overal gegarandeerd drinkbaar: filter of kook bij twijfel.</span>`:""):"geen bekend punt: neem genoeg mee"})()}</dd></div>
-   ${(s.food||[]).length?`<div><dt>Bevoorrading</dt><dd>${s.food.slice(0,6).map(w=>`${kmf(w[0])} ${esc(w[1])}`).join("<br>")}</dd></div>`:""}
+   <div class="lg"><dt>Drinkwater</dt><dd>${(()=>{const rx=/\s*[(,·–-]?\s*niet gegarandeerd drinkbaar\)?/i,warn=(s.water||[]).some(w=>rx.test(w[1]||""));return(s.water||[]).length?kmList(s.water.map(w=>[w[0],String(w[1]||"").replace(rx,"")]),r.d,s.vol)+(warn?`<br><span class="sample" style="margin:0">Niet overal gegarandeerd drinkbaar: filter of kook bij twijfel.</span>`:""):"geen bekend punt: neem genoeg mee"})()}</dd></div>
+   ${(s.food||[]).length?`<div class="lg"><dt>Bevoorrading</dt><dd>${kmList(s.food,r.d,s.vol)}</dd></div>`:""}
    ${(m.cl||[]).length?`<div><dt>Seizoensgebonden toegang</dt><dd>${m.cl.map(c=>`<span translate="no">${esc(c.naam)}</span> (${nf(c.km)} km): <span translate="no">${clMon(c.open[0])} – ${clMon(c.open[1])}</span>. <span>Buiten het seizoen en bij slecht weer gesloten.</span>`).join("<br>")}</dd></div>`:""}
-   ${(s.warn||[]).length?`<div><dt>Let op</dt><dd>${s.warn.map(w=>`${+w[0]>0?`<span translate="no">${kmf(w[0])}:</span> `:""}<span>${(/^Afsluiting volgens OpenStreetMap:/.test(w[1]||"")?`<span>Afsluiting volgens OpenStreetMap</span>: <span translate="no">${esc(String(w[1]).replace(/^Afsluiting volgens OpenStreetMap:\s*/,"").replace(/^(access|foot):conditional=no\s*@\s*/,"").replace(/^\((.*)\)$/,"$1"))}</span>`:"")||esc(String(w[1]||"").replace(/^Steile afdalingen \(>\s*(\d+)%\):\s*(\d+)x/i,(_,p,n)=>`${n} steile ${n==="1"?"afdaling":"afdalingen"} (meer dan ${p}%)`))}</span>`).join("<br>")}</dd></div>`:""}
+   ${(s.warn||[]).length?`<div class="lg"><dt>Let op</dt><dd class="wl">${s.warn.map(w=>[w[0],warnTxt(w[1])]).sort((a,b)=>(+a[0]||1e9)-(+b[0]||1e9)).map(w=>`<p>${+w[0]>0?`<span translate="no">${kmf(w[0])}:</span> `:""}<span>${(/^Afsluiting volgens OpenStreetMap:/.test(w[1]||"")?`<span>Afsluiting volgens OpenStreetMap</span>: <span translate="no">${esc(String(w[1]).replace(/^Afsluiting volgens OpenStreetMap:\s*/,"").replace(/^(access|foot):conditional=no\s*@\s*/,"").replace(/^\((.*)\)$/,"$1"))}</span>`:"")||esc(String(w[1]||"").replace(/^Steile afdalingen \(>\s*(\d+)%\):\s*(\d+)x/i,(_,p,n)=>`${n} steile ${n==="1"?"afdaling":"afdalingen"} (meer dan ${p}%)`))}</span></p>`).join("")}</dd></div>`:""}
   </dl></div>`}
 setTimeout(sugLoad,900);window.__sugSet=sugSet;
 build();
@@ -1190,7 +1197,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="136";
+const APPV="137";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1286,7 +1293,7 @@ function initMapL(){
   topo(map);
   townLayer=L.layerGroup(TOWNS.map(([n,lo,la,b])=>L.marker([la,lo],{interactive:false,icon:L.divIcon({className:"townlbl"+(b?" tbig":""),html:esc(n),iconSize:[150,18],iconAnchor:[-6,9]})})));if(!REMOTE)townLayer.addTo(map);
   const upd=()=>{map.getContainer().classList.toggle("hide-towns",map.getZoom()<8);renderCarousel()};
-  map.on("moveend",clusterize);
+  map.on("moveend",clusterize);map.on("moveend",raceDodge);
   map.on("zoomend moveend",upd);
   map.on("click",()=>{$("lsheet").hidden=true;selId=null;clFocus=null;carKey="";clusterize();styleLines();renderCarousel()});
   drawRoutes();
@@ -1308,8 +1315,11 @@ const toScr=ll=>map._ml?map.latLngToLayerPoint(ll):map.latLngToContainerPoint(ll
 function uiRects(){const mr=$("map").getBoundingClientRect();return[...document.querySelectorAll("#fab button,#plnbig,#car,.topbar .sbar,#chips,#ibar:not([hidden]),.maplibregl-ctrl-attrib")].map(e=>{const r=e.getBoundingClientRect();return r.width?{l:r.left-mr.left-6,t:r.top-mr.top-6,r:r.right-mr.left+6,b:r.bottom-mr.top+6}:null}).filter(Boolean)}
 // wedstrijdlabels wijken: liggen ze op een bel, een ander label of een knop, dan even niet tonen
 function raceDodge(){clearTimeout(raceDodge.t);raceDodge.t=setTimeout(()=>{const ov=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
-  const busy=[...document.querySelectorAll("#map .clu,#map .pin1,#map .me,#fab button,#plnbig,#car .cc,.topbar .sbar,#chips button")].map(e=>e.getBoundingClientRect()).filter(r=>r.width),shown=[];
-  document.querySelectorAll("#map .rpin").forEach(e=>{e.style.visibility="";const r=e.getBoundingClientRect();if(!r.width)return;if(busy.some(b=>ov(r,b))||shown.some(b=>ov(r,b)))e.style.visibility="hidden";else shown.push(r)})},60)}
+  const busy=[...document.querySelectorAll("#map .clu,#map .pin1,#map .me,#map .meh,#fab button,#plnbig,#car .cc,.topbar .sbar,#chips button")].map(e=>e.getBoundingClientRect()).filter(r=>r.width),shown=[];
+  document.querySelectorAll("#map .rpin").forEach(e=>{e.style.visibility="";e.style.top="";const q=e.getBoundingClientRect();if(!q.width)return;
+    // twee wedstrijden in hetzelfde dorp: onder elkaar zetten in plaats van er één te verbergen
+    for(const dy of[0,-28,28,-56,56]){const r={left:q.left-2,right:q.right+2,top:q.top+dy-2,bottom:q.bottom+dy+2};if(!busy.some(b=>ov(r,b))&&!shown.some(b=>ov(r,b))){if(dy)e.style.top=dy+"px";shown.push(r);return}}
+    e.style.visibility="hidden"})},60)}
 const cluLL=g=>{const m=[g.reduce((a,r)=>a+r.trk[0][0],0)/g.length,g.reduce((a,r)=>a+r.trk[0][1],0)/g.length];let b=g[0],d=1e9;for(const r of g){const x=hav(m,r.trk[0]);if(x<d){d=x;b=r}}return[b.trk[0][0],b.trk[0][1]]};
 const cluHtml=(n,c)=>`<div class="clu${c?" "+c:""}${n>=1000?" big":""}">${n>=10000?Math.round(n/1000)+"k":n}</div>`,cluSz=n=>n>=1000?52:40;
 function clItems(cl){return cl.map(c=>c.g).map(g=>({ll:cluLL(g),html:g.length>1?cluHtml(g.length):`<div class="pin1"></div>`,size:g.length>1?cluSz(g.length):18,n:g.length,b:L.latLngBounds(g.map(r=>[r.trk[0][0],r.trk[0][1]])),g,fn:()=>{if(g.length>1)clusterGo(g);else select(g[0].id,true)}}))}
@@ -1401,6 +1411,7 @@ function mlAdapter(m){const evs={click:[]};
     getContainer:()=>m.getContainer(),
     invalidateSize:()=>{m.resize();return A},
     on:(ev,fn)=>{ev.split(" ").forEach(e=>{if(e==="click")evs.click.push(fn);else m.on(e,()=>fn())});return A},
+    once:(ev,fn)=>{m.once(ev,()=>fn());return A},
     flyTo:(ll,z)=>{m.flyTo({center:LL(ll),zoom:(z??A.getZoom())-1,essential:true,speed:1.4});return A},
     setView:(ll,z)=>{m.easeTo({center:LL(ll),zoom:(z??A.getZoom())-1,duration:500});return A},
     fitBounds:(b,o)=>{fit(b,o,0);return A},
@@ -1415,12 +1426,14 @@ const VSTS={};function vecStyle(n="dark"){if(!VSTS[n])VSTS[n]=(async()=>{if(!REM
   try{const r=await fetch("https://tiles.openfreemap.org/styles/"+n,{signal:ac.signal});clearTimeout(t);if(!r.ok)return null;const st=await r.json();return st&&st.layers&&st.sources?st:null}catch{return null}})().then(st=>{if(!st)setTimeout(()=>delete VSTS[n],3000);return st});return VSTS[n]}
 // Scherpe topokaart: vectorkaart (OpenFreeMap liberty) + reliëf + hoogtelijnen (maplibre-contour uit de AWS-hoogtedata)
 let ctP=null,ctSrc=null;function ctLoad(){if(!ctP)ctP=mlLoad().then(()=>window.mlcontour?0:new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="ml/maplibre-contour.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})).then(()=>{ctSrc=new mlcontour.DemSource({url:DEMURL,encoding:"terrarium",maxzoom:13,worker:true,cacheSize:200});ctSrc.setupMaplibre(maplibregl)});return ctP}
+// Reliëf hoort onder het water: de hoogtedata kent uitgezoomd ook de zeebodem, dat gaf grijze blokken in zee (bv. Kreta)
+const hsAt=ls=>{const w=ls.findIndex(l=>l["source-layer"]==="water"&&l.type==="fill"),i=w<0?ls.findIndex(l=>l.type==="symbol"):w;return i<0?ls.length:i};
 function vecTopo(st){const s2=vecLang(JSON.parse(JSON.stringify(st)));s2.sources.dem={type:"raster-dem",tiles:[DEMURL],encoding:"terrarium",tileSize:256,maxzoom:15,attribution:"Reliëf: AWS Terrain Tiles"};s2.sources.dem3=DEM3();
-  const i0=s2.layers.findIndex(l=>l.type==="symbol"),add=[{id:"hs",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":.35,"hillshade-shadow-color":"#473b24","hillshade-highlight-color":"#fff","hillshade-accent-color":"#5a4a2a"}}];
+  const i0=hsAt(s2.layers),add=[{id:"hs",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":.35,"hillshade-shadow-color":"#473b24","hillshade-highlight-color":"#fff","hillshade-accent-color":"#5a4a2a"}}];
   if(ctSrc){s2.sources.ct={type:"vector",tiles:[ctSrc.contourProtocolUrl({thresholds:{11:[50,250],12:[20,100],13:[20,100],14:[10,50],15:[10,50]},contourLayer:"c",elevationKey:"e",levelKey:"l"})],maxzoom:15};
     add.push({id:"ct",type:"line",source:"ct","source-layer":"c",minzoom:11,paint:{"line-color":"#a0743c","line-opacity":["match",["get","l"],1,.55,.3],"line-width":["match",["get","l"],1,1,.6]}});
     s2.layers.push({id:"ctl",type:"symbol",source:"ct","source-layer":"c",minzoom:13,filter:[">",["get","l"],0],layout:{"symbol-placement":"line","text-size":10,"text-field":["concat",["number-format",["get","e"],{}]," m"],"text-font":(s2.layers.find(l=>l.layout&&l.layout["text-font"])||{layout:{"text-font":["Noto Sans Regular"]}}).layout["text-font"]},paint:{"text-color":"#7a5527","text-halo-color":"#fff","text-halo-width":1}})}
-  s2.layers.splice(i0<0?s2.layers.length:i0,0,...add);return s2}
+  s2.layers.splice(i0,0,...add);return s2}
 // Kaartnamen in de taal van het toestel (name:nl, name:fr, …), anders de lokale naam.
 const MAPLANG=((navigator.languages&&navigator.languages[0])||navigator.language||"nl").slice(0,2).toLowerCase();
 function vecLang(s2){const tf=["coalesce",["get","name:"+MAPLANG],["get","name"],["get","name:latin"]];
@@ -1432,7 +1445,7 @@ const DEM3=()=>({type:"raster-dem",tiles:["https://tiles.mapterhorn.com/{z}/{x}/
 function vecWithRelief(st){const s2=JSON.parse(JSON.stringify(st));
   vecLang(s2);
   s2.sources.dem={type:"raster-dem",tiles:[DEMURL],encoding:"terrarium",tileSize:256,maxzoom:15,attribution:"Reliëf: AWS Terrain Tiles"};s2.sources.dem3=DEM3();
-  const i=s2.layers.findIndex(l=>l.type==="symbol");s2.layers.splice(i<0?s2.layers.length:i,0,{id:"hs",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":.4,"hillshade-shadow-color":"#000","hillshade-highlight-color":"#a8c2ae","hillshade-accent-color":"#000"}});return s2}
+  s2.layers.splice(hsAt(s2.layers),0,{id:"hs",type:"hillshade",source:"dem",paint:{"hillshade-exaggeration":.4,"hillshade-shadow-color":"#000","hillshade-highlight-color":"#a8c2ae","hillshade-accent-color":"#000"}});return s2}
 async function mlStyleFor(){if(baseMode==="donker"){const st=await vecStyle();if(st)return{style:vecWithRelief(st),kind:"vec"}}
   if(baseMode==="topo"){const st=await vecStyle("liberty");if(st){await ctLoad().catch(()=>{});return{style:vecTopo(st),kind:"vec"}}}return{style:mlStyle(),kind:"ras"}}
 let lglP=null;function lglLoad(){if(!lglP)lglP=mlLoad().then(()=>window.L.maplibreGL?0:new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="ml/leaflet-maplibre-gl.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));return lglP}
@@ -1536,7 +1549,7 @@ function mlClusters0(){{const T=trackIds(),k=[...T].sort().join();if(k!==trkKey&
     if(bi>=0){const k=old[bi];old[bi]=null;k.setLngLat(LL(it.ll));k.getElement()._fn=it.fn;nw.push(k)}
     else{const k=mlMarker(it.html,it.size,it.ll,null),el=k.getElement();k._h=it.html;el._fn=it.fn;el.addEventListener("click",e=>{e.stopPropagation();el._fn&&el._fn()});el.firstElementChild?.classList.add("mkin");nw.push(k)}}
   old.forEach(k=>{if(!k)return;const c=k.getElement().firstElementChild;if(c){c.classList.add("mkout");setTimeout(()=>k.remove(),160)}else k.remove()});ML.mk=nw;raceDodge()}
-function mlRaces(){const ms=upRaces().map(r=>{const k=mlMarker(raceHtml(r),0,[r.la,r.lo],()=>raceSheet(RACES.indexOf(r)));k.getElement().style.zIndex=0;return k});
+function mlRaces(){const ms=upRaces().map(r=>{const k=mlMarker(raceHtml(r),0,[r.la,r.lo],()=>raceSheet(RACES.indexOf(r)));k.getElement().style.zIndex=0;return k});raceDodge();
   const RU=upRaces(),upd=()=>{const z=map.getZoom();ms.forEach((k,i)=>k.getElement().style.display=racesOn&&(z>=9||(RU[i].ws&&z>=7))?"":"none")};ML.m.on("zoomend",upd);ML.raceUpd=upd;upd()}
 function mlGps(){const ll=[gpsPos[0],gpsPos[1]],m=ML.m;
   if(!ML.me){ML.me=mlMarker('<div class="me"></div>',22,ll);ML.me.getElement().style.cursor="";ML.me.getElement().style.zIndex=5}
@@ -1571,7 +1584,7 @@ async function mlInit(){
       const p=f.find(x=>x.layer.id==="tl-poi");if(p){const P=TLPOI[p.properties.t];mapPoiSheet(P[1],p.properties.n||"",p.geometry.coordinates);return}
       A._evs.click.forEach(fn=>fn())});
     m.on("mouseenter","tl-poi",()=>m.getCanvas().style.cursor="pointer");m.on("mouseleave","tl-poi",()=>m.getCanvas().style.cursor="");
-    map.on("moveend",mlClusters);map.on("zoomend",ml3dGuard);
+    map.on("moveend",mlClusters);map.on("moveend",raceDodge);map.on("zoomend",ml3dGuard);
     map.on("moveend",renderCarousel);
     map.on("click",()=>{$("lsheet").hidden=true;selId=null;clFocus=null;carKey="";mlClusters();mlStyleLines();renderCarousel()});
     m.on("pitchend",()=>{const p=m.getPitch()>5;if(p!==ML.d3&&!p&&ML.d3)ml3d(false)});
@@ -1637,7 +1650,7 @@ function locHelp(code){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(
   document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector("#lhcl").onclick=close;sh.querySelector("#lhre").onclick=()=>{close();gpsStart(startHere)}}
 setInterval(()=>{try{if(map&&map.getCenter){const c=map.getCenter();store.set("map.last",[+c.lat.toFixed(4),+c.lng.toFixed(4),Math.round(map.getZoom()*2)/2])}}catch{}},5000);
 document.addEventListener("touchstart",e=>{if(Date.now()-startT0>1500&&e.target.closest&&e.target.closest("#map"))startMoved=true},{passive:true,capture:true});
-function gpsDraw(){if(!map||!gpsPos)return;if(map._ml)return mlGps();const ll=[gpsPos[0],gpsPos[1]];
+function gpsDraw(){if(!map||!gpsPos)return;if(document.querySelector("#map .rpin"))raceDodge();if(map._ml)return mlGps();const ll=[gpsPos[0],gpsPos[1]];
   if(!gpsMk){gpsMk=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000}).addTo(map);gpsAcc=L.circle(ll,{radius:gpsPos[2],color:"#E8743B",weight:1,opacity:.5,fillOpacity:.1,interactive:false}).addTo(map)}
   else{gpsMk.setLatLng(ll);gpsAcc.setLatLng(ll).setRadius(gpsPos[2])}
   if(follow){map.setView(ll,Math.max(map.getZoom(),13));follow=false}}
@@ -1781,8 +1794,9 @@ function watchSheet(r){let br=store.get("watch.brand","garmin");const sh=documen
 const STK={goed:["✅","Goed begaanbaar","#3fb950"],modder:["🟤","Modderig","#b7791f"],boom:["🌳","Boom over het pad","#c9a227"],overstroomd:["🌊","Onder water","#4ea3ff"],afgesloten:["⛔","Afgesloten","#e5484d"],jacht:["🎯","Jacht bezig","#e5484d"],werken:["🚧","Werken / omleiding","#E8743B"],gevaarlijk:["⚠️","Gevaarlijk stuk","#e5484d"]};
 const ago=t=>{const d=Math.floor((Date.now()-Date.parse(t))/864e5);return d<=0?"vandaag":d===1?"gisteren":d<7?d+" dagen geleden":d<14?"vorige week":Math.round(d/7)+" weken geleden"};
 let stAll=null;
-async function statusLoad(id){try{await sbInit();let q=sb.from("route_status").select("*").order("created_at",{ascending:false}).limit(id?30:300);if(id)q=q.eq("route_id",id);const {data,error}=await q;if(error)return null;return data}catch{return null}}
-async function statusAll(){if(!stAll)stAll=statusLoad(null).then(a=>{const m={};(a||[]).forEach(x=>{if(Date.now()-Date.parse(x.created_at)<21*864e5)(m[x.route_id]=m[x.route_id]||[]).push(x)});return m});return stAll}
+const maxWait=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),ms))]);
+async function statusLoad(id){try{await maxWait(sbInit(),4000);let q=sb.from("route_status").select("*").order("created_at",{ascending:false}).limit(id?30:300);if(id)q=q.eq("route_id",id);const {data,error}=await maxWait(q,4000);if(error)return null;return data}catch{return null}}
+async function statusAll(){if(!stAll)stAll=statusLoad(null).then(a=>{if(!a)setTimeout(()=>stAll=null,30000);const m={};(a||[]).forEach(x=>{if(Date.now()-Date.parse(x.created_at)<21*864e5)(m[x.route_id]=m[x.route_id]||[]).push(x)});return m});return stAll}
 function statusBadge(list){if(!list||!list.length)return"";const top=list.find(x=>["afgesloten","overstroomd","gevaarlijk","jacht"].includes(x.kind))||list[0];const K=STK[top.kind];return`<span class="stb" style="background:${K[2]}">${K[0]} ${K[1]} · ${ago(top.created_at)}</span>`}
 async function statusShow(r){const el=$("rstat");if(!el)return;const a=(await statusLoad(r.id))?.filter(x=>!BLK?.has(x.user_id))??null;if(location.hash!=="#route-"+r.id)return;
   const fresh=(a||[]).filter(x=>Date.now()-Date.parse(x.created_at)<30*864e5);
@@ -1892,7 +1906,7 @@ function supInbox(list){const sh=document.createElement("div");sh.className="she
     sh.querySelectorAll("[data-dn]").forEach(b=>b.onclick=async()=>{const id=+b.dataset.dn;try{await supCall({action:"ticket_done",ticket:id});done(id)}catch{toast("Lukte niet")}})};
   draw()}
 async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te downloaden");location.hash="lopers";return}toast("Je gegevens verzamelen…");
-  try{const j=await supCall({action:"export"});if(!j.ok)throw 0;const f=new File([JSON.stringify({...j.data,loopprofiel:store.get("pace",{}),loopjes_voor_tempo:[...store.get("pace.runs",[]),...store.get("pace.flat",[])],loopjes_op_dit_toestel:ACTS},null,2)],"sente-mijn-gegevens.json",{type:"application/json"});
+  try{const j=await supCall({action:"export"});if(!j.ok)throw 0;const{data:vol}=await sb.from("run_tracks_full").select("run_id,track");const f=new File([JSON.stringify({...j.data,loopjes_volledig_spoor:vol||[],loopprofiel:store.get("pace",{}),loopjes_voor_tempo:[...store.get("pace.runs",[]),...store.get("pace.flat",[])],loopjes_op_dit_toestel:ACTS},null,2)],"sente-mijn-gegevens.json",{type:"application/json"});
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mijn Sente-gegevens"}).catch(()=>{})}
     else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
@@ -2060,7 +2074,7 @@ async function enrich(r){
     const tot=Object.values(d.s).reduce((a,b)=>a+b,0)||1,known=tot-(d.s.onb||0),trail=unpOf(r)!=null?unpOf(r):known>.05?((d.s.single||0)+(d.s.bos||0)+(d.s.grind||0))/known:null;
     {const D0=srfFromOld(d);srfShow(r,D0,trail);srfLoad(r).then(D=>srfShow(r,D,trail)).catch(()=>{const e=$("surf")?.querySelector(".sample");if(e&&/laden/.test(e.textContent))e.textContent="Details per ondergrond zijn nu niet bereikbaar."})}
     const pk=d.park;$("park").className="";
-    $("park").innerHTML=pk?`<a style="color:var(--acc)" href="javascript:void 0" id="pkgo">${esc(pk.name||"Parking")}, <span>${pk.dist<1000?pk.dist+" m":nf(pk.dist/1000)+" km"} van start</span></a><br><a class="sample" style="font-size:12px" href="https://maps.apple.com/?daddr=${pk.lat},${pk.lon}" target="_blank" rel="noopener">Rijroute in je Kaarten-app</a>`:"Geen parking op de kaart binnen 800 m";
+    $("park").innerHTML=pk?`<a style="color:var(--acc)" href="javascript:void 0" id="pkgo">${esc(pk.name||"Parking")}, <span>${pk.dist<1000?pk.dist+" m":nf(pk.dist/1000)+" km"} van start</span></a><br><a class="sample" style="font-size:12px" href="${/Android/i.test(navigator.userAgent)?`geo:${pk.lat},${pk.lon}?q=${pk.lat},${pk.lon}`:`https://maps.apple.com/?daddr=${pk.lat},${pk.lon}`}" target="_blank" rel="noopener">Rijroute in je Kaarten-app</a>`:"Geen parking op de kaart binnen 800 m";
     if($("pkgo"))$("pkgo").onclick=()=>__fly(pk.lat,pk.lon);
     showWater(r,d.poi||[]);
     warn(r,d);crowd(r,d);seasonShow(r,d);
@@ -2270,8 +2284,9 @@ const PTK=[1e6,1e6,10,.01];
 function ptsEnc(P){let o="";const v=[0,0,0,0],T=P.length?P[0][3]||0:0;for(const p of P)for(let k=0;k<4;k++){let x;if(k===2)x=p[2]==null?-99999:Math.round(p[2]*10);else if(k===3)x=Math.round(((p[3]||T)-T)*.01);else x=Math.round(p[k]*1e6);
     let d=x-v[k];v[k]=x;d=d<0?-2*d-1:2*d;while(d>=32){o+=String.fromCharCode(95+d%32);d=Math.floor(d/32)}o+=String.fromCharCode(63+d)}return o}
 function ptsDec(z,T){const o=[],v=[0,0,0,0];let i=0;while(i<z.length){for(let k=0;k<4;k++){let c,m=1,r=0;do{c=z.charCodeAt(i++)-63;r+=(c%32)*m;m*=32}while(c>=32);v[k]+=r%2?-(r+1)/2:r/2}o.push([v[0]/1e6,v[1]/1e6,v[2]===-99999?null:v[2]/10,T?T+v[3]*100:0])}return o}
+const noDate=n=>String(n||"").replace(/ · \d{1,2}[./-]\d{1,2}[./-]\d{4}$/,"");
 const recs={_r:null,_a:[],_l:null,_x:null,
-  un(x){if(x&&x.z!=null){x.pts=ptsDec(x.z,x.zt);delete x.z;delete x.zt}return x},
+  un(x){if(x&&x.z!=null){x.pts=ptsDec(x.z,x.zt);delete x.z;delete x.zt}if(x&&x.name)x.name=noDate(x.name);return x},
   pk(x){const P=x.pts;if(!P||!P.length||P.some(p=>p.length>4))return x;const {pts,...o}=x;return{...o,z:ptsEnc(P),zt:P[0][3]||0}},
   all(){const r=localStorage.getItem("trail.sente.recs"),l=localStorage.getItem("trail.rec.live");
     if(r!==this._r){try{this._a=(JSON.parse(r)||[]).map(this.un)}catch{this._a=[]}this._r=r}if(l!==this._l){try{this._x=this.un(JSON.parse(l))}catch{this._x=null}this._l=l}
@@ -2308,7 +2323,7 @@ function recWatch(){if(rec.watch!=null)return;if(!navigator.geolocation){toast("
       if(l)recPos({coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy,altitude:l.altitude},timestamp:l.time||Date.now()})}).then(id=>{if(rec)rec.bgw=id;else CP.BackgroundGeolocation.removeWatcher({id})}).catch(()=>{})}
   else rec.watch=navigator.geolocation.watchPosition(q=>recPos(q),e=>{if(e.code===1){$("rstt").textContent="Geef Sente toegang tot je locatie";toast("Sta locatie toe: Instellingen > Privacy > Locatievoorzieningen > Safari-websites")}else if(!rec||rec.state==="idle")$("rstt").textContent="Gps zoeken…"},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
 window.__recPos=q=>recPos(q);
-if(location.hostname==="localhost")window.__run={get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
+if(location.hostname==="localhost")window.__run={homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
 // Eén gps-punt bij een loop. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
 function trkAdd(o,c,t){const p=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t],last=o.pts[o.pts.length-1];
   if(last&&!o.gap){const d=hav(last,p);if(d<0.004)return null;if(d/((t-last[3])/3.6e6||1e-9)>30)return null;o.dist+=d;
@@ -2369,10 +2384,10 @@ function recUI(){if(!rec)return;const st=rec.state,tm=recTime();
 function confirmLite(){toast("Te kort om te bewaren. Opname gestopt.");return true}
 async function wakeRec(){try{rec.wl=await navigator.wakeLock?.request("screen")}catch{}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&rec&&rec.state==="run")wakeRec()});
-setInterval(()=>{if(rec&&location.hash.startsWith("#opnemen"))recUI2()},1000);
+setInterval(()=>{if(rec&&location.hash.startsWith("#opnemen"))recUI2();const on=!!rec&&rec.state!=="idle",b=$("trec");if(b.classList.contains("on")!==on){b.classList.toggle("on",on);b.setAttribute("aria-label",on?"Opname loopt, terug naar je opname":"Opnemen")}},1000);
 function recUI2(){$("rdist").textContent=nf(rec.dist,2);$("rup").textContent=Math.round(rec.up);$("rtime").textContent=fmtT(recTime());const tm=recTime();$("rpace").textContent=rec.dist>.05?fmtT(tm/rec.dist):"–"}
 function recSave(draft){if(!rec)return;const r=rec.route&&R.find(x=>x.id===rec.route);
-  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?r.n:"Trailrun")+" · "+new Date(rec.t0||Date.now()).toLocaleDateString(window.DLC||"nl-BE"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null})}
+  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?r.n:"Trailrun"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null})}
 // iPhone sluit Safari soms tijdens een lange loop: een onderbroken opname kan je na het heropenen gewoon verder zetten
 function recResumeCheck(){if(rec||nav)return;const d=recs.all().filter(x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(!d||store.get("rec.skip",null)===d.id)return;
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Je opname werd onderbroken</h2>
@@ -2407,7 +2422,7 @@ async function addPhotos(id,files){const x=recs.get(id);if(!x)return;x.photos=x.
         const up=await sb.storage.from("photos").upload(path,big,{contentType:"image/jpeg",cacheControl:"31536000"});if(!up.error)u=sb.storage.from("photos").getPublicUrl(path).data.publicUrl;else toast("Online bewaren lukte niet: "+up.error.message)}
       x.photos.push({u,th,path:u?`${sbUser.id}/${id}/`:null,...pos});n++}catch(e){toast("Een foto kon niet geopend worden")}}
   recs.put(x);recPhotosUI(x);photoCloud(x);toast(n===1?"Foto toegevoegd":n+" foto's toegevoegd")}
-async function photoCloud(x){if(!sbUser)return;try{await sbInit();await sb.from("runs").update({photos:(x.photos||[]).filter(p=>p.u).map(({u,la,lo,t,src,v,dur})=>({u,la,lo,t,src,v,dur}))}).eq("user_id",sbUser.id).eq("started_at",new Date(x.t0).toISOString())}catch{}}
+async function photoCloud(x){if(!sbUser)return;try{await sbInit();await sb.from("runs").update({photos:(x.photos||[]).filter(p=>p.u).map(({u,la,lo,t,src,v,dur})=>({u,...(la!=null&&nearHome([la,lo],x.pts)?{}:{la,lo}),t,src,v,dur}))}).eq("user_id",sbUser.id).eq("started_at",new Date(x.t0).toISOString())}catch{}}
 let phMap=null;
 function recPhotosUI(x){const el=$("rphotos");if(!el)return;const P=x.photos||[];
   el.innerHTML=`<div class="phs">${P.map((p,i)=>`<button type="button" class="ph1" data-ph="${i}" style="background-image:url('${p.th||(p.v?"":p.u)}')" aria-label="${p.v?"Video":"Foto"} ${i+1}">${p.v?"<i>▶</i>":""}</button>`).join("")}<label class="ph1 add" aria-label="Foto's toevoegen"><span>＋</span><small>Foto/video</small><input type="file" accept="image/*,video/*" multiple hidden id="phin"></label></div>${P.some(p=>p.la!=null)?`<div id="phmap" class="phmap"></div>`:""}`;
@@ -2435,7 +2450,7 @@ async function addVideo(x,f,n){const {th,dur}=await vidThumb(f);if(dur>61){toast
   if(!sbUser){toast("Log in om video's te bewaren (te groot voor enkel je toestel).");return}
   const g=await vidLoc(f),pos=g.la!=null?{...g,src:"gps"}:placeOnTrack(x,{},f);toast("Video uploaden…");await sbInit();
   const ext=f.type==="video/quicktime"?"mov":"mp4",path=`${sbUser.id}/${x.id}/${Date.now()}${n}.${ext}`;
-  const up=await sb.storage.from("photos").upload(path,f,{contentType:f.type||"video/mp4",cacheControl:"31536000"});
+  const up=await sb.storage.from("photos").upload(path,await vidNoGps(f),{contentType:f.type||"video/mp4",cacheControl:"31536000"});
   if(up.error){toast("Video uploaden lukte niet: "+up.error.message);return}
   x.photos.push({u:sb.storage.from("photos").getPublicUrl(path).data.publicUrl,th,v:1,dur:Math.round(dur),...pos})}
 
@@ -2446,11 +2461,34 @@ function recSheet(id){const x=recs.get(id);if(!x)return runSheet(id);$("rsheet")
   $("rinfo").textContent=sbUser?"Bewaard op dit toestel en in je Sente-account.":"Bewaard op dit toestel. Log in via Profiel om je runs ook in je account te bewaren.";
   runSheet(id);recPhotosUI(x);if(sbUser&&!x.cloud)recCloud(x);recNewUI(x)}
 // Na elke loop: hoeveel pad was nieuw voor jou + meteen een voorbeeld van je deelkaart (elke loop wordt zo reclame)
-async function recNewUI(x){const b=$("rnewb");if(!x.pts||x.pts.length<2||x.dist<500){b.hidden=true;return}b.hidden=false;const D=shareRec(x);
+async function recNewUI(x){const b=$("rnewb");if(!x.pts||x.pts.length<2||x.dist<500){b.hidden=true;return}const D=shareRec(x);b.hidden=!D;if(!D)return;
   $("rnewt").textContent=D.first?"✦ Je eerste Sente-loop":`✦ ${Math.round(D.nw*100)}% nieuw pad voor jou`;
   $("rnews").textContent=D.first?"Vanaf nu zie je na elke loop hoeveel pad nieuw was.":D.nw>=.05?`${nf(D.nwKm,1)} km over paden die je nog nooit liep`:"Bekend terrein. Zoek een nieuwe lus via Plannen.";
   try{await document.fonts.ready}catch{}const im=$("rnewimg");im.src=shDraw(D,"story").toDataURL("image/jpeg",.7);const bg=await shBg(D,"story");if(bg&&$("rsheet").dataset.id===x.id)im.src=shDraw(D,"story",bg).toDataURL("image/jpeg",.7)}
-async function recCloud(x){try{await sbInit();const {error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:x.pts.map(p=>[p[0],p[1],p[2]]),ran_on:new Date(x.t0).toISOString().slice(0,10)});if(!error){x.cloud=1;recs.put(x)}}catch{}}
+// telefoons schrijven de plaats in een video (bv. +50.1234+005.5678): die wissen voor hij online gaat
+async function vidNoGps(f){const b=new Uint8Array(await f.arrayBuffer()),dig=c=>c>47&&c<58,sg=c=>c===43||c===45;let hit=0;
+  const num=(i,n)=>{if(!sg(b[i]))return 0;let k=i+1;for(let j=0;j<n;j++)if(!dig(b[k++]))return 0;if(b[k++]!==46||!dig(b[k]))return 0;while(dig(b[k]))k++;return k};
+  for(let i=0;i<b.length-12;i++){if(!sg(b[i]))continue;const m=num(i,2);if(!m)continue;const e=num(m,3);if(!e)continue;for(let k=i;k<e;k++)if(dig(b[k]))b[k]=48;hit=1;i=e}
+  return hit?new Blob([b],{type:f.type}):f}
+// thuiszone (privacyverklaring): alles binnen 500 m van je start en einde blijft op je toestel, ook als je er halverwege passeert
+const HOMEZ=.5,nearHome=(q,P)=>!!P&&P.length>0&&(hav(q,P[0])<HOMEZ||hav(q,P[P.length-1])<HOMEZ);
+function homeCut(P){const t=(P||[]).filter(q=>!nearHome(q,P));return t.length<10?null:t.map(q=>[q[0],q[1],q[2]])}
+// enkel begin en einde weg, zonder gaten onderweg: voor routes die een ander moet kunnen lopen
+function homeEnds(P){let a=0,b=P.length;while(a<b&&nearHome(P[a],P))a++;while(b>a&&nearHome(P[b-1],P))b--;return P.slice(a,b)}
+// online spoor: het eerste punt krijgt een vierde waarde, zodat de database weet dat het al ingekort is (supabase-thuiszone.sql)
+const homeTrk=P=>{const t=homeCut(P);if(t)t[0]=[t[0][0],t[0][1],t[0][2]??null,1];return t};
+// x.cloud: 1 = nog met start en einde bewaard, 2 = ingekort, 3 = ingekort + volledig spoor in je eigen afgeschermde tabel (voor een nieuw toestel)
+async function homeFull(x,id){const{error}=await sb.from("run_tracks_full").insert({run_id:String(id),user_id:sbUser.id,track:x.pts.map(p=>[p[0],p[1],p[2]])});
+  if(error&&error.code!=="23505")return false;x.cloud=3;recs.put(x);return true}
+async function homeFix(){const M=sbData.myRuns||[],loc=recs.all(),D=new Map(loc.map(x=>[x.t0,x]));
+  for(const x of loc.filter(x=>x.cloud&&x.cloud<3)){const y=M.find(y=>Date.parse(y.started_at||0)===x.t0);if(!y)continue;
+    if(x.cloud===1){if((y.track||[]).some(q=>nearHome(q,x.pts))){const{error}=await sb.from("runs").update({track:homeTrk(x.pts)}).eq("id",y.id);if(error)continue}
+      if((x.photos||[]).some(p=>p.u))await photoCloud(x);x.cloud=2;recs.put(x)}
+    if(!await homeFull(x,y.id))break}
+  // loopjes die niet op dit toestel staan: je eigen volledige spoor erbij halen
+  const need=M.filter(y=>y.distance_m&&!y.strava_api&&!y.full&&!D.has(Date.parse(y.started_at||0))).map(y=>String(y.id)).slice(0,60);if(!need.length)return;
+  const{data}=await sb.from("run_tracks_full").select("run_id,track").in("run_id",need);(data||[]).forEach(f=>{const y=M.find(y=>String(y.id)===f.run_id);if(y){y.track=f.track;y.full=1}})}
+async function recCloud(x){try{await sbInit();const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:new Date(x.t0).toISOString().slice(0,10)}).select("id").single();if(!error){x.cloud=2;recs.put(x);await homeFull(x,data.id)}}catch{}}
 // ---------- statistieken per loop (Jonah 22/12: "mijn stats zien van die loop"; trailgegevens eerst) ----------
 // Bronnen: opname in Sente, een GPX-/FIT-bestand of het archief dat je bij Strava aanvraagt (dus niet de Strava-API), en je account.
 // Regel: enkel tonen wat echt gemeten is. Geen tijden in het spoor = geen tempo, geen hartslag gemeten = geen hartslagblok.
@@ -3161,12 +3199,12 @@ function pubSheet(pts,name,source){
     <label>Naam<input class="inp" name="n" maxlength="80" required value="${esc(name||"")}"></label>
     <label>Plaats (dorp of streek)<input class="inp" name="w" maxlength="80" required placeholder="bv. Zermatt"></label>
     <label>Land<select class="inp" name="c" required><option value="" disabled selected>Kies een land</option>${cs.map(c=>`<option>${esc(c)}</option>`).join("")}<option>Ander land</option></select></label>
-    <label class="tgl"><span>Verberg de eerste en laatste 500 m (thuiszone)</span><input type="checkbox" name="hz" ${source==="sente"?"checked":""}></label>
+    <label class="tgl"><span>Verberg de eerste en laatste 500 m (thuiszone)</span><input type="checkbox" name="hz" checked></label>
     <div id="pubres" class="sample" style="margin:0"></div>
     <button class="btn p" id="pubgo">Controleer en publiceer</button></form>`;
   document.body.appendChild(sh);const close=()=>sh.remove();sh.querySelector("[data-x]").onclick=close;sh.onclick=e=>{if(e.target===sh)close()};
   sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=e.target,btn=sh.querySelector("#pubgo"),res=sh.querySelector("#pubres");
-    let t=trk;if(f.hz.checked){const cut=(a)=>{let s=0,i=0;for(i=1;i<a.length&&s<.5;i++)s+=hav(a[i-1],a[i]);return a.slice(i)};t=cut(cut(t).reverse()).reverse()}
+    let t=f.hz.checked?homeEnds(trk):trk;
     if(t.length<10){res.textContent="Na het verbergen van de thuiszone blijft er te weinig over.";return}
     btn.disabled=true;btn.textContent="Ondergrond controleren…";res.textContent="";
     let o;try{o=await offroadShare(t)}catch{btn.disabled=false;btn.textContent="Controleer en publiceer";res.textContent="De controle lukt nu niet. Probeer zo opnieuw.";return}
@@ -3407,7 +3445,7 @@ function onPos(pt,c,t=Date.now()){
     let at=null;if(sv){const v=navProj(n.ll,n.km,pt,sv.k-.3,sv.k+5);if(v.d<tol)at=v}
     if(!at&&s.d<tol)at=s;else if(!at&&g.d<tol&&n.r.loop)at=g;
     if(at){n.mode="run";n.k=at.k;n.k0=sv?sv.k0:at.k;n.trav=sv?sv.trav:0;n.i=at.i;n.kt=t;n.t0=sv?sv.t0:t;n.kmSaid=Math.floor(n.k);n.toStart.remove();beep();
-      if(!n.demo){say(sv?"We gaan verder waar je was.":"Navigatie gestart. Volg het oranje spoor.");if(!rec&&!n.rc)n.rc={id:"r"+t,name:dispN(n.r)+" · "+new Date(t).toLocaleDateString(window.DLC||"nl-BE"),t0:t,pts:[],dist:0,up:0};if(n.rc)toast("Je loop wordt vanzelf mee opgenomen.")}$("ntime").parentElement.classList.toggle("nrc",!!n.rc);n.resume=null}
+      if(!n.demo){say(sv?"We gaan verder waar je was.":"Navigatie gestart. Volg het oranje spoor.");if(!rec&&!n.rc)n.rc={id:"r"+t,name:dispN(n.r),t0:t,pts:[],dist:0,up:0};if(n.rc)toast("Je loop wordt vanzelf mee opgenomen.")}$("ntime").parentElement.classList.toggle("nrc",!!n.rc);n.resume=null}
     else{n.mode="approach";const dStart=hav(pt,n.ll[0]);
       // weg naar de start over echte paden (routeserver); rechte lijn alleen zolang dat niet lukt. Ver weg heeft een looproute geen zin
       if(dStart<30&&!n.tsBusy&&(!n.tsFrom||hav(n.tsFrom,pt)>.15)){n.tsBusy=1;n.tsFrom=pt;brLoop([pt,n.ll[0]]).then(x=>{n.tsBusy=0;if(nav===n&&n.mode!=="run"&&x&&x.pts&&x.pts.length>1){n.tsPath=x.pts.map(q=>[q[0],q[1]]);onPos(n.pt||pt)}}).catch(()=>{n.tsBusy=0})}
@@ -3521,7 +3559,7 @@ async function sbAfterLogin(){
 async function sbRefresh(){if(!sb||!sbUser)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
   const [p,f,r]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500)]);
   sb.from("strava_tokens").select("athlete_id").maybeSingle().then(x=>{if(!x.error)store.set("strava.linked",x.data?1:null);if(x.data)stravaHook()},()=>{});
-  sbData={profiles:p.data||[],follows:f.data||[],runs:r.data||[],myRuns:(r.data||[]).filter(x=>x.user_id===sbUser.id)};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();
+  (r.data||[]).forEach(y=>{if(y.track&&y.track[0]&&y.track[0].length>3)y.track[0]=y.track[0].slice(0,3)});sbData={profiles:p.data||[],follows:f.data||[],runs:r.data||[],myRuns:(r.data||[]).filter(x=>x.user_id===sbUser.id)};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();homeFix().catch(()=>{});
   myRunner=sbProf?{ran:sbData.myRuns.map(x=>({r:x.route_id,d:x.ran_on}))}:null;
 }
 async function sbRender(el){
@@ -3579,7 +3617,7 @@ async function stravaHook(){if(store.get("strava.hook",0)>Date.now()-864e5)retur
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cr],.rcard[data-rec],.rcard[data-rt]");if(!b||b.onclick)return;
   if(b.dataset.cr){$("asheet")?.classList.remove("on");runSheet(b.dataset.cr)}else if(b.dataset.rec){$("asheet")?.classList.remove("on");recSheet(b.dataset.rec)}else if(b.dataset.rt){$("asheet")?.classList.remove("on");location.hash="route-"+b.dataset.rt}});
 function myActs(){const loc=recs.all().filter(x=>x.dist>0||!x.draft).map(x=>({id:x.id,n:x.name,t:x.t0,km:x.dist/1000,up:runUp(x),dur:runMov(x),pts:x.pts,strava:x.strava,local:1,ph:x.photos}));
-  const ids=new Set(loc.map(x=>x.t));const cl=(sbData.myRuns||[]).filter(x=>x.distance_m&&!ids.has(Date.parse(x.started_at||0))).map(x=>({id:"c"+x.id,n:x.title||"Run",t:Date.parse(x.started_at||x.ran_on),km:x.distance_m/1000,up:x.elev_gain_m||0,dur:x.duration_s||0,ph:x.photos,pts:x.track||(R.find(y=>y.id===x.route_id)||{}).trk,route:x.track?null:x.route_id,strava:x.strava_id||false,sapi:!!x.strava_api}));
+  const ids=new Set(loc.map(x=>x.t));const cl=(sbData.myRuns||[]).filter(x=>x.distance_m&&!ids.has(Date.parse(x.started_at||0))).map(x=>({id:"c"+x.id,n:noDate(x.title)||"Run",t:Date.parse(x.started_at||x.ran_on),km:x.distance_m/1000,up:x.elev_gain_m||0,dur:x.duration_s||0,ph:x.photos,pts:x.track||(R.find(y=>y.id===x.route_id)||{}).trk,route:x.track?null:x.route_id,strava:x.strava_id||false,sapi:!!x.strava_api}));
   const rt=(sbData.myRuns||[]).filter(x=>!x.distance_m&&x.route_id).map(x=>{const r=R.find(y=>y.id===x.route_id);return r&&{id:"r"+x.id,n:r.n,t:Date.parse(x.ran_on),km:r.d,up:r.e,dur:0,pts:r.trk,route:r.id}}).filter(Boolean);
   // loopjes uit bestanden: hetzelfde loopje staat maar één keer in de lijst, met de gemeten cijfers uit het bestand
   const L=[...loc,...cl,...rt],used=new Set();for(const a of L){const m=ACTS.find(x=>!used.has(x.id)&&(actSame(x,a.t,a.km)||!a.local&&actDay(x,a.t,a.km)));if(m){used.add(m.id);Object.assign(a,{act:m.id,km:m.dist/1000,up:m.up,dur:m.dur,t:m.t0,nr:m.nr})}}
@@ -3650,7 +3688,7 @@ function profRender(el){
     const cnt=id=>sbData.follows.filter(x=>x.followee===id).length;
     const feed=sbData.runs.filter(x=>fol.includes(x.user_id)).slice(0,30),others=sbData.profiles.filter(x=>x.id!==me2);
     tab.innerHTML=`<h2 class="hd" style="margin-top:6px">Recent gelopen door wie je volgt</h2>
-      ${feed.length?feed.map(x=>{const rt=R.find(r=>r.id===x.route_id),n=P[x.user_id]?.name||"Loper";return`<button class="rcard" ${rt?`data-rt="${rt.id}"`:""}>${trkSvg(x.track||rt?.trk)}<span style="flex:1"><b>${esc(n)}</b><small>${esc(x.title||rt?.n||"Trailrun")} · ${fdate(x.ran_on)}${x.distance_m?" · "+nf(x.distance_m/1000,1)+" km":""}</small></span></button>`}).join(""):`<div class="emp"><i>👋</i><b>${fol.length?`Je volgt ${fol.length} ${fol.length===1?"loper":"lopers"}`:"Nog niemand gevolgd"}</b><p class="sample">${fol.length?"Zodra ze een loopje delen, zie je het hier.":"Volg lopers hieronder en zie waar ze trailen."}</p>${fol.length?`<button class="pill" data-go="fols:out">Wie volg je? ›</button>`:""}</div>`}
+      ${feed.length?feed.map(x=>{const rt=R.find(r=>r.id===x.route_id),n=P[x.user_id]?.name||"Loper";return`<button class="rcard" ${rt?`data-rt="${rt.id}"`:""}>${trkSvg(x.track||rt?.trk)}<span style="flex:1"><b>${esc(n)}</b><small>${esc(noDate(x.title)||rt?.n||"Trailrun")} · ${fdate(x.ran_on)}${x.distance_m?" · "+nf(x.distance_m/1000,1)+" km":""}</small></span></button>`}).join(""):`<div class="emp"><i>👋</i><b>${fol.length?`Je volgt ${fol.length} ${fol.length===1?"loper":"lopers"}`:"Nog niemand gevolgd"}</b><p class="sample">${fol.length?"Zodra ze een loopje delen, zie je het hier.":"Volg lopers hieronder en zie waar ze trailen."}</p>${fol.length?`<button class="pill" data-go="fols:out">Wie volg je? ›</button>`:""}</div>`}
       <h2 class="hd">Lopers op Sente</h2>
       ${others.length?others.map(x=>`<div class="rn"><span data-go="runner:${x.id}" style="display:contents">${avHtml(x,x.name||"L","av")}<span class="tx"><b>${esc(x.name||"Loper")}</b><small>${cnt(x.id)} ${cnt(x.id)===1?"volger":"volgers"}</small></span></span><button class="fb${fol.includes(x.id)?" ghost":""}" data-f="${x.id}">${fol.includes(x.id)?"Volgend":"Volg"}</button></div>`).join(""):`<div class="emp"><i>🤝</i><b>Nog geen andere lopers</b><p class="sample">Nodig je loopvrienden uit.</p><button class="btn p" id="pinv">Deel Sente</button></div>`}`;
     tab.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{$("asheet")?.classList.remove("on");location.hash="route-"+b.dataset.rt});
@@ -3717,7 +3755,7 @@ function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]
    <div class="stg" style="margin-top:14px"><div><b>${nf(M.km,0)}</b><small>km in 30 dagen</small></div><div><b>${nf(Y.km,0)}</b><small>km dit jaar</small></div><div><b>${nf(T.km,0)}</b><small>km totaal</small></div><div><b>${nf(Math.round(M.up),0)}</b><small>hm in 30 dagen</small></div><div><b>${nf(Math.round(Y.up),0)}</b><small>hm dit jaar</small></div><div><b>${T.n}</b><small>${T.n===1?"run":"runs"}</small></div></div>
    <h2 class="hd">Badges</h2><div class="badges">${BAD.map(([i,t,on])=>`<div class="bdg${on?"":" off"}" data-go="toast:${on?"Behaald: ":"Nog te behalen: "}${t}"><i>${i}</i>${t}</div>`).join("")}</div>
    <h2 class="hd" id="rnacts">Activiteiten</h2>
-   ${runs.length?runs.slice(0,30).map(({r,rt,t,km,up})=>`<button class="rcard" ${rt?`data-rt="${rt.id}"`:""}>${trkSvg(r.track||rt?.trk)}<span style="flex:1;min-width:0"><b>${esc(r.title||rt?.n||"Trailrun")}</b><small>${t?new Date(t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"}):""}${km?" · "+nf(km,1)+" km":""}${up?" · "+nf(Math.round(up),0)+" hm":""}</small></span>${rt?"›":""}</button>`).join(""):`<div class="emp"><i>🏃</i><b>Nog geen loopjes die je mag zien</b><p class="sample">Lopers kiezen zelf wie hun loopjes ziet.</p></div>`}</div>`;
+   ${runs.length?runs.slice(0,30).map(({r,rt,t,km,up})=>`<button class="rcard" ${rt?`data-rt="${rt.id}"`:""}>${trkSvg(r.track||rt?.trk)}<span style="flex:1;min-width:0"><b>${esc(noDate(r.title)||rt?.n||"Trailrun")}</b><small>${t?new Date(t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"}):""}${km?" · "+nf(km,1)+" km":""}${up?" · "+nf(Math.round(up),0)+" hm":""}</small></span>${rt?"›":""}</button>`).join(""):`<div class="emp"><i>🏃</i><b>Nog geen loopjes die je mag zien</b><p class="sample">Lopers kiezen zelf wie hun loopjes ziet.</p></div>`}</div>`;
    sh.querySelector("[data-x]").onclick=()=>sh.remove();
    sh.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{sh.remove();location.hash="route-"+b.dataset.rt});
    sh.querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>{sh.remove();folSheet(b.dataset.fl,id)});
@@ -3863,8 +3901,8 @@ const WMP="M147.8 -38.2Q147.8 -24.4 139.3 -15.1Q130.8 -5.8 115.3 -1.2Q99.8 3.4 7
 function WMT(g){const t=new Path2D(WMTP);g.save();g.beginPath();g.rect(-10,-121,745,140);g.clip();g.fill(t);g.restore();g.save();g.beginPath();g.rect(-10,-200,745,72);g.clip();g.fillStyle="#E8743B";g.fill(t);g.restore()}
 // Delen zoals Strava: verhaal (9:16), vierkant, of transparant om over je eigen foto te leggen
 let SH={d:null,f:"story",blob:null};
-function shareData(r){return{n:dispN(r),w:r.w,d:r.d,e:r.e,lv:LV[r.l],trk:r.trk,url:r.mine?APPURL:APPURL+"#route-"+r.id,run:false}}
-function shareRec(x){let t=x.pts.map(p=>[p[0],p[1],p[2]]);const cut=a=>{let s=0,i=1;for(;i<a.length&&s<.5;i++)s+=hav(a[i-1],a[i]);return a.slice(i)};if(t.length>20){const c=cut(cut(t).reverse()).reverse();if(c.length>5)t=c}
+function shareData(r){const t=r.mine?homeCut(r.trk):r.trk;if(!t)return null;return{n:dispN(r),w:r.w,d:r.d,e:r.e,lv:LV[r.l],trk:t,url:r.mine?APPURL:APPURL+"#route-"+r.id,run:false}}
+function shareRec(x){const t=homeCut(x.pts);if(!t)return null;
   const r=x.route&&R.find(y=>y.id===x.route);const N=runNew(t,x.id,x.t0);return{n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:runUp(x),time:fmtT(runMov(x)),trk:t,url:r&&!r.mine?APPURL+"#route-"+r.id:APPURL,run:true,nw:N.p,nwKm:N.km,mask:N.m,first:N.first}}
 function shProj(D,f){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov";const T=D.trk.filter(p=>p&&p.length>1);const c=Math.cos(T[0][0]*Math.PI/180),xs=T.map(p=>p[1]*c),ys=T.map(p=>p[0]),mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
   const box=f==="sq"?[120,170,W-240,560]:ov?[120,260,W-240,900]:[110,300,W-220,880],[bx,by,bw,bh]=box,s=Math.min(bw/(Mx-mx||1e-6),bh/(My-my||1e-6)),ox=bx+(bw-(Mx-mx)*s)/2,oy=by+(bh-(My-my)*s)/2;
@@ -3925,7 +3963,7 @@ async function shRender(){try{await document.fonts.ready}catch{}const D=SH.d,f=S
   $("shimg").src=cv.toDataURL("image/png");SH.blob=await new Promise(ok=>cv.toBlob(ok,"image/png"));
   document.querySelectorAll("#sharesheet [data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===SH.f))}
 const tr2=x=>window.tr?tr(x):x;
-async function openShareD(D){SH.d=D;SH.f=store.get("share.f","story");
+async function openShareD(D){if(!D){toast("Te kort om te delen zonder je startplaats te tonen");return}SH.d=D;SH.f=store.get("share.f","story");
   $("shtxt").value=D.run?`${D.n}: ${nf(D.d)} km · ${tr2(D.e+" hm")}${D.time?" · "+D.time:""}.`+(D.nw!=null&&!D.first&&D.nw>=.05?" "+tr2(`${Math.round(D.nw*100)}% nieuw pad voor mij.`):"")+" "+tr2("Gelopen met Sente")+" 🌲 #trailrunning #sente "+D.url:`${tr2(D.n)}: ${tr2(`${nf(D.d)} km en ${D.e} hoogtemeters bij`)} ${tr2(D.w)}. ${tr2("Gevonden op Sente")} 🌲 #trailrunning #sente ${D.url}`;
   $("sharesheet").classList.add("on");await shRender()}
 function openShare(r){return openShareD(shareData(r))}
@@ -3977,7 +4015,7 @@ async function watchCheck(f){const nm=f.name.toLowerCase();let x;
   if(!x||x.pts.length<20)return{ok:0,why:"Geen gps-spoor gevonden"};
   if(!WOK(x.sport)||/cycl|bik|ride|fiets|motor|driv|ski|swim/.test(x.type||""))return{ok:0,why:"Geen loop- of wandelactiviteit"};
   try{paceAdd(x)}catch{}
-  let t=x.pts;const cut=a=>{let d=0,i=1;for(;i<a.length&&d<.5;i++)d+=hav(a[i-1],a[i]);return a.slice(i)};t=cut(cut(t).reverse()).reverse();
+  let t=x.pts;t=homeEnds(t);
   let km=0;for(let i=1;i<t.length;i++)km+=hav(t[i-1],t[i]);
   if(km<3)return{ok:0,why:"Korter dan 3 km (na de thuiszone van 500 m)"};
   const step=Math.max(1,Math.ceil(t.length/700)),tr=t.filter((_,i)=>i%step===0||i===t.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round(p[2]||0)]);

@@ -78,5 +78,18 @@ const INIT=st=>{const cb=[];window.__geo=(la,lo,acc,t,alt)=>cb.forEach(x=>x[0]({
  if(run('plan'))jobs.push(async()=>{const{p,close}=await page('#plannen',{'plan.mode':'draw'},brouter(0));await until(p,()=>window.__plan&&__plan());await w(500);
    await p.evaluate(s=>{const m=__pmap();m.setView(s,14);[[0,0],[.01,.004],[.014,.016]].forEach(d=>m.fire('click',{latlng:L.latLng(s[0]+d[0],s[1]+d[1])}));document.getElementById('psave').click()},S0);
    const g=await until(p,()=>/^#route-p/.test(location.hash)),m=await p.evaluate(()=>{const a=JSON.parse(localStorage.getItem('trail.mine')||'[]');const x=a[a.length-1];return x&&{n:x.trk.length,np:x.np,s:!!x.surf}});ok(g&&m&&m.n>40&&!m.np,'bewaren tijdens het rekenen wacht op echte paden (geen rechte lijnen)',m||'niet bewaard');await close()});
+ if(run('route'))jobs.push(async()=>{const{p,close}=await page('#kaart',{});await until(p,()=>window.__kmList);
+   const r=await p.evaluate(()=>{const W=n=>Array.from({length:n},(_,i)=>[i*2,'Drinkwater']);return{af:/stopt bij km 22/.test(__kmList(W(12),104)),vol:/stopt/.test(__kmList(W(12),104,1)),meer:/stopt/.test(__kmList(W(30),104)),kort:/stopt/.test(__kmList(W(12),24))}});
+   ok(r.af&&!r.vol&&!r.meer&&!r.kort,'afgekapte waterlijst zegt waar ze stopt, een volledige niet',r);await close()});
+ if(run('privacy'))jobs.push(async()=>{const{p,close}=await page('#kaart',{});await until(p,()=>window.__run&&__run.homeCut);
+   const r=await p.evaluate(async()=>{const T=Array.from({length:200},(_,i)=>[50+Math.sin(i/199*6.283)*.03,5+Math.cos(i/199*6.283)*.045,100,i]),H=T[0],km=q=>Math.hypot((q[0]-H[0])*111.2,(q[1]-H[1])*71.5);
+     const c=__run.homeCut([...T,...T]),kort=__run.homeCut(T.slice(0,8)),enc=new TextEncoder(),v=await __run.vidNoGps(new Blob([enc.encode('moov\u00a9xyz+50.1234+005.5678+120/ 12+3 -4.5 einde')]));
+     return{n:c.length,min:Math.min(...c.map(km)),kort,velden:c[0].length,v:await v.text()}});
+   const c=await p.evaluate(async()=>{const T=Array.from({length:300},(_,i)=>[50+i*.0002,5,100,1e12+i*1e3]),ins=[],q={from:t=>({insert:v=>{ins.push([t,v]);const o=Promise.resolve({error:null});o.select=()=>({single:async()=>({data:{id:7},error:null})});return o}})};
+     await __run.cloud({id:'rx',name:'T',t0:1e12,dist:6600,dur:300,up:0,pts:T},q,{id:'u'});const far=t=>Math.min(...t.map(p=>Math.min(p[0]-50,50.0598-p[0])*111.2)),S=__run.shareRec({id:'rx',name:'T',t0:1e12,dist:6600,dur:300,up:0,pts:T});
+     return{tab:ins.map(i=>i[0]),run:far(ins[0][1].track),merk:ins[0][1].track[0].length,vol:ins[1]&&ins[1][1].track.length,deel:far(S.trk),kort:__run.shareRec({t0:1,pts:T.slice(0,20)}),einde:far(__run.homeEnds(T))}});
+   ok(c.run>=.49&&c.merk===4&&c.vol===300&&c.tab.join()==='runs,run_tracks_full','volgers krijgen het ingekorte spoor, het volledige gaat naar je afgeschermde tabel',c);ok(c.deel>=.49&&c.kort===null&&c.einde>=.49,'deelkaart en publieke route tonen je startplaats niet',c);
+   ok(r.n>300&&r.min>=.49&&r.velden===3,'loop in je account: niets binnen 500 m van start en einde, ook niet halverwege',r);ok(r.kort===null,'loop rond het huis: geen spoor online');
+   ok(/\+00\.0000\+000\.0000/.test(r.v)&&/12\+3 -4\.5 einde/.test(r.v),'plaats wordt uit een video gewist',r.v);await close()});
  let i=0;await Promise.all([0,1,2].map(async()=>{while(i<jobs.length){const j=jobs[i++];try{await j()}catch(e){bad++;console.log('✗ '+e.message.slice(0,300))}}}));
  await b.close();console.log(bad?`✗ gebruikstest: ${bad} fouten`:'Gebruikstest ok: navigeren, opnemen, delen en plannen werken van begin tot eind');process.exit(bad?1:0)})().catch(e=>{console.log('✗ gebruikstest',e.message);process.exit(1)});
