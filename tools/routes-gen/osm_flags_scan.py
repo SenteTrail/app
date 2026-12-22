@@ -1,7 +1,7 @@
 # Haalt uit de open OSM-planeet (s3://osm-pds, ORC) per pad/weg de gegevens die Overture weglaat en die de veiligheid
 # en toegang van een route bepalen (Jonah 21/12: "beter niet tonen dan fout"):
-#   sac_scale (bergwandelschaal T1-T6), trail_visibility, access/foot:conditional en seasonal (tijdelijke of seizoensafsluiting).
-# Uitvoer: npz met id (OSM-weg-id, gesorteerd), sac (0-6), vis (0-5), cond (0/1) + json met de conditional-teksten.
+#   sac_scale (bergwandelschaal T1-T6), trail_visibility, via ferrata (highway=via_ferrata of via_ferrata_scale), access/foot:conditional en seasonal (tijdelijke of seizoensafsluiting).
+# Uitvoer: npz met id (OSM-weg-id, gesorteerd), sac (0-6), vis (0-5), cond (0/1), vf (0/1) + json met de conditional-teksten.
 # Gebruik: python3 tools/routes-gen/osm_flags_scan.py uit.npz
 import sys,os,json,time,threading,numpy as np,pyarrow as pa,pyarrow.compute as pc
 from concurrent.futures import ThreadPoolExecutor
@@ -24,7 +24,11 @@ def one(i):
   def has(k):
     j=np.flatnonzero(pc.fill_null(pc.equal(key,k),False).to_numpy(zero_copy_only=False))
     return np.searchsorted(off-off[0],j,side="right")-1,j
-  h,_=has("highway");out={}
+  h,hj=has("highway");out={}
+  for w,v in zip(ids[h],val.take(pa.array(hj,type=pa.int64())).to_pylist()):
+    if v=="via_ferrata":out.setdefault(int(w),{})["vf"]=1
+  r,_=has("via_ferrata_scale")
+  for w in ids[r[np.isin(r,h)]]:out.setdefault(int(w),{})["vf"]=1
   for k,tab,f in(("sac_scale",SAC,"sac"),("trail_visibility",VIS,"vis")):
     r,j=has(k);kk=np.isin(r,h);r,j=r[kk],j[kk]
     for w,v in zip(ids[r],val.take(pa.array(j,type=pa.int64())).to_pylist()):
@@ -47,6 +51,6 @@ if __name__=="__main__":
   A={}
   for q in Q:A.update(q)
   ids=np.array(sorted(A),dtype=np.int64)
-  np.savez_compressed(sys.argv[1],id=ids,sac=np.array([A[i].get("sac",0) for i in ids],np.int8),vis=np.array([A[i].get("vis",0) for i in ids],np.int8),cond=np.array([A[i].get("cond",0) for i in ids],np.int8))
+  np.savez_compressed(sys.argv[1],id=ids,sac=np.array([A[i].get("sac",0) for i in ids],np.int8),vis=np.array([A[i].get("vis",0) for i in ids],np.int8),cond=np.array([A[i].get("cond",0) for i in ids],np.int8),vf=np.array([A[i].get("vf",0) for i in ids],np.int8))
   json.dump({str(i):A[i]["txt"] for i in ids if A[i].get("txt")},open(sys.argv[1].replace(".npz","_cond.json"),"w"))
-  print("wegen met sac_scale/zichtbaarheid/afsluiting:",len(ids),"afsluiting:",sum(1 for i in ids if A[i].get("cond")))
+  print("wegen met sac_scale/zichtbaarheid/afsluiting:",len(ids),"afsluiting:",sum(1 for i in ids if A[i].get("cond")),"via ferrata:",sum(1 for i in ids if A[i].get("vf")))

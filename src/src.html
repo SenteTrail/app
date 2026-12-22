@@ -937,23 +937,33 @@ function sugDec(p){const o=[],v=[0,0,0];let i=0;while(i<p.length){for(let k=0;k<
 // Jonah: "volledig en juist informeren, niet verbergen": gesloten routes en alpiene paden blijven zichtbaar, met duidelijke uitleg
 const SACX={4:"T4 alpien: wegspoor soms onduidelijk, af en toe handen nodig, blootgestelde stukken. Alleen voor ervaren bergwandelaars, trittvast en zonder hoogtevrees.",5:"T5 moeilijk alpien: klauterwerk met handen, steile blootgestelde stukken, soms sneeuwvelden. Lopen is hier meestal niet mogelijk.",6:"T6 zeer moeilijk alpien: klimwerk, vaak zonder pad, gletsjers of kabels. Afgeraden: lopen is hier wellicht niet mogelijk, volledig op eigen risico."};
 const alpG=r=>{const a=r&&(r.alp||(r.meta&&r.meta.alp));return a?+a.g||0:-1};
+const alpX=r=>{const m=(r&&r.meta)||r||{},a=m.alp||{};return{vf:+a.vf||0,glac:+m.glac||0}};
+// jachtsluitingen (Wallonië, SPW/DNF): enkel komende dagen
+const jachtD=r=>{const j=r&&r.meta&&r.meta.jacht;if(!j||!Array.isArray(j.d))return[];const t=new Date().toISOString().slice(0,10);return j.d.filter(d=>d>=t).sort()};
+const jachtToday=r=>jachtD(r)[0]===new Date().toISOString().slice(0,10);
+const fdd=d=>new Date(d+"T12:00:00").toLocaleDateString(window.DLC||"nl-BE",{weekday:"short",day:"numeric",month:"short"});
 const clNext=m=>{const c=(m.cl||[]).find(c=>{const mo=new Date().getMonth()+1,[a,b]=c.open;return a<=b?(mo<a||mo>b):(mo<a&&mo>b)});return c||null};
 function alpBadge(r){const g=alpG(r),a=r.alp||(r.meta&&r.meta.alp)||{};let h="";
   if(r.shut){const c=clNext(r.meta||r);h+=`<span class="abdg cl">⛔ Nu gesloten${c?` · open ${clMon(c.open[0])}–${clMon(c.open[1])}`:""}</span>`}
+  {const J=jachtD(r);if(J.length&&(Date.parse(J[0])-Date.now())<14*864e5)h+=`<span class="abdg cl">🦌 ${jachtToday(r)?"Vandaag jacht":"Jacht "+fdd(J[0])}</span>`}
+  {const X=alpX(r);if(X.vf>0&&g<6)h+=`<span class="abdg t6">⚠ Via ferrata · afgeraden</span>`;if(X.glac>0)h+=`<span class="abdg t5">Gletsjer</span>`}
   if(g>=6)h+=`<span class="abdg t6">⚠ T6 · afgeraden</span>`;else if(g===5)h+=`<span class="abdg t5">T5 alpien</span>`;else if(g===4)h+=`<span class="abdg t4">T4 alpien</span>`;else if(g===0&&a.onb>0)h+=`<span class="abdg tu">⚠ Graad onbekend</span>`;
   return h?`<span class="abdgs">${h}</span>`:""}
-function alpInfo(r){const g=alpG(r),a=r.alp||(r.meta&&r.meta.alp);if(!a&&!r.shut)return"";const km=a&&a.km||{};
+function alpInfo(r){const g=alpG(r),a=r.alp||(r.meta&&r.meta.alp),X=alpX(r),J=jachtD(r);if(!a&&!r.shut&&!J.length&&!X.glac)return"";const km=a&&a.km||{};
   const rows=[6,5,4].filter(k=>+km[k]>0).map(k=>`<div><dt>T${k}</dt><dd>${nf(+km[k])} km · ${SACX[k]}</dd></div>`).join("");
   return `${g>=6?`<div class="alpw">⚠ <b>Afgeraden.</b> Deze route bevat stukken T6 (zeer moeilijk alpien). Lopen is daar wellicht niet mogelijk. Alleen op eigen risico, met bergervaring en de juiste uitrusting.</div>`:g===5?`<div class="alpw t5">⚠ Deze route bevat moeilijke alpiene stukken (T5). Lopen is daar meestal niet mogelijk.</div>`:""}
    ${r.shut?(()=>{const c=clNext(r.meta||r);return`<div class="alpw cl">⛔ <b>Nu gesloten.</b> ${c?`<span translate="no">${esc(c.naam||"")}</span> is open van <span translate="no">${clMon(c.open[0])} tot ${clMon(c.open[1])}</span>.`:""} Buiten die periode niet lopen.</div>`})():""}
-   ${a?`<div class="sec"><h2>Moeilijkheid bergpaden</h2><dl class="info">${rows}${a.onb>0?`<div><dt>Graad onbekend</dt><dd>${nf(+a.onb)} km bergpad zonder officiële graad. Reken op moeilijk terrein.</dd></div>`:""}${!rows&&!(a.onb>0)?`<div><dt>Graad</dt><dd>Geen alpiene stukken bekend (T3 of lager).</dd></div>`:""}</dl><p class="sample" style="margin:6px 0 0">Graad volgens de SAC-schaal van OpenStreetMap.</p></div>`:""}`}
+   ${X.vf>0&&g<6?`<div class="alpw">⚠ <b>Afgeraden.</b> Deze route bevat ${nf(X.vf)} km via ferrata (klettersteig): klimwerk aan kabels, enkel met klettersteigset en ervaring. Lopen is daar niet mogelijk. Op eigen risico.</div>`:""}
+   ${X.glac>0?`<div class="alpw t5">⚠ Deze route loopt ${X.glac>=1000?nf(X.glac/1000)+" km":Math.round(X.glac/10)*10+" m"} over een gletsjer: spleten mogelijk, enkel met gletsjeruitrusting en ervaring.</div>`:""}
+   ${J.length?`<div class="alpw ${jachtToday(r)?"":"cl"}">🦌 <b>${jachtToday(r)?"Vandaag gesloten wegens jacht.":"Gesloten wegens jacht op:"}</b> ${J.slice(0,8).map(fdd).join(", ")}${J.length>8?" …":""}. <span class="sample" style="margin:0">Bron: Service public de Wallonie (DNF). Ook op andere dagen kan er gejaagd worden: volg ter plaatse de borden.</span></div>`:""}
+   ${a?`<div class="sec"><h2>Moeilijkheid bergpaden</h2><dl class="info">${rows}${X.vf>0?`<div><dt>Via ferrata</dt><dd>${nf(X.vf)} km klimwerk aan kabels</dd></div>`:""}${a.onb>0?`<div><dt>Graad onbekend</dt><dd>${nf(+a.onb)} km bergpad zonder officiële graad. Reken op moeilijk terrein.</dd></div>`:""}${!rows&&!(a.onb>0)?`<div><dt>Graad</dt><dd>Geen alpiene stukken bekend (T3 of lager).</dd></div>`:""}</dl><p class="sample" style="margin:6px 0 0">Graad volgens de SAC-schaal van OpenStreetMap.</p></div>`:""}`}
 // T6 of gesloten: eerst bevestigen voor navigatie of export
-function riskGate(r,go){const g=alpG(r);if(g<6&&!r.shut){go();return}
-  const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">${r.shut?"Deze route is nu gesloten":"Afgeraden route"}</h2><p style="margin:0">${r.shut?"Een deel van deze route is in deze periode gesloten. Loop ze alleen als de toegang ter plaatse open is.":"Deze route bevat T6-stukken: klimwerk, vaak zonder pad. Lopen is daar wellicht niet mogelijk."} Je gaat verder op eigen risico.</p><button class="btn p" data-ok style="margin:0">Ik begrijp het, ga verder</button><button class="btn s" data-x style="margin:0">Annuleer</button></div>`;
+function riskGate(r,go){const g=alpG(r),X=alpX(r),jt=jachtToday(r);if(g<6&&!r.shut&&!X.vf&&!jt){go();return}
+  const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">${r.shut||jt?"Deze route is nu gesloten":"Afgeraden route"}</h2><p style="margin:0">${jt?"Vandaag is er een jachtsluiting op deze route. Lopen is verboden in het afgesloten gebied.":r.shut?"Een deel van deze route is in deze periode gesloten. Loop ze alleen als de toegang ter plaatse open is.":g>=6?"Deze route bevat T6-stukken: klimwerk, vaak zonder pad. Lopen is daar wellicht niet mogelijk.":"Deze route bevat via ferrata: klimwerk aan kabels. Lopen is daar niet mogelijk."} Je gaat verder op eigen risico.</p><button class="btn p" data-ok style="margin:0">Ik begrijp het, ga verder</button><button class="btn s" data-x style="margin:0">Annuleer</button></div>`;
   document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}if(e.target.closest("[data-ok]")){sh.remove();go()}}}
 const clShut=m=>(m.cl||[]).some(c=>{const mo=new Date().getMonth()+1,[a,b]=c.open;return a<=b?(mo<a||mo>b):(mo<a&&mo>b)});
 const clMon=n=>new Date(2026,n-1,15).toLocaleDateString(window.DLC||"nl-BE",{month:"long"});
-function sugRoutes(){const hv=new Set(SUG.map(m=>m.id)),OX=store.get("offline",[]).filter(id=>!hv.has(id)).map(id=>store.get("offline.m."+id,null)).filter(m=>m&&m.id&&!m.gone);return SUG.concat(OX).filter(m=>SUGST[m.id]!=="verborgen").map(m=>{try{if(!m.trk&&m.p){m.trk=sugDec(m.p)}const r=mk(m,false);r.shut=clShut(m)?1:0;r.alp=m.alp||null;if(m.race){r.sug=0;r.race=m.race;r.l=m.lvl??r.l;r.meta=m;return r}r.sug=SUGST[m.id]==="gecheckt"?0:1;r.sugid=1;if(r.sug&&(CHK[m.id]?.n||0)>=2){r.sug=0;r.lop=1}r.l=m.lvl??r.l;{const g=+(m.alp&&m.alp.g)||0;if(g>=5)r.l=3;else if(g===4&&r.l<2)r.l=2}r.meta=m;return r}catch{return null}}).filter(Boolean)}
+function sugRoutes(){const hv=new Set(SUG.map(m=>m.id)),OX=store.get("offline",[]).filter(id=>!hv.has(id)).map(id=>store.get("offline.m."+id,null)).filter(m=>m&&m.id&&!m.gone);return SUG.concat(OX).filter(m=>SUGST[m.id]!=="verborgen").map(m=>{try{if(!m.trk&&m.p){m.trk=sugDec(m.p)}const r=mk(m,false);r.shut=clShut(m)?1:0;r.alp=m.alp||null;if(m.race){r.sug=0;r.race=m.race;r.l=m.lvl??r.l;r.meta=m;return r}r.sug=SUGST[m.id]==="gecheckt"?0:1;r.sugid=1;if(r.sug&&(CHK[m.id]?.n||0)>=2){r.sug=0;r.lop=1}r.l=m.lvl??r.l;{const g=+(m.alp&&m.alp.g)||0;if(g>=5||(m.alp&&m.alp.vf>0)||m.glac>0)r.l=3;else if(g===4&&r.l<2)r.l=2}r.meta=m;return r}catch{return null}}).filter(Boolean)}
 async function sugStatus(){if(!SB_ON)return;try{await sbInit();const {data,error}=await sb.from("sug_status").select("id,status");if(error||!data)return;const o={};data.forEach(x=>o[x.id]=x.status);
   if(JSON.stringify(o)===JSON.stringify(SUGST))return;SUGST=o;store.set("sugst",o);build();renderList();if(map)drawRoutes()}catch{}}
 async function sugSet(id,st){try{await sbInit();const {error}=await sb.from("sug_status").upsert({id,status:st,checked_by:sbUser&&sbUser.id,updated_at:new Date().toISOString()});if(error)throw error;SUGST[id]=st;store.set("sugst",SUGST);build();renderList();if(map)drawRoutes();toast(st==="gecheckt"?"Gecheckt door Sente":st==="verborgen"?"Route verborgen":"Terug naar suggestie");if(st==="verborgen")location.hash="";else renderDetail(id)}catch{toast("Lukte niet, probeer opnieuw")}}
@@ -1125,7 +1135,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="127";
+const APPV="128";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1412,7 +1422,7 @@ function mlTrailInit(m){const E={type:"FeatureCollection",features:[]};if(m.getS
 // Kaart zonder chaos (Jonah: "chaos"): uitgezoomd enkel clusters, ingezoomd startpunten + sporen van de beste routes in beeld.
 // Gecheckte routes oranje, Sente-suggesties turkoois (eigen stijl, Jonah: suggesties zijn heel belangrijk). Rangorde = kwaliteit + dichtbij jou.
 const TRK_Z=12,TRK_N=6;
-function rankR(r,me){const lv=store.get("me.lvl",-1);return (alpG(r)>=5||r.shut?-6:alpG(r)===4?-.6:0)+(r.sug?.4+Math.max(0,Math.min(1,((r.meta?.score||50)-30)/70))*.8:1)+(lv>=0?(r.l===lv?.4:-Math.abs(r.l-lv)*.3):(r.l>=3?-.5:r.l>=2?-.2:0))-hav(me,r.trk[0])/15}
+function rankR(r,me){const lv=store.get("me.lvl",-1);return (alpG(r)>=5||r.shut||alpX(r).vf>0||alpX(r).glac>0||jachtToday(r)?-6:alpG(r)===4?-.6:0)+(r.sug?.4+Math.max(0,Math.min(1,((r.meta?.score||50)-30)/70))*.8:1)+(lv>=0?(r.l===lv?.4:-Math.abs(r.l-lv)*.3):(r.l>=3?-.5:r.l>=2?-.2:0))-hav(me,r.trk[0])/15}
 function trackIds(){const s=new Set();if(selId)s.add(selId);
   // nooit meer dan TRK_N sporen tegelijk (Jonah: "chaos"), ook niet na een tik op een grote bel: dan de beste TRK_N
   if(clFocus){const c=map?map.getCenter():{lat:0,lng:0},F=R.filter(r=>clFocus.has(r.id)).sort((x,y)=>rankR(y,[c.lat,c.lng])-rankR(x,[c.lat,c.lng]));F.slice(0,TRK_N).forEach(r=>s.add(r.id))}

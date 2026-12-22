@@ -1,6 +1,7 @@
 # Kwaliteitscontrole Sente-suggesties (Jonah 21/12: "beter niet tonen dan fout").
 # Per gebied: Overture land_use (militair terrein, schietterrein, gevarenzone, strikt natuurreservaat) en land (gletsjers).
-# Een route die er meer dan 100 m (gletsjer: 50 m) door loopt, gaat eruit. Schrijft tools/routes-gen/eu/qc_report.json.
+# Een route die meer dan 100 m door verboden terrein loopt, gaat eruit. Over een gletsjer (50 m of meer) blijft ze,
+# met een waarschuwing (Jonah 22/12: "volledig en juist informeren, niet verbergen"). Schrijft tools/routes-gen/eu/qc_report.json.
 # Gebruik: python3 qc.py <repo-root> [gebied ...]
 import json,os,sys,math,subprocess,shapely,numpy as np
 import pyarrow.parquet as pq
@@ -55,7 +56,7 @@ for x in IX:
   except Exception as e:print("fetch fout",reg,e,flush=True);continue
   tree=STRtree(G) if G else None;keep=[];out=[]
   for r in R:
-    t=T.get(r["id"]);bad=None
+    t=T.get(r["id"]);bad=None;gl=0
     if t and tree is not None:
       D=dense(t);pts=shapely.points([(p[0],p[1]) for p in D]);ln=np.array([p[2] for p in D])
       pi,gi=tree.query(pts,predicate="within")
@@ -63,11 +64,17 @@ for x in IX:
         acc={}
         for a,b in zip(pi,gi):acc.setdefault(W[b][0],{}).setdefault(a,ln[a])
         for why,m in acc.items():
-          L=sum(m.values());lim=dict(W)[why] if False else (50 if why=="gletsjer" else 100)
-          if L>=lim:bad=(why,round(L));break
+          L=sum(m.values())
+          if why=="gletsjer":
+            if L>=50:gl=round(L)
+          elif L>=100:bad=(why,round(L));break
+    sf=r.get("safe") if isinstance(r.get("safe"),dict) else {};wl=[x for x in sf.get("warn",[]) if not str(x[1]).startswith("Gletsjer")]
+    if gl and not bad:wl.append([0,f"Gletsjer over {gl} m: enkel met gletsjeruitrusting (touw, stijgijzers, pickel) en ervaring, spleetgevaar. Wij raden dit af zonder gids."]);r["glac"]=gl
+    else:r.pop("glac",None)
+    if wl or sf.get("warn"):sf["warn"]=wl;r["safe"]=sf
     if bad:out.append(dict(id=r["id"],n=r["n"],why=bad[0],m=bad[1]))
     else:keep.append(r)
   rep[reg]=dict(checked=len(R),removed=out)
-  if out:json.dump(keep,open(f,"w"),ensure_ascii=False,separators=(",",":"))
+  json.dump(keep,open(f,"w"),ensure_ascii=False,separators=(",",":"))
   print(reg,len(R),"weg:",len(out),[o["why"] for o in out][:5],flush=True)
   json.dump(rep,open(f"{HERE}/qc_report.json","w"),ensure_ascii=False,indent=0)
