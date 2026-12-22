@@ -39,9 +39,10 @@ create policy "ideeen lezen" on public.ideas for select to authenticated using (
 grant select on public.ideas to authenticated;
 
 create or replace function public.ideas_limit() returns trigger language plpgsql security definer set search_path = public as $$
+declare lim int := case when new.user_id is null then 50 else 5 end;
 begin
   if (select count(*) from public.ideas where created_at > now() - interval '1 day'
-      and ((new.user_id is not null and user_id = new.user_id) or (new.user_id is null and user_id is null))) >= case when new.user_id is null then 50 else 5 end then
+      and ((new.user_id is not null and user_id = new.user_id) or (new.user_id is null and user_id is null))) >= lim then
     raise exception 'te veel ideeën vandaag';
   end if;
   return new;
@@ -91,7 +92,8 @@ drop trigger if exists ev_ideas on public.ideas;
 create trigger ev_ideas after insert on public.ideas for each row execute function public.ev_ideas();
 
 -- 4. Oprichter en Premium kunnen niet door de gebruiker zelf aangezet worden (Jonah: koppelen aan zijn account, niet aan een vlag)
-create or replace function public.profiles_guard() returns trigger language plpgsql security definer set search_path = public as $$
+-- bewust GEEN security definer: dan is current_user de echte aanroeper (authenticated), en mogen enkel postgres/service_role of security-definer-functies (zoals redeem_code) deze velden zetten
+create or replace function public.profiles_guard() returns trigger language plpgsql set search_path = public as $$
 begin
   if coalesce(auth.role(),'') <> 'service_role' and current_user not in ('postgres','supabase_admin') then
     new.founder := old.founder;
