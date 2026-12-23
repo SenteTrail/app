@@ -1216,7 +1216,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="153";
+const APPV="154";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1892,11 +1892,11 @@ let ecCache=null;
 async function ecLoad(){if(!sbUser)return store.get("ec.local",[]);try{await sbInit();const {data,error}=await sb.from("emergency_contacts").select("*").order("id");if(error)return store.get("ec.local",[]);ecCache=data;return data}catch{return store.get("ec.local",[])}}
 async function ecSheet(){const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
   const draw=async()=>{const L=await ecLoad();sh.innerHTML=`<form class="rsum"><div class="row"><h2 style="margin:0">Noodcontacten</h2><button type="button" class="pill" id="ecc">Sluiten</button></div>
-    <p class="sample" style="margin:0">Zij krijgen bij de start van een run een link met je route, verwachte terugkeer en laatst bekende plek. Ben je 30 minuten te laat, dan krijgen ze een alarm.</p>
+    <p class="sample" style="margin:0">Bij de start van een run kan je hen een link sturen met je route, verwachte terugkeer en laatst bekende plek. Spreek af dat ze zelf kijken of je terug bent.</p>
     ${L.map(c=>`<div class="sti"><i style="background:var(--card)">👤</i><span><b>${esc(c.name)}</b><small>${esc([c.phone,c.email].filter(Boolean).join(" · "))}</small></span><button type="button" class="pill" data-ecd="${c.id}">✕</button></div>`).join("")||`<p class="sample" style="margin:0">Nog geen noodcontacten.</p>`}
     <label>Naam<input class="inp" id="ecn" maxlength="60" placeholder="bv. Lien"></label>
     <label>Gsm<input class="inp" id="ecp" type="tel" maxlength="30" placeholder="+32 4.."></label>
-    <label>E-mail (voor het automatische alarm)<input class="inp" id="ece" type="email" maxlength="120"></label>
+    <label>E-mail (mag leeg blijven)<input class="inp" id="ece" type="email" maxlength="120"></label>
     <button class="btn p">Voeg toe</button></form>`;
     sh.querySelector("#ecc").onclick=close;
     sh.querySelectorAll("[data-ecd]").forEach(b=>b.onclick=async()=>{if(sbUser&&!String(b.dataset.ecd).startsWith("l"))await sb.from("emergency_contacts").delete().eq("id",+b.dataset.ecd);else store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==b.dataset.ecd));draw()});
