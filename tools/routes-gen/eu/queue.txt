@@ -1,4 +1,37 @@
 # Volgende gebieden voor Sente-suggesties: naam "w,s,e,n" startpunten routes "Weergavenaam" zoekwoorden
+mala-fatra 18.95,49.12,19.25,49.28 20 40 "Malá Fatra" mala fatra slowakije
+nizke-tatry 19.3,48.85,19.8,49.0 25 50 "Lage Tatra" nizke tatry slowakije
+bieszczady 22.35,49.0,22.8,49.25 25 50 "Bieszczady" bieszczady polen
+karkonosze-szklarska 15.45,50.75,15.9,50.9 20 40 "Karkonosze – Szklarska Poręba" karkonosze polen
+babia-gora-gorce 19.4,49.45,20.4,49.65 25 50 "Babia Góra en Gorce" beskid polen
+piatra-craiului-fagaras 24.5,45.45,25.4,45.7 30 60 "Piatra Craiului en Făgăraș" fagaras roemenie
+retezat 22.7,45.28,23.05,45.45 20 40 "Retezat" retezat roemenie
+apuseni 22.5,46.45,22.9,46.7 20 40 "Apuseni" apuseni roemenie
+ucka-istrie 14.05,45.15,14.35,45.4 20 40 "Učka – Istrië" ucka istrie kroatie
+biokovo-makarska 16.9,43.22,17.25,43.4 20 40 "Biokovo" biokovo makarska kroatie
+elbsandstein-boheems 14.1,50.8,14.6,50.95 20 40 "Boheems Zwitserland" ceske svycarsko
+sumava 13.4,48.8,13.95,49.1 25 50 "Šumava" sumava bohemerwald
+tatra-zakopane 19.75,49.2,20.15,49.32 20 40 "Zakopane" zakopane tatra polen
+slovaaks-paradijs 20.2,48.85,20.6,49.0 20 40 "Slovaaks Paradijs" slovensky raj
+plitvice-velebit-noord 15.3,44.7,15.8,45.0 20 40 "Plitvice – Noord-Velebit" plitvice kroatie
+prokletije 19.6,42.4,20.1,42.65 20 40 "Prokletije" valbona theth albanie
+pirin-bansko 23.3,41.7,23.6,41.9 20 40 "Bansko" bansko pirin
+meteora-pindus 21.0,39.65,21.5,40.05 20 40 "Pindus – Meteora" pindus zagori griekenland
+zagori 20.65,39.8,20.95,40.05 20 40 "Zagori" zagori vikos griekenland
+madeira-oost -16.95,32.65,-16.65,32.8 15 30 "Madeira – oost" madeira
+algarve-monchique -8.7,37.2,-8.3,37.4 20 40 "Monchique" algarve
+arrabida-alentejo -8.2,37.85,-7.85,38.1 20 40 "Alentejo" alentejo
+# geen lussen boven de drempel (23/12): connemara -10.0,53.4,-9.5,53.65 20 40 "Connemara" ierland
+kerry -10.0,51.85,-9.4,52.15 20 40 "Kerry – MacGillycuddy" ierland kerry
+bukk 20.3,47.98,20.7,48.15 20 40 "Bükk" bukk hongarije
+borzsony-pilis 18.75,47.65,19.15,48.0 25 50 "Börzsöny en Pilis" borzsony boedapest hongarije
+sutjeska-maglic 18.55,43.15,18.9,43.4 20 40 "Sutjeska – Maglić" sutjeska bosnie
+tara-servie 19.25,43.8,19.6,44.0 20 40 "Tara" tara servie
+mavrovo 20.55,41.55,20.95,41.85 20 40 "Mavrovo" mavrovo noord-macedonie
+lovcen-orjen 18.55,42.35,18.95,42.55 20 40 "Lovćen en Orjen" lovcen kotor montenegro
+pelion 22.95,39.28,23.25,39.5 20 40 "Pilion" pelion griekenland
+mourne -6.1,54.08,-5.85,54.25 15 30 "Mourne Mountains" mourne noord-ierland
+galtees-knockmealdown -8.3,52.2,-7.85,52.4 20 40 "Galtees en Knockmealdowns" galtee ierland
 rupel-rivierenland 4.22,50.98,4.72,51.22 40 80 "Rupelstreek en Rivierenland" rupel boom rumst mechelen lier belgie
 veluwe 5.55,51.98,6.10,52.42 50 100 "Veluwe" veluwe nederland
 zuid-limburg-voeren 5.65,50.70,6.05,50.95 40 80 "Zuid-Limburg en Voerstreek" heuvelland voeren nederland belgie
@@ -89,27 +122,13 @@ moezel-hunsruck 6.9,49.75,7.4,50.1 25 50 "Moezel – Hunsrück" mosel moezel saa
 teutoburgerwald 8.6,51.75,9.0,52.05 20 40 "Teutoburgerwoud" hermannsweg
 ahrtal-westerwald 6.8,50.45,7.3,50.6 20 40 "Ahr" ahrsteig
 schwabische-alb 9.0,48.3,9.6,48.6 25 50 "Schwäbische Alb" albsteig
-elbsandstein-boheems 14.1,50.8,14.6,50.95 20 40 "Boheems Zwitserland" ceske svycarsko
-sumava 13.4,48.8,13.95,49.1 25 50 "Šumava" sumava bohemerwald
-tatra-zakopane 19.75,49.2,20.15,49.32 20 40 "Zakopane" zakopane tatra polen
-slovaaks-paradijs 20.2,48.85,20.6,49.0 20 40 "Slovaaks Paradijs" slovensky raj
 julische-alpen-soca 13.5,46.15,13.9,46.4 25 50 "Soča – Bovec" soca bovec slovenie
-plitvice-velebit-noord 15.3,44.7,15.8,45.0 20 40 "Plitvice – Noord-Velebit" plitvice kroatie
-prokletije 19.6,42.4,20.1,42.65 20 40 "Prokletije" valbona theth albanie
-pirin-bansko 23.3,41.7,23.6,41.9 20 40 "Bansko" bansko pirin
-meteora-pindus 21.0,39.65,21.5,40.05 20 40 "Pindus – Meteora" pindus zagori griekenland
-zagori 20.65,39.8,20.95,40.05 20 40 "Zagori" zagori vikos griekenland
 kreta-oost 25.3,35.0,25.9,35.3 20 40 "Kreta – Lasithi" kreta
 corfu 19.6,39.4,20.15,39.8 20 40 "Corfu" kerkyra griekenland
-madeira-oost -16.95,32.65,-16.65,32.8 15 30 "Madeira – oost" madeira
-algarve-monchique -8.7,37.2,-8.3,37.4 20 40 "Monchique" algarve
-arrabida-alentejo -8.2,37.85,-7.85,38.1 20 40 "Alentejo" alentejo
 brecon-black-mountains -3.2,51.85,-2.95,52.05 15 30 "Black Mountains" wales
 cairngorms -3.9,56.95,-3.3,57.25 25 50 "Cairngorms" schotland aviemore
 yorkshire-dales -2.4,54.1,-1.85,54.4 25 50 "Yorkshire Dales" yorkshire
 dartmoor -4.1,50.45,-3.7,50.7 20 40 "Dartmoor" devon
-connemara -10.0,53.4,-9.5,53.65 20 40 "Connemara" ierland
-kerry -10.0,51.85,-9.4,52.15 20 40 "Kerry – MacGillycuddy" ierland kerry
 hardangervidda 6.6,60.0,7.4,60.4 20 40 "Hardanger" noorwegen
 kungsleden-abisko 18.5,68.25,19.2,68.45 15 30 "Abisko" zweden kungsleden
 ijsland-laugavegur -19.6,63.65,-19.0,63.95 15 30 "Laugavegur" ijsland

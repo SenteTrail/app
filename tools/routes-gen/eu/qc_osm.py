@@ -81,7 +81,7 @@ for f in F:
     elif acc["T5"]>=50:g=5
     elif acc["T4"]>=100:g=4
     else:g=0
-    el=np.array([q[2] for q in dec(r["p"]) if len(q)>2] or [0]);berg=el.max()>=1200 or r.get("e",0)/max(r["d"],1)>=60
+    el=np.array([q[2] for q in dec(r["p"]) if len(q)>2] or [0]);berg=el.max()>=1800 or r.get("e",0)/max(r["d"],1)>=60
     onb=acc["onb"]>=500 and berg
     if g or onb:
       r["alp"]=dict(g=g,km={str(k):round(acc[f"T{k}"]/1000,1) for k in (3,4,5,6) if acc[f"T{k}"]>=(50 if k>=5 else 100)})

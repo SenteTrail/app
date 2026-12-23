@@ -6546,81 +6546,8 @@
 "removed": []
 },
 "zuid-limburg-voeren": {
-"checked": 80,
-"removed": [
-{
-"id": "s8729763968",
-"n": "Wijlre – Sibbersloot 45 km",
-"why": "militair terrein",
-"m": 415
-},
-{
-"id": "se805f68e16",
-"n": "Gronsveld – Geul 45 km",
-"why": "militair terrein",
-"m": 140
-},
-{
-"id": "seb3d185959",
-"n": "Vijlen – Strabeek 78 km",
-"why": "militair terrein",
-"m": 1209
-},
-{
-"id": "s90731b4b56",
-"n": "Plombières – Rodbuschkesbach 11 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 5000
-},
-{
-"id": "seb42bee2b2",
-"n": "Epen – Afslagtak Gulp 12 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 7540
-},
-{
-"id": "secb2f9018c",
-"n": "Plombières – Zieversbeek 12 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 5960
-},
-{
-"id": "s2ed91c993b",
-"n": "Plombières – Rodbuschkesbach 13 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 6700
-},
-{
-"id": "s3ba8dc4439",
-"n": "Plombières – Zieversbeek 16 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 8940
-},
-{
-"id": "sb3a65bca75",
-"n": "Gulpen – Geul 24 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 11580
-},
-{
-"id": "se11eac9d08",
-"n": "Simpelveld – Dorbach 41 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 13320
-},
-{
-"id": "s8d4919074d",
-"n": "Sint-Martens-Voeren – Veurs 7 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "sb095841fa2",
-"n": "Kunrade – Selzerbeek 53 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-}
-]
+"checked": 68,
+"removed": []
 },
 "graubunden-davos": {
 "checked": 20,
@@ -6869,5 +6796,453 @@
 "m": 8240
 }
 ]
+},
+"apuseni": {
+"checked": 20,
+"removed": []
+},
+"babia-gora-gorce": {
+"checked": 47,
+"removed": []
+},
+"bieszczady": {
+"checked": 13,
+"removed": []
+},
+"biokovo-makarska": {
+"checked": 7,
+"removed": []
+},
+"elbsandstein-boheems": {
+"checked": 24,
+"removed": [
+{
+"id": "sa4db189214",
+"n": "Mezná – Kamenice 19 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4720
+},
+{
+"id": "s5676b97a2b",
+"n": "Vysoká Lípa – Křinice 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8220
+},
+{
+"id": "sd04217e8df",
+"n": "Krásná Lípa – Křinice 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12180
+},
+{
+"id": "s7b1b2748de",
+"n": "Rybniště – Kirnitzsch 94 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17920
+},
+{
+"id": "sa222214d85",
+"n": "Hřensko – Kirnitzsch 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 31820
+}
+]
+},
+"karkonosze-szklarska": {
+"checked": 22,
+"removed": []
+},
+"mala-fatra": {
+"checked": 8,
+"removed": []
+},
+"nizke-tatry": {
+"checked": 25,
+"removed": []
+},
+"piatra-craiului-fagaras": {
+"checked": 22,
+"removed": [
+{
+"id": "sf5a84b2f22",
+"n": "Șirnea – Padina Lăncii 8 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2120
+},
+{
+"id": "s50b9e0aa00",
+"n": "Peștera – Valea Spirla 25 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3740
+},
+{
+"id": "sad8b9c6b5e",
+"n": "Ciocanu – Dâmbovița 87 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23700
+}
+]
+},
+"retezat": {
+"checked": 8,
+"removed": [
+{
+"id": "s042486c725",
+"n": "Campare Poiana Pelegii – Stânișoara 33 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 390
+},
+{
+"id": "s58c513cf8e",
+"n": "Campare Poiana Pelegii – Peleaga 41 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1123
+},
+{
+"id": "s8d7ede4403",
+"n": "Vârful Păpușa – Peleaga 73 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 479
+}
+]
+},
+"sumava": {
+"checked": 48,
+"removed": [
+{
+"id": "sf198516422",
+"n": "Stožec – Blanice 71 km",
+"why": "militair terrein",
+"m": 2462
+}
+]
+},
+"ucka-istrie": {
+"checked": 28,
+"removed": [
+{
+"id": "s680845a64b",
+"n": "Letaj – Boljunčica 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13840
+},
+{
+"id": "s85563f918f",
+"n": "Brest pod Učkom – Potok 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25340
+}
+]
+},
+"algarve-monchique": {
+"checked": 13,
+"removed": []
+},
+"arrabida-alentejo": {
+"checked": 13,
+"removed": []
+},
+"kerry": {
+"checked": 2,
+"removed": []
+},
+"madeira-oost": {
+"checked": 8,
+"removed": [
+{
+"id": "s968aa0453b",
+"n": "Camacha – Linha de Água 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18780
+}
+]
+},
+"meteora-pindus": {
+"checked": 13,
+"removed": []
+},
+"pirin-bansko": {
+"checked": 12,
+"removed": [
+{
+"id": "s1fce3f4d27",
+"n": "Rila Hills – Biala reka 52 km",
+"why": "militair terrein",
+"m": 297
+},
+{
+"id": "s80ad5d4ae5",
+"n": "Bansko – Banderitsa 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12740
+},
+{
+"id": "s3d6c52dcc0",
+"n": "Bansko – Banderitsa 10 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"plitvice-velebit-noord": {
+"checked": 5,
+"removed": []
+},
+"prokletije": {
+"checked": 32,
+"removed": [
+{
+"id": "s3dff734f98",
+"n": "Dobërdol – Hridsko Jezero 24 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2930
+},
+{
+"id": "s84edc9fd63",
+"n": "Dobërdol – Hridsko Jezero 40 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 19892
+},
+{
+"id": "sb2517d7bd8",
+"n": "Dobërdol – Hridsko Jezero 55 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7581
+},
+{
+"id": "s7e35647dc1",
+"n": "Zabelj – Komaračka 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8377
+},
+{
+"id": "s66cb9217d2",
+"n": "Dobërdol – Komaračka 90 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9025
+},
+{
+"id": "sbd712c0ece",
+"n": "Gusinje – Komaračka 96 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 11274
+},
+{
+"id": "s723f87b35e",
+"n": "Dolja – Valušnica 19 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7240
+},
+{
+"id": "s9e4666a945",
+"n": "Gusinje – Grlja 43 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17000
+},
+{
+"id": "sf905a812d5",
+"n": "Buni i Jezerce – Liqenjtë e Jezercës 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13500
+},
+{
+"id": "sc5dd0dddf7",
+"n": "Zabelj – Visitorsko Jezero 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30440
+},
+{
+"id": "s067299c843",
+"n": "Nikgjonaj (Theth) – Përroi Runicës 89 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 33900
+}
+]
+},
+"slovaaks-paradijs": {
+"checked": 10,
+"removed": []
+},
+"tatra-zakopane": {
+"checked": 4,
+"removed": []
+},
+"zagori": {
+"checked": 5,
+"removed": []
+},
+"borzsony-pilis": {
+"checked": 48,
+"removed": [
+{
+"id": "se3edab046b",
+"n": "Pilisszentkereszt – Kovácsi-patak 12 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3920
+},
+{
+"id": "sbc5994be04",
+"n": "Pilisszentlászló – Bükkös-patak 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12360
+},
+{
+"id": "s2834eb02cb",
+"n": "Kismaros – Kemence-patak 74 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5980
+},
+{
+"id": "scf8a21d606",
+"n": "Szob – Nőtincsi Szent István-tó 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13780
+}
+]
+},
+"bukk": {
+"checked": 24,
+"removed": [
+{
+"id": "sc7c3fd2c45",
+"n": "Ómassa – bossen 7 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 353
+},
+{
+"id": "s9cca1fe575",
+"n": "Szilvásvárad – bossen 8 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3150
+},
+{
+"id": "s123aaa2678",
+"n": "Szilvásvárad – Szalajka-patak 12 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7579
+},
+{
+"id": "s032c616bb6",
+"n": "Répáshuta – Hór-patak 13 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3142
+},
+{
+"id": "sfa303d9ef5",
+"n": "Szilvásvárad – Szalajka-patak 16 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8561
+},
+{
+"id": "s1f6871df1e",
+"n": "Nagyvisnyó – Baróc-patak 16 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2354
+},
+{
+"id": "sb1dd59fde3",
+"n": "Szilvásvárad – Horotna-patak 19 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 10973
+},
+{
+"id": "s9154f13e59",
+"n": "Szilvásvárad – Vöröskő-patak 26 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9499
+},
+{
+"id": "sb061f8c9e8",
+"n": "Nagyvisnyó – Szalajka-patak 27 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8899
+},
+{
+"id": "s17b1087d90",
+"n": "Bélapátfalva – Mész-völgyi-patak 27 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3333
+},
+{
+"id": "sb0328721b7",
+"n": "Répáshuta – Hór-patak 28 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5683
+},
+{
+"id": "s593e15bda0",
+"n": "Ómassa – Garadna-patak 29 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 10306
+},
+{
+"id": "sd10825d74f",
+"n": "Répáshuta – bossen 32 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8560
+},
+{
+"id": "sa32b757beb",
+"n": "Szilvásvárad – Vörös-kő-patak 34 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8326
+},
+{
+"id": "s9187d330d9",
+"n": "Bélapátfalva – Szalajka-patak 39 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7747
+},
+{
+"id": "sbb73e3b1cd",
+"n": "Újmassa – Tardona-patak 41 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5169
+},
+{
+"id": "s4ad4f40d57",
+"n": "Répáshuta – Vörös-kő-patak 50 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7704
+},
+{
+"id": "s46b3f354c6",
+"n": "Bükkszentkereszt – Csondró-patak 51 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9718
+},
+{
+"id": "saae181a744",
+"n": "Bükkszentkereszt – Szána-patak 86 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 11832
+},
+{
+"id": "s8e003ba70b",
+"n": "Kisgyőr – Vörös-kő-patak 91 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 13109
+}
+]
+},
+"lovcen-orjen": {
+"checked": 2,
+"removed": []
+},
+"mavrovo": {
+"checked": 2,
+"removed": []
+},
+"pelion": {
+"checked": 7,
+"removed": []
+},
+"sutjeska-maglic": {
+"checked": 9,
+"removed": []
+},
+"tara-servie": {
+"checked": 19,
+"removed": []
 }
 }
