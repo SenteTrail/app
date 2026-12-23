@@ -3,7 +3,7 @@
 // bewaarde routes uit andere streken die weg waren, runs die gewist werden als de opslag vol was.
 // Gebruik: python3 src/build.py --test && (python3 -m http.server 8777 &) && node src/tests/gebruikstest.js [url]
 // Werkt met puppeteer-core (zoals de andere tests) of met playwright (PP=playwright). ONLY=nav,plan om een deel te draaien.
-const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'../..'),BASE=process.argv[2]||'http://localhost:8777/test.html';
+const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'../..'),NAAM=(m=>m.merken[m.naam].naam)(require('../merk.json')),BASE=process.argv[2]||'http://localhost:8777/test.html';
 let L;try{L=require(process.env.PP||'puppeteer-core')}catch{L=require('playwright')}const PW=!!L.chromium,ONLY=(process.env.ONLY||'').split(',').filter(Boolean);
 const w=ms=>new Promise(r=>setTimeout(r,ms)),J=f=>JSON.parse(fs.readFileSync(path.join(ROOT,f)));
 const dec=p=>{const o=[],v=[0,0,0];let i=0;while(i<p.length){for(let k=0;k<3;k++){let b,s=0,r=0;do{b=p.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);v[k]+=(r&1)?~(r>>1):(r>>1)}o.push([v[0]/1e5,v[1]/1e5,v[2]])}return o};
@@ -46,7 +46,7 @@ const NAT=()=>{const W=new Map(),bg=()=>[...W.values()].filter(x=>x.o.background
  if(run('nav')||run('app'))jobs.push(async()=>{const m=sug[2],T=tr(m),{p,close}=await page('#kaart',{_native:1}),A=()=>p.evaluate(()=>({n:__bg.cnt(),all:__bg.W.size,max:__bg.max,txt:__bg.txt,note:__bg.note,web:__web})),hid=v=>p.evaluate(v=>{Object.defineProperty(document,'hidden',{value:v,configurable:true});document.dispatchEvent(new Event('visibilitychange'))},v),
      go=async()=>{await p.evaluate(id=>{location.hash='nav-'+id},m.id);await until(p,id=>__run.nav&&__run.nav.r.id===id,m.id)},gps=(pts,t0)=>p.evaluate(([Q,t0])=>{Q.forEach((q,i)=>__bg.geo(q[0],q[1],t0+i*5000,q[2]))},[pts,t0]);
    await until(p,id=>__run.R().some(r=>r.id===id),m.id);let a=await A();ok(a.n===0,'store-app: geen achtergrond-gps voor je navigeert',a);
-   await go();await w(300);a=await A();const w0=a.web;ok(a.n===1&&a.txt[0]==='Sente navigeert','store-app: navigeren gebruikt de achtergrond-gps',a);
+   await go();await w(300);a=await A();const w0=a.web;ok(a.n===1&&a.txt[0]===NAAM+' navigeert','store-app: navigeren gebruikt de achtergrond-gps',a);
    const t0=Date.now()-36e5,h=Math.floor(T.length/3);await gps(T.slice(0,h),t0);await hid(true);const k0=await p.evaluate(()=>[__run.nav.k,__run.nav.rc.dist,__run.nav.mode]);await gps(T.slice(h,2*h),t0+h*5000);const k1=await p.evaluate(()=>[__run.nav.k,__run.nav.rc.dist]);
    ok(k0[2]==='run'&&k1[0]>k0[0]+.3&&k1[1]>k0[1]+.3,'store-app: scherm uit, navigatie en opname lopen door',[k0,k1]);
    const q=T[2*h-1];await p.evaluate(([q,t])=>{for(let i=1;i<9;i++)__bg.geo(q[0]+i*4e-4,q[1]+i*6e-4,t+i*4000)},[q,t0+2*h*5000]);a=await A();ok(a.note.includes('Je wijkt af van de route'),'store-app: scherm uit en van de route: je krijgt een melding',a);

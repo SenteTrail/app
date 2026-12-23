@@ -1,12 +1,13 @@
-// Supabase Edge Function "strava": koppelt een Sente-account aan Strava en uploadt opnames.
+// Supabase Edge Function "strava": koppelt een Skovra-account aan Strava en uploadt opnames.
 // Secrets (Supabase > Edge Functions > Secrets): STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET.
 // SUPABASE_URL en SUPABASE_SERVICE_ROLE_KEY zijn er automatisch.
 // Webhook (auto-import van nieuwe Strava-trailruns): Strava roept deze functie zelf aan (GET = controle, POST = gebeurtenis).
 // Het abonnement wordt automatisch aangemaakt via action "hook" (de app roept die aan zodra iemand gekoppeld is).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-// Toegelaten app-adressen (oud github.io + eigen domein sentetrail.com/.be).
-const ORIGINS = ["https://sentetrail.github.io", "https://app.sentetrail.com", "https://sentetrail.com", "https://www.sentetrail.com", "https://app.sentetrail.be", "https://sentetrail.be"];
+// Toegelaten app-adressen: het huidige (uit src/merk.json) en alle vroegere, want daar blijft de app ook draaien.
+const ORIGINS = [...new Set(["https://app.skovra.app", "https://skovra.app", "https://www." + "skovra.app"].concat(
+  ["https://sentetrail.github.io", "https://app.sentetrail.com", "https://sentetrail.com", "https://www.sentetrail.com", "https://app.sentetrail.be", "https://sentetrail.be"]))]; // merk:vast
 const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": ORIGINS[0],
   "Vary": "Origin",
@@ -31,7 +32,7 @@ async function tokenFor(admin: any, row: any) {
   return t.access_token;
 }
 
-// Eén Strava-activiteit als run in Sente zetten. Enkel trailruns, nooit iets dat Sente zelf uploadde, nooit dubbel.
+// Eén Strava-activiteit als run in Skovra zetten. Enkel trailruns, nooit iets dat Skovra zelf uploadde, nooit dubbel.
 // Strava API Policy 2026: enkel tonen aan de loper zelf ('private', §2.3) en hoogstens 7 dagen bewaren (strava_api = cache, §6.2;
 // de database ruimt elk uur op, zie supabase-strava-review.sql). Geen AI, geen analyses voor anderen, nooit publiek te maken.
 async function importAct(admin: any, row: any, id: number) {
@@ -44,7 +45,7 @@ async function importAct(admin: any, row: any, id: number) {
   // Jonah: TrailRun altijd; een gewone Run enkel als hij grotendeels offroad is (≥60% paden/bospaden volgens OpenStreetMap)
   if (a.sport_type !== "TrailRun" && a.sport_type !== "Run") return "geen loop";
   if (a.sport_type === "Run" && (a.distance || 0) < 5000) return "te kort";
-  if (String(a.external_id || "").startsWith("sente-")) return "komt van Sente";
+  if (String(a.external_id || "").startsWith("sente-")) return "komt van Skovra";
   const st = await fetch(`https://www.strava.com/api/v3/activities/${id}/streams?keys=latlng,altitude&key_by_type=true`, { headers: H }).then((x) => x.json()).catch(() => null);
   const ll: number[][] = st?.latlng?.data || [], alt: number[] = st?.altitude?.data || [];
   const step = Math.max(1, Math.ceil(ll.length / 3000));
@@ -101,7 +102,7 @@ async function offroadShare(ll: number[][]) {
   return (cnt.single + cnt.bos + cnt.grind * 0.5) / known;
 }
 
-// Ontkoppelen (in Sente of op Strava): tokens en alle Strava-data van deze loper meteen weg (§7.4).
+// Ontkoppelen (in Skovra of op Strava): tokens en alle Strava-data van deze loper meteen weg (§7.4).
 async function forget(admin: any, uid: string) {
   await admin.from("runs").delete().eq("user_id", uid).eq("strava_api", true);
   await admin.from("strava_tokens").delete().eq("user_id", uid);
@@ -126,7 +127,7 @@ Deno.serve(async (req) => {
     const u = new URL(req.url);
     if (u.searchParams.get("hub.mode") === "subscribe" && u.searchParams.get("hub.verify_token") === VERIFY)
       return new Response(JSON.stringify({ "hub.challenge": u.searchParams.get("hub.challenge") }), { headers: { "Content-Type": "application/json" } });
-    return new Response("Sente", { status: 200 });
+    return new Response("Skovra", { status: 200 });
   }
   const body = await req.json().catch(() => ({}));
   // Gebeurtenis van Strava: snel 200 antwoorden, verwerking op de achtergrond
@@ -148,7 +149,7 @@ Deno.serve(async (req) => {
     if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(work); else await work;
     return new Response("ok");
   }
-  // Terugkeer van Strava kan in Safari zonder Sente-sessie gebeuren (iPhone-beginschermapp):
+  // Terugkeer van Strava kan in Safari zonder Skovra-sessie gebeuren (iPhone-beginschermapp):
   // dan vinden we de gebruiker via de eenmalige state-code die de app vooraf aanmaakte.
   let uid = "";
   if (body.action === "exchange" && typeof body.state === "string" && body.state.length > 20) {
@@ -160,7 +161,7 @@ Deno.serve(async (req) => {
   } else {
     const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
     const { data: u } = await admin.auth.getUser(jwt);
-    if (!u?.user) return J({ error: "Je bent niet ingelogd in Sente." }, 401);
+    if (!u?.user) return J({ error: "Je bent niet ingelogd in Skovra." }, 401);
     uid = u.user.id;
   }
   const cid = Deno.env.get("STRAVA_CLIENT_ID")!, sec = Deno.env.get("STRAVA_CLIENT_SECRET")!;
@@ -183,7 +184,7 @@ Deno.serve(async (req) => {
     }
     if (body.action === "exchange") {
       const t = await tokenCall({ code: body.code, grant_type: "authorization_code" });
-      if (!String(t.scope || body.scope || "").includes("activity:write") && !String(body.scope || "").includes("activity:write")) return J({ error: "Geef Sente toestemming om activiteiten te uploaden." }, 400);
+      if (!String(t.scope || body.scope || "").includes("activity:write") && !String(body.scope || "").includes("activity:write")) return J({ error: "Geef Skovra toestemming om activiteiten te uploaden." }, 400);
       const sv = await save(t);
       if (sv.error) return J({ error: "Opslaan van de koppeling lukte niet: " + sv.error.message }, 500);
       // Strava-profielfoto wordt niet meer overgenomen: Strava-data tonen we enkel aan de loper zelf.
@@ -221,8 +222,8 @@ Deno.serve(async (req) => {
       const fd = new FormData();
       fd.append("file", new Blob([body.gpx], { type: "application/gpx+xml" }), "sente.gpx");
       fd.append("data_type", "gpx");
-      fd.append("name", body.name || "Trailrun met Sente");
-      fd.append("description", body.description || "Opgenomen met Sente");
+      fd.append("name", body.name || "Trailrun met Skovra");
+      fd.append("description", body.description || "Opgenomen met Skovra");
       fd.append("external_id", "sente-" + uid.slice(0, 8) + "-" + Date.now());
       const r = await fetch("https://www.strava.com/api/v3/uploads", { method: "POST", headers: { Authorization: "Bearer " + row.access_token }, body: fd });
       const up = await r.json();

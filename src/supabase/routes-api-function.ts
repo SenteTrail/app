@@ -1,6 +1,6 @@
-// Supabase Edge Function "routes-api": alleen-lezen API waarmee partners Sente-suggesties tonen.
+// Supabase Edge Function "routes-api": alleen-lezen API waarmee partners Skovra-suggesties tonen.
 // Verify JWT: UIT (partners hebben een eigen sleutel, zie supabase-partner-api.sql). Geen extra secrets nodig.
-// Optioneel: API_DATA_URL (standaard https://app.sentetrail.com/) en API_MONTH_CAP (standaard 100000 aanvragen per maand, alle partners samen).
+// Optioneel: API_DATA_URL (standaard https://app.skovra.app/) en API_MONTH_CAP (standaard 100000 aanvragen per maand, alle partners samen).
 //
 // GET /v1/regions                                 streken
 // GET /v1/routes?country=BE&q=spa&max_km=20 ...   zoeken
@@ -11,8 +11,8 @@
 // De bron is sug-api.json en sug/<streek>.json; elk antwoord wordt veld voor veld opgebouwd.
 // Elke route draagt haar waarschuwingen in elk formaat. Lukt de controle op verborgen routes niet, dan geven we niets (503).
 
-const DATA = Deno.env.get("API_DATA_URL") || "https://app.sentetrail.com/";
-const APP = "https://app.sentetrail.com/";
+const DATA = Deno.env.get("API_DATA_URL") || "https://app.skovra.app/";
+const APP = "https://app.skovra.app/";
 const CAP = Number(Deno.env.get("API_MONTH_CAP")) || 100000;
 const DB = Deno.env.get("SUPABASE_URL") + "/rest/v1/rpc/";
 const DBKEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -27,8 +27,8 @@ class Err extends Error { constructor(public status: number, public code: string
 const LEVEL = ["beginner", "trail", "expert", "extreme"];
 const LEVELT: T4[] = [["Beginner", "Beginner", "Débutant", "Einsteiger"], ["Trail", "Trail", "Trail", "Trail"], ["Expert", "Expert", "Expert", "Experte"], ["Extreem", "Extreme", "Extrême", "Extrem"]];
 const STATUS: Record<string, T4> = {
-  suggestion: ["Sente-suggestie: automatisch berekend, nog niet gecheckt", "Sente suggestion: calculated automatically, not checked yet", "Suggestion Sente : calculée automatiquement, pas encore vérifiée", "Sente-Vorschlag: automatisch berechnet, noch nicht geprüft"],
-  checked: ["Gecheckt door Sente", "Checked by Sente", "Vérifié par Sente", "Von Sente geprüft"],
+  suggestion: ["Skovra-suggestie: automatisch berekend, nog niet gecheckt", "Skovra suggestion: calculated automatically, not checked yet", "Suggestion Skovra : calculée automatiquement, pas encore vérifiée", "Skovra-Vorschlag: automatisch berechnet, noch nicht geprüft"],
+  checked: ["Gecheckt door Skovra", "Checked by Skovra", "Vérifié par Skovra", "Von Skovra geprüft"],
 };
 // Waarschuwingen uit de routegegevens: [patroon, code, ernst, vertalingen]. $1, $2 = de getallen uit de tekst.
 type Sev = "stop" | "high" | "info";
@@ -64,7 +64,7 @@ const X: Record<string, [Sev, T4]> = {
   hunting_today: ["stop", ["Vandaag gesloten wegens jacht. Lopen is verboden in het afgesloten gebied.", "Closed today because of hunting. Running is not allowed in the closed area.", "Fermé aujourd'hui pour cause de chasse. Il est interdit de courir dans la zone fermée.", "Heute wegen Jagd gesperrt. Laufen ist im gesperrten Gebiet verboten."]],
   hunting: ["high", ["Gesloten wegens jacht op: $1. Ook op andere dagen kan er gejaagd worden: volg de borden.", "Closed because of hunting on: $1. Hunting can take place on other days too: follow the signs.", "Fermé pour cause de chasse le : $1. La chasse peut avoir lieu d'autres jours : suivez les panneaux.", "Wegen Jagd gesperrt am: $1. Auch an anderen Tagen kann gejagt werden: Schilder beachten."]],
   hunting_outdated: ["high", ["De jachtkalender is niet recent bijgewerkt. Kijk zelf na of de route open is.", "The hunting calendar has not been updated recently. Check for yourself that the route is open.", "Le calendrier de chasse n'a pas été mis à jour récemment. Vérifiez vous-même que l'itinéraire est ouvert.", "Der Jagdkalender wurde nicht kürzlich aktualisiert. Bitte selbst prüfen, ob die Route offen ist."]],
-  reported: ["high", ["Lopers meldden onlangs een afsluiting of gevaar op deze route. Bekijk de route in Sente voor je vertrekt.", "Runners recently reported a closure or danger on this route. Check the route in Sente before you go.", "Des coureurs ont récemment signalé une fermeture ou un danger. Consultez l'itinéraire dans Sente avant de partir.", "Laufende haben kürzlich eine Sperrung oder Gefahr gemeldet. Vor dem Start die Route in Sente ansehen."]],
+  reported: ["high", ["Lopers meldden onlangs een afsluiting of gevaar op deze route. Bekijk de route in Skovra voor je vertrekt.", "Runners recently reported a closure or danger on this route. Check the route in Skovra before you go.", "Des coureurs ont récemment signalé une fermeture ou un danger. Consultez l'itinéraire dans Skovra avant de partir.", "Laufende haben kürzlich eine Sperrung oder Gefahr gemeldet. Vor dem Start die Route in Skovra ansehen."]],
   surface_uncertain: ["info", ["De ondergrond is voor $1% van de route niet bekend.", "The surface is unknown for $1% of the route.", "La surface est inconnue sur $1 % de l'itinéraire.", "Der Untergrund ist für $1 % der Route unbekannt."]],
 };
 const MONTHS = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
@@ -160,7 +160,7 @@ const link = (id: string) => APP + "#route-" + id;
 const HUNT = { text: "Service public de Wallonie (DNF)", url: "https://chasseonweb.be/" };
 const attribution = (r?: Any) => ({
   required: "© OpenStreetMap contributors", url: "https://www.openstreetmap.org/copyright", license: "ODbL 1.0", license_url: "https://opendatacommons.org/licenses/odbl/1-0/",
-  also: [{ text: "Route: Sente", url: "https://sentetrail.com/" }, { text: "© Mapterhorn", url: "https://mapterhorn.com/" }, ...(!r || r.jacht ? [HUNT] : [])],
+  also: [{ text: "Route: Skovra", url: "https://skovra.app/" }, { text: "© Mapterhorn", url: "https://mapterhorn.com/" }, ...(!r || r.jacht ? [HUNT] : [])],
 });
 function summary(r: Any, f: Flags, l: Lang, reg: Map<string, Any>) {
   const s = safety(r, f, l), lv = levelOf(r), st = f.checked.has(r.id) ? "checked" : "suggestion", iso = ISO[r.c] || null;
@@ -193,7 +193,7 @@ function detail(r: Any, full: Any, f: Flags, l: Lang, reg: Map<string, Any>) {
 const xml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]!));
 function gpx(d: Any, t: number[][]) {
   const desc = [d.status.text, ...d.warnings.map((w: Any) => (w.severity === "stop" ? "⚠ " : "") + w.text), d.url, "© OpenStreetMap contributors (ODbL)"].join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sente" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${xml(d.name)}</name><desc>${xml(desc)}</desc><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright><link href="${xml(d.url)}"><text>Sente</text></link></metadata>\n<trk><name>${xml(d.name)}</name><desc>${xml(desc)}</desc><trkseg>\n${t.map((p) => `<trkpt lat="${p[1]}" lon="${p[0]}"><ele>${p[2]}</ele></trkpt>`).join("\n")}\n</trkseg></trk></gpx>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Skovra" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${xml(d.name)}</name><desc>${xml(desc)}</desc><copyright author="OpenStreetMap contributors"><license>https://opendatacommons.org/licenses/odbl/1-0/</license></copyright><link href="${xml(d.url)}"><text>Skovra</text></link></metadata>\n<trk><name>${xml(d.name)}</name><desc>${xml(desc)}</desc><trkseg>\n${t.map((p) => `<trkpt lat="${p[1]}" lon="${p[0]}"><ele>${p[2]}</ele></trkpt>`).join("\n")}\n</trkseg></trk></gpx>\n`;
 }
 // Lijn voor het inbouwblok: hoogstens 300 punten, vorm blijft (Douglas-Peucker met oplopende tolerantie)
 function thin(t: number[][], max = 300) {
@@ -258,7 +258,7 @@ async function answer(req: Request): Promise<{ body: string; type: string; head:
   const u = new URL(req.url), path = u.pathname.replace(/^(\/functions\/v1)?\/routes-api/, "").replace(/\/+$/, ""), q = u.searchParams;
   if (req.method !== "GET") throw new Err(405, "method_not_allowed", "This API is read-only: use GET.");
   const m = path.match(/^\/v1\/(regions|routes|embed)(?:\/([a-z0-9]+)(?:\.(geojson|gpx))?)?$/), [, what, id, ext] = m || [];
-  if (!m || (what === "regions" && id) || (what === "embed" && (!id || ext))) throw new Err(404, "not_found", "Unknown address. See the Sente API guide.");
+  if (!m || (what === "regions" && id) || (what === "embed" && (!id || ext))) throw new Err(404, "not_found", "Unknown address. See the Skovra API guide.");
   const lang = (q.get("lang") || "en") as Lang; if (!LANGS.includes(lang)) throw new Err(400, "invalid_parameter", "lang must be nl, en, fr or de.");
 
   let head: Record<string, string>;
@@ -285,7 +285,7 @@ async function answer(req: Request): Promise<{ body: string; type: string; head:
   if (ext === "geojson") return json({ type: "Feature", id, properties: d, geometry: { type: "LineString", coordinates: decode(full.p) } }, "application/geo+json");
   if (ext === "gpx") {
     if (safety(r, f, lang).gate && q.get("accept_risk") !== "true") throw new Err(409, "risk_not_accepted", "This route is closed now or not recommended. Show the warnings to the runner, let them confirm, then add accept_risk=true.", { warnings: d.warnings });
-    head["Content-Disposition"] = `attachment; filename="sente-${id}.gpx"`;
+    head["Content-Disposition"] = `attachment; filename="skovra-${id}.gpx"`;
     return { body: gpx(d, decode(full.p)), type: "application/gpx+xml", head };
   }
   return json(d);

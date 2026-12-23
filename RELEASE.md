@@ -13,6 +13,14 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 7. **Knoppentest.** `src/tests/taptest.js` tikt elke zichtbare knop aan en controleert het woordmerk op het opstartscherm. `src/tests/gebruikstest.js` speelt hele tochten na: navigeren van start tot einde, opnemen, een gedeelde link openen en een lus plannen.
 8. **Main bewoog?** Dan weigert het script te pushen. Draai het gewoon opnieuw.
 
+## Naam, adressen en kanalen
+- Alles staat in `src/merk.json`. `"naam"`, `"adres"` en `"kanalen"` kiezen elk welk merk geldt. Wisselen = die regels aanpassen en releasen.
+- Schrijf in `src/` en `site/tools/` gewoon "Sente" en `sentetrail.com`: dat is de plaatshouder, `src/merk.py` maakt er bij het bouwen de juiste naam van.
+- Bestanden die niet gebouwd worden (native/, installeer/, privacy, Edge Functions) herschrijft `python3 src/merk.py`. `tools/release.sh` doet dat en controleert het.
+- Opslagsleutels, caches, databasenamen en `data-sente-*` heten voorgoed zo. Hernoem ze nooit: dan verliezen lopers hun gegevens. Een regel met `merk:vast` blijft altijd staan.
+- Oude app-adressen blijven de volledige app draaien en krijgen elke release mee (`tools/deploy-domains.sh`).
+- Na een wissel van naam of adres: `node src/tests/naamtest.js` (gegevens, login, offline kaart en oude links blijven werken).
+
 ## Website
 - `tools/release.sh` bouwt bij elke release ook `site/` opnieuw uit de app-data (routes, wedstrijden, aantallen): `node site/tools/prep.js && node site/tools/build.js`.
 - Voegt een release iets toe dat gebruikers zien? Pas dan ook de tekst of het functie-overzicht op de homepage aan (site/tools/build.js), en de schermafbeeldingen als de app er anders uitziet.

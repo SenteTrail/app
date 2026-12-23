@@ -4,8 +4,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-secret", "Access-Control-Allow-Methods": "POST, GET, OPTIONS" };
 const J = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
-// Na de domeinverhuis: secret APP_URL=https://app.sentetrail.com/ zetten (geen redeploy nodig).
-const APP = Deno.env.get("APP_URL") || "https://app.sentetrail.com/";
+// Secret APP_URL wint van dit adres; laat het leeg of zet het mee om bij een nieuw domein.
+const APP = Deno.env.get("APP_URL") || "https://app.skovra.app/";
 
 
 // ---------- SOS (knop of valdetectie): noodcontacten verwittigen ----------
@@ -137,9 +137,9 @@ Deno.serve(async (req) => {
       const where = t.last_lat ? `Laatst bekende positie (${new Date(t.last_seen).toLocaleTimeString("nl-BE", { timeZone: "Europe/Brussels", hour: "2-digit", minute: "2-digit" })}): https://www.openstreetmap.org/?mlat=${t.last_lat}&mlon=${t.last_lon}#map=16/${t.last_lat}/${t.last_lon}` : "Geen positie doorgekregen.";
       if (key) for (const c of (cs || []).filter((c) => c.email)) {
         await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({
-          from: "Sente <alarm@" + (Deno.env.get("MAIL_DOMAIN") || "resend.dev") + ">", to: c.email,
+          from: "Skovra <alarm@" + (Deno.env.get("MAIL_DOMAIN") || "resend.dev") + ">", to: c.email,
           subject: `${t.runner_name || "Je contact"} is nog niet terug van een trailrun`,
-          text: `Hallo ${c.name},\n\n${t.runner_name || "Je contact"} liep ${t.route_name || "een trailroute"} en verwachtte terug te zijn om ${new Date(t.expected_back).toLocaleTimeString("nl-BE", { timeZone: "Europe/Brussels", hour: "2-digit", minute: "2-digit" })}. Dat is meer dan 30 minuten geleden en we kregen nog geen "veilig terug".\n\n${where}\n\nVolg live: ${link}\n\nProbeer eerst te bellen. Geen antwoord en ongerust? Bel 112.\n\nSente` }) }).then((r) => r.ok && sent++).catch(() => {});
+          text: `Hallo ${c.name},\n\n${t.runner_name || "Je contact"} liep ${t.route_name || "een trailroute"} en verwachtte terug te zijn om ${new Date(t.expected_back).toLocaleTimeString("nl-BE", { timeZone: "Europe/Brussels", hour: "2-digit", minute: "2-digit" })}. Dat is meer dan 30 minuten geleden en we kregen nog geen "veilig terug".\n\n${where}\n\nVolg live: ${link}\n\nProbeer eerst te bellen. Geen antwoord en ongerust? Bel 112.\n\nSkovra` }) }).then((r) => r.ok && sent++).catch(() => {});
       }
       await admin.from("safety_trips").update({ status: "alarm", alerted_at: new Date().toISOString() }).eq("id", t.id);
     }

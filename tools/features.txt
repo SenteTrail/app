@@ -1,6 +1,8 @@
 # Elke regel: een tekst die in index.html MOET staan. Alleen toevoegen, nooit weghalen zonder akkoord van Jonah.
 # Zo kan een release nooit stilletjes een eerder gebouwde functie wegnemen.
 class="wm"|woordmerk op opstartscherm (v67/v68)
+"sentetrail.com", "sentetrail.be"|oude app-adressen blijven de volledige app draaien na de naamswissel
+trail.sente.recs|opnames houden hun opslagsleutel, ook na de naamswissel
 id="v-plan"|routeplanner
 id="pm-draw"|zelf tekenen
 id="pm-disc"|automatische lussen

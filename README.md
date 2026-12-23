@@ -1,4 +1,4 @@
-# Sente
+# Skovra
 
 Trailroutes met topokaart, hoogteprofiel en navigatie. Webapp (PWA).
 

@@ -18,9 +18,11 @@ V=$(grep -o 'const APPV="[0-9]*"' src/src.html | grep -o '[0-9]*');S=$(grep -o '
 LIVE=$(git show HEAD:src/src.html | grep -o 'const APPV="[0-9]*"' | grep -o '[0-9]*')
 [ "$V" -gt "$LIVE" ] || { echo "✗ versie $V is niet hoger dan wat live staat ($LIVE). Verhoog APPV en sw.js.";exit 1; }
 [ "$V" = "$S" ] || { echo "✗ APPV ($V) en sw.js ($S) verschillen";exit 1; }
+python3 src/merk.py   # naam en adressen uit src/merk.json, ook in native/, installeer/, privacy en Edge Functions
 python3 src/build.py --test
 # website mee bijwerken (routes, wedstrijden, aantallen) uit de app-data
 if command -v node >/dev/null && [ -f site/tools/build.js ];then { node site/tools/prep.js >/dev/null && node site/tools/build.js | tail -1; } || { echo "✗ website bouwen faalt"; rm -f .release.lock; exit 1; };fi
+python3 src/merk.py --check || exit 1
 python3 tools/check.py
 if command -v node >/dev/null;then node src/tests/eletest.js | grep -v "^✓" || [ ${PIPESTATUS[0]} -eq 0 ] || { echo "✗ routecijfers kloppen niet meer (hoogtemeters of ondergrond)";exit 1; };fi
 if [ -d /tmp/pp/node_modules ];then
@@ -39,7 +41,7 @@ if [ -d /tmp/pp/node_modules ];then
   NODE_PATH=/tmp/pp/node_modules node src/tests/i18ntest.js http://localhost:8777/test.html | tail -6 || { kill $(cat /tmp/rel_http.pid);echo "✗ vertaaltest faalt (ontbrekende vertalingen)";exit 1; }
   kill $(cat /tmp/rel_http.pid) 2>/dev/null || true
 else echo "(knoppentest overgeslagen: geen puppeteer op deze machine)";fi
-git add -A src tools .github RELEASE.md .gitignore index.html sw.js sug-ids.json sug-api.json site installeer native
+git add -A src tools .github RELEASE.md .gitignore index.html sw.js sug-ids.json sug-api.json site installeer native manifest.webmanifest
 git commit -qm "$MSG"
 REMOTE_HEAD=$(git ls-remote origin refs/heads/main | cut -f1)
 git fetch -q origin main 2>/dev/null || true

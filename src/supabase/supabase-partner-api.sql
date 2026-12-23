@@ -66,7 +66,7 @@ $$;
 --   select public.api_key_new('Voorbeeldwinkel', 'site', array['voorbeeldwinkel.be']);
 create or replace function public.api_key_new(p_partner text, p_kind text, p_domains text[] default '{}')
 returns text language plpgsql security definer set search_path = public as $$
-declare k text := 'sente_' || p_kind || '_' || replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+declare k text := 'skovra_' || p_kind || '_' || replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
 begin
   insert into api_keys (partner, kind, key_hash, hint, domains)
   values (p_partner, p_kind, encode(sha256(convert_to(k, 'UTF8')), 'hex'), right(k, 4),
