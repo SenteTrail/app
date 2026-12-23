@@ -297,7 +297,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Allow-Methods": "GET" } });
   try {
     const a = await answer(req);
-    return new Response(a.body, { headers: { "Content-Type": a.type + "; charset=utf-8", "Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff", ...cors, ...a.head } });
+    return new Response(a.body, { headers: { "Content-Type": a.type + "; charset=utf-8", "Cache-Control": "private, max-age=" + (cors["Access-Control-Allow-Origin"] ? 300 : 3600), "X-Content-Type-Options": "nosniff", ...cors, ...a.head } });
   } catch (e) {
     const x = e instanceof Err ? e : new Err(500, "error", "Something went wrong."); if (!(e instanceof Err)) console.error(e);
     return new Response(JSON.stringify({ error: { code: x.code, message: x.message, ...x.extra } }), { status: x.status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...(x.retry ? { "Retry-After": String(x.retry) } : {}), ...cors } });

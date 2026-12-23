@@ -73,6 +73,7 @@ const L = Object.values(all), find = (f) => L.find(f).id;
   ok(!sql("select key_hash||hint from api_keys").includes(K), "sleutel zelf staat niet in de database");
   // embed
   const E = `/v1/embed/${id}?key=${S}`; r = await get(E, O("https://www.winkel.be")); ok(r.s === 200 && r.j.line.length <= 300 && r.j.warnings && r.h.get("access-control-allow-origin") === "*" && r.t.length < 20000, `inbouwblok op eigen domein (${r.j.line?.length} punten, ${(r.t.length / 1024).toFixed(1)} KB)`);
+  ok(r.h.get("cache-control") === "private, max-age=300", "inbouwblok hoogstens 5 minuten in de browser bewaard: een ingetrokken sleutel stopt snel");
   for (const o of ["https://evil.be", "https://nepwinkel.be", "https://winkel.be.evil.com", "null"]) await err(E, 403, "domain_not_allowed", O(o)); await err(E, 403, "domain_not_allowed", {}); await err(`/v1/embed/${id}?key=${K}`, 401, "invalid_key", O("https://winkel.be"));
 
   // rechten in de database
