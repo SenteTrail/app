@@ -2726,7 +2726,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="156";
+const APPV="157";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -6246,7 +6246,7 @@ const GO={
   settings:()=>{if(!$("ssheet")){profTab="act";profRender($("runv"))}$("ssheet")?.classList.add("on")},
   actadd:()=>{$("asheet")?.classList.remove("on");if($("rsheet").classList.contains("on"))$("rclose").click();actAdd()},hrmax:()=>hrMaxSheet(),hrwis:()=>hrWipe(),
   watch:()=>watchImportSheet(),plan:()=>{location.hash="plannen"},
-  follow:()=>{const L=[["🌐","Website","sentetrail.com","https://sentetrail.com/"],["📷","Instagram","@sente.trail","https://www.instagram.com/sente.trail/"],["👍","Facebook","Sente","https://www.facebook.com/61597492423887"],["💼","LinkedIn","Sente","https://www.linkedin.com/company/sentetrail"]];
+  follow:()=>{const L=[["🌐","Website","sentetrail.com","https://sentetrail.com/"],["📷","Instagram","@skovra.app","https://www.instagram.com/skovra.app/"],["👍","Facebook","Sente","https://www.facebook.com/61597492423887"],["💼","LinkedIn","Sente","https://www.linkedin.com/company/sentetrail"]];
     const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">Volg Sente</h2><button class="pill" id="flx">Sluiten</button></div><div class="set">${L.map((x,i)=>`<button data-soc="${i}"><span style="display:flex;gap:10px;align-items:center"><span>${x[0]}</span><span>${i?`<span translate="no">${x[1]}</span>`:`<span>${x[1]}</span>`}<small translate="no">${x[2]}</small></span></span><span>›</span></button>`).join("")}</div><p class="sample" style="margin:0;font-size:12px">Instagram, Facebook en LinkedIn openen buiten Sente.</p></div>`;
     document.body.appendChild(sh);sh.onclick=async e=>{if(e.target===sh||e.target.id==="flx"){sh.remove();return}const b=e.target.closest("[data-soc]");if(!b)return;const x=L[+b.dataset.soc];if(!+b.dataset.soc){sh.remove();inApp(x[3],"Sente");return}
       try{if(NATIVE&&CP.Browser){await CP.Browser.open({url:x[3]});return}}catch{}window.open(x[3],"_blank","noopener")}},
