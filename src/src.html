@@ -1216,7 +1216,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="151";
+const APPV="152";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3876,6 +3876,7 @@ function profRender(el){
         <button id="secs"><span>🛟 Noodcontacten</span><span class="sample" style="margin:0">Instellen ›</span></button>
         </div><h3 class="seth">Hulp</h3><div class="set"><button data-go="idea"><span>💡 Idee of suggestie</span><span>›</span></button>
         <button id="shelp"><span>💬 Hulp en contact</span><span class="sample" style="margin:0">Chat ›</span></button>
+<button data-go="follow"><span>📣 Volg Sente<small>Website, Instagram, Facebook, LinkedIn</small></span><span>›</span></button>
         </div><h3 class="seth">Privacy en account</h3><div class="set"><button data-go="privacy"><span>🔒 Privacy<small>Runs zichtbaar voor volgers · 500 m thuiszone</small></span><span>›</span></button>
         <button data-go="blocks"><span>🚫 Geblokkeerde lopers</span><span>›</span></button>
         <button id="sexp"><span>📦 Download mijn gegevens</span><span>›</span></button>
@@ -4376,6 +4377,10 @@ const GO={
   settings:()=>{if(!$("ssheet")){profTab="act";profRender($("runv"))}$("ssheet")?.classList.add("on")},
   actadd:()=>{$("asheet")?.classList.remove("on");if($("rsheet").classList.contains("on"))$("rclose").click();actAdd()},hrmax:()=>hrMaxSheet(),hrwis:()=>hrWipe(),
   watch:()=>watchImportSheet(),plan:()=>{location.hash="plannen"},
+  follow:()=>{const L=[["🌐","Website","sentetrail.com","https://sentetrail.com/"],["📷","Instagram","@sente.trail","https://www.instagram.com/sente.trail/"],["👍","Facebook","Sente","https://www.facebook.com/61597492423887"],["💼","LinkedIn","Sente","https://www.linkedin.com/company/sentetrail"]];
+    const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">Volg Sente</h2><button class="pill" id="flx">Sluiten</button></div><div class="set">${L.map((x,i)=>`<button data-soc="${i}"><span style="display:flex;gap:10px;align-items:center"><span>${x[0]}</span><span>${i?`<span translate="no">${x[1]}</span>`:`<span>${x[1]}</span>`}<small translate="no">${x[2]}</small></span></span><span>›</span></button>`).join("")}</div><p class="sample" style="margin:0;font-size:12px">Instagram, Facebook en LinkedIn openen buiten Sente.</p></div>`;
+    document.body.appendChild(sh);sh.onclick=async e=>{if(e.target===sh||e.target.id==="flx"){sh.remove();return}const b=e.target.closest("[data-soc]");if(!b)return;const x=L[+b.dataset.soc];if(!+b.dataset.soc){sh.remove();inApp(x[3],"Sente");return}
+      try{if(NATIVE&&CP.Browser){await CP.Browser.open({url:x[3]});return}}catch{}window.open(x[3],"_blank","noopener")}},
   credits:()=>{const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:8px"><div class="row"><h2 style="margin:0">Bronnen en licenties</h2><button class="pill">Sluiten</button></div><p class="sample" style="margin:0;font-size:13px;line-height:1.5">Kaartdata © OpenStreetMap-bijdragers (ODbL), via OpenFreeMap en Overture Maps. Reliëf: SRTM, EU-DEM, Copernicus (AWS Terrain Tiles, Mapterhorn). Routeberekening: BRouter. Plaatsen zoeken: Photon. Weer: Open-Meteo (CC BY 4.0). Lawinegevaar: EAWS-lawinediensten via avalanche.report, gebieden eaws-regions (CC0). Satelliet: Esri, Maxar, Earthstar Geographics. Strava-gegevens: Powered by Strava.</p></div>`;document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.tagName==="BUTTON")sh.remove()}},
   pace:a=>paceSheet(a),paceno:()=>{const a=store.get("pace.ask",{}),n=a.no||0;store.set("pace.ask",{...a,no:n+1});paceAsked([7,21,60][Math.min(2,n)])},
   toast:a=>toast(a),privacy:()=>inApp("site/privacy.html","Privacybeleid"),
