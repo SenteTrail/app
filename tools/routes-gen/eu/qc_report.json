@@ -6642,5 +6642,232 @@
 "rupel-rivierenland": {
 "checked": 1,
 "removed": []
+},
+"ahrtal-westerwald": {
+"checked": 30,
+"removed": []
+},
+"appenzell-alpstein": {
+"checked": 6,
+"removed": []
+},
+"bayerischer-wald": {
+"checked": 50,
+"removed": [
+{
+"id": "sf0045bf986",
+"n": "Srní – Vchynicko-Tetovský plavební kanál 56 km",
+"why": "militair terrein",
+"m": 1316
+},
+{
+"id": "s713f9a1d80",
+"n": "Waldhaus – Großer Regen 97 km",
+"why": "militair terrein",
+"m": 1397
+},
+{
+"id": "s4087fdb199",
+"n": "Kirchdorf im Wald – Schwarzer Regen 106 km",
+"why": "militair terrein",
+"m": 1760
+}
+]
+},
+"jura-zwitserland": {
+"checked": 48,
+"removed": [
+{
+"id": "s86a5352d76",
+"n": "Les Geneveys-sur-Coffrane – bergen 12 km",
+"why": "militair terrein",
+"m": 1918
+},
+{
+"id": "s9a27e9f7a8",
+"n": "Cortaillod – Lac de Neuchâtel 52 km",
+"why": "militair terrein",
+"m": 678
+},
+{
+"id": "s908155ffe8",
+"n": "Les Ponts-de-Martel – Quignets 58 km",
+"why": "militair terrein",
+"m": 1133
+},
+{
+"id": "s8a53238657",
+"n": "Fournet-Blancheroche – Cours du Doubs 73 km",
+"why": "militair terrein",
+"m": 760
+}
+]
+},
+"moezel-hunsruck": {
+"checked": 49,
+"removed": [
+{
+"id": "s52a3673e9b",
+"n": "Stipshausen – Kehrbach 14 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 320
+},
+{
+"id": "sb810176c0a",
+"n": "Gonzerath – Dhron 71 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10020
+},
+{
+"id": "s5d66334768",
+"n": "Niedersohren – Hahnenbach 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19240
+}
+]
+},
+"rhon": {
+"checked": 32,
+"removed": [
+{
+"id": "s552d0a2a1a",
+"n": "Mosbach – Sinn 99 km",
+"why": "militair terrein",
+"m": 10888
+},
+{
+"id": "s130e3ae605",
+"n": "Schönau an der Brend – Sinn 102 km",
+"why": "militair terrein",
+"m": 12702
+},
+{
+"id": "s87f6e56755",
+"n": "Oberweißenbrunn – Sinn 102 km",
+"why": "militair terrein",
+"m": 27516
+},
+{
+"id": "sb91c4be2a8",
+"n": "Oberweißenbrunn – Sinn 21 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5860
+}
+]
+},
+"teutoburgerwald": {
+"checked": 32,
+"removed": [
+{
+"id": "s491bae4fad",
+"n": "Augustdorf – Ölbach 24 km",
+"why": "militair terrein",
+"m": 756
+},
+{
+"id": "sbd7affc358",
+"n": "Schloß Holte-Stukenbrock – Ölbach 29 km",
+"why": "militair terrein",
+"m": 738
+},
+{
+"id": "sb7b5ef4a6b",
+"n": "Billinghausen – Heidenbach 49 km",
+"why": "militair terrein",
+"m": 758
+},
+{
+"id": "s318b500cb2",
+"n": "Lage – Werre 56 km",
+"why": "militair terrein",
+"m": 1301
+},
+{
+"id": "s0a9efebd42",
+"n": "Bad Lippspringe – Furlbach 59 km",
+"why": "militair terrein",
+"m": 8739
+},
+{
+"id": "s47e8c84457",
+"n": "Detmold – Werre 60 km",
+"why": "militair terrein",
+"m": 1418
+},
+{
+"id": "sb8c7518519",
+"n": "Hövelhof – Steinbeke 79 km",
+"why": "militair terrein",
+"m": 1905
+},
+{
+"id": "s4a86dd8e41",
+"n": "Hövelhof – Lippe 100 km",
+"why": "militair terrein",
+"m": 1464
+},
+{
+"id": "s06530d98e9",
+"n": "Lemgo – Laubker Bach 10 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4400
+}
+]
+},
+"thuringer-wald": {
+"checked": 50,
+"removed": []
+},
+"vierwaldstattermeer": {
+"checked": 24,
+"removed": [
+{
+"id": "sbc07a614bf",
+"n": "Stans – Steinibach 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6880
+},
+{
+"id": "sa353cb2ebe",
+"n": "Stans – Mehlbach 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5720
+},
+{
+"id": "sd154aefd7a",
+"n": "Beckenried – Vierwaldstättersee 30 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"zugspitze-garmisch": {
+"checked": 17,
+"removed": [
+{
+"id": "s9d1c63a145",
+"n": "Klais – Kranzbach 21 km",
+"why": "militair terrein",
+"m": 1900
+},
+{
+"id": "sdb0b141b18",
+"n": "Grainau – Partnach 101 km",
+"why": "militair terrein",
+"m": 1479
+},
+{
+"id": "s1b3a0a8497",
+"n": "Garmisch-Partenkirchen – Partnach 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9400
+},
+{
+"id": "sd4002491c2",
+"n": "Ehrwald – Loisach 88 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8240
+}
+]
 }
 }
