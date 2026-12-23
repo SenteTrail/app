@@ -172,3 +172,9 @@ function refPos(|zonder locatie: routes en planner in het land van het toestel, 
 BGG.addWatcher(|store-app: gewone locatie via de telefoon zelf, één toestemmingsvraag
 function recGpsOff(|opname gestopt: gps meteen uit, ook met het overzicht open
 function mapPlace(|plaatsnaam van je eigen lus uit de kaart als de zoekdienst niet antwoordt
+function sosSheet(|SOS-knop bij opnemen, navigeren en op de routepagina: 112, plek, sms, noodsignaal
+class="sosf" data-sos|SOS-knop op het opnamescherm
+class="btn sosk" data-sos|SOS-knop tijdens navigeren
+const sosReach=|automatisch verwittigen enkel tonen als de server het echt kan
+function fallDet(|valdetectie: klap, andere houding en daarna stil
+function ecKnown(|noodcontacten ook zonder bereik

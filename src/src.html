@@ -250,6 +250,15 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .sosn{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .sosb{display:flex;flex-direction:column;background:var(--card);border-radius:14px;padding:10px 12px;color:inherit;text-decoration:none;min-width:0}
 .sosb b{font:700 22px "Space Grotesk",sans-serif;color:#ff6b6b}.sosb span{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.sosf{position:absolute;left:12px;bottom:calc(var(--rp,330px) + 12px);z-index:600;height:44px;min-width:60px;padding:0 14px;border-radius:999px;border:0;background:#c9313a;color:#fff;font:700 16px "Space Grotesk",sans-serif;letter-spacing:.04em;box-shadow:0 6px 20px #000a}
+.btn.sosk{background:#c9313a;color:#fff}
+.sosc{display:flex;flex-direction:column;align-items:center;gap:2px;background:#c9313a;color:#fff;border-radius:18px;padding:16px 14px;text-decoration:none;text-align:center}.sosc b{font:700 30px "Space Grotesk",sans-serif}.sosc span{font-size:14px}
+.sosp{background:#121513;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;min-width:0}.sosp b{display:block;font:700 24px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}.sosp small{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
+.sosh{font-size:13px;color:var(--mute);text-align:center;margin-top:-4px}#sosau{display:grid;gap:10px}#sosau:empty{display:none}.sosw{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sossms>span:first-child{flex:none}#sossms:has(.sosw){flex-wrap:wrap;gap:0 6px}
+.sosm{margin:0;background:#121513;border-radius:14px;padding:12px;font-size:14px;border-left:4px solid var(--line)}.sosm.ok{border-color:#3ddc84}.sosm.bad{border-color:#e5484d}
+.sos2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sos2 .btn{margin:0;font-size:14px;padding-left:8px;padding-right:8px}#sosir[aria-pressed=true]{background:#c9313a;color:#fff;box-shadow:none}
+.sheet.falls{z-index:1400;align-items:center;background:#7d1218f2}.sheet.falls .rsum{border-radius:22px;margin:0 14px;width:auto;flex:1}.sheet.falls .rsum::before{display:none!important}.sheet.falls h2{text-align:center}.falln{font:700 92px/1 "Space Grotesk",sans-serif;text-align:center;font-variant-numeric:tabular-nums}.sheet.falls .btn{min-height:64px;font-size:20px;margin:0}
+.flinf{margin:0}.flinf>div{display:block!important}.flinf dd{text-align:left!important;margin-top:2px;font-size:15px}
 .stcover{position:fixed;top:0;left:0;right:0;height:var(--st);background:var(--bg);z-index:1100;pointer-events:none;opacity:0;transition:opacity .15s}body.scd .stcover{opacity:1}
 .ltop{display:flex;gap:8px;margin:10px 0 6px}.ltop input{flex:1;min-width:0;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
 .lfb{position:relative;display:flex;align-items:center;gap:6px;height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;width:auto}.lfb svg{width:20px;height:20px}
@@ -733,7 +742,7 @@ input[type=range]{accent-color:#E8743B}.stk button i{flex:none;width:26px;text-a
     <div class="nbar"><i id="nprog"></i></div>
     <div class="nstats"><div><b id="ndone">0,0</b><small>km gelopen</small></div><div><b id="nleft">0,0</b><small>km te gaan</small></div><div><b id="nup">0</b><small>hm te klimmen</small></div></div>
     <div class="nstats"><div><b id="ntime">0:00</b><small>tijd</small></div><div><b id="npace">–</b><small>min/km</small></div><div><b id="nacc">–</b><small id="naccl">km tot water</small></div></div>
-    <div class="nact"><button class="btn s" id="nvoice" aria-pressed="true" aria-label="Gesproken aanwijzingen">🔊 Stem</button><button class="btn s" id="ndemo">Demo</button><button class="btn s" id="nstop">Stop</button></div>
+    <div class="nact"><button class="btn s" id="nvoice" aria-pressed="true" aria-label="Gesproken aanwijzingen">🔊 Stem</button><button class="btn s" id="ndemo">Demo</button><button class="btn s" id="nstop">Stop</button><button class="btn sosk" data-sos aria-label="SOS, hulp vragen">SOS</button></div>
   </div>
 </section>
 
@@ -766,6 +775,7 @@ input[type=range]{accent-color:#E8743B}.stk button i{flex:none;width:26px;text-a
   <div id="rmap"></div>
   <div class="rtop"><button class="ibtn" id="rback" aria-label="Terug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ibtn rsafe" id="rsafe" aria-label="Veilig onderweg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></button><span class="st" id="rst"><i class="rdot p" id="rdot"></i><span id="rstt">Gps zoeken…</span></span><span class="gpsq" id="rgps" title="Gps-nauwkeurigheid"><i></i><i></i><i></i><small id="racc">–</small></span></div>
   <button class="ibtn rctr" id="rctr" aria-label="Centreer" hidden><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20.5 3.5 3.8 10.6l7 2.6 2.6 7z"/></svg></button>
+  <button class="sosf" data-sos aria-label="SOS, hulp vragen">SOS</button>
   <div class="rpanel" id="rbot">
     <div class="rroute" id="rroute" hidden><div class="row"><span><b id="rleft">–</b> km tot finish</span><span class="sample" style="margin:0" id="rnext"></span></div><svg id="rprof" viewBox="0 0 600 50" preserveAspectRatio="none"></svg></div>
     <div class="rmain"><b id="rtime">0:00</b><small>tijd</small></div>
@@ -1216,7 +1226,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="154";
+const APPV="155";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1651,7 +1661,7 @@ async function mlInit(){
 let gpsW=null,gpsPos=null,gpsMk=null,gpsAcc=null,follow=false;
 function gpsStart(onFix){
   if(!navigator.geolocation){toast("Je toestel geeft geen locatie door");return false}
-  if(gpsW===null){gpsW=navigator.geolocation.watchPosition(p=>{if(!gpsPos)store.set("gps.ok",true);gpsPos=[p.coords.latitude,p.coords.longitude,p.coords.accuracy];gpsDraw();meAll();gpsCbs.forEach(f=>f(gpsPos))},e=>{gpsW=null;if(gpsEcb)gpsEcb(e);if(Date.now()-gpsQuiet<25e3);else if(Date.now()-(window.__tapT||0)<4000&&(e.code===1||(e.code===2&&!/iPhone|iPad|Android/.test(navigator.userAgent))))locHelp(e.code);else if(e.code===1)toast("Locatie staat uit voor Sente. Tik op de locatieknop voor hulp");else toast("Locatie niet gevonden, probeer buiten opnieuw")},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
+  if(gpsW===null){gpsW=navigator.geolocation.watchPosition(p=>{if(!gpsPos)store.set("gps.ok",true);gpsPos=[p.coords.latitude,p.coords.longitude,p.coords.accuracy];gpsPos.t=p.timestamp||Date.now();gpsDraw();meAll();gpsCbs.forEach(f=>f(gpsPos))},e=>{gpsW=null;if(gpsEcb)gpsEcb(e);if(Date.now()-gpsQuiet<25e3);else if(Date.now()-(window.__tapT||0)<4000&&(e.code===1||(e.code===2&&!/iPhone|iPad|Android/.test(navigator.userAgent))))locHelp(e.code);else if(e.code===1)toast("Locatie staat uit voor Sente. Tik op de locatieknop voor hulp");else toast("Locatie niet gevonden, probeer buiten opnieuw")},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
   if(onFix)gpsCbs.push(onFix);return true;
 }
 const gpsCbs=[];
@@ -1759,7 +1769,7 @@ function renderDetail(id){
      <div><dt>Startpunt</dt><dd><a href="javascript:void 0" onclick="window.__fly&&__fly(${sl},${sn})" style="color:var(--acc)">${esc((r.w||"").split(",")[0]||"Startpunt")} · <span>toon op kaart ›</span></a></dd></div>
      <div><dt>Parking</dt><dd id="park" class="todo">Zoeken…</dd></div>
      ${r.race?"":`<div><dt>Laatst gelopen</dt><dd>${r.sugid?"Nog niet gelopen door Sente":String(r.id).startsWith("p")&&!ranIt(r.id)?"Nog niet gelopen":fdate(r.date)}</dd></div>`}
-     <div><dt>Gemaakt door</dt><dd>${r.race?`<span translate="no">${esc(r.race.ev||"")}</span> · <span>officieel parcours</span>`:r.sug?"Sente-suggestie, nog niet gecheckt":r.comm?`${r.by&&sbUser&&r.by===sbUser.id?"Jij":esc(((sbData.profiles||[]).find(p=>p.id===r.by)||{}).name||"Een Sente-loper")} · ${Math.round((r.off||0)*100)}% offroad, gecontroleerd`:r.mine?"Jij (GPX of planner)":"Jonah, oprichter van Sente · zelf gelopen en verkend"}</dd></div></dl><h3>Noodnummers</h3><div id="sosn" class="sosn"></div><p class="sample" style="margin-top:8px">Bel bij nood en geef je locatie. Bereik zwak? Een sms naar 112 werkt in veel landen ook.</p></details>
+     <div><dt>Gemaakt door</dt><dd>${r.race?`<span translate="no">${esc(r.race.ev||"")}</span> · <span>officieel parcours</span>`:r.sug?"Sente-suggestie, nog niet gecheckt":r.comm?`${r.by&&sbUser&&r.by===sbUser.id?"Jij":esc(((sbData.profiles||[]).find(p=>p.id===r.by)||{}).name||"Een Sente-loper")} · ${Math.round((r.off||0)*100)}% offroad, gecontroleerd`:r.mine?"Jij (GPX of planner)":"Jonah, oprichter van Sente · zelf gelopen en verkend"}</dd></div></dl><h3>Noodnummers</h3><div id="sosn" class="sosn"></div><p class="sample" style="margin-top:8px">Bel bij nood en geef je locatie.</p><button class="btn sosk" data-go="sos" style="width:100%;margin-top:4px">SOS en mijn plek</button></details>
    ${sbProf&&sbProf.founder?`<details class="dsec" data-k="beheer"><summary><h2>Beheer (alleen jij)</h2></summary>${r.sugid&&sbProf&&sbProf.founder?`<div class="sec" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','${r.sug?"gecheckt":"suggestie"}')">${r.sug?"✓ Markeer als gecheckt":"↩ Terug naar suggestie"}</button><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','verborgen')">Verberg route</button></div>`:""}${sbProf&&sbProf.founder?`<div class="sec"><button class="btn s" style="margin:0;width:100%" data-go="rlabel:${esc(r.id)}">🏷️ Club- of makerlabel</button></div>`:""}</details>`:""}
    ${r.mine&&String(r.id).startsWith("g")?`<div class="sec"><button class="btn p" id="pubr" style="width:100%">🌍 Deel als publieke trailroute</button></div>`:""}${r.comm&&sbUser&&r.by===sbUser.id?`<div class="sec"><button class="btn s" id="unpub" style="width:100%">Haal uit de publieke routes</button></div>`:""}
    ${r.comm&&r.by&&r.by!==sbUser?.id?`<div class="sec"><button class="btn s" data-go="mod:${esc(r.by)}:${esc(r.id)}" style="width:100%">Meld deze route of loper</button></div>`:""}
@@ -1889,18 +1899,21 @@ function seasonShow(r,d){const el=$("season");if(!el)return;const S=seasonTips(r
 
 // ---------- veilig onderweg: noodcontacten ----------
 let ecCache=null;
-async function ecLoad(){if(!sbUser)return store.get("ec.local",[]);try{await sbInit();const {data,error}=await sb.from("emergency_contacts").select("*").order("id");if(error)return store.get("ec.local",[]);ecCache=data;return data}catch{return store.get("ec.local",[])}}
+// zonder bereik: de laatst gekende lijst uit je account, plus wat enkel op dit toestel staat
+function ecKnown(){const l=store.get("ec.local",[]),c=store.get("ec.cache",null),a=!sbUser?[]:ecCache||(c&&c.u===sbUser.id?c.L:[]);return[...a,...l]}
+async function ecLoad(){if(!sbUser)return ecKnown();try{await sbInit();const {data,error}=await sb.from("emergency_contacts").select("*").order("id");if(error)return ecKnown();ecCache=data;store.set("ec.cache",{u:sbUser.id,L:data});return ecKnown()}catch{return ecKnown()}}
 async function ecSheet(){const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
   const draw=async()=>{const L=await ecLoad();sh.innerHTML=`<form class="rsum"><div class="row"><h2 style="margin:0">Noodcontacten</h2><button type="button" class="pill" id="ecc">Sluiten</button></div>
-    <p class="sample" style="margin:0">Bij de start van een run kan je hen een link sturen met je route, verwachte terugkeer en laatst bekende plek. Spreek af dat ze zelf kijken of je terug bent.</p>
+    <p class="sample" style="margin:0">Voor de SOS-knop en Veilig onderweg. Bij de start van een run kan je hen een link sturen met je route, verwachte terugkeer en laatst bekende plek.${sosCap&&sosCap.email?" Ben je 30 minuten te laat, dan krijgen ze een mail.":" Spreek af dat ze zelf kijken of je terug bent."}</p>
     ${L.map(c=>`<div class="sti"><i style="background:var(--card)">👤</i><span><b>${esc(c.name)}</b><small>${esc([c.phone,c.email].filter(Boolean).join(" · "))}</small></span><button type="button" class="pill" data-ecd="${c.id}">✕</button></div>`).join("")||`<p class="sample" style="margin:0">Nog geen noodcontacten.</p>`}
     <label>Naam<input class="inp" id="ecn" maxlength="60" placeholder="bv. Lien"></label>
-    <label>Gsm<input class="inp" id="ecp" type="tel" maxlength="30" placeholder="+32 4.."></label>
+    <label>Gsm, met landcode<input class="inp" id="ecp" type="tel" maxlength="30" placeholder="+32 4.."></label>
     <label>E-mail (mag leeg blijven)<input class="inp" id="ece" type="email" maxlength="120"></label>
     <button class="btn p">Voeg toe</button></form>`;
     sh.querySelector("#ecc").onclick=close;
     sh.querySelectorAll("[data-ecd]").forEach(b=>b.onclick=async()=>{if(sbUser&&!String(b.dataset.ecd).startsWith("l"))await sb.from("emergency_contacts").delete().eq("id",+b.dataset.ecd);else store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==b.dataset.ecd));draw()});
     sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const c={name:$("ecn").value.trim(),phone:$("ecp").value.trim()||null,email:$("ece").value.trim()||null};if(!c.name||!(c.phone||c.email)){toast("Vul een naam en een gsm of e-mail in");return}
+      if(c.phone&&!/^\s*(\+|00)/.test(c.phone)){toast("Begin het nummer met de landcode, bv. +32. Dan werkt het ook in het buitenland.");return}
       if(sbUser){const {error}=await sb.from("emergency_contacts").insert({...c,user_id:sbUser.id});if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);toast("Bewaard op dit toestel")}}else store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);
       toast("Noodcontact toegevoegd");draw()}};
   draw()}
@@ -1994,7 +2007,7 @@ async function safeStart(){const r=rec&&rec.route&&R.find(x=>x.id===rec.route);c
    <p class="sample" style="margin:0">${L.length?`Je noodcontacten (<span translate="no">${L.map(c=>esc(c.name)).join(", ")}</span>) krijgen een link met je route, verwachte terugkeer en laatst bekende plek.`:"Je hebt nog geen noodcontacten. Je kan de link ook gewoon met iemand delen."}</p>
    <label>Verwacht terug om<input class="inp" id="sfb" type="time" value="${hm(back)}"></label>
    <p class="sample" style="margin:0;font-size:12px">Je plek wordt alleen doorgestuurd terwijl de opname loopt en Sente open is (scherm aan). Na "Veilig terug" stopt alles.</p>
-   <button class="btn p" id="sfgo">Deel met noodcontacten</button>${L.length?"":`<button type="button" class="btn s" id="sfec">Noodcontacten instellen</button>`}</form>`;
+   <button class="btn p" id="sfgo">Deel met noodcontacten</button><button type="button" class="btn s" data-go="fall">🚨 Valdetectie</button>${L.length?"":`<button type="button" class="btn s" id="sfec">Noodcontacten instellen</button>`}</form>`;
   sh.querySelector("#sfc").onclick=close;const se=sh.querySelector("#sfec");if(se)se.onclick=()=>{close();ecSheet()};
   sh.querySelector("form").onsubmit=async e=>{e.preventDefault();if(!sbUser){toast("Log in (Profiel) om Veilig onderweg te gebruiken");return}
     const [hh,mm]=$("sfb").value.split(":").map(Number),eb=new Date();eb.setHours(hh,mm,0,0);if(eb<Date.now())eb.setDate(eb.getDate()+1);
@@ -2011,7 +2024,7 @@ function safeCheck(){if(!safe)return;const late=Date.now()>safe.eb;const b=$("rs
 async function followView(tok){const el=document.createElement("div");el.className="sheet on";el.style.alignItems="stretch";el.innerHTML=`<div class="rsum" style="max-width:640px;margin:auto;border-radius:22px"><h2 style="margin:0">Sente · Veilig onderweg</h2><p class="sample" id="fvt">Laden…</p><div id="fvm" style="height:300px;border-radius:14px;overflow:hidden"></div><a class="btn s" href="./" style="text-align:center;text-decoration:none">Open Sente</a></div>`;document.body.appendChild(el);
   try{const res=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({action:"view",token:tok})}),j=await res.json();
     if(!j.ok){$("fvt").textContent=j.error||"Niet gevonden";return}const t=j.trip,hm=x=>new Date(x).toLocaleTimeString(window.DLC||"nl-BE",{hour:"2-digit",minute:"2-digit"});
-    $("fvt").innerHTML=`<b>${esc(t.runner_name||"Je contact")}</b> loopt ${esc(t.route_name||"een trailrun")}.<br>Vertrokken ${hm(t.started_at)} · verwacht terug ${hm(t.expected_back)}.<br>${t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_seen?`<br><small>Laatst bekende plek om ${hm(t.last_seen)}.</small>`:""}`;
+    $("fvt").innerHTML=`<b>${esc(t.runner_name||"Je contact")}</b> loopt ${esc(t.route_name||"een trailrun")}.<br>Vertrokken ${hm(t.started_at)} · verwacht terug ${hm(t.expected_back)}.<br>${t.sos&&!t.sos.ended?`<b style="color:#e5484d">SOS om ${hm(t.sos.at)}.</b> <span>${t.sos.kind==="val"?"De telefoon merkte een val en kreeg geen reactie.":"Er is hulp gevraagd."}</span> <span>Bel eerst zelf. Geen antwoord? Bel 112.</span>`:t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_seen?`<br><small>Laatst bekende plek om ${hm(t.last_seen)}.</small>`:""}`;
     const m=L.map("fvm",{zoomControl:true,attributionControl:false});topo(m);const r=t.route_id&&R.find(x=>x.id===t.route_id);let b=null;
     if(r){const ln=L.polyline(r.trk.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:4}).addTo(m);b=ln.getBounds()}
     if(t.last_lat){L.circleMarker([t.last_lat,t.last_lon],{radius:9,color:"#fff",weight:3,fillColor:"#4ea3ff",fillOpacity:1}).addTo(m);if(!b)m.setView([t.last_lat,t.last_lon],14);else b.extend([t.last_lat,t.last_lon])}
@@ -2455,7 +2468,7 @@ function recUI(){if(!rec)return;const st=rec.state,tm=recTime();
   on("rgo",()=>{rec.state="run";rec.t0=Date.now();rec.lastT=Date.now();if(rec.fix){rec.pts.push([...rec.fix.slice(0,3),Date.now()]);rec.line.addLatLng([rec.fix[0],rec.fix[1]])}wakeRec();beep();recUI()});
   on("rpause",()=>{rec.moving=recTime();rec.state="pause";rec.lastT=null;recUI();recSave(true)});
   on("rres",()=>{recWatch();rec.state="run";rec.done=0;rec.gap=rec.pts.length>0;rec.anc=rec.fast=rec.lastFix=null;rec.asked=0;rec.lastT=Date.now();wakeRec();recUI()});
-  const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&!rec.gap&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]&&hav(rec.fix,rec.pts[rec.pts.length-1])<.05))rec.pts.push([...rec.fix.slice(0,3),Math.max(rec.fix[3],rec.pts.length?rec.pts[rec.pts.length-1][3]:0)]);if(rec.pts.length<2){toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}rec.done=1;recSave(false);recGpsOff();if(safe)safeEnd(true);recSheet(rec.id);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
+  const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&!rec.gap&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]&&hav(rec.fix,rec.pts[rec.pts.length-1])<.05))rec.pts.push([...rec.fix.slice(0,3),Math.max(rec.fix[3],rec.pts.length?rec.pts[rec.pts.length-1][3]:0)]);if(rec.pts.length<2){toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}rec.done=1;recSave(false);recGpsOff();if(safe&&!sosQ)safeEnd(true);recSheet(rec.id);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
   rec.stopNow=stopFn;const sb2=$("rstop");if(sb2){let tm;const down=e=>{e.preventDefault();sb2.classList.add("hold");tm=setTimeout(()=>{sb2.classList.remove("hold");try{navigator.vibrate?.(60)}catch{}stopFn()},800)},up=e=>{clearTimeout(tm);if(e.type==="pointerup"&&sb2.classList.contains("hold"))toast("Hou de stopknop even ingedrukt om te stoppen");sb2.classList.remove("hold")};sb2.addEventListener("pointerdown",down);sb2.addEventListener("pointerup",up);sb2.addEventListener("pointerleave",up);sb2.addEventListener("pointercancel",up)}}
 function confirmLite(){toast("Te kort om te bewaren. Opname gestopt.");return true}
 async function wakeRec(){try{rec.wl=await navigator.wakeLock?.request("screen")}catch{}}
@@ -2828,7 +2841,7 @@ document.addEventListener("visibilitychange",async()=>{if(document.hidden||!sbUs
   if(av){const {data:pp}=await sb.from("profiles").select("*").eq("id",sbUser.id).maybeSingle();if(pp)sbProf=pp;await sbRefresh();renderRunners()}stravaResume()});
 $("trec").onclick=()=>{location.hash="opnemen"};
 safe=store.get("safe.cur",null);if(safe&&Date.now()-safe.eb>12*36e5){safe=null;store.set("safe.cur",null)}
-$("rsafe").onclick=()=>{if(!safe){safeStart();return}const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">Veilig onderweg staat aan</h2><p class="sample" style="margin:0">Verwacht terug om ${new Date(safe.eb).toTimeString().slice(0,5)}.</p><button class="btn p" id="sfok">✓ Ik ben veilig terug</button><button class="btn s" id="sfsh">Link opnieuw delen</button><button class="pill" id="sfx">Sluiten</button></div>`;document.body.appendChild(sh);
+$("rsafe").onclick=()=>{if(!safe){safeStart();return}const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">Veilig onderweg staat aan</h2><p class="sample" style="margin:0">Verwacht terug om ${new Date(safe.eb).toTimeString().slice(0,5)}.</p><button class="btn p" id="sfok">✓ Ik ben veilig terug</button><button class="btn s" id="sfsh">Link opnieuw delen</button><button class="btn s" data-go="fall">🚨 Valdetectie</button><button class="pill" id="sfx">Sluiten</button></div>`;document.body.appendChild(sh);
   sh.querySelector("#sfx").onclick=()=>sh.remove();sh.querySelector("#sfok").onclick=()=>{sh.remove();safeEnd(true);recUI()};sh.querySelector("#sfsh").onclick=async()=>{const link=location.origin+location.pathname+"#volg-"+safe.tok;try{await navigator.share({text:"Volg hier waar ik ben: "+link})}catch{}}};
 setInterval(()=>{safeCheck();const b=$("rsafe");if(b)b.classList.toggle("on",!!safe)},5000);
 $("rback").onclick=()=>{if(rec&&rec.state!=="idle"){toast("Stop eerst de opname, of ga verder");return}recEnd(false);location.hash="kaart"};
@@ -3640,7 +3653,7 @@ function navRec(final){const o=nav&&nav.rc;if(!o||o.pts.length<2)return null;con
   if(final&&o.dist<.2){recs.del(o.id);return null}return recs.put(x)!==false?x:null}
 function onPos(pt,c,t=Date.now()){
   const n=nav;if(!n)return;
-  n.me.setLatLng(pt);if(!n.me._map)n.me.addTo(nmap);n.pt=pt;n.at=Date.now();
+  n.me.setLatLng(pt);if(!n.me._map)n.me.addTo(nmap);n.pt=pt;n.at=Date.now();if(safe&&!n.demo)safePing(pt);
   if(n.mode!=="run"){
     const g=navProj(n.ll,n.km,pt,0,n.D),tol=Math.max(.06,Math.min(.1,(n.acc||0)/1000*1.2)),s=navProj(n.ll,n.km,pt,0,Math.min(1,n.D*.3)),sv=n.resume;
     let at=null;if(sv){const v=navProj(n.ll,n.km,pt,sv.k-.3,sv.k+5);if(v.d<tol)at=v}
@@ -3882,6 +3895,7 @@ function profRender(el){
         <button data-go="lang"><span>🌐 Taal</span><span class="sample" style="margin:0" translate="no">${LANGN[LANG]} ›</span></button>
         <button data-go="pace"><span>⏱️ Jouw tempo</span><span class="sample" style="margin:0">Voor je looptijden ›</span></button>
         <button id="secs"><span>🛟 Noodcontacten</span><span class="sample" style="margin:0">Instellen ›</span></button>
+        <button data-go="fall"><span>🚨 Valdetectie</span><span class="sample" style="margin:0">${FD.on?"Aan":"Uit"} ›</span></button>
         </div><h3 class="seth">Hulp</h3><div class="set"><button data-go="idea"><span>💡 Idee of suggestie</span><span>›</span></button>
         <button id="shelp"><span>💬 Hulp en contact</span><span class="sample" style="margin:0">Chat ›</span></button>
 <button data-go="follow"><span>📣 Volg Sente<small>Website, Instagram, Facebook, LinkedIn</small></span><span>›</span></button>
@@ -3921,7 +3935,7 @@ function profRender(el){
   }
   el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{profTab=b.dataset.pt;profRender(el)});
   $("pedit").onclick=()=>profEdit(pr);$("pwup")?.addEventListener("click",watchImportSheet);
-  $("sbout")?.addEventListener("click",async()=>{await sb.auth.signOut();sbUser=null;sbProf=null;myRunner=null;renderRunners()});
+  $("sbout")?.addEventListener("click",async()=>{await sb.auth.signOut();sbUser=null;ecCache=null;store.set("ec.cache",null);sbProf=null;myRunner=null;renderRunners()});
 }
 if(location.hostname==="localhost")window.__profTest=(u,p,d,rc)=>{sbUser=u;sbProf=p;sbData=d;sb={from:()=>({}),functions:{invoke:async()=>({})}};rc&&recs.put(rc);profRender($("runv"))};
 const avOf=(p,me)=>p&&(p.avatar_url||(me&&sbUser&&!p.avatar_off?(sbUser.user_metadata?.avatar_url||sbUser.user_metadata?.picture):null))||null;
@@ -4336,8 +4350,10 @@ setTimeout(labLoad,2500);
 function labText(r){const L=labOf(r.id);if(!L)return"";const n=L.n,lg=window.LANG||"nl";
   if(L.k!=="maker")return({fr:`Boucle ${n}`,en:`${n} loop`,de:`${n}-Runde`})[lg]||`${n}-ronde`;const h="@"+n.replace(/^@/,"");return({fr:`Créé par ${h}`,en:`Made by ${h}`,de:`Erstellt von ${h}`})[lg]||`Gemaakt door ${h}`}
 const labTag=r=>{const t=labText(r);if(!t)return"";const L=labOf(r.id);return`<span class="srct lab" data-go="lab:${esc(r.id)}"><span translate="no">${{club:"🏃",partner:"🤝"}[L.k]||"✍️"} ${esc(t)}</span>${L.pv?" · <span>Voorbeeld</span>":""}</span>`};
+/*SOS*/
 /*PARTNER*/
 const GO={
+  sos:()=>sosSheet(),fall:()=>fallSheet(),
   premium:()=>premSheet(),lab:id=>labSheet(id),
   chk:id=>{const r=R.find(x=>x.id===id);if(!r)return;if(!sbUser){toast("Meld je aan om een route te checken");location.hash="lopers";return}checkAsk({r,f:null},"manueel")},
   code:()=>{const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<form class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">Code invullen</h2><button type="button" class="pill" data-x>Sluiten</button></div>
