@@ -170,3 +170,5 @@ function bgWatch(|één gedeelde achtergrond-gps voor opnemen en navigeren in de
 function recIdleOff(|opnamescherm verlaten zonder te starten zet de gps uit
 function refPos(|zonder locatie: routes en planner in het land van het toestel, niets heet onterecht dichtbij
 BGG.addWatcher(|store-app: gewone locatie via de telefoon zelf, één toestemmingsvraag
+function recGpsOff(|opname gestopt: gps meteen uit, ook met het overzicht open
+function mapPlace(|plaatsnaam van je eigen lus uit de kaart als de zoekdienst niet antwoordt
