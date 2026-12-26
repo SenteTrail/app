@@ -2,11 +2,11 @@
 // Jonah, 25/12, 12:16: verkeerd gelopen over de heenweg en niets gehoord. Proeven van de tweede lezer (ronde 23). Gebruik: node src/tests/raaktest.js
 const S=require("fs").readFileSync(__dirname+"/../src.html","utf8"),tus=(a,b)=>{const i=S.indexOf(a),j=S.indexOf(b,i+1);if(i<0||j<0)throw Error("niet gevonden: "+a);return S.slice(i,j)};
 const B=new Function([tus("function navProj(","\nfunction"),tus("// Op een ander stuk van de route dan","// lus andersom lopen: route omkeren"),tus("function navStep(","\n// "),tus("function navTurns(","// Enkel een aanwijzing waar"),
-  "function offBlok(n,pt){"+tus("  {const ver=n.offD","\n  navBack(")+"}",tus("function navAfZin(","// van de route af: de weg terug"),
+  "function offBlok(n,pt){"+tus("  {const ld=navLangs","\n  navBack(")+"}",tus("function navAfZin(","// van de route af: de weg terug"),
   "function stem(n,km,r,say,nf){const watNu=()=>null/* rivieren: riviertest.js */;const navZeg=(n,a,b)=>{n.zt=(n.gt||0)+600+70*(a.length+(b?b.length:0));say(a,b)};\n"+tus("  const nuM=Math.max(5","    if(dm<=300")+"}}",
   "return{navProj,navStep,navFin,navWas,navTurns,turnTxt,offBlok,stem,navAfZin}"].join("\n"))();
 global.hav=(a,b)=>{const t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,h=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
-global.navigator={};global.navVoorbij=()=>{};global.ic=null;const nf=(x,d=1)=>x.toFixed(d).replace('.',',');
+global.navigator={};global.navLangs=()=>false;global.navVoorbij=()=>{};global.ic=null;const nf=(x,d=1)=>x.toFixed(d).replace('.',',');
 const LL=p=>[50+p[1]/110570,5+p[0]/(111320*Math.cos(50*Math.PI/180))];
 // lijn in meters verdichten om de `st` meter
 function lijn(W,st=5){const o=[W[0]];for(let i=1;i<W.length;i++){const a=W[i-1],b=W[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]),c=Math.max(1,Math.round(L/st));for(let z=1;z<=c;z++)o.push([a[0]+(b[0]-a[0])*z/c,a[1]+(b[1]-a[1])*z/c])}return o}
@@ -18,7 +18,7 @@ function speel(naam,routeW,loopW,o={}){
   n.turns=B.navTurns({trk:R,km}).map(t=>({...t,u:o.u?1:0}));
   const P=lijn(loopW,o.v||3),ev=[];let wasOff=false,t=0,m=0,alarmM=null,terugM=null;const fout=o.fout;/* meter in de loop waar het misgaat */
   const zeg=(a,b)=>ev.push({m,t,k:n.k,s:"STEM: "+a+(b?". "+b:"")});
-  for(let i=0;i<P.length;i++,t+=1000){/* stilstaan: de telefoon geeft dan geen punten */for(const q of o.stil||[])if(i*(o.v||3)>=q[0]&&!q.k){q.k=1;t+=q[1]*1000}m=i*(o.v||3);const ruis=o.ruis||0,pt=LL([P[i][0]+rnd()*ruis,P[i][1]+rnd()*ruis]);n.pt=pt;const k0=n.k;
+  for(let i=0;i<P.length;i++,t+=1000){/* stilstaan: de telefoon geeft dan geen punten */for(const q of o.stil||[])if(i*(o.v||3)>=q[0]&&!q.k){q.k=1;t+=q[1]*1000}m=i*(o.v||3);const ruis=o.ruis||0,W=o.zwalp?(o.w=(o.w&&i?o.w:[0,0]).map(q=>q*.95+rnd()*o.zwalp*1.08)):[0,0],pt=LL([P[i][0]+rnd()*ruis+W[0],P[i][1]+rnd()*ruis+W[1]]);n.pt=pt;const k0=n.k;
     const e=B.navStep(n,pt,t);if(e==="toch"){n.kmSaid=Math.floor(n.k);n.na=n.lk=n.k-.01;ev.push({m,t,k:n.k,s:"TOCH"})}
     else if(e==="jump"){n.off=n.wacht=0;wasOff=false;n.kmSaid=Math.floor(n.k);n.na=n.lk=n.k-.01;B.navWas(n);ev.push({m,t,k:n.k,s:`SPRONG van km ${k0.toFixed(2)} naar km ${n.k.toFixed(2)}`})}
     if(e==="flip"){/* zoals navFlip */const q={trk:n.ll.slice().reverse(),km:n.km.slice().reverse().map(k=>D-k)};n.ll=q.trk;n.km=q.km;n.r={d:D,...q};n.turns=B.navTurns(q).map(t=>({...t,u:o.u?1:0}));n.said={};n.kmSaid=0;n.na=n.lk=null;n.af=null;n.k=n.k0=n.trav=0;n.i=0;n.alt=null;n.kt=null;B.navStep(n,pt,t);ev.push({m,t,k:n.k,s:"OMGEDRAAID: 'Je loopt de lus andersom', app nu op km "+n.k.toFixed(2)+" van de omgekeerde route"})}
@@ -56,6 +56,11 @@ const T0=[[0,0],[600,0],[800,100],[900,300]],klimlus=[[1100,500],[1300,800],[100
 {const u=speel("",r2,eigen,{v:1.5,stil:[[1300,90],[1500,85],[1550,50],[1600,160]]}),t=st(u),z=SP(u)[0],i=u.ev.indexOf(z),na=u.ev.slice(i+1),tus1=u.ev.slice(u.ev.findIndex(e=>/^ALARM/.test(e.s))+1,i);
   ok(AL(u).length===1&&/stuk dat je al had. Keer om/.test(AL(u)[0].s),"klimlus overgeslagen: eerst gezegd dat je terugloopt",t);ok(z&&SP(u).length===1&&z.k-Number(/km ([\d.]+) naar/.exec(z.s)[1])>1.4,"en verderop weer op de route: de sprong wordt gemeld, niet stil gemaakt",t);
   ok(!tus1.length,"tot dan geen aanwijzingen van de oude plek",JSON.stringify(tus1));ok(u.klaar&&!na.some(e=>/^ALARM/.test(e.s)),"daarna gewoon verder tot het einde",t)}
+// een bocht voorbij op een weg die er vlak verderop weer op uitkomt (Jonah, 26/12, 13:35: bewust rond een kerkhof): dan niet "keer om". Komt die weg er niet op uit, dan wel
+{const F=new Function("hav","navProj","padBox","padLoad","padAsk","padMeld","watLijn","navCum","G","let nav=G.n;const upd=()=>{};"+tus("async function navLangsZoek(","function navVoorbij(")+"return{navLangsZoek,navLangs}"),cum=P=>{const o=[0];for(let i=1;i<P.length;i++)o.push(o[i-1]+hav(P[i-1],P[i]));return o};
+ klaar.push((async()=>{const route=lijn([[0,0],[200,0],[200,-60],[300,-60],[300,0],[500,0]]).map(LL),km=cum(route),weg=lijn([[216,0],[300,0]]).map(LL),proef=async(antw,loop,x={})=>{const n={ll:route,km,mode:"run",k:.2,offD:.016,gt:0,pt:LL([216,0]),vb:{x:{km:.2}},...x.n};const f=F(hav,B.navProj,()=>["a"],async()=>true,async()=>antw,async()=>x.meld||null,async()=>x.wat||[],cum,{n});await f.navLangsZoek(n);const o=[n.ld&&n.ld.aan?Math.round(n.ld.nog*1000):0];for(const q of loop||[])o.push(f.navLangs(n,LL(q)));return o};
+  const kort={pts:weg,len:84,k2:.42},r=[await proef(kort,[[230,2],[260,-3],[260,40]]),await proef({...kort,len:400}),await proef({no:"weg"}),await proef({...kort,k2:.7}),await proef(kort,[],{wat:[{br:0}]}),await proef(kort,[],{meld:{k:"weg"}})];
+  ok(r[0][0]>60&&r[0][0]<=90&&r[0].slice(1).join()==="true,true,false"&&r.slice(1).every(x=>!x[0]),"bocht voorbij op een weg die er weer op uitkomt: niet terugsturen, en stoppen zodra je die weg verlaat",JSON.stringify(r))})())}
 // hetzelfde, maar je sluit weer aan net voorbij een bocht en loopt er 15 tot 20 m naast: die bocht nam je nooit, dus "keer om" is daar fout (naspelen van 25/12, 16:52)
 for(const y of [603,606,609,612]){const u=speel("",[[0,0],[600,0],[900,300],[1300,600],[900,900],[300,600],[0,600],[0,1100]],[[0,0],[600,0],[620,20],[300,300],[13,560],[13,y],[20,y+16],[20,y+30],[0,690],[0,1100]],{v:1.2,acc:5});ok(SP(u).length===1&&u.klaar&&!/bocht voorbij/.test(st(u)),"weer aansluiten net na een bocht die je oversloeg: geen vals keer om ("+y+")",st(u))}
 // wie parallel aan de route loopt en weer aansluit, sloeg niets over
@@ -76,4 +81,18 @@ klaar.push((async()=>{const R=lijn(r2).map(LL),km=[0];for(let i=1;i<R.length;i++
 // goed gelopen mag nooit alarm geven, ook niet met slechte gps
 {let al=0,sp=0,mis=0,tot=0;for(const [r,b] of [[jr,4],[steel,5],[acht,6],[hta,5],[par,1]])for(const ruis of [0,8,12,15,20])for(let z=1;z<=12;z++){const u=speel("",r,r,{ruis,acc:Math.max(8,ruis),zaad:z});al+=AL(u).length+u.ev.filter(e=>/voorbij/.test(e.s)).length;sp+=SP(u).length;tot+=b;mis+=Math.max(0,b-u.ev.filter(e=>/STEM: Nu/.test(e.s)).length)}
   ok(!al&&!sp,"300 goede runs met gps-ruis tot 20 m: geen vals alarm, geen sprong",al+" "+sp);ok(mis/tot<.01,"bijna elke bocht krijgt een nu",mis+" van "+tot)}
+// "Keer om" enkel waar de route over dezelfde lijn teruggaat, niet in een haarspeldbocht (234 routes in Europa, 26/12: 44 van de 46 keer fout)
+{const T=z=>{const R=lijn(z).map(LL),km=[0];for(let i=1;i<R.length;i++)km.push(km[i-1]+hav(R[i-1],R[i]));return B.navTurns({trk:R,km}).map(t=>B.turnTxt(t.a,0))},h=T([[0,0],[200,0],[204,4],[200,8],[60,40],[-100,60]]),l=T([[0,0],[200,0],[204,-4],[200,-8],[60,-40],[-100,-60]]),k=T([[0,0],[200,0],[0,1],[-150,60]]),k2=T([[0,0],[200,0],[0,-3],[-150,60]]);
+  ok(h.join()==="Scherp links"&&l.join()==="Scherp rechts","haarspeldbocht: scherp links of rechts, nooit keer om",h+" | "+l);ok(k[0]==="Keer om"&&k2[0]==="Keer om","echt over hetzelfde pad terug: keer om",k+" | "+k2)}
+// een bergpad met haarspelden waar de gps traag wegdrijft in plaats van te springen: geen vals "bocht voorbij, keer om" (simulatie op Alpenroutes, 26/12: 16 keer per 100 km)
+{const z=[[0,0]];for(let i=0;i<14;i++)z.push([i%2?0:220,i*60+20],[i%2?0:220,i*60+50]);let vals=0,km=0;for(let q=1;q<=40;q++){const u=speel("",z,z,{zwalp:9,acc:10,v:1.3,zaad:q});vals+=u.ev.filter(e=>/voorbij/.test(e.s)).length;km+=len(z)/1000}
+  ok(vals/km*100<4,"bergpad met gps die wegdrijft: bijna nooit vals keer om",(vals/km*100).toFixed(1)+" per 100 km")}
+// haarspelden 30 m naast elkaar: de kilometerteller mag niet naar het volgende been springen. En wie echt een haarspeld afsnijdt, staat snel weer juist
+{const z=[[0,0]];for(let i=0;i<10;i++)z.push([i%2?0:140,i*30+4],[i%2?0:140,i*30+26]);const R=lijn(z).map(LL),km=R.map(()=>0);for(let i=1;i<R.length;i++)km[i]=km[i-1]+hav(R[i-1],R[i]);let mx=0,scheef=0;
+  const loop=(P,o,zie)=>{const n={ll:R,km,D:km[km.length-1],r:{d:km[km.length-1],trk:R,km},loopy:false,k:0,k0:0,trav:0,i:0,turns:B.navTurns({trk:R,km}),said:{},off:0,acc:10,kt:0};let w=[0,0],t=0;for(let i=0;i<P.length;i++,t+=1000){w=w.map(q=>q*.95+rnd()*o*1.08);const pt=LL([P[i][0]+w[0],P[i][1]+w[1]]);n.pt=pt;B.navStep(n,pt,t);zie(i,n)}};
+  for(let q=1;q<=40;q++){seed=q*7919;const P=lijn(z,1.5);let e=0;loop(P,7,(i,n)=>{e=Math.max(e,n.k-i*1.5/1000)});mx=Math.max(mx,e);if(e>.12)scheef++}
+  let laat=0;{const P=lijn([[0,0],[140,4],[140,26],[80,28],[80,60],[140,64],[140,86],[0,90]],1.5);loop(P,0,(i,n)=>{if(Math.hypot(P[i][0]-140,P[i][1]-86)<2)laat=n.k})}
+  const wil=len(z.slice(0,7))/1000;ok(scheef<=5,"haarspelden met slechte gps: de kilometers springen niet vooruit",scheef+" van 40, ergst "+Math.round(mx*1000)+" m");ok(Math.abs(laat-wil)<.04,"een haarspeld afgesneden: 40 m verder kloppen de kilometers weer",laat.toFixed(3)+" "+wil.toFixed(3))}
+// goede gps: wie rechtdoor een bocht voorbijloopt en na 24 m omkeert, hoort het nog altijd (25/12, drie keer; viel bijna weg door de regel voor slechte gps)
+{const r=[[-300,0],[0,0],[0,300]],u=speel("",r,[[-300,0],[24,0],[0,0],[0,300]],{acc:5,v:1.5}),e=u.ev.find(e=>/voorbij/.test(e.s));ok(e&&e.m-300<=25,"bij goede gps: bocht voorbij binnen 25 m gezegd",e?e.m-300:st(u))}
 Promise.all(klaar).then(()=>{console.log(bad?`${bad} fout(en)`:"alles goed");process.exit(bad?1:0)}).catch(e=>{console.log("FOUT",e);process.exit(1)});

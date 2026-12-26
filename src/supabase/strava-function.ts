@@ -104,6 +104,7 @@ async function offroadShare(ll: number[][]) {
 
 // Ontkoppelen (in Skovra of op Strava): tokens en alle Strava-data van deze loper meteen weg (§7.4).
 async function forget(admin: any, uid: string) {
+  await admin.from("strava_uploads").delete().eq("user_id", uid);
   await admin.from("runs").delete().eq("user_id", uid).eq("strava_api", true);
   await admin.from("strava_tokens").delete().eq("user_id", uid);
 }
@@ -134,6 +135,28 @@ async function ownHook(id: unknown): Promise<boolean | null> {
 // deno-lint-ignore no-explicit-any
 async function stillLinked(admin: any, row: any) {
   try { return (await fetch("https://www.strava.com/api/v3/athlete", { headers: { Authorization: "Bearer " + await tokenFor(admin, row) } })).ok; } catch { return false; }
+}
+
+// Eén run gaat één keer naar Strava, ook bij twee verzoeken tegelijk of vanaf twee toestellen (supabase-strava-een-keer.sql).
+// Sleutel = het begin van de opname uit het GPX-bestand, dus oudere app-versies doen ook mee. Bestaat de tabel nog niet, dan werkt alles zoals vroeger.
+// deno-lint-ignore no-explicit-any
+async function slot(admin: any, uid: string, gpx: unknown, tok: string) {
+  const t = Date.parse((String(gpx).slice(0, 2000).match(/<time>([^<]+)<\/time>/) || [])[1] || "");
+  if (!t) return { run: null };
+  const run = new Date(t).toISOString(), T = () => admin.from("strava_uploads"), nu = () => new Date().toISOString();
+  const { error } = await T().insert({ user_id: uid, run_start: run });
+  if (!error) return { run };
+  if (error.code !== "23505") return { run: null };
+  const { data: o } = await T().select("*").eq("user_id", uid).eq("run_start", run).maybeSingle();
+  if (o?.activity_id) return { run, klaar: o.activity_id };
+  if (o?.upload_id) {
+    const s = await fetch("https://www.strava.com/api/v3/uploads/" + o.upload_id, { headers: { Authorization: "Bearer " + tok } }).then((x) => x.ok ? x.json() : null).catch(() => null);
+    if (s?.activity_id) { await T().update({ activity_id: s.activity_id }).eq("user_id", uid).eq("run_start", run); return { run, klaar: s.activity_id }; }
+    if (!s?.error) return { run, bezig: true };
+  } else if (o && Date.parse(o.at) > Date.now() - 2 * 60 * 1000) return { run, bezig: true };
+  // de vorige poging is mislukt of blijven hangen: overnemen, en ook dat kan maar één verzoek tegelijk
+  const { data: w } = await T().update({ at: nu(), upload_id: null }).eq("user_id", uid).eq("run_start", run).eq("at", o?.at).select("run_start");
+  return w?.length ? { run } : { run, bezig: true };
 }
 
 Deno.serve(async (req) => {
@@ -242,6 +265,9 @@ Deno.serve(async (req) => {
         await save(t, row.athlete_id);
         row = { ...row, access_token: t.access_token };
       }
+      const sl: { run: string | null; klaar?: number; bezig?: boolean } = await slot(admin, uid, body.gpx, row.access_token);
+      if (sl.klaar || sl.bezig) return J({ ok: true, activity_id: sl.klaar || null, already: true, sport: ["TrailRun", "Walk", "Hike"].includes(body.sport) ? body.sport : "TrailRun" });
+      const zet = async (v: Record<string, unknown> | null) => { if (!sl.run) return; const q = admin.from("strava_uploads"); await (v ? q.update(v) : q.delete()).eq("user_id", uid).eq("run_start", sl.run); };
       const fd = new FormData();
       fd.append("file", new Blob([body.gpx], { type: "application/gpx+xml" }), "skovra.gpx");
       fd.append("data_type", "gpx");
@@ -250,17 +276,19 @@ Deno.serve(async (req) => {
       fd.append("sport_type", sport);
       fd.append("name", body.name || "Trailrun met Skovra");
       fd.append("description", (body.description ?? "Opgenomen met Skovra").trim());
-      fd.append("external_id", "sente-" + uid.slice(0, 8) + "-" + Date.now());
+      fd.append("external_id", "sente-" + uid.slice(0, 8) + "-" + (sl.run ? Date.parse(sl.run) : Date.now()));
       const r = await fetch("https://www.strava.com/api/v3/uploads", { method: "POST", headers: { Authorization: "Bearer " + row.access_token }, body: fd });
       const up = await r.json();
-      if (!r.ok) return J({ error: up.message || "Upload mislukt" }, 400);
+      if (!r.ok) { await zet(null); return J({ error: up.message || "Upload mislukt" }, 400); }
+      await zet({ upload_id: up.id });
       // even wachten op verwerking (een "duplicate" van Strava komt soms pas na een tiental seconden) en het type nog eens zetten
       for (let i = 0; i < 14 && !up.activity_id; i++) {
         await new Promise((s) => setTimeout(s, 1500));
         const s = await fetch("https://www.strava.com/api/v3/uploads/" + up.id, { headers: { Authorization: "Bearer " + row.access_token } }).then((x) => x.json());
-        if (s.error) return J({ error: s.error }, 400);
+        if (s.error) { await zet(null); return J({ error: s.error }, 400); }
         up.activity_id = s.activity_id;
       }
+      if (up.activity_id) await zet({ activity_id: up.activity_id });
       if (up.activity_id) await fetch("https://www.strava.com/api/v3/activities/" + up.activity_id, { method: "PUT", headers: { Authorization: "Bearer " + row.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ sport_type: sport }) }).catch(() => {});
       return J({ ok: true, activity_id: up.activity_id || null, upload_id: up.id, sport });
     }

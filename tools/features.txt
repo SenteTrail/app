@@ -410,3 +410,7 @@ class="kno"|navigatie: kompasknop blijft altijd staan en toont N of meedraaien
 id:"vrij",type:"symbol"|navigatie: plaatsnamen wijken voor de route
 function ctrKnop(|navigatie: Centreer ook als je zelf uitzoomt
 function goedWeg(|pad melden: ook goed begaanbaar, wist nooit een afsluiting van een ander
+function noodNrs(|SOS: juist noodnummer per land, ook zonder internet (Bosnië, Servië, Albanië)
+const sneeuwKan=|veiligheid nu: sneeuw die er al ligt telt mee, niet bekend is nooit groen
+function strBlad(|een run gaat één keer naar Strava: knop meteen bezig, duidelijke bevestiging, daarna "Staat al op Strava"
+function spRaad(|trailrun, wandeling of hike: de app raadt, de keuze van de loper wint, en zo gaat het naar Strava

@@ -224,25 +224,36 @@ function padCore(){
       let t=0,c=0;for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){const z=(a+i+u)+"_"+(b+j+v);if(H.has(z)){t+=tkm(z);c++}}F.set(q,(t+.5)/(c+1)*(1+c*.12)*(1-r/(D*.36+w)*.4))}});
     return[...F].sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0])}
   // splitsingen op een route: waar sluit een ander pad aan? Enkel daar kan je kiezen, een bocht in hetzelfde pad is geen afslag.
-  // Per splitsing: k = km op de route, a = hoek van de route zelf, o = hoeken van de andere paden (0 = rechtdoor, + = rechts)
+  // Per splitsing: k = km op de route, a = hoek van de route zelf (a2 op 40 m), van en naar = soort weg, o = de andere paden: h = hoek (0 = rechtdoor, + = rechts), h2 = op 40 m, rg = soort
   function forks(keys,T,km){const g=net(keys),X=T.map(p=>[gx(p[1]),gy(p[0])]),R=[],nd=d=>((d+540)%360)-180,br=(a,b)=>Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI;
     const S=Math.round(60/g.M),H=new Map();g.NX.forEach((x,n)=>{if(g.adj[n].length<3)return;const k=Math.floor(x/S)*1e6+Math.floor(g.NY[n]/S);(H.get(k)||H.set(k,[]).get(k)).push(n)});
     const hit=new Map(),lim=14/g.M;for(let i=1;i<X.length;i++){const a=X[i-1],b=X[i],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;
       for(let u=Math.floor((Math.min(a[0],b[0])-lim)/S);u<=Math.floor((Math.max(a[0],b[0])+lim)/S);u++)for(let v=Math.floor((Math.min(a[1],b[1])-lim)/S);v<=Math.floor((Math.max(a[1],b[1])+lim)/S);v++)for(const n of H.get(u*1e6+v)||[]){
         const f=L?Math.max(0,Math.min(1,((g.NX[n]-a[0])*dx+(g.NY[n]-a[1])*dy)/L)):0,d=Math.hypot(a[0]+dx*f-g.NX[n],a[1]+dy*f-g.NY[n]);if(d>lim)continue;const k=km[i-1]+(km[i]-km[i-1])*f,Q=hit.get(n)||hit.set(n,[]).get(n),l=Q[Q.length-1];if(l&&k-l.k<.06){if(d<l.d){l.k=k;l.d=d;l.i=i;l.f=f}}else Q.push({k,d,i,f})}}
     const op=(k)=>{let i=km.findIndex(q=>q>=k);if(i<0)return X[X.length-1];if(!i)return X[0];const f=(k-km[i-1])/((km[i]-km[i-1])||1);return[X[i-1][0]+(X[i][0]-X[i-1][0])*f,X[i-1][1]+(X[i][1]-X[i-1][1])*f]};
-    // richting van een zijpad: 20 m ver langs dat pad gemeten
-    const arm=(e,n)=>{const P=e.a===n?e.p:e.p.slice().reverse();let l=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])*g.M;if(l+d>=20){const f=(20-l)/d;return[P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f]}l+=d}return l<12&&g.adj[e.a===n?e.b:e.a].length<2?null:P[P.length-1]};
-    const E1=km[km.length-1];hit.forEach((Q,n)=>Q.forEach(q=>{if(q.k<.015||E1-q.k<.015)return;const c=[g.NX[n],g.NY[n]],p0=op(q.k),A=op(Math.max(0,q.k-.022)),B=op(Math.min(E1,q.k+.022)),inn=br(A,p0),a=nd(br(p0,B)-inn),o=[];
-      for(const i of g.adj[n]){const e=g.E[i];if(e.a===e.b)continue;const z=arm(e,n);if(!z)continue;/* ligt dat pad op de route zelf (waar je vandaan komt of heen gaat), dan is het geen keuze */let w=1e9;for(let m=-.03;m<=.0301;m+=.003){const r=op(Math.max(0,Math.min(E1,q.k+m)));w=Math.min(w,Math.hypot(r[0]-z[0],r[1]-z[1])*g.M)}if(w<8)continue;const h=nd(br(c,z)-inn);if(Math.abs(h)>160)continue;o.push(Math.round(h))}
-      if(o.length)R.push({k:q.k,a:Math.round(a),o})}));
-    // paden waar je niet in mag: enkel om een bocht van de route zelf als afslag te herkennen (z = 1), nooit om er een bij te maken
+    // soort weg: 0 trap, 1 pad, 2 bosweg, 3 straat, 4 grotere weg, 5 hoofdweg
+    const rang=t=>/primary|secondary/.test(t)?5:/tertiary/.test(t)?4:/residential|service|cycleway|pedestrian/.test(t)?3:/track/.test(t)?2:/steps/.test(t)?0:1;
+    // een pad om de 5 m volgen, tot 60 m ver. Stopt het stuk eerder op een knoop, dan loopt het meest rechtdoor verder
+    const stap=(P,R,o)=>{for(let j=1;j<P.length&&o.nx<=60;j++){const d=Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1])*g.M;while(d&&o.l+d>=o.nx&&o.nx<=60){const f=(o.nx-o.l)/d;R.push([P[j-1][0]+(P[j][0]-P[j-1][0])*f,P[j-1][1]+(P[j][1]-P[j-1][1])*f]);o.nx+=5}o.l+=d}};
+    const arm=(i,n)=>{const R=[],o={l:0,nx:5};let e=g.E[i],a=n;for(let s=0;s<4&&o.nx<=60;s++){const P=e.a===a?e.p:e.p.slice().reverse();stap(P,R,o);const b=e.a===a?e.b:e.a,V=g.adj[b].filter(q=>g.E[q]!==e);if(!V.length||o.nx>60)break;
+        const z=P[P.length-1],h0=br(P[Math.max(0,P.length-2)],z);let best=null;for(const q of V){const E=g.E[q],w=E.a===b?E.p[1]:E.p[E.p.length-2],h=Math.abs(nd(br(z,w)-h0));if(!best||h<best.h)best={h,q}}e=g.E[best.q];a=b}return{R,l:o.l}};
+    const E1=km[km.length-1],knoop=[];hit.forEach((Q,n)=>Q.forEach(q=>{if(q.k>=.015&&E1-q.k>=.015)knoop.push({n,...q})}));knoop.sort((a,b)=>a.k-b.k);
+    // hoeken op de route rond km k: d = hoe ver voor en na we meten. Liggen twee splitsingen vlak bij elkaar, dan korter, anders smelten twee bochten samen tot één
+    const hoek=(k,d)=>{const p0=op(k),inn=br(op(Math.max(0,k-d)),p0);return{p0,inn,a:Math.round(nd(br(p0,op(Math.min(E1,k+d)))-inn)),a2:Math.round(nd(br(p0,op(Math.min(E1,k+.04)))-inn))}};
+    const lijn=k=>{const L=[];for(let m=-.075;m<=.0751;m+=.003)L.push(op(Math.max(0,Math.min(E1,k+m))));return L},ver=(z,L)=>{let w=1e9;for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,f=l?Math.max(0,Math.min(1,((z[0]-a[0])*dx+(z[1]-a[1])*dy)/l)):0;w=Math.min(w,Math.hypot(a[0]+dx*f-z[0],a[1]+dy*f-z[1]))}return w*g.M};
+    const tak=(R,c,h,L,rg,l,kort)=>{/* loopt het nergens binnen 60 m duidelijk van de route weg, dan is het geen keuze */if(l<12||!R.length||ver(R[Math.min(3,R.length-1)],L)<8&&Math.max(...R.map(p=>ver(p,L)))<12)return null;const m=kort?1:3,x={h:Math.round(nd(br(c,R[Math.min(m,R.length-1)])-h.inn)),h2:Math.round(nd(br(c,R[Math.min(7,R.length-1)])-h.inn)),rg};return Math.abs(x.h)>160?null:x};
+    knoop.forEach((q,i)=>{const n=q.n,c=[g.NX[n],g.NY[n]],kort=[knoop[i-1],knoop[i+1]].some(z=>z&&z.n!==n&&Math.abs(z.k-q.k)<.02&&Math.abs(z.k-q.k)>.006),h=hoek(q.k,kort?.011:.022),L=lijn(q.k),V=[],o=[];
+      for(const i of g.adj[n]){const e=g.E[i];if(e.a===e.b)continue;const r=arm(i,n);if(!r.R.length)continue;/* hoe goed past dit pad op de route, vooruit en achteruit: los van een gpx die er als geheel wat naast ligt */const dv=s=>{let t=0;const m=Math.min(8,r.R.length);for(let j=0;j<m;j++){const z=op(Math.max(0,Math.min(E1,q.k+s*(j+1)*.005)));t+=Math.hypot(r.R[j][0]-c[0]-z[0]+h.p0[0],r.R[j][1]-c[1]-z[1]+h.p0[1])*g.M/(j+1)}return t/m};V.push({...r,rg:rang(TAGS[e.t]),v:dv(1),t:dv(-1)})}
+      if(!V.length)return;const uit=V.reduce((a,b)=>b.v<a.v?b:a),inn=V.reduce((a,b)=>b.t<a.t?b:a),past=uit.v<=3&&inn.t<=3;
+      for(const v of V){if(past&&(v===uit||v===inn))continue;/* past de route op geen enkel pad, dan telt enkel wat er op 20 m al duidelijk naast ligt */if(!past&&v.R.length&&ver(v.R[Math.min(3,v.R.length-1)],L)<8)continue;const z=tak(v.R,c,h,L,v.rg,v.l,kort);if(z)o.push(z)}
+      if(o.length)R.push({k:q.k,a:h.a,a2:h.a2,o,...(past?{van:inn.rg,naar:uit.rg}:{})})});
+    // paden waar je niet in mag: je ziet ze liggen en kan er dus in lopen. Ze tellen mee als keuze, en horen bij de splitsing die daar al ligt
     const nabij=(q,l)=>{let b=null;for(let i=1;i<X.length;i++){const u=X[i-1],v=X[i],dx=v[0]-u[0],dy=v[1]-u[1],L=dx*dx+dy*dy;if(Math.min(u[0],v[0])-l>q[0]||Math.max(u[0],v[0])+l<q[0]||Math.min(u[1],v[1])-l>q[1]||Math.max(u[1],v[1])+l<q[1])continue;const f=L?Math.max(0,Math.min(1,((q[0]-u[0])*dx+(q[1]-u[1])*dy)/L)):0,d=Math.hypot(u[0]+dx*f-q[0],u[1]+dy*f-q[1]);if(d<=l&&(!b||d<b.d-1e-9))b={d,k:km[i-1]+(km[i]-km[i-1])*f}}return b};
-    for(const key of keys)for(const P of(tiles.get(key)||{}).dicht||[]){let j=-1,b=null;P.forEach((q,i)=>{const z=nabij(q,lim);if(z&&(!b||z.d<b.d)){b=z;j=i}});if(!b||b.k<.015||E1-b.k<.015)continue;const o=[],c=op(b.k),inn=br(op(Math.max(0,b.k-.022)),c);
-      for(const st of[-1,1]){let l=0,z=null;for(let i=j+st;i>=0&&i<P.length;i+=st){l+=Math.hypot(P[i][0]-P[i-st][0],P[i][1]-P[i-st][1])*g.M;z=P[i];if(l>=20)break}if(l<15)continue;const w=nabij(z,8/g.M);if(w&&Math.abs(w.k-b.k)<.06)continue;const h=nd(br(P[j],z)-inn);if(Math.abs(h)<=160)o.push(Math.round(h))}
-      if(o.length)R.push({k:b.k,a:0,o,z:1})}
+    for(const key of keys)for(const P of(tiles.get(key)||{}).dicht||[]){let j=-1,b=null;P.forEach((q,i)=>{const z=nabij(q,lim);if(z&&(!b||z.d<b.d)){b=z;j=i}});if(!b||b.k<.015||E1-b.k<.015)continue;const F=R.find(f=>!f.z&&Math.abs(f.k-b.k)<.01),k=F?F.k:b.k,h=hoek(k,.022),L=lijn(k),o=[];
+      for(const D of[P.slice(0,j+1).reverse(),P.slice(j)]){const Q=[],m={l:0,nx:5};stap(D,Q,m);const z=tak(Q,P[j],h,L,1,m.l);if(z)o.push(z)}
+      if(!o.length)continue;if(F){for(const z of o)if(!F.o.some(y=>Math.abs(y.h-z.h)<10))F.o.push(z)}else R.push({k,a:h.a,a2:h.a2,o,z:1})}
     /* ligt de route hier op geen enkel pad dat we kennen (gpx die ernaast ligt, of een pad dat nog niet op de kaart staat), dan weten we niet of je kan kiezen: een echte bocht zeggen we dan wel */
-    for(let k=.03;k<E1-.03;k+=.01){const c=op(k);if(Math.abs(nd(br(c,op(k+.022))-br(op(k-.022),c)))>=45&&!snap(g,[la(c[1]),lo(c[0])],14))R.push({k,a:0,o:[0],z:1})}
+    for(let k=.03;k<E1-.03;k+=.01){const c=op(k);if(Math.abs(nd(br(c,op(k+.022))-br(op(k-.022),c)))>=45&&!snap(g,[la(c[1]),lo(c[0])],14))R.push({k,a:0,o:[0],z:2})}
     return R.sort((a,b)=>a.k-b.k)}
   // Pad geblokkeerd: een omweg over bestaande paden naar een punt verderop op de route (Jonah, 25/12: een obstakel op de weg).
   // Dicht = het stuk route vlak voor je tot de volgende splitsing. pt = waar je staat, k = km op de route, T en km = de route.

@@ -65,10 +65,11 @@ function sosOk(){siren(false);const q=sosQ;if(q&&!q.off){if(!q.done&&!sosBusy&&!
 
 // ---- het SOS-scherm ----
 let sosEl=null,sosEC=[],sosNo=0;
-// 112 werkt in heel Europa; in de VS en Canada is het 911. Zonder plek: 112, daar zijn onze routes
-const sosNr=p=>p&&p.lo>-170&&p.lo<-52&&p.la>24.5&&p.la<75&&!(p.la>59&&p.lo>-73)?"911":"112";
+// het nummer hangt af van waar je staat (src/noodland.js): 112 in bijna heel Europa, 911 in de VS en Canada, eigen nummers in Bosnië, Servië en Albanië. Zonder plek telt het land van de route die openstaat
+const sosR=()=>nav?nav.r:rec&&rec.route?R.find(x=>x.id===rec.route):/^#route-/.test(location.hash)?R.find(x=>x.id===location.hash.slice(7)):null;
 function sosDraw(){const e=sosEl;if(!e||!e.isConnected)return;const p=sosPos(),q=s=>e.querySelector(s);
-  const nr=sosNr(p),a=q("#sosnr");/* zonder plek staat er niets om voor te lezen */const lees=p?"Lees je plek hieronder voor.":"Zeg duidelijk waar je bent.",dn=nr+(p?1:0);if(a.dataset.n!==dn){a.dataset.n=dn;a.href="tel:"+nr;a.innerHTML=`<b>Bel ${nr}</b><span>${(nr==="112"?"Europees noodnummer. ":"Noodnummer. ")+lees}</span>`}
+  const L=noodNrs(p,sosR()),[nr,soort]=L[0],a=q("#sosnr");/* zonder plek staat er niets om voor te lezen */const lees=p?"Lees je plek hieronder voor.":"Zeg duidelijk waar je bent.",dn=nr+(p?1:0);if(a.dataset.n!==dn){a.dataset.n=dn;a.href="tel:"+nr;a.innerHTML=`<b>Bel ${nr}</b><span>${(nr==="112"?"Europees noodnummer":soort)+". "+lees}</span>`}
+  {const n=q("#sosnn"),h=(nr==="124"?`<p class="sosh">Het nummer 112 werkt niet in Bosnië.</p>`:"")+(L.length>1?`<div class="sosn">${L.slice(1).map(sosKnop).join("")}</div>`:"");if(n._h!==h){n._h=h;n.innerHTML=h}}
   /* zonder plek zegt de sms enkel "Ik heb hulp nodig": dan belooft de knop ook geen plek */{const b=q("#sossms>span"),t=(p||!sosNo?"Sms mijn plek":"Sms om hulp")+(q("#sossms .sosw")?" naar":"");if(b&&b.dataset.t!==t){b.dataset.t=t;b.textContent=t}}
   q("#sospl").innerHTML=p?`<b translate="no">${sosLL(p)}</b><small><span>${sosAge(p)}</span>${p.acc?` · <span translate="no">±${Math.round(p.acc)} m</span>`:""}${p.alt!=null?` · <span>${Math.round(p.alt)} m hoog</span>`:""} · <span>tik om te kopiëren</span></small>`:sosNo?`<b>Locatie uit</b><small>Tik om ze aan te zetten. Zeg anders zelf waar je bent.</small>`:`<b>Je plek zoeken…</b><small>Ga als het kan naar een plek met vrij zicht op de lucht.</small>`;
   const R1=sosReach(sosEC),box=q("#sosau"),Q=sosQ,nm=R1.map(c=>esc(c.name)).join(", ");let h="";
@@ -80,11 +81,10 @@ function sosDraw(){const e=sosEl;if(!e||!e.isConnected)return;const p=sosPos(),q
   else if(R1.length)h=`<button type="button" class="btn s" id="sosgo">Verwittig nu automatisch</button><small class="sosh"><span translate="no">${nm}</span> <span>krijgt je plek via onze server. Dat werkt enkel met internet.</span></small>`;
   if(box._h!==h){box._h=h;box.innerHTML=h;const g=q("#sosgo"),o=q("#sosoff");if(g)g.onclick=()=>sosStart("knop");if(o)o.onclick=()=>{sosOk();sosDraw()}}}
 async function sosSheet(note){if(sosEl&&sosEl.isConnected){if(!note&&sosEl.classList.contains("on"))return;const o=sosEl;sosEl=null;o.remove()}const sh=sosEl=document.createElement("div");sh.className="sheet on";sh.id="sossh";
-  const r=nav?nav.r:rec&&rec.route?R.find(x=>x.id===rec.route):/^#route-/.test(location.hash)?R.find(x=>x.id===location.hash.slice(7)):null,ex=r?sosFor(r).filter(x=>x[0]!=="112"):[];
   sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">SOS</h2><button type="button" class="pill" id="sosx">Sluiten</button></div>
     ${note?`<p class="sosm bad">${note}</p>`:""}
     <a class="sosc" id="sosnr"></a>
-    ${ex.length?`<div class="sosn">${ex.map(([n,t])=>`<a class="sosb" href="tel:${n}"><b>${n}</b><span>${esc(t)}</span></a>`).join("")}</div>`:""}
+    <div id="sosnn"></div>
     <button type="button" class="sosp" id="sospl"></button>
     <button type="button" class="btn p" id="sossms"></button><small class="sosh">Jij tikt zelf op verzenden. Een sms lukt vaak ook met heel zwak bereik.</small>
     <div id="sosau"></div>
@@ -174,7 +174,7 @@ async function fallSheet(){const sh=document.createElement("div");sh.className="
       if(on&&!fallNat()&&typeof DeviceMotionEvent.requestPermission==="function"){let p="denied";try{p=await DeviceMotionEvent.requestPermission()}catch{}if(p!=="granted"){e.target.checked=false;toast("Zonder toegang tot beweging werkt valdetectie niet. Sluit de app, open ze opnieuw en kies Sta toe.");return}}
       FD.on=on;store.set("fall.on",on);fallSync();toast(on?"Valdetectie staat aan":"Valdetectie staat uit")}};
   draw(ecKnown());await sosCaps();const L=await ecLoad();if(sh.isConnected)draw(L)}
-if(location.hostname==="localhost")window.__sos={telNet,telOk,lcVol,fallDet,FALL,FD,sosText,smsUrl,sosStart,sosOk,sosReach,fallAsk,fallTick,fallSync,get fall(){return fall},get q(){return sosQ},caps:c=>{sosCap={t:Date.now(),...c}},ready:()=>sbInit().then(()=>1),user:u=>{sbUser=u;sbProv=0},prov:()=>sbProv,pos:p=>{sosGps=p},ec:L=>{ecCache=L},call:f=>{sosCall=f},siren:sirOn};
+if(location.hostname==="localhost")window.__sos={nrs:noodNrs,telNet,telOk,lcVol,fallDet,FALL,FD,sosText,smsUrl,sosStart,sosOk,sosReach,fallAsk,fallTick,fallSync,get fall(){return fall},get q(){return sosQ},caps:c=>{sosCap={t:Date.now(),...c}},ready:()=>sbInit().then(()=>1),user:u=>{sbUser=u;sbProv=0},prov:()=>sbProv,pos:p=>{sosGps=p},ec:L=>{ecCache=L},call:f=>{sosCall=f},siren:sirOn};
 document.querySelectorAll("[data-sos]").forEach(b=>b.onclick=()=>sosSheet());
 
 // ---- gsm-nummer met landcode: kies je land uit een lijst, de code komt er vanzelf voor ----

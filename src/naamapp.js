@@ -44,7 +44,8 @@ setTimeout(()=>nmInhaal().catch(()=>{}),9000);
 // ---- de drie bijzonderste dingen van een run (Jonah 25/12: "Idd de 3 beste voor die route", "mooie structuur erin") ----
 // Taalneutraal: [{k:soort,n:naam,v:getal}], beste eerst, hoogstens drie. Enkel wat de gelopen lijn en de kaart zeker weten; twijfel = weglaten.
 // Niets uit de thuiszone of vlak bij start en einde: volgers en Strava zien deze lijst ook.
-const HLI={top:"🏔",val:"💦",riv:"🌊",burcht:"🏰",rots:"🪨",zicht:"👀",meer:"🏞",klim:"⛰",onv:"🌲",donker:"🌙",zon:"🌅",langst:"🏆"};
+/* 🌲 is het vaste teken van Skovra op Strava ("skov" = bos; Jonah 26/12): nergens anders voor gebruiken */
+const HLI={top:"🏔",val:"💦",riv:"🌊",burcht:"🏰",rots:"🪨",zicht:"👀",meer:"🏞",klim:"⛰",onv:"🥾",donker:"🌙",zon:"🌅",langst:"🏆"};
 function zonHoogte(t,la,lo){const r=Math.PI/180,d=t/864e5-10957.5,g=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),dc=Math.asin(Math.sin(e)*Math.sin(l)),h=(280.46062+360.98564737*d+lo)*r-ra;return Math.asin(Math.sin(la*r)*Math.sin(dc)+Math.cos(la*r)*Math.cos(dc)*Math.cos(h))/r}
 async function runHl(x,o={}){const T=x.pts,C=[],zet=(k,w,n,v)=>C.push({k,w,...(n?{n}:{}),...(v!=null?{v}:{})}),km=x.dist/1000,up=Math.round(runUp(x));if(!hasTrk(x)||km<1)return[];
   const dicht=nmDicht(T),[F,W,S]=await Promise.all([nmKaart(T),nmWacht(watCalc(T,navCum(T)),o.ms||9000),nmWacht((async()=>{const s=runStats(T,x);return s?runSurf(x.id,s):null})(),o.ms||9000)]);
@@ -70,6 +71,10 @@ function stravaTitel(x){const r=x.route&&R.find(y=>y.id===x.route),n=nmKaal(x.na
   return`${n} · ${pl&&!n.includes(pl)?pl+" "+s:s[0].toUpperCase()+s.slice(1)}`}
 // volgde je echt een route uit de app (minstens 60% van je punten erop)? Een GPX van elders of een wedstrijd maakten wij niet.
 function routeVanOns(x){const r=x.route&&R.find(y=>y.id===x.route);if(!r||r.race||/^g/.test(r.id))return false;const S=new Set(),c=(a,b)=>Math.round(a/.0006)+"_"+Math.round(b/.0009);r.trk.forEach((p,i)=>{const o=r.trk[i-1]||p,m=Math.ceil(hav(o,p)/.04)||1;for(let k=1;k<=m;k++)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)S.add(c(o[0]+(p[0]-o[0])*k/m+a*.0006,o[1]+(p[1]-o[1])*k/m+b*.0009))});const st=Math.max(1,x.pts.length>>9);let n=0,h=0;for(let i=0;i<x.pts.length;i+=st){n++;if(S.has(c(x.pts[i][0],x.pts[i][1])))h++}return h/n>=.6}
-async function stravaTekst(x,ms=9000){const L=(await nmWacht(runHlVast(x.id,ms),ms+2000)||[]).map(hlRegel).filter(Boolean),s=$("rtag").checked?(routeVanOns(x)?nmT("Route gemaakt met Sente","Parcours créé avec Sente","Route made with Sente","Route erstellt mit Sente"):nmT("Opgenomen met Sente","Enregistré avec Sente","Recorded with Sente","Aufgezeichnet mit Sente")):"";
-  return L.join("\n")+(L.length&&s?"\n\n":"")+s}
+// Het overzicht van Strava toont maar drie regels, daarna "Meer informatie…" (Jonah 26/12: de regel met onze naam viel eraf). Dus hoogstens twee korte regels: wat bijzonder was, dan wij.
+// De klim staat er niet bij, die toont Strava zelf al. STRL = wat op één regel past op een smalle telefoon.
+const STRL=44;
+async function stravaTekst(x,ms=9000){let L="";for(const h of await nmWacht(runHlVast(x.id,ms),ms+2000)||[]){const t=h.k==="klim"?"":hlRegel(h);if(t&&(!L||(L+" · "+t).length<=STRL))L+=(L?" · ":"")+t}
+  const s=$("rtag").checked?"🌲 "+(routeVanOns(x)?nmT("Route gemaakt met Sente","Parcours créé avec Sente","Route made with Sente","Route erstellt mit Sente"):nmT("Opgenomen met Sente","Enregistré avec Sente","Recorded with Sente","Aufgezeichnet mit Sente")):"";
+  return[L,s].filter(Boolean).join("\n")}
 if(location.hostname==="localhost")setTimeout(()=>{window.__nm={recs,nmRun,nmVoor,nmLees,nmKaart,runHl,runHlVast,hlRegel,stravaTitel,stravaTekst,routeVanOns,runSheet:id=>runSheet(id),mineFix:()=>mineFix(),zonHoogte,nmKort,NMAUTO,get mine(){return mine},set mine(v){mine=v;store.set("mine",v);build()},get R(){return R}}},0);

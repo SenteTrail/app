@@ -4,7 +4,7 @@ import os,json,glob,re
 KEEP=('n','w','c','d','e','lvl','off','single','forest','unk','alp','glac','cl','jacht','fee','eu','score','nn','ro')
 # Velden die de API bewust niet of langs een andere weg gebruikt (sug/<streek>.json, wt/gk hieronder). Een veld dat nergens staat, houdt de release tegen (tools/check.py):
 # beslis dan of een winkel het moet weten (dan ook in routes-api-function.ts en de handleiding) en zet het in KEEP, of hier met de reden.
-BEKEND={'id':'altijd','safe':'per deel hieronder','p':'de lijn: geojson, gpx en winkelblok','wat':'water_crossings','gv':'difficult_sections','mtb':'waarschuwing en mountain_bike_route_km','prive':'waarschuwing',
+BEKEND={'id':'altijd','ld':'landen over de grens: enkel voor de noodnummers in de app, de waarschuwing over de grens gaat wel mee','safe':'per deel hieronder','p':'de lijn: geojson, gpx en winkelblok','wat':'water_crossings','gv':'difficult_sections','mtb':'waarschuwing en mountain_bike_route_km','prive':'waarschuwing',
  'pav':'langste stuk asfalt: enkel eigen controle, het percentage onverhard zegt genoeg','date':'dag van berekenen, zegt een winkel niets','sug':'intern','src':'intern','water':'oude telling, safe.water is de juiste','start':'startpunt gaat mee als lat en lon','hi':'hoogste punt zit in de waarschuwing hooggebergte','no':'naam in het oorspronkelijke schrift, enkel voor het zoeken in de app'}
 SAFE=('maxroad','exits','water','food','reach','warn','vol')
 def onbekend(R):return sorted({k for m in R for k in m if k not in KEEP and k not in BEKEND}|{'safe.'+k for m in R for k in m.get('safe',{}) if k not in SAFE})

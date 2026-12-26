@@ -32,6 +32,7 @@ OSMFLAGS=/tmp/tt/osmflags.npz python3 tools/routes-gen/eu/qc_osm.py "$ROOT" $(ca
 python3 tools/routes-gen/eu/qc_paved.py "$ROOT" $(cat /tmp/reg/nieuw.txt 2>/dev/null)
 [ -f /tmp/tt/mtb.npz ] || cp /mnt/project-files/sente-routes/mtb.npz /tmp/tt/ 2>/dev/null || python3 tools/routes-gen/mtb_scan.py /tmp/tt/mtb.npz
 MTB=/tmp/tt/mtb.npz python3 tools/routes-gen/eu/qc_mtb.py "$ROOT" $(cat /tmp/reg/nieuw.txt 2>/dev/null)
+python3 tools/routes-gen/eu/streek_apply.py "$ROOT" || echo "streek niet bijgewerkt"
 python3 tools/routes-gen/eu/qc_apply.py "$ROOT"
 python3 tools/routes-gen/eu/mkindex_repo.py "$ROOT"
 python3 tools/routes-gen/eu/dedupe_new.py "$ROOT" $(cat /tmp/reg/nieuw.txt 2>/dev/null)

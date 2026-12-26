@@ -10,6 +10,7 @@ from multiprocessing import get_context
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from tracktype_scan import op
 L=threading.local()
+ONDER={1090588867,1090588868,1441877323} # oud pad op de bodem van het stuwmeer van de Gileppe, enkel in de beschrijving op OSM te zien
 def ranges():
   o=op();n=o.nstripes
   def first(skip,lo):
@@ -36,11 +37,13 @@ def tags(b):
   return get
 def way(i):
   b=read(i,["id","type","tags"]);b=b.filter(pc.equal(b.column(1),"way"));ids=b.column(0).to_numpy(zero_copy_only=False);g=tags(b)
-  hw=g("highway");foot=g("foot");acc=g("access");mtb=g("mtb");bic=g("bicycle");mt=g("mtb:type");out={}
+  hw=g("highway");hz=g("hazard");foot=g("foot");acc=g("access");mtb=g("mtb");bic=g("bicycle");mt=g("mtb:type");out={}
   for r in hw:
     f=(foot.get(r) or "").lower();a=(acc.get(r) or "").lower()
     ok=f in("yes","designated","permissive")
     nf=1 if (f=="no" or (a=="no" and not ok)) else 2 if (f=="private" or (a=="private" and not ok)) else 0
+    # mijnenveld of niet-ontplofte munitie op de kaart, of een pad dat onder een stuwmeer ligt: ook voor voetgangers dicht
+    if any(q in (hz.get(r) or "").lower() for q in("minefield","unexploded")) or int(ids[r]) in ONDER:nf=1
     mo=((mtb.get(r) or "")=="designated" or (bic.get(r) or "")=="designated") and f in("no","discouraged")
     mo=mo or (mt.get(r) or "").lower() in("downhill","freeride","dirt","bikepark","flow")
     if nf or mo:out[int(ids[r])]=(nf,int(mo))
